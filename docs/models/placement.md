@@ -1,0 +1,241 @@
+# Placement: what a track record says about where a queen finishes
+
+Script: `analysis/placement_model.py` · output: `output/analysis/placement.json` · run with
+`uv run --group analysis python analysis/placement_model.py` (about two minutes, ~300 MB, no
+randomness). All numbers below come from `placement.json`; the "where" column names the key
+they come from.
+
+## Questions
+
+- **A.** Given a queen's whole track record, how well can we predict her final placement?
+- **B.** Episode by episode, who was the favourite to win, and when did the eventual
+  winner become it? Which winners came from furthest behind?
+- **C.** Does the HIGH/LOW we recovered from the episode critiques (`results.placement`)
+  predict better than the progress-table codes alone (`results.outcome`)?
+- **D.** Which main-season queens get cast in All Stars or a versus season later?
+
+## Data and what is left in or out
+
+- **Unit.** A queen-season (`appearances`), with her episode results from `results`.
+- **Two families, fitted separately.** *Main* seasons (new queens) and *returning*
+  formats (All Stars and versus). Returning formats use points, elimination picks,
+  brackets and seasons without eliminations (All Stars 7 and 9), so a "win" or a "bottom"
+  there is not the same event. Both families are fitted with the same features, and
+  `final_placement.coefficients` are for main seasons (`coefficients_returning` for the other).
+- **Left out:** seasons still airing (ca-07, es-06) from all fitting (they get live curves in
+  B); Chile (cl-01, cl-02) from all models, because its duel format, returns and lack of
+  episode summaries make its record not comparable; queens without a final rank (the
+  disqualified, Misua, the mole Raven) from A and D.
+- **Result:** 88 seasons fitted (65 main, 23 returning), 1,039 ranked queen-seasons
+  (757 main, 250 returning) — `meta`.
+- **What counts as the record.** Only competitive placements: win, high, safe, low, bottom
+  (a survived bottom). The elimination itself and the finale are *the result*, not the
+  record, so they are left out; otherwise the model would just learn that the eliminated
+  were in the bottom. `safe` means "safe or unknown" (see SCHEMA.md).
+
+## A. Final placement from the whole record
+
+**Method.** A rank-ordered (exploded, Plackett–Luce) logit: the season's final order is
+read as a series of choices — first the winner from everyone, then the runner-up from the
+rest, and so on; tied places share a stage. Each queen gets a score from her record, and at
+each stage the chance of being picked is her share of the scores. Because every choice is
+*within* a season, anything constant for a season (franchise, era, cast size) cancels out;
+season context can only enter as interactions. A separate conditional logit for the winner
+alone is fitted too.
+
+**Features are rates, not counts.** A count of wins mostly measures how long a queen lasted,
+which is the answer itself (ordering by episodes survived gives a Spearman of 0.98 —
+`cv.main.baselines.episodes_survived` — but tells us nothing). So the model gets the
+*shape* of her record: the share of her competitive episodes she won, placed high, low, or
+in the bottom (safe is the reference), shrunk toward her season's rates with 3
+pseudo-episodes so a queen out in episode 2 is not credited with a 100 % win rate. Age is
+included (standardised; it does nothing).
+
+**Evaluation.** Leave one season out: fit on all other seasons of the family, rank the
+held-out season, compare with the true order.
+
+| | main (65 seasons) | returning (23) |
+|---|---|---|
+| mean Spearman with the true order | 0.470 | 0.410 |
+| median Spearman | 0.476 | 0.444 |
+| top-scored queen is the winner | 54 % | 43 % |
+| winner model: top pick is the winner | 52 % | 43 % |
+| winner log loss (uniform guess) | 1.378 (2.444) | 1.699 (2.363) |
+| baseline: win rate only, Spearman / top pick | 0.393 / 50 % | 0.419 / 50 % |
+| baseline: win rate − bottom rate, Spearman / top pick | 0.344 / 39 % | 0.350 / 41 % |
+
+(`final_placement.cv`; the baselines split credit when queens tie.)
+
+Adding season context as interactions (win rate × premiered 2020 or later, win and bottom
+rate × outside the US) did not help: mean Spearman 0.464, winner log loss 1.420
+(`cv.main.with_context_interactions`). The main model keeps only the record.
+
+**Coefficients (main seasons).** Log-odds of placing higher per +0.1 in the rate (one more
+episode in ten), with 95 % intervals clustered by season:
+
+| feature | estimate | 95 % interval |
+|---|---|---|
+| win rate | +0.71 | +0.58 to +0.83 |
+| high rate | +0.25 | +0.18 to +0.32 |
+| low rate | +0.02 | −0.07 to +0.11 |
+| bottom rate | +0.04 | −0.03 to +0.11 |
+| age (per 6 years) | −0.02 | −0.10 to +0.07 |
+
+So: one more win in ten episodes roughly doubles the odds of finishing above a given rival;
+a high is worth about a third of a win. Once *how long she lasted* is taken out, lows and
+bottoms barely separate queens — a queen eliminated early with a "clean" safe record does
+no better than a late one with several bottoms. For **winning**, though, bottoms do count:
+in the winner model, per +0.1 in the rate, wins +1.63 and bottoms −0.53 (lows −0.68 with an
+interval just touching zero) — `winner_model_coefficients`, which are per unit of rate.
+
+In returning formats the record matters less (win rate +0.40 per 0.1) and highs add
+nothing distinguishable, which fits formats where points and picks, not judges' rankings
+alone, decide who goes.
+
+**Where it fails.** Lowest held-out Spearman: it-01 (−0.04), uk-04 (0.02), fr-03 (0.05),
+se-01 (0.10), th-02 (0.11) — short seasons or seasons with few recovered critiques
+(`per_season`).
+
+## B. Unfolding: who was the favourite when
+
+**Method.** After each episode, a conditional logit over the queens still in the
+competition: P(queen *i* wins the season) = exp(score*ᵢ*) / Σ exp(score*ⱼ*), with the score
+built from her counts so far of wins, highs, lows and bottoms. Here counts are right: every
+remaining queen has had about the same number of episodes. All (season, episode) choice
+sets of a family are pooled; standard errors are clustered by season. Each completed
+season's curve comes from a model fitted *without* that season; the two airing seasons use a
+model fitted on all completed seasons of their family.
+
+Prediction points are episodes in which a queen still in the competition got a competitive
+result and no finale result was given — so reunions and lip-sync smackdowns among
+eliminated queens are skipped. A queen who has left gets `null` (and a non-null value again
+if she returns).
+
+**Coefficients** (log-odds of winning per extra one; `unfolding.coefficients`):
+
+| | main | returning |
+|---|---|---|
+| wins | +1.11 (+0.77 to +1.46) | +0.74 (+0.34 to +1.15) |
+| highs | +0.20 (−0.13 to +0.53) | −0.08 (−0.67 to +0.52) |
+| lows | −0.88 (−1.44 to −0.33) | −1.34 (−2.99 to +0.31) |
+| bottoms | −0.84 (−1.27 to −0.41) | −0.84 (−1.41 to −0.27) |
+
+**How good is it?** Held out, the winner's log loss per prediction point is 1.478 in main
+seasons against 1.927 for a uniform guess over the remaining queens (returning: 1.664 vs
+2.006). How often the favourite is the eventual winner, by quarter of the season
+(`unfolding.cv`):
+
+| quarter of the season | 1st | 2nd | 3rd | 4th |
+|---|---|---|---|---|
+| main | 30 % | 47 % | 52 % | 56 % |
+| returning | 25 % | 40 % | 47 % | 48 % |
+
+**When was the winner already the favourite?** `winner_favourite_from` gives, per season,
+the first episode from which the eventual winner was the favourite at every later prediction
+point up to the finale (`null` if she was not the favourite going into the finale), and
+`share_of_season` = that point's position among the season's prediction episodes. In main
+seasons the winner was the favourite going into the finale in 38 of 65; for those, she
+became the lasting favourite at a median 65 % of the way through, and in 13 seasons by
+halfway. Early lockdowns: th-02 (from episode 1), uk-06, ca-04, du-04, it-02 (all from
+episode 1). Returning: 11 of 23, median 57 %.
+
+**Biggest comebacks.** Winners with the lowest win probability in the second half of their
+season (`unfolding.upsets`):
+
+| winner | season | lowest P(win) | after episode | queens left |
+|---|---|---|---|---|
+| Nymphia Wind | us-16 | 0.8 % | 12 | 5 |
+| Trixie Mattel | us-as-03 | 1.0 % | 4 | 6 |
+| Vanessa Van Cartier | nl-02 | 1.1 % | 6 | 4 |
+| Lana Cotta | fr-04 | 1.3 % | 6 | 5 |
+| Priyanka | ca-01 | 1.5 % | 7 | 5 |
+| Myki Meeks | us-18 | 1.5 % | 10 | 7 |
+| Leexa Fox | mx-02 | 1.8 % | 10 | 4 |
+| Krystal Versace | uk-03 | 1.9 % | 9 | 3 |
+
+Trixie Mattel's All Stars 3 is a returning-format case: after episode 4 she had two bottoms
+and no win (`results`); she then won twice, and the finalists were picked by a jury of
+eliminated queens, something no track record can see.
+
+## C. Does the recovered HIGH/LOW matter?
+
+Both A and B were refitted with `outcome` (the progress-table codes, where HIGH and LOW
+survive in only about 100 queen-episodes) instead of `placement` (codes refined with the
+episode critiques). Main seasons, held out (`high_low_value`):
+
+| | codes only | with critiques |
+|---|---|---|
+| A: mean Spearman | 0.394 | 0.470 |
+| A: median Spearman | 0.418 | 0.476 |
+| A: top pick is the winner | 48 % | 54 % |
+| A: winner log loss | 1.624 | 1.378 |
+| B: winner log loss per point | 1.569 | 1.478 |
+| B: favourite is the winner, 4th quarter | 51 % | 56 % |
+
+The critiques improve the held-out order in 47 of 65 seasons and worsen it in 17 (one tie);
+mean gain +0.076 in Spearman, Wilcoxon signed-rank p = 4×10⁻⁶. In the 57 seasons where at
+least 10 queen-episodes were turned into high/low by critiques, the gain is +0.083
+(p = 8×10⁻⁶).
+
+**For the write-up:** Wikipedia's editors removed HIGH and LOW from the progress tables;
+the prose summaries kept them. Recovering them from the prose is worth about a fifth more
+rank correlation and a sixth less winner log loss. The data loss was real, and it was
+reversible.
+
+## D. All Stars casting
+
+**Unit.** A ranked queen in a completed main season (no Chile). **Target:** she appears in
+an All Stars or versus season that premiered after that main season.
+
+**Censoring.** Only main seasons that premiered at least 3 years before the data date
+(2026-12-09), so every queen had at least three years in which she could be cast; years of
+exposure enter as log(years since premiere). This is rough: recent seasons are still
+under-counted, and casts announced but not aired are not in the data.
+
+**Method.** Logistic regression with standard errors clustered by season; evaluated by
+leave-one-season-out AUC. 537 queens from 46 seasons, 191 cast (36 %).
+
+| feature | log-odds | 95 % interval | odds ratio |
+|---|---|---|---|
+| relative placement (0 = winner … 1 = first out) | −2.15 | −2.90 to −1.40 | 0.12 |
+| won her season | −2.22 | −3.14 to −1.29 | 0.11 |
+| win rate | −1.12 | −3.64 to +1.41 | 0.33 |
+| bottom rate | −0.11 | −2.58 to +2.35 | 0.89 |
+| Miss Congeniality | +0.64 | −0.07 to +1.35 | 1.90 |
+| age (per 6 years) | −0.05 | −0.27 to +0.16 | 0.95 |
+| UK (vs. US) | −0.79 | −1.83 to +0.25 | 0.45 |
+| Canada (vs. US) | −0.72 | −1.54 to +0.10 | 0.49 |
+| other franchise (vs. US) | −1.20 | −2.09 to −0.31 | 0.30 |
+| log years since premiere | +0.44 | −0.32 to +1.20 | 1.55 |
+
+Share cast, by placement (`all_stars_casting.cv.cast_share_by_placement`):
+
+| placement | share cast | n |
+|---|---|---|
+| winner | 15 % | 46 |
+| top quarter (not winner) | 56 % | 118 |
+| second quarter | 42 % | 114 |
+| bottom half | 27 % | 259 |
+
+Held-out AUC 0.72 (placement alone in a linear model: 0.56, because the relation is not
+monotone — winners are rarely invited back, near-winners most often). Brier score 0.200 vs
+0.229 for the base rate. Miss Congeniality winners were cast 53 % of the time.
+
+**For the write-up:** the best route to All Stars is to *nearly* win. Winners are mostly
+done (outside the all-winners seasons and versus formats), and being Miss Congeniality
+helps about as much as finishing a quarter of the field higher.
+
+## Limits
+
+- `safe` is "safe or unknown". Seasons with few recovered critiques (br-02, ph-04, fr-as-01,
+  us-as-01, us-as-11) look flatter than they were.
+- Judges' decisions are not independent draws: storylines, edits and production choices
+  (returns, jury votes, public votes) shape outcomes in ways a record cannot see.
+- B pools all episodes of a season, so the episode-level fits are a pseudo-likelihood; the
+  clustered intervals account for that, the point estimates assume one set of weights fits
+  episode 2 and episode 12 alike.
+- Returning formats are few (23) and varied; their numbers are rough.
+- D is right-censored, ignores that queens can turn invitations down, and its franchise
+  effects mix "how many returning seasons this franchise has" with casting preference.
+- Ties in the final order (shared places, co-winners in All Stars 4) are handled the
+  Breslow way: the tied queens are chosen from the same set.

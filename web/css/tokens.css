@@ -1,0 +1,88 @@
+/* Design tokens: type, spacing and colour, light and dark.
+   The chart colours are a validated categorical palette (colour-blind safe in order);
+   change them only together, and re-check contrast against both surfaces. */
+
+:root {
+  color-scheme: light dark;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-sans);
+
+  --cds-font-size-caption: 13px;
+  --cds-font-size-body: 15px;
+  --cds-font-size-heading: 20px;
+  --cds-font-size-title: 32px;
+  --cds-font-weight-medium: 600;
+
+  --cds-gap-xs: 4px;
+  --cds-gap-sm: 8px;
+  --cds-gap-md: 16px;
+  --cds-gap-xl: 40px;
+  --cds-pad-sm: 6px;
+  --cds-pad-md: 10px;
+  --cds-pad-lg: 16px;
+  --cds-radius: 8px;
+
+  /* surfaces and ink */
+  --color-page: #f9f9f9;
+  --color-bg: #ffffff;
+  --color-panel: #ffffff;
+  --color-fg: #191919;
+  --color-fg-muted: #666666;
+  --color-border-line: rgba(11, 11, 11, 0.10);
+  --color-bad: #dc3c3d;
+  --color-link: #1b64be;
+  --cds-text-secondary: #666666;
+  --cds-border: rgba(11, 11, 11, 0.10);
+  --cds-surface-popover: #ffffff;
+  --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+  /* chart chrome */
+  --cds-chart-grid: #e7e7e7;
+  --cds-chart-axis: #c2c2c2;
+  --cds-chart-reference: #8a8a8a;
+  --cds-chart-muted: #d4d4d4;
+  --cds-chart-status-critical: #dc3c3d;
+
+  /* categorical series, in this order */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page: #0b0b0b;
+    --color-bg: #191919;
+    --color-panel: #191919;
+    --color-fg: #efefef;
+    --color-fg-muted: #9c9c9c;
+    --color-border-line: rgba(255, 255, 255, 0.10);
+    --color-bad: #eb6263;
+    --color-link: #84b9f3;
+    --cds-text-secondary: #9c9c9c;
+    --cds-border: rgba(255, 255, 255, 0.10);
+    --cds-surface-popover: #222222;
+    --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.5);
+
+    --cds-chart-grid: #303030;
+    --cds-chart-axis: #474747;
+    --cds-chart-reference: #7a7a7a;
+    --cds-chart-muted: #4a4a4a;
+    --cds-chart-status-critical: #dc3c3d;
+
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+    --series-5: #e24d8b;
+    --series-6: #0aac23;
+    --series-7: #9887ef;
+    --series-8: #eb6263;
+  }
+}

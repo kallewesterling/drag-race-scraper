@@ -1,0 +1,309 @@
+# Decision log
+
+Decisions about the data and the models, with the options and the reasons. Newest last.
+Each entry: **Decision**, **Options**, **Why**, **Consequences**, and where useful
+**For the write-up** (what makes it interesting to readers).
+
+---
+
+## 2026-12-09 · Wikipedia as the single source
+
+**Decision.** Scrape English Wikipedia's season pages (Parsoid HTML via the Wikimedia
+REST API) for every franchise, and record each page's revision.
+
+**Options.** Fandom wiki (richer, but inconsistent markup and licence questions); the old
+JSON output of this repo; per-franchise national-language Wikipedias.
+
+**Why.** One editorial style across all franchises, stable URLs, revision ids for
+reproducibility, CC BY-SA.
+
+**Consequences.** We inherit Wikipedia's editorial choices (next entry). National
+Wikipedias may hold details that the English pages lack.
+
+## 2026-12-09 · Recover HIGH and LOW from episode summaries
+
+**Decision.** Keep the progress-table code as `outcome`, and derive `placement` by
+refining `safe` with "received positive/negative critiques" sentences in the summaries.
+
+**Options.** Use the codes only (no HIGH/LOW for most seasons); use fan-wiki tables.
+
+**Why.** English Wikipedia's progress tables were simplified to WIN / SAFE / BTM / ELIM.
+The summaries still say who was critiqued, which restores the distinction for about 3,300
+queen-episodes.
+
+**Consequences.** `safe` means "safe or unknown". 13 critiques contradict the code; all
+are format quirks and are listed in `report.json`.
+
+**For the write-up.** A neat example of data loss through editorial "cleanup", and of
+recovering structure from prose.
+
+## 2026-12-09 · Cross-franchise identity through Wikipedia articles
+
+**Decision.** `queen_id` comes from the queen's own article after redirects (with
+Wikidata ids); otherwise from original-season links for returnees; otherwise from the
+name. `aliases.yml` overrides.
+
+**Why.** Queens change names (Trinity Taylor → Trinity the Tuck) and move between
+franchises; article redirects encode that knowledge.
+
+**Consequences.** Queens without articles are matched by name only; a check confirms
+every original-season reference lands on the same `queen_id`.
+
+## 2026-12-09 · Bracketed names in lip sync cells are not participants
+
+**Decision.** Ignore parentheticals in lip sync participant cells, except in All Stars 1
+(next entry).
+
+**Why.** In "Priyanka (Jessica, Jimbo)" the brackets are voters; in "Jimbo (Janey)" the
+queen picked for elimination; in "Ginger Minj (with Sasha Belle)" a makeover partner.
+Matching them displaced five assassins and created about 30 false losers.
+
+## 2026-12-09 · All Stars 1 team lip syncs credit the performer
+
+**Decision.** In All Stars 1 ("Latrila (Manila)"), give a participant row to the team
+mate who performed, with a `team` column and the team's result; the other team mate is
+not a lip sync participant (her elimination is in `results`).
+
+**Options.** One row per team member (both "lost"); a team-level row with no queen.
+
+**Why.** Only one queen performed; crediting both would distort lip sync records.
+
+## 2026-12-09 · One-off placement codes
+
+**Decision.** `MOLE` (Raven, Down Under vs. the World: planted by Michelle Visage, left
+once revealed) → `withdrew`. `LOT` (Latina Royale: eliminated, then saved by the Lotería
+twist) → `bottom`.
+
+**Why.** `withdrew` is the nearest "left without elimination" value; `LOT` queens were up
+for elimination and stayed, which is what `bottom` means. The raw code stays in `code`.
+
+## 2026-12-09 · Scope of the registry
+
+**Decision.** 92 seasons in 26 franchises as of 2026-12-09. Left out: *RuPaul's Secret
+Celebrity Drag Race* (celebrities, not drag queens; Kalle's call). Not yet aired: US
+season 19 (2027-01-08), Drag Race South Africa.
+
+**Why.** The research is about drag performers and the competition format.
+
+## 2026-12-09 · Original seasons hold only seasons
+
+**Decision.** `appearances.original_seasons` keeps only `season_id`s; other references
+(Pangina Heals' "Drag Race Thailand", which she hosted) go to `report.json`.
+
+## 2026-12-09 · Completeness: audit against the infobox, correct with errata
+
+**Decision.** Before any modelling, audit every season against what its own infobox
+claims (episodes, contestants, winner) and for internal consistency: every lip sync
+elimination appears in the progress table, and every main-season elimination before a
+finale has a lip sync. Correct Wikipedia's typos in `errata.yml` (`fix`), and record
+flags that are real in the same file (`confirm`), each with its evidence.
+
+**Options.** Patch the parser for each oddity; edit Wikipedia first and re-scrape; ignore
+the residue.
+
+**Why.** Errata are explicit, reviewable and reversible, and they double as a list of
+fixes to send to Wikipedia. Special cases in the parser hide what was changed.
+
+**Consequences.** Two fixes (Down Under 3 lip sync labelled with the wrong episode;
+Mexico 2 reunion numbered 9 instead of 11). Ten confirmations, for example Chile's duel
+format, and three judges' cuts at the final three in US seasons 1–3. After the audit, the
+only open items are in seasons still airing.
+
+**For the write-up.** No lip sync contradicts the progress table anywhere in 92 seasons;
+the two Wikipedia tables were edited independently, so that agreement is evidence of
+quality. The early US seasons' judges' cuts are a format change worth a sentence.
+
+## 2026-12-09 · Unranked queens and no-result lip syncs stay explicit
+
+**Decision.** Co-winners (All Stars 4) both get rank 1. Queens Wikipedia does not rank
+(disqualified; Misua, who died during filming of Philippines 4; the mole Raven) keep a
+null rank. Showcase and remote-finale lip syncs (US 12, US 13, Canada 6 episode 1) get
+`result = no_result` rather than null.
+
+**Why.** Null used to mean both "parse failed" and "nothing to record"; now null rank has
+a documented meaning and `no_result` is a value.
+
+**Consequences.** Models must decide how to treat unranked queens (see `docs/models.md`).
+
+## 2026-12-09 · Placement models use the shape of a record, not its length
+
+**Decision.** Model A (final placement) uses each queen's *rates* of win/high/low/bottom
+over her competitive episodes, shrunk toward her season's rates with 3 pseudo-episodes.
+The elimination and the finale are not part of the record. Model B (episode by episode)
+uses *counts* so far, since all remaining queens have had about the same number of
+episodes.
+
+**Options.** Counts (wins, bottoms) to the end; counts plus episodes survived; rates
+without shrinkage.
+
+**Why.** Counts at the end of a run mostly measure how long a queen lasted, which is the
+answer itself: ordering by episodes survived gives Spearman 0.98 and says nothing.
+Shrinkage stops a queen out in episode 2 from getting a 100 % win rate; shrinking toward
+the season's rate absorbs differences between seasons in how many critiques were
+recovered.
+
+**Consequences.** A's accuracy is modest (held-out mean Spearman 0.47 in main seasons) but
+honest. Lows and bottoms barely move the full order once survival is removed, but they
+matter for the crown (winner model).
+
+**For the write-up.** "Wins and highs sort the field; bottoms only cost you the crown."
+
+## 2026-12-09 · Fit main seasons and returning formats separately; leave out Chile and airing seasons
+
+**Decision.** Fit main seasons (65) and All Stars + versus (23) as separate families with
+the same features. Leave out Chile (cl-01, cl-02) from all placement models, and the
+airing seasons ca-07 and es-06 from fitting (they get live curves). Queens without a rank
+(disqualified, Misua, Raven) are out of models A and D.
+
+**Options.** One pooled model with a format indicator; include Chile with its duel codes.
+
+**Why.** Rank-ordered and conditional logits compare queens within a season, so a format
+indicator cancels out and cannot fix the different meaning of a win or a bottom under
+points, picks or brackets. Chile's duels and missing summaries make its record not
+comparable. Season context as interactions (era, non-US) did not improve held-out accuracy
+(Spearman 0.464 vs 0.470), so the main model has none.
+
+**Consequences.** Returning-format results rest on 23 varied seasons and are rough.
+
+## 2026-12-09 · Recovered HIGH/LOW measurably improves prediction
+
+**Decision.** Use `placement` (codes refined with critiques) as the record in all placement
+models, and report a codes-only (`outcome`) refit as model C.
+
+**Why.** Held out over 65 main seasons, critiques raise mean Spearman from 0.394 to 0.470
+(better in 47 seasons, worse in 17; Wilcoxon p = 4e-6), cut winner log loss from 1.62 to
+1.38, and make the late-season favourite right more often (51 % → 56 %).
+
+**Consequences.** Seasons with few recovered critiques (br-02, ph-04, es-05, fr-as-01,
+us-as-01, us-as-11) are modelled with a flatter record than they had.
+
+**For the write-up.** Wikipedia's tables dropped HIGH/LOW; the prose kept it, and
+recovering it is worth about a fifth more rank correlation. Data loss through cleanup,
+reversed — and measured.
+
+## 2026-12-09 · All Stars casting: 3-year window plus exposure covariate
+
+**Decision.** Model D uses only main seasons that premiered at least 3 years before the
+data date (2026-12-09), adds log(years since premiere) as a covariate, and fixes the
+reference date in code so re-runs agree.
+
+**Options.** All seasons uncorrected; a discrete-time survival model.
+
+**Why.** Recent queens haven't had time to be cast. A window plus an exposure term is rough
+but transparent; a hazard model is overkill for 537 queens.
+
+**Consequences.** Still right-censored; casts announced but not aired are invisible;
+franchise effects mix casting preference with how many returning seasons a franchise has.
+
+**For the write-up.** The best route to All Stars is to nearly win: winners are cast 15 %
+of the time, top-quarter non-winners 56 %, the bottom half 27 %.
+
+## 2026-12-09 · Lip sync model: pairs, weights and ties
+
+**Decision.** Expand each lip sync into winner×loser pairs; each lip sync carries total
+weight 1, split evenly over its pairs. Ties (double shantay/sashay) are pairs with outcome
+½. Winners are not compared with each other.
+
+**Options.** Every pair weight 1; a Plackett–Luce multi-queen likelihood; drop ties; a
+Davidson tie parameter.
+
+**Why.** One judged performance is one observation; counting a 1-vs-3 smackdown as three
+wins lets smackdown winners dominate. A half-win says exactly what a tie says (neither was
+better) and needs no extra parameter.
+
+**Consequences.** 1,024 lip syncs give 1,114 pairs. Sensitivity: every pair weighted 1
+correlates 0.97 with the main ratings; dropping ties 0.998.
+
+**For the write-up.** Smackdowns are where "lip sync strength" looks largest, which is why
+the weighting matters.
+
+## 2026-12-09 · Lip sync model: prior width by empirical Bayes — and what it says
+
+**Decision.** Choose the prior sd on queen strengths by the Laplace-approximate marginal
+likelihood instead of fixing it; publish those ratings, with a fixed-sd-0.5 version only
+for display in the model page.
+
+**Options.** A fixed sd (0.5, 1); cross-validation; empirical Bayes.
+
+**Why.** The width of the prior is the question itself — how much do queens differ? Fixing
+it would assume the answer.
+
+**Consequences.** Empirical Bayes picks 0.05, the smallest on the grid; none of the 179
+ranked queens has an interval that excludes 0. The dashboard says so rather than ranking
+queens as if the differences were real.
+
+**For the write-up.** The headline: on what Wikipedia records, lip syncs look close to coin
+flips between queens. There is little evidence of a lasting lip sync talent, except among
+returning veterans (the better past record wins 69 % of veteran-vs-veteran pairs).
+
+## 2026-12-09 · Lip sync model: "earlier lip syncs this season" covariate; no stake multipliers
+
+**Decision.** Add a covariate for the difference in earlier lip syncs this season,
+separately for elimination lip syncs and the rest. Drop the planned multipliers for stake
+and format.
+
+**Why.** The multiplier model was not identified (multipliers ran to 10–140; out-of-sample
+log-loss 1.09–2.1, worse than a coin). The covariate is interpretable.
+
+**Consequences.** −0.43 log-odds per earlier lip sync in elimination lip syncs (95 % −0.59
+to −0.27); about 0 elsewhere. It is the only part of the model that beats a coin flip out
+of sample.
+
+**For the write-up.** "The bottom wears you down": each earlier trip to the bottom cuts the
+odds of surviving the next by about a third (e^−0.43 ≈ 0.65), after the queen's own
+strength. The judges judge the whole run.
+
+## 2026-12-09 · Split ties and solo performances fixed in the parser, not the model
+
+**Decision.** The lip sync model found 23 ties written as two rows (participant and song
+cells spanning both, the result split). First worked around in the model, then fixed in
+the parser: rows sharing those spanning cells are one lip sync, with their results merged.
+Single-queen performances get `result = no_result`.
+
+**Options.** Merge in the model only; errata entries for each; fix the parser.
+
+**Why.** It is one consistent table layout, not 23 typos, and every consumer of the data
+(the `lipsync_pairs` view, the dashboard) was counting each tie as two opposite wins.
+
+**Consequences.** 1,076 → 1,047 lip syncs: the 23 ties, plus 6 three-way double
+eliminations that were split the same way (e.g. Jorgeous and DeJa Skye vs. Daya Betty, US
+14). Eight solo performances (Spain 4's semifinal and others) are no longer read as ties.
+The model's own merge step stays as a guard and finds nothing. Model results moved very
+little.
+
+**For the write-up.** A modelling agent catching a parsing bug through a statistical
+oddity (impossible "win and loss" pairs) is a nice example of why the models and the data
+pipeline should be built side by side.
+
+## 2026-12-09 · `results` rows carry a stage
+
+**Decision.** Add `results.stage` (1, 2, 3 within an episode) instead of collapsing
+multi-column episodes.
+
+**Why.** Multi-round finales (US All Stars 10 and 11, Belgium 2, All Stars 9) and award
+columns take several columns of one episode; collapsing them would lose the rounds. Rows
+are now unique on (season, episode, queen, stage), which the audit checks.
+
+## 2026-12-09 · The dashboard is a static website, not a claude.ai artifact
+
+**Decision.** Rebuild the dashboard as plain files in `web/` (HTML, CSS, JS, vendored d3,
+JSON data), published to GitHub Pages from `main`. The page's code carried over almost
+unchanged: a 90-line runtime (`web/js/runtime.js`) gives it the same `dash.draw`/`data`/
+`calc`/`params` interface it was written against.
+
+**Options.** Keep the artifact (private to claude.ai accounts, can't be put on the open
+web); a framework app (React/Vite, Observable Framework); a static site.
+
+**Why.** It has to be publishable to the internet. A static site has no build step, no
+server and nothing to keep patched; any host can serve it. The data are small (2 MB).
+
+**Consequences.**
+- `web/data/` is committed, because the site is published from the repository and
+  `output/` is not; `dashboard/export.py` writes there.
+- The data are derived from Wikipedia, so they are published under CC BY-SA 4.0 with
+  attribution: in the page footer, in each file's `meta.license` and in the README.
+- d3 is vendored rather than loaded from a CDN (no third-party requests, works offline).
+- The type is the system sans; the chart colours are the validated categorical palette,
+  with a dark scheme that follows the reader's system setting.
+- The chosen season lives in the URL (`?season=us-16`), so a season can be linked.
+- The claude.ai artifact stays as it was and is no longer updated.
