@@ -8,4 +8,4 @@ Each model has its own page, script and output:
 | Placement prediction | [models/placement.md](models/placement.md) | `analysis/placement_model.py` | `output/analysis/placement.json` |
 
 Run with `uv run --group analysis python analysis/<script>.py` after a build. The
-dashboard (`dashboard/`) reads the JSON outputs.
+dashboard (`web/`, data exported by `dashboard/export.py`) reads the JSON outputs.

@@ -283,3 +283,27 @@ multi-column episodes.
 **Why.** Multi-round finales (US All Stars 10 and 11, Belgium 2, All Stars 9) and award
 columns take several columns of one episode; collapsing them would lose the rounds. Rows
 are now unique on (season, episode, queen, stage), which the audit checks.
+
+## 2026-12-09 · The dashboard is a static website, not a claude.ai artifact
+
+**Decision.** Rebuild the dashboard as plain files in `web/` (HTML, CSS, JS, vendored d3,
+JSON data), published to GitHub Pages from `main`. The page's code carried over almost
+unchanged: a 90-line runtime (`web/js/runtime.js`) gives it the same `dash.draw`/`data`/
+`calc`/`params` interface it was written against.
+
+**Options.** Keep the artifact (private to claude.ai accounts, can't be put on the open
+web); a framework app (React/Vite, Observable Framework); a static site.
+
+**Why.** It has to be publishable to the internet. A static site has no build step, no
+server and nothing to keep patched; any host can serve it. The data are small (2 MB).
+
+**Consequences.**
+- `web/data/` is committed, because the site is published from the repository and
+  `output/` is not; `dashboard/export.py` writes there.
+- The data are derived from Wikipedia, so they are published under CC BY-SA 4.0 with
+  attribution: in the page footer, in each file's `meta.license` and in the README.
+- d3 is vendored rather than loaded from a CDN (no third-party requests, works offline).
+- The type is the system sans; the chart colours are the validated categorical palette,
+  with a dark scheme that follows the reader's system setting.
+- The chosen season lives in the URL (`?season=us-16`), so a season can be linked.
+- The claude.ai artifact stays as it was and is no longer updated.

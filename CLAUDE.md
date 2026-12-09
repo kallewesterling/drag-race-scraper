@@ -1,7 +1,7 @@
 # Drag Race scraper and analysis
 
 Scrapes every *Drag Race* season from English Wikipedia into linked tables (`dragrace/`),
-models them (`analysis/`), and publishes a dashboard (`dashboard/`). The research is
+models them (`analysis/`), and publishes a static web dashboard (`web/`). The research is
 meant to become blog posts, so **decisions and their reasons matter as much as code**.
 
 ## Layout
@@ -12,7 +12,8 @@ meant to become blog posts, so **decisions and their reasons matter as much as c
 | `dragrace/` | scraper: fetch → parse → build tables (`output/`, git-ignored) |
 | `dragrace/views.sql` | DuckDB views over the tables |
 | `analysis/` | completeness audit and statistical models; each writes to `output/analysis/` |
-| `dashboard/` | dashboard page source and the script that exports its data |
+| `dashboard/export.py` | exports the dashboard's datasets from `output/` into `web/data/` |
+| `web/` | the dashboard: a static site (HTML, CSS, JS, vendored d3, `data/*.json`), published to GitHub Pages by `.github/workflows/pages.yml` |
 | `tests/` | `uv run pytest` (cached-page tests skip when nothing is cached) |
 | `README.md` | usage and layout, for people |
 | `SCHEMA.md` | every table and view, column meanings, caveats, known gaps |
@@ -24,10 +25,10 @@ meant to become blog posts, so **decisions and their reasons matter as much as c
 
 When you change… | also update…
 ---|---
-a table, column or view | `SCHEMA.md`, `dragrace/views.sql`, a test, and anything in `analysis/` or `dashboard/` that reads it
+a table, column or view | `SCHEMA.md`, `dragrace/views.sql`, a test, and anything in `analysis/`, `dashboard/export.py` or `web/js/` that reads it
 `seasons.yml` (add/remove seasons) | counts in `README.md` and `SCHEMA.md` (franchises, seasons, references), the "left out" comment at the top of `seasons.yml`
 a code mapping or parsing rule | `SCHEMA.md` if it changes meaning; a unit or cached-page test
-a model | its page in `docs/models/`, then re-run it and re-export the dashboard data (`uv run python dashboard/export.py`)
+a model | its page in `docs/models/`, then re-run it, re-export the dashboard data (`uv run python dashboard/export.py`) and commit `web/data/`
 any number quoted in a doc | take it from `output/report.json` or `output/analysis/*.json` after a fresh build, never from memory
 
 And always:
@@ -48,7 +49,22 @@ uv run drag-race-scrape            # fetch (7-day cache) + build output/
 uv run drag-race-scrape build      # rebuild from cache
 uv run python analysis/audit.py    # completeness audit → output/analysis/audit.{json,md}
 uv run pytest
+uv run python dashboard/export.py  # datasets → web/data/ (commit them)
+python3 -m http.server -d web 8000 # preview the dashboard at http://localhost:8000
 ```
+
+## The web dashboard
+
+- `web/` is plain files: no build step, no framework. `web/js/runtime.js` is a small
+  runtime (`dash.draw`, `dash.data`, `dash.calc`, `dash.params`); each `[data-draw]`
+  element has exactly one draw function, in `web/js/app.js` (overview) or
+  `web/js/models.js` (model sections). Colours and type are tokens in `web/css/tokens.css`.
+- A dataset a chart reads must be exported by `dashboard/export.py`; a field renamed there
+  must be renamed in `web/js/`.
+- `web/data/` is committed: the site is published from the repo, and the scraper's
+  `output/` is not. The data are derived from Wikipedia and published under CC BY-SA 4.0
+  with attribution (page footer, and `meta.license` in each file); keep both.
+- Publishing happens when `web/` changes on `main` (once GitHub Pages is set to "GitHub Actions" in the repo settings).
 
 ## herdr: memory and disk
 

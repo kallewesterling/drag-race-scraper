@@ -36,6 +36,22 @@ FROM track_records WHERE season_id = 'us-09' GROUP BY 1 ORDER BY 2 DESC;
 Pages are fetched from the Wikimedia REST API. A `settings.yml` (see
 `settings_template.yml`) is optional and only sets the user agent and token.
 
+## Dashboard
+
+`web/` is a static website: track records for every season, who was the favourite
+episode by episode, what predicts placement and All Stars casting, and lip sync
+strength. It needs no build step and can be hosted anywhere that serves files.
+
+```sh
+uv run --group analysis python analysis/placement_model.py   # models → output/analysis/
+uv run --group analysis python analysis/lipsync_model.py
+uv run python dashboard/export.py                            # datasets → web/data/
+python3 -m http.server -d web 8000                           # preview on http://localhost:8000
+```
+
+Pushing changes under `web/` to `main` publishes the site to GitHub Pages
+(`.github/workflows/pages.yml`; set Settings → Pages → Source to "GitHub Actions" once).
+
 ## Adding a season
 
 Add an entry to `seasons.yml` with the page's canonical English Wikipedia title, then run
@@ -58,9 +74,14 @@ understand. Placement codes are classified from each season's own legend
 | `dragrace/build.py` | assemble the tables, run consistency checks, write the output |
 | `errata.yml` | corrections to Wikipedia tables, and audit flags confirmed as real |
 | `analysis/audit.py` | completeness audit of every season → `output/analysis/audit.md` |
+| `analysis/*_model.py` | placement and lip sync models → `output/analysis/`; see `docs/models.md` |
+| `dashboard/export.py` | dashboard datasets → `web/data/` |
+| `web/` | the dashboard: static HTML, CSS and JS, vendored d3, data |
 | `docs/decisions.md` | decision log: what was decided and why |
 | `docs/log.md` | plain work log |
 
 ## License
 
-[MIT](LICENSE)
+Code: [MIT](LICENSE). d3 (`web/vendor/d3/`): ISC. The data are derived from English
+Wikipedia and, like it, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+(this includes `web/data/`).

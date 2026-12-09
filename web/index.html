@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drag Race, across every franchise</title>
+  <meta name="description" content="Every season of every Drag Race franchise, from Wikipedia: track records, who was the favourite episode by episode, what predicts the final placement and All Stars casting, and whether anyone is a better lip syncer.">
+  <meta property="og:title" content="Drag Race, across every franchise">
+  <meta property="og:description" content="Track records, frontrunners, placement and casting models, and lip sync strength across every Drag Race franchise.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23257de0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<main>
+<div class="dr">
+  <header id="top">
+    <h1>Drag Race, across every franchise</h1>
+    <p class="dr-lede"><b data-draw="n-seasons" data-source="summary" data-field="seasons" data-row="0" class="dash-skeleton"></b> seasons in <b data-draw="n-franchises" data-source="summary" data-field="franchises" data-row="0" class="dash-skeleton"></b> franchises from <span data-draw="first-year" data-source="summary" data-field="first_year" data-row="0" class="dash-skeleton"></span> to <span data-draw="last-year" data-source="summary" data-field="last_year" data-row="0" class="dash-skeleton"></span>: <b data-draw="n-queens" data-source="summary" data-field="queens" data-row="0" class="dash-skeleton"></b> queens, <span data-draw="n-lipsyncs2" data-source="summary" data-field="lipsyncs" data-row="0" class="dash-skeleton"></span> lip syncs, and <b data-draw="n-multi" data-source="summary" data-field="multi_franchise_queens" data-row="0" class="dash-skeleton"></b> queens who competed in more than one franchise.</p>
+    <nav class="dr-nav" aria-label="Sections">
+      <a href="#growth">Seasons</a><a href="#track">Track records</a><a href="#placement">Placement</a>
+      <a href="#lipsync">Lip syncs</a><a href="#careers">Careers</a><a href="#about">About the data</a>
+    </nav>
+  </header>
+
+  <div class="dr-tiles" id="headline">
+    <div class="dr-card"><div class="dr-tile-label">Seasons</div><div class="dr-tile-value dash-skeleton" data-draw="t-seasons" data-source="summary" data-field="seasons" data-row="0"></div></div>
+    <div class="dr-card"><div class="dr-tile-label">Franchises</div><div class="dr-tile-value dash-skeleton" data-draw="t-franchises" data-source="summary" data-field="franchises" data-row="0"></div></div>
+    <div class="dr-card"><div class="dr-tile-label">Queens</div><div class="dr-tile-value dash-skeleton" data-draw="t-queens" data-source="summary" data-field="queens" data-row="0"></div></div>
+    <div class="dr-card"><div class="dr-tile-label">Episodes</div><div class="dr-tile-value dash-skeleton" data-draw="t-episodes" data-source="summary" data-field="episodes" data-row="0"></div></div>
+    <div class="dr-card"><div class="dr-tile-label">Lip syncs</div><div class="dr-tile-value dash-skeleton" data-draw="t-lipsyncs" data-source="summary" data-field="lipsyncs" data-row="0"></div></div>
+  </div>
+
+  <section class="dr-section" id="growth">
+    <h2>Seasons premiered each year, by format</h2>
+    <p class="dr-muted">Main seasons bring new queens; All Stars bring back queens from one franchise; versus seasons (vs. the World, Global All Stars, the Royales) bring them from several.</p>
+    <div class="dr-legend" data-draw="growth-legend"></div>
+    <div class="dr-chart" data-draw="growth" data-source="seasons_by_year" style="min-height:240px"></div>
+  </section>
+
+  <section class="dr-section" id="track">
+    <h2>Every season's track record</h2>
+    <p class="dr-muted">Each row is a queen, in her final order; each column an episode. HIGH and LOW are recovered from the episode summaries' critiques, so a grey SAFE means "safe, or no critique recorded".</p>
+    <div class="dr-controls">
+      <select class="dash-select" data-draw="season-select" aria-label="Season" data-source="seasons"></select>
+      <span class="dr-muted" data-draw="season-caption" data-source="seasons"></span>
+    </div>
+    <div class="dr-legend" data-draw="placement-legend"></div>
+    <div class="dr-chart dr-gridwrap" data-draw="track-grid" data-source="track_records" style="min-height:320px"></div>
+    <h3 class="dr-h3" id="frontrunners">Who was the favourite, episode by episode</h3>
+    <p class="dr-muted">Each line is a queen's modelled chance of winning the season, given her track record so far, from a model fitted on all the other seasons.</p>
+    <p data-draw="favourite-from" data-source="winner_favourite_from"></p>
+    <div class="dr-legend" data-draw="frontrunners-legend" data-source="frontrunners"></div>
+    <div class="dr-chart" data-draw="frontrunners" data-source="frontrunners" style="min-height:260px"></div>
+  </section>
+
+  <section class="dr-section" id="placement">
+    <h2>What a track record says about the final placement</h2>
+    <p class="dr-muted">Models fitted on 65 main seasons and 23 All Stars and versus seasons, each tested on seasons it did not see. Chile is left out (its duel format is not comparable).</p>
+    <div class="dr-findings" data-draw="placement-findings" data-source="placement_findings"></div>
+    <h3 class="dr-h3" id="placement-effects">How each part of a record moves the final order</h3>
+    <p class="dr-muted">Change in the log-odds of finishing above a rival, per extra tenth of her episodes spent in each placement (SAFE is the baseline), with 95% intervals. Main seasons.</p>
+    <div class="dr-chart" data-draw="placement-coefs" data-source="placement_coefficients" style="min-height:160px"></div>
+    <h3 class="dr-h3" id="high-low">Recovering HIGH and LOW makes the predictions better</h3>
+    <p class="dr-muted">The same model, tested on unseen seasons, using only the progress-table codes or the codes refined with critiques from the episode summaries.</p>
+    <div class="dr-table-wrap">
+      <table class="dr-table" data-source="high_low_value" data-row-key="metric">
+        <thead><tr><th data-field="label">Measure</th><th data-field="codes_only" class="num">Codes only</th><th data-field="with_critiques" class="num">With critiques</th></tr></thead>
+        <tbody data-draw="highlow-body"></tbody>
+      </table>
+    </div>
+    <h3 class="dr-h3" id="upsets">The biggest comebacks</h3>
+    <p class="dr-muted">Winners with the lowest modelled chance at some point in their season.</p>
+    <div class="dr-table-wrap">
+      <table class="dr-table" data-source="upsets" data-row-key="queen_id">
+        <thead><tr><th data-field="name">Winner</th><th data-field="season_id">Season</th><th data-field="min_p_win" class="num">Lowest chance</th><th data-field="episode" class="num">After episode</th></tr></thead>
+        <tbody data-draw="upsets-body"></tbody>
+      </table>
+    </div>
+    <h3 class="dr-h3" id="casting">Who gets invited back</h3>
+    <p class="dr-muted">Share of queens from main seasons that premiered at least three years ago who were later cast in an All Stars or versus season, by how they placed.</p>
+    <div class="dr-chart" data-draw="casting-bars" data-source="casting_by_placement" style="min-height:200px"></div>
+    <p class="dr-muted">All factors together, as log-odds of being cast, with 95% intervals:</p>
+    <div class="dr-chart" data-draw="casting-coefs" data-source="casting_coefficients" style="min-height:260px"></div>
+  </section>
+
+  <section class="dr-section" id="lipsync">
+    <h2>Is anyone a better lip syncer?</h2>
+    <p class="dr-muted">A Bradley–Terry model of every head-to-head lip sync across the franchises gives each queen a strength, with its uncertainty, so that a win over a strong queen counts for more. How far apart queens are allowed to be is estimated from the data, not assumed.</p>
+    <div class="dr-findings" data-draw="lipsync-findings" data-source="lipsync_findings"></div>
+    <h3 class="dr-h3" id="lipsync-top">The 25 highest estimates, with their uncertainty</h3>
+    <p class="dr-muted">Every interval crosses zero, the average queen: on what Wikipedia records, no queen is a clearly better lip syncer than the rest. Queens with at least four decided lip syncs.</p>
+    <div class="dr-chart" data-draw="lipsync-chart" data-source="lipsync_ratings" style="min-height:420px"></div>
+    <h3 class="dr-h3" id="lipsync-effects">What else shapes a lip sync</h3>
+    <div class="dr-table-wrap">
+      <table class="dr-table" data-source="lipsync_effects" data-row-key="name">
+        <thead><tr><th data-field="meaning">Effect</th><th data-field="estimate" class="num">Estimate</th><th data-field="lo" class="num">95% interval</th></tr></thead>
+        <tbody data-draw="lipsync-effects-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="dr-section" id="careers">
+    <h2>Careers across franchises</h2>
+    <p class="dr-muted">Queens with the most seasons. Lip sync record counts double shantays as wins and double sashays as losses.</p>
+    <div class="dr-table-wrap">
+      <table class="dr-table" data-source="careers" data-row-key="queen_id">
+        <thead><tr>
+          <th data-field="name">Queen</th>
+          <th data-field="n_seasons" class="num">Seasons</th>
+          <th data-field="n_franchises" class="num">Franchises</th>
+          <th data-field="n_titles" class="num">Titles</th>
+          <th data-field="best_rank" class="num">Best place</th>
+          <th data-field="challenge_wins" class="num">Challenge wins</th>
+          <th data-field="lipsync_wins" class="num">Lip syncs won</th>
+          <th data-field="lipsync_losses" class="num">Lost</th>
+        </tr></thead>
+        <tbody data-draw="careers-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="about">
+    <summary>About the data</summary>
+    <ul>
+      <li>Every season page on English Wikipedia, scraped into linked tables; each page's revision is recorded. Seasons still airing (Canada season 7, España season 6) are partial.</li>
+      <li>A queen keeps one identity across seasons and franchises, through her Wikipedia article and its redirects (Trinity Taylor and Trinity the Tuck are one queen).</li>
+      <li>Wikipedia's progress tables now record only WIN, SAFE, BOTTOM and ELIMINATED. HIGH and LOW come from "received positive/negative critiques" in the episode summaries.</li>
+      <li>Typos in Wikipedia's tables are corrected in a reviewed errata file; every season is audited against its infobox.</li>
+      <li>Left out: Secret Celebrity Drag Race (celebrity contestants). Not yet aired: US season 19, Drag Race South Africa.</li>
+    </ul>
+  </details>
+  <footer class="dr-footer">
+    <p>Data: English Wikipedia's <i>Drag Race</i> season pages, by their contributors, licensed
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The tables and model results here
+      are derived from them and shared under the same licence; every dataset is a JSON file in <a href="https://github.com/kallewesterling/drag-race-scraper/tree/main/web/data">web/data</a>.</p>
+    <p>Scraper, models and this page: <a href="https://github.com/kallewesterling/drag-race-scraper">github.com/kallewesterling/drag-race-scraper</a>.
+      Charts drawn with <a href="https://d3js.org">d3</a> (ISC licence). Data built <span data-draw="built-at"></span>.</p>
+  </footer>
+</div>
+</main>
+<noscript><p style="text-align:center">This page draws its charts with JavaScript.</p></noscript>
+<script src="vendor/d3/d3.min.js"></script>
+<script src="js/runtime.js"></script>
+<script src="js/app.js"></script>
+<script src="js/models.js"></script>
+</body>
+</html>

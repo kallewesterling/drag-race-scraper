@@ -1,8 +1,8 @@
-"""Export the dashboard's datasets from the built database and the model outputs.
+"""Export the web dashboard's datasets from the built database and the model outputs.
 
-Each dataset is a JSON file `{rows, meta}` in output/dashboard/, uploaded to the
-dashboard as an attached file. `meta` carries this script's own text, so readers can
-see how every number was made.
+Each dataset is a JSON file `{rows, meta}` in web/data/, which the static site in web/
+loads. They are committed, so the site can be hosted as plain files. `meta` says what
+each was made from and when; the code that made it is this file, in the repository.
 
     uv run python dashboard/export.py
 """
@@ -18,8 +18,8 @@ import duckdb
 
 DB = Path("output/dragrace.duckdb")
 ANALYSIS = Path("output/analysis")
-OUT = Path("output/dashboard")
-CODE = Path(__file__).read_text()
+OUT = Path("web/data")
+REPO = "https://github.com/kallewesterling/drag-race-scraper"
 
 PLACEMENT_LETTER = {"win": "W", "high": "H", "safe": "S", "low": "L", "bottom": "B", "eliminated": "E",
                     "winner": "★", "runner_up": "R", "quit": "Q", "withdrew": "Q", "disqualified": "D",
@@ -41,14 +41,15 @@ def rows_of(con, sql) -> list[dict]:
 
 
 def write(name: str, rows: list[dict], inputs: str, built_at: str) -> None:
-    meta = [
-        {"label": "export.py", "value": CODE, "type": "code", "lang": "python"},
-        {"label": "Input", "value": inputs},
-        {"label": "Data built", "value": built_at},
-        {"label": "Source", "value": "English Wikipedia season pages; revision ids in seasons.wiki_revision"},
-    ]
+    meta = {
+        "input": inputs,
+        "data_built": built_at,
+        "made_by": f"{REPO}/blob/main/dashboard/export.py",
+        "source": "English Wikipedia season pages (revision ids in seasons.wiki_revision)",
+        "license": "CC BY-SA 4.0, as derived from Wikipedia: https://creativecommons.org/licenses/by-sa/4.0/",
+    }
     (OUT / f"{name}.json").write_text(json.dumps({"rows": rows, "meta": meta}, ensure_ascii=False,
-                                                 separators=(",", ":")))
+                                                 separators=(",", ":")) + "\n")
     print(f"{name}: {len(rows)} rows, {(OUT / f'{name}.json').stat().st_size // 1024} KB")
 
 
