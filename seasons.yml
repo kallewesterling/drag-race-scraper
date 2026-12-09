@@ -7,6 +7,10 @@
 #
 # season_id is stable and is the key in every output table. To add a season,
 # append an entry; `page` is the canonical English Wikipedia title.
+#
+# Deliberately left out: RuPaul's Secret Celebrity Drag Race (celebrity contestants,
+# not drag queens). Not aired yet as of 2026-12: RuPaul's Drag Race season 19
+# (premieres 2027-01-08) and Drag Race South Africa.
 franchises:
   us:
     name: RuPaul's Drag Race
