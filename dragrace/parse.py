@@ -230,23 +230,33 @@ def parse_progress(sec: Tag, data: SeasonData, season_format: str, resolver: Cas
 PARTICIPANT_HEAD = re.compile(r"contestant|top|bottom|lip sync|assassin|challenge winner|host|team|queens|slaysian|vs", re.I)
 
 
-def _names_in(cell: Cell | None, resolver: CastResolver, outsiders: bool = False) -> list[tuple[str | None, str]]:
+PLACEHOLDERS = {"vs", "none", "nobody", "n/a", "tba", "tbd", "—", "-", "–"}
+
+
+def _names_in(cell: Cell | None, resolver: CastResolver, outsiders: bool = False,
+              known_outsiders: set[str] = frozenset()) -> list[tuple[str | None, str]]:
     """(cast_key or None, name as written) for each name in a cell.
+
+    Parentheticals are dropped first: in a cell such as "Priyanka (Jessica, Jimbo)" they
+    name other queens (here, who voted for the elimination), not lip syncers.
 
     With outsiders=True (lip sync assassins, hosts) names not in the cast are expected and
     are not recorded as misses; build.py links them to queens from other seasons by name.
+    Names in known_outsiders (outsiders already seen in this lip sync, e.g. an assassin
+    named again in the Winner column) are not recorded as misses either.
     """
     if cell is None:
         return []
-    text = cell.text
-    if not text or text.lower().strip(".") in ("vs", "none", "nobody", "n/a", "—", "-", "–"):
+    text = re.sub(r"\s*\([^()]*\)", "", cell.text or "").strip()
+    if not text or text.lower().strip(".") in PLACEHOLDERS:
         return []
     keys = resolver.find_in_text(text)
     if keys:
         return [(k, k) for k in keys]
+    names = [n for n in split_names(text) if n.lower().strip(".") not in PLACEHOLDERS]
     if outsiders:
-        return [(None, n) for n in split_names(text)]
-    return [(resolver.resolve(n), n) for n in split_names(text)]
+        return [(None, n) for n in names]
+    return [(None, n) if n in known_outsiders else (resolver.resolve(n), n) for n in names]
 
 
 def parse_song(cell: Cell | None) -> dict:
@@ -318,8 +328,9 @@ def parse_lipsyncs(table: Tag, data: SeasonData, resolver: CastResolver) -> None
         for i in (win_col, elim_col, *other_cols):
             if i is not None and row[i] is not None and row[i].origin == song_origin:
                 row[i] = None
-        winners = {n for _, n in _names_in(row[win_col], resolver)} if win_col is not None else set()
-        losers = {n for _, n in _names_in(row[elim_col], resolver)} if elim_col is not None else set()
+        outside = {n for k, n, _ in participants if k is None}
+        winners = {n for _, n in _names_in(row[win_col], resolver, known_outsiders=outside)} if win_col is not None else set()
+        losers = {n for _, n in _names_in(row[elim_col], resolver, known_outsiders=outside)} if elim_col is not None else set()
         win_text = row[win_col].text if win_col is not None and row[win_col] else None
         elim_text = row[elim_col].text if elim_col is not None and row[elim_col] else None
         song = parse_song(row[song_col] if song_col is not None else None)

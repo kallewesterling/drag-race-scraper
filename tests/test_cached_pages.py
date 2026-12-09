@@ -34,3 +34,21 @@ def test_all_stars_original_seasons_resolve():
     d = season("global-as-01")
     alyssa = next(c for c in d.cast if c["name"] == "Alyssa Edwards")
     assert alyssa["original_seasons"] == ["us-05", "us-as-02"]
+
+
+def lipsync(d, ep):
+    return {(p["name"], p["role"], p["result"]) for p in d.lipsync_participants
+            if p["lipsync_id"].startswith(f"{d.season_id}-e{ep:02d}-")}
+
+
+def test_assassin_not_displaced_by_bracketed_voters():
+    # "Priyanka (Jessica, Jimbo)": the brackets name who voted, not who lip synced
+    d = season("us-as-08")
+    assert lipsync(d, 10) == {("Kandy Muse", "lipsyncer", "lost"), ("Priyanka", "assassin", "won")}
+    assert not any("unresolved names" in w for w in d.warnings)
+
+
+def test_elimination_picks_are_not_lip_syncers():
+    # "Jimbo (Janey)": Janey is Jimbo's pick for elimination, not a lip syncer
+    d = season("uk-vtw-01")
+    assert {n for n, _, _ in lipsync(d, 1)} == {"Jimbo", "Pangina Heals"}
