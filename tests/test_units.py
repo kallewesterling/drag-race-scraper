@@ -62,3 +62,12 @@ def test_small_parsers():
     song = parse_song(Cell(td, False, (0, 0)))
     assert (song["song"], song["artist"], song["song_wiki"], song["artist_wikis"]) == (
         "Call Me Maybe", "Carly Rae Jepsen", "Call Me Maybe", ["Carly Rae Jepsen"])
+
+
+def test_one_off_codes():
+    # du-vtw-01: a planted mole who left once revealed
+    assert classify("MOLE", "at the beginning of episode 2, Raven was revealed to be a mole", "versus").outcome == "withdrew"
+    # mx-lr-01: eliminated, then saved by the Lotería twist: up for elimination, not out
+    lot = classify("LOT", "the contestant was eliminated but saved by the judges using the Lotería Twist", "versus")
+    assert lot.outcome == "bottom" and lot.in_bottom
+    assert classify("LOT", None, "versus").outcome == "bottom"

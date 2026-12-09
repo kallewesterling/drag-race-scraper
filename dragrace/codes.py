@@ -30,10 +30,11 @@ DEFAULTS: dict[str, str] = {
     "LOW": "low", "BVR": "low", "BGT": "low", "BDT": "low", "CT": "low", "COIN": "low", "HRT": "low",
     "WDN": "low", "RSU": "low", "BLT": "low", "SAVE": "low",
     "BTM": "bottom", "BTM2": "bottom", "BTM3": "bottom", "DUEL": "bottom", "MVQ": "bottom",
-    "CWB": "bottom",
+    "CWB": "bottom", "LOT": "bottom",  # mx-lr-01: eliminated, then saved by the Lotería twist
     "ELIM": "eliminated", "ELIMINATED": "eliminated", "CWEL": "eliminated",
     "WINNER": "winner", "RUNNER-UP": "runner_up", "R-UP": "runner_up", "RUNNERS-UP": "runner_up",
     "QUIT": "quit", "WDR": "withdrew", "DISQ": "disqualified",
+    "MOLE": "withdrew",  # du-vtw-01: Raven, a planted mole, left once revealed
     "GUEST": "guest", "JUROR": "guest",
     "IN": "returned", "CBQ": "returned",
     "LOSS": "returned_lost", "OUT": "returned_lost",
@@ -49,6 +50,7 @@ DESCRIPTION_RULES: list[tuple[re.Pattern, str]] = [
     (re.compile(r"\b(removed|withdr[ae]w|forced to withdraw)\b"), "withdrew"),
     (re.compile(r"\bdisqualified\b"), "disqualified"),
     (re.compile(r"passed away"), "absent"),
+    (re.compile(r"eliminated,? but (was )?saved"), "bottom"),
     (re.compile(r"won the maxi challenge.*worst.*eliminated|eliminated.*won the maxi"), "eliminated"),
     (re.compile(r"won the maxi challenge.*worst.*(bottom|elimination)"), "bottom"),
     (re.compile(r"best performing.*lost the lip.?sync"), "high"),

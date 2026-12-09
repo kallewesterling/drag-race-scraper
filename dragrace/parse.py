@@ -173,7 +173,9 @@ def parse_contestants(table: Tag, season_id: str, page_to_season: dict[str, str]
 # --------------------------------------------------------------------------- progress
 
 def parse_progress(sec: Tag, data: SeasonData, season_format: str, resolver: CastResolver) -> None:
+    # Most pages use legend boxes; some (e.g. Latina Royale) a definition list of "X indicates ..."
     legend_texts = [clean_text(d) for d in sec.find_all("div", class_="legend")]
+    legend_texts += [t for t in (clean_text(d) for d in sec.select("dl > dd")) if " indicate" in t]
     legend = parse_legend(legend_texts)
     data.legend = [{"season_id": data.season_id, "code": k, "description": v} for k, v in legend.items()]
 

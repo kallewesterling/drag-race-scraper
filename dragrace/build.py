@@ -97,6 +97,17 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
             else resolve_season_text(o, c["season_id"], registry) or o
             for o in c["original_seasons"]
         ]
+    # Keep only references that are seasons (Pangina Heals' "original season" in UK vs. the
+    # World is Drag Race Thailand, which she hosted); report the rest.
+    unresolved_originals = []
+    for c in all_cast:
+        places = c["original_placements"] or []
+        pairs = [(o, places[i] if i < len(places) else None) for i, o in enumerate(c["original_seasons"])]
+        unresolved_originals += [f"{c['season_id']}: {c['name']}: {o}" for o, _ in pairs if o not in season_rows]
+        kept = [(o, pl) for o, pl in pairs if o in season_rows]
+        c["original_seasons"] = [o for o, _ in kept]
+        if places:
+            c["original_placements"] = [pl for _, pl in kept]
     ids, queens = assign_queen_ids(all_cast, season_rows, franchises, titles, load_aliases())
 
     def qid(season_id: str, cast_key: str | None) -> str | None:
@@ -222,6 +233,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
         "unmapped_codes": dict(Counter(f"{r['season_id']}: {r['code']}" for r in results
                                        if r["outcome"] == "other").most_common()),
         "critique_conflicts": conflicts,
+        "unresolved_original_seasons": unresolved_originals,
         "unresolved_lipsync_names": sorted({f"{season_of_lipsync[p['lipsync_id']]}: {p['name']}"
                                             for p in participants if p["queen_id"] is None}),
         "season_warnings": {sid: d.warnings for sid, d in parsed.items() if d.warnings},

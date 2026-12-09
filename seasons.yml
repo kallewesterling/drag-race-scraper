@@ -28,6 +28,10 @@ franchises:
     name: Canada's Drag Race
     country: CA
     format: main
+  ca-as:
+    name: Canada's Drag Race All Stars
+    country: CA
+    format: all_stars
   ca-vtw:
     name: 'Canada''s Drag Race: Canada vs. the World'
     country: CA
@@ -84,6 +88,10 @@ franchises:
     name: Drag Race México
     country: MX
     format: main
+  mx-lr:
+    name: 'Drag Race México: Latina Royale'
+    country: MX
+    format: versus
   br:
     name: Drag Race Brasil
     country: BR
@@ -301,6 +309,10 @@ seasons:
   franchise_id: ca-vtw
   number: 2
   page: 'Canada''s Drag Race: Canada vs. the World season 2'
+- season_id: ca-as-01
+  franchise_id: ca-as
+  number: 1
+  page: Canada's Drag Race All Stars
 - season_id: du-01
   franchise_id: du
   number: 1
@@ -437,6 +449,10 @@ seasons:
   franchise_id: mx
   number: 2
   page: Drag Race México season 2
+- season_id: mx-lr-01
+  franchise_id: mx-lr
+  number: 1
+  page: 'Drag Race México: Latina Royale'
 - season_id: br-01
   franchise_id: br
   number: 1

@@ -1,9 +1,9 @@
 # Drag Race scraper
 
 Scrapes every season of the *Drag Race* franchise from English Wikipedia into tidy,
-linked tables for analysis and visualisation. That covers 90 seasons across 24
+linked tables for analysis and visualisation. That covers 92 seasons across 26
 franchises: the US, All Stars, UK, Canada, Down Under, the vs. the World series, Global
-All Stars, and the national franchises.
+All Stars, Slaysian Royale, Latina Royale and the national franchises and their All Stars.
 
 The output is long-format tables keyed by `season_id`, `episode` and a cross-franchise
 `queen_id`: placements, lip syncs, judges, challenges and episode summaries. They are

@@ -35,7 +35,7 @@ revision each season was parsed from.
    added only if two queens in different countries would otherwise get the same id.
 4. `aliases.yml` overrides all of the above.
 
-Check: every one of the 274 original-season references resolves to an appearance of
+Check: every one of the 298 original-season references resolves to an appearance of
 the same `queen_id`.
 
 ## Tables
@@ -47,7 +47,7 @@ the same `queen_id`.
 - `main`: new queens
 - `all_stars`: returning queens from one franchise
 - `versus`: returning queens from several franchises (vs. the World, Global All Stars,
-  Slaysian Royale)
+  Slaysian Royale, Latina Royale)
 
 ### `seasons`
 `season_id`, `franchise_id`, `number`, `format`, `country`, `wiki_page`, `wiki_revision`,
@@ -61,7 +61,8 @@ the same `queen_id`.
 `season_id`, `queen_id`, `name_as_billed`, `age`, `hometown`, `hometown_wiki`,
 `outcome` (text, e.g. "4th place"), `final_rank` (1 = winner; tied places share a rank),
 `is_winner`, `original_seasons` (list of `season_id`s, returning formats only),
-`original_placements`, `extra` (JSON of any other columns, e.g. Team, Points, Stars)
+`original_placements` (parallel to `original_seasons`; a reference that is not a season,
+such as a franchise a queen hosted, is dropped and listed in `report.json`), `extra` (JSON of any other columns, e.g. Team, Points, Stars)
 
 ### `results`: one row per queen per episode
 This is the track-record grid in long form. Episodes after a queen has left are omitted.
@@ -96,7 +97,7 @@ default table otherwise. Each season's legend is in `placement_codes`.
 > **Why `critique` matters.** English Wikipedia's progress tables now record only
 > WIN / SAFE / BTM / ELIM; HIGH and LOW have been removed. The episode summaries still
 > say who "receive(s) positive/negative critiques". That restores the HIGH and LOW
-> distinction for roughly 3,300 queen-episodes in 78 seasons. Where a summary has no
+> distinction for roughly 3,300 queen-episodes in 82 seasons. Where a summary has no
 > such sentence, `placement` stays `safe`. So treat `safe` as "safe or unknown", and
 > model with that in mind.
 >
