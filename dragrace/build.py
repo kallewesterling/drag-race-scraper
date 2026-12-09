@@ -194,6 +194,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
                 "queen_id": qid(season_of_lipsync[p["lipsync_id"]], p["cast_key"])
                 or _unique(by_name.get(norm_name(p["name"]))),
                 "name": p["name"],
+                "team": p.get("team"),
                 "role": p["role"],
                 "result": p["result"],
                 "eliminated": p["eliminated"],

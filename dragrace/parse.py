@@ -22,7 +22,7 @@ from .html import (
     wiki_links,
     wiki_title,
 )
-from .names import CastResolver, split_names
+from .names import CastResolver, norm_name, split_names
 
 
 @dataclass
@@ -259,6 +259,23 @@ def _names_in(cell: Cell | None, resolver: CastResolver, outsiders: bool = False
     return [(None, n) if n in known_outsiders else (resolver.resolve(n), n) for n in names]
 
 
+def _team_cell(cell: Cell | None, teams: dict[str, list[str]], resolver: CastResolver):
+    """For a team lip sync cell such as "Latrila (Manila)": (team, [(cast_key, name)]).
+
+    The bracket names the team mate(s) who performed. Without one, every member counts.
+    Returns None when the cell is not a team name.
+    """
+    if cell is None or not teams:
+        return None
+    m = re.match(r"^\s*([^()]+?)\s*(?:\(([^()]*)\))?\s*$", cell.text or "")
+    if not m or norm_name(m.group(1)) not in teams:
+        return None
+    team = m.group(1)
+    members = teams[norm_name(team)]
+    performers = [k for k in (resolver.resolve(n) for n in split_names(m.group(2) or "")) if k in members]
+    return team, [(k, k) for k in (performers or members)]
+
+
 def parse_song(cell: Cell | None) -> dict:
     if cell is None:
         return {"song": None, "artist": None, "song_wiki": None, "artist_wikis": []}
@@ -298,6 +315,10 @@ def parse_lipsyncs(table: Tag, data: SeasonData, resolver: CastResolver) -> None
         return ep_col, song_col, win_col, elim_col, other_cols, part_cols, assassin_cols, part_header
 
     ep_col, song_col, win_col, elim_col, other_cols, part_cols, assassin_cols, part_header = layout(grid[0])
+    teams: dict[str, list[str]] = {}  # team seasons (All Stars 1): team -> cast keys
+    for c in data.cast:
+        if c["extra"].get("Team"):
+            teams.setdefault(norm_name(c["extra"]["Team"]), []).append(c["cast_key"])
     seq = 0
     for row in grid[1:]:
         cells = [c for c in row if c is not None]
@@ -316,11 +337,17 @@ def parse_lipsyncs(table: Tag, data: SeasonData, resolver: CastResolver) -> None
         lipsync_id = f"{data.season_id}-e{ep:02d}-{seq:02d}"
         participants: list[tuple[str | None, str, str]] = []
         seen_cells: set = set()
+        performers: dict[str, list[tuple[str, str]]] = {}  # team -> the team mates who performed
         for i in part_cols:
             if row[i] is None or row[i].origin in seen_cells:
                 continue
             seen_cells.add(row[i].origin)
             role = "assassin" if i in assassin_cols else "lipsyncer"
+            team = _team_cell(row[i], teams, resolver)
+            if team:
+                performers[team[0]] = team[1]
+                participants.append((None, team[0], role))
+                continue
             for key, name in _names_in(row[i], resolver, outsiders=role == "assassin"):
                 if all(p[1] != name for p in participants):
                     participants.append((key, name, role))
@@ -328,7 +355,7 @@ def parse_lipsyncs(table: Tag, data: SeasonData, resolver: CastResolver) -> None
         for i in (win_col, elim_col, *other_cols):
             if i is not None and row[i] is not None and row[i].origin == song_origin:
                 row[i] = None
-        outside = {n for k, n, _ in participants if k is None}
+        outside = {n for k, n, _ in participants if k is None}  # assassins, hosts and teams
         winners = {n for _, n in _names_in(row[win_col], resolver, known_outsiders=outside)} if win_col is not None else set()
         losers = {n for _, n in _names_in(row[elim_col], resolver, known_outsiders=outside)} if elim_col is not None else set()
         win_text = row[win_col].text if win_col is not None and row[win_col] else None
@@ -358,14 +385,16 @@ def parse_lipsyncs(table: Tag, data: SeasonData, resolver: CastResolver) -> None
                     result = "lost" if name in losers else "won"
             else:
                 result = None
-            data.lipsync_participants.append({
-                "lipsync_id": lipsync_id,
-                "cast_key": key,
-                "name": name,
-                "role": role,
-                "result": result,
-                "eliminated": name in losers,
-            })
+            for member_key, member_name in performers.get(name, [(key, name)]):
+                data.lipsync_participants.append({
+                    "lipsync_id": lipsync_id,
+                    "cast_key": member_key,
+                    "name": member_name,
+                    "team": name if name in performers else None,
+                    "role": role,
+                    "result": result,
+                    "eliminated": name in losers,
+                })
 
 
 # --------------------------------------------------------------------------- episodes

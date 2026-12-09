@@ -52,3 +52,12 @@ def test_elimination_picks_are_not_lip_syncers():
     # "Jimbo (Janey)": Janey is Jimbo's pick for elimination, not a lip syncer
     d = season("uk-vtw-01")
     assert {n for n, _, _ in lipsync(d, 1)} == {"Jimbo", "Pangina Heals"}
+
+
+def test_all_stars_1_teams_link_to_the_queens_who_performed():
+    # "Latrila (Manila)": team Latrila, Manila Luzon lip synced
+    d = season("us-as-01")
+    rows = {(p["team"], p["cast_key"], p["result"]) for p in d.lipsync_participants
+            if p["lipsync_id"].startswith("us-as-01-e03-")}
+    assert rows == {("Latrila", "Manila Luzon", "lost"), ("Rujubee", "Jujubee", "won")}
+    assert all(p["cast_key"] for p in d.lipsync_participants)

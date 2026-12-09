@@ -135,14 +135,19 @@ All Stars", "Eliminated contestants" and so on. It is the most reliable signal o
 at stake (elimination, the win, a return).
 
 ### `lipsync_participants`
-`lipsync_id`, `queen_id`, `name`, `role` (`lipsyncer` / `assassin`, where assassin also
-covers a host), `result` (`won`, `lost`, `tie_won` for a double shantay, `tie_lost` for a
+`lipsync_id`, `queen_id`, `name`, `team` (All Stars 1 only), `role` (`lipsyncer` /
+`assassin`, where assassin also covers a host), `result` (`won`, `lost`, `tie_won` for a double shantay, `tie_lost` for a
 double sashay), `eliminated`
 
 Lip sync assassins and hosts are not in that season's cast. They are linked to their
 `queen_id` by name. Bracketed names in a participant cell are not participants: in
 "Jimbo (Janey)" or "Priyanka (Jessica, Jimbo)" they are the queen picked for elimination
-or the voters, and in All Stars 1 they are team mates. They are left out.
+or the voters, and they are left out.
+
+All Stars 1 was played in pairs. There the cell names the team and, in brackets, the team
+mate(s) who performed ("Latrila (Manila)"). Each performer gets a row, with `team` set and
+the team's result. The other team mate is not a participant, even when the team was
+eliminated; her elimination is in `results`.
 
 ## Views (DuckDB only)
 
@@ -155,8 +160,6 @@ or the voters, and in All Stars 1 they are team mates. They are left out.
 - **The Switch Drag Race (Chile)** has no lip sync table. Its progress tables use its
   own duel format.
 - **Canada's Drag Race season 7** is still airing, so its rows are partial.
-- **All Stars 1** paired queens in teams. Its lip syncs name teams ("Latrila"), with
-  the right winner and loser, but the teams are not linked to their two queens.
 - **Drag Race España 6 and Philippines 4** have summaries without bullet lists, so they
   have no facts or judges.
 - About 1–2% of names (`report.json`) could not be matched to a cast member.
