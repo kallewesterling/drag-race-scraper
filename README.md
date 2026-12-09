@@ -56,6 +56,10 @@ understand. Placement codes are classified from each season's own legend
 | `dragrace/identity.py` | cross-season `queen_id`s through Wikipedia redirects and Wikidata |
 | `dragrace/challenges.py` | heuristic challenge-type labels |
 | `dragrace/build.py` | assemble the tables, run consistency checks, write the output |
+| `errata.yml` | corrections to Wikipedia tables, and audit flags confirmed as real |
+| `analysis/audit.py` | completeness audit of every season → `output/analysis/audit.md` |
+| `docs/decisions.md` | decision log: what was decided and why |
+| `docs/log.md` | plain work log |
 
 ## License
 

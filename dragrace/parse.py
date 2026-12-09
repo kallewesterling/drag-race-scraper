@@ -100,7 +100,7 @@ PLACE_RE = re.compile(r"(\d+)\s*(?:st|nd|rd|th)\b", re.I)
 
 def parse_rank(outcome: str) -> int | None:
     o = outcome.lower()
-    if re.search(r"\bwinner\b", o) and "runner" not in o:
+    if re.search(r"\b(co-)?winners?\b", o) and "runner" not in o:  # "Winners": All Stars 4
         return 1
     if "runner" in o:
         return 2
@@ -386,7 +386,7 @@ def parse_lipsyncs(table: Tag, data: SeasonData, resolver: CastResolver) -> None
                 else:
                     result = "lost" if name in losers else "won"
             else:
-                result = None
+                result = "no_result"  # a showcase or finale performance; the table names no winner
             for member_key, member_name in performers.get(name, [(key, name)]):
                 data.lipsync_participants.append({
                     "lipsync_id": lipsync_id,

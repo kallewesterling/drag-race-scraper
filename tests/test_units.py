@@ -53,7 +53,7 @@ def test_critiques_split_on_while():
 
 
 def test_small_parsers():
-    assert [parse_rank(x) for x in ["Winner", "Runner-up", "Runners-up", "11th place", "Eliminated"]] == [1, 2, 2, 11, None]
+    assert [parse_rank(x) for x in ["Winner", "Winners", "Runner-up", "Runners-up", "11th place", "Eliminated"]] == [1, 1, 2, 2, 11, None]
     assert fact_key("Mini-Challenge Winners") == "mini_challenge_winner"
     assert fact_key("Guest Judge(s)") == "guest_judge"
     assert fact_key("Farwell Message") == "farewell_message"

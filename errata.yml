@@ -1,0 +1,59 @@
+# Corrections to Wikipedia tables, and confirmations of things the audit flags.
+#
+# fix:      change parsed rows. `table` is lipsyncs or episodes; `where` selects rows by
+#           column values; `set` gives the new values. A lip sync whose episode changes
+#           gets a new lipsync_id, and its participants follow.
+# confirm:  the audit flagged it, and it is how the season really went. Silences the flag.
+#
+# Every entry says why, so it can be checked and, ideally, fixed on Wikipedia itself.
+
+fix:
+  - season_id: du-03
+    table: lipsyncs
+    where: {episode: 3, song: Murder on the Dancefloor}
+    set: {episode: 2}
+    why: >-
+      The lip sync table labels Ivory Glaze vs. Rita Menu as episode 3. The progress table
+      and the episode 2 summary have Ivory Glaze eliminated in episode 2.
+  - season_id: mx-02
+    table: episodes
+    where: {episode_overall: 23}
+    set: {episode: 11}
+    why: >-
+      "The Reunion" is numbered 9 in the episode list, between episode 10 and the finale
+      (12); its overall number is 23, so it is episode 11.
+
+confirm:
+  - season_id: se-01
+    check: elimination episodes without a lip sync
+    why: >-
+      The finale (episode 8) had no lip sync: Vanity Vain was eliminated by the judges and
+      Admira Thunderpussy crowned (episode 8 summary).
+  - season_id: cl-01
+    check: no lip syncs
+    why: >-
+      The Switch Drag Race uses its own duel format; the page has no lip sync table.
+  - season_id: cl-02
+    check: no lip syncs
+    why: Same format as season 1.
+  - season_id: cl-01
+    check: no episode facts
+    why: The English page has no episode summaries (titles and air dates only).
+  - season_id: cl-02
+    check: no episode facts
+    why: The English page has no episode summaries (titles and air dates only).
+  - season_id: ph-04
+    check: no episode facts
+    why: The English page has no episode summaries (titles and air dates only).
+  - season_id: es-06
+    check: no episode facts
+    why: The English page has no episode summaries yet (season airing as of 2026-12).
+  - season_id: us-01
+    check: "eliminated without lip syncing"
+    why: Rebecca Glasscock was cut by the judges at the final three (episode 8 summary); the top two then lip synced.
+  - season_id: us-02
+    check: "eliminated without lip syncing"
+    why: Jujubee was cut by the judges at the final three (episode 11 summary).
+  - season_id: us-03
+    check: "eliminated without lip syncing"
+    why: Alexis Mateo was cut by the judges at the final three (episode 15 summary).

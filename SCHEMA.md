@@ -51,7 +51,9 @@ the same `queen_id`.
 
 ### `seasons`
 `season_id`, `franchise_id`, `number`, `format`, `country`, `wiki_page`, `wiki_revision`,
-`premiere_date`, `finale_date`, `n_episodes`, `n_queens`, `network`, `winner_queen_id`
+`premiere_date`, `finale_date`, `n_episodes`, `n_queens`, `network`, `winner_queen_id`,
+and what the page's infobox claims, for the audit: `infobox_n_episodes`,
+`infobox_n_contestants`, `infobox_winner`, `infobox_release`
 
 ### `queens`
 `queen_id`, `name` (most recent billed name), `names` (every billed name), `wiki_title`,
@@ -59,7 +61,10 @@ the same `queen_id`.
 
 ### `appearances`: one row per queen per season
 `season_id`, `queen_id`, `name_as_billed`, `age`, `hometown`, `hometown_wiki`,
-`outcome` (text, e.g. "4th place"), `final_rank` (1 = winner; tied places share a rank),
+`outcome` (text, e.g. "4th place"), `final_rank` (1 = winner, including both co-winners of
+All Stars 4; tied places share a rank; null for queens Wikipedia does not rank: the
+disqualified, Misua (Philippines 4, who died during filming), Raven (the Down Under vs.
+the World mole), and seasons still airing),
 `is_winner`, `original_seasons` (list of `season_id`s, returning formats only),
 `original_placements` (parallel to `original_seasons`; a reference that is not a season,
 such as a franchise a queen hosted, is dropped and listed in `report.json`), `extra` (JSON of any other columns, e.g. Team, Points, Stars)
@@ -137,8 +142,9 @@ at stake (elimination, the win, a return).
 
 ### `lipsync_participants`
 `lipsync_id`, `queen_id`, `name`, `team` (All Stars 1 only), `role` (`lipsyncer` /
-`assassin`, where assassin also covers a host), `result` (`won`, `lost`, `tie_won` for a double shantay, `tie_lost` for a
-double sashay), `eliminated`
+`assassin`, where assassin also covers a host), `result` (`won`, `lost`, `tie_won` for a
+double shantay, `tie_lost` for a double sashay, `no_result` for showcase and remote-finale
+performances where the table names no winner), `eliminated`
 
 Lip sync assassins and hosts are not in that season's cast. They are linked to their
 `queen_id` by name. Bracketed names in a participant cell are not participants: in
@@ -156,11 +162,26 @@ eliminated; her elimination is in `results`.
 - `lipsync_pairs`: one row per (winner_id, loser_id) pair, ready for Bradley–Terry or Elo
 - `queen_careers`: seasons, franchises, best rank, titles, challenge wins and bottoms per queen
 
+## Corrections and the audit
+
+`errata.yml` corrects typos in Wikipedia's tables (`fix`, applied during the build and
+listed in `report.json → errata_applied`) and records things the audit flags that are how
+a season really went (`confirm`). Every entry says why.
+
+`analysis/audit.py` checks each season against its infobox (episodes, contestants, winner)
+and for internal consistency (ranks, results, lip syncs against eliminations, judges,
+field coverage). It writes `output/analysis/audit.md`. As of 2026-12-09 the only open
+items are in seasons still airing.
+
 ## Known gaps
 
 - **The Switch Drag Race (Chile)** has no lip sync table. Its progress tables use its
-  own duel format.
-- **Canada's Drag Race season 7** is still airing, so its rows are partial.
-- **Drag Race España 6 and Philippines 4** have summaries without bullet lists, so they
-  have no facts or judges.
-- About 1–2% of names (`report.json`) could not be matched to a cast member.
+  own duel format. The English pages have no episode summaries.
+- **Canada's Drag Race season 7** and **Drag Race España 6** are still airing, so their
+  rows are partial.
+- **Drag Race España 6 and Philippines 4** have no episode summaries on English
+  Wikipedia, so they have no facts, judges or challenge types.
+- **Down Under 1–2** had permanent judges and few guest judges, so `judges` is sparse there
+  by design.
+- `safe` means "safe or unknown": the share of unknown varies by season (in
+  `output/analysis/audit.md`).

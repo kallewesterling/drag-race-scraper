@@ -52,6 +52,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
         revisions[s["season_id"]] = m.group(1) if m else None
         fmt = franchises[s["franchise_id"]]["format"]
         parsed[s["season_id"]] = parse_season(html, s["season_id"], fmt, page_to_season)
+    errata_applied = apply_errata(parsed)
 
     # ---- seasons
     season_rows = {}
@@ -74,6 +75,11 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
             "n_episodes": len({e["episode"] for e in d.episodes}),
             "n_queens": len(d.cast),
             "network": d.infobox.get("Original network") or d.infobox.get("Network"),
+            # what the infobox claims, for the completeness audit
+            "infobox_n_episodes": _int(d.infobox.get("No. of episodes")),
+            "infobox_n_contestants": _int(d.infobox.get("No. of contestants")),
+            "infobox_winner": d.infobox.get("Winner") or d.infobox.get("Winners"),
+            "infobox_release": d.infobox.get("Original release") or d.infobox.get("Release"),
             "order": i,
             "sort_key": (dates[0] if dates else "9999", i),
         }
@@ -233,6 +239,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
         "unmapped_codes": dict(Counter(f"{r['season_id']}: {r['code']}" for r in results
                                        if r["outcome"] == "other").most_common()),
         "critique_conflicts": conflicts,
+        "errata_applied": errata_applied,
         "unresolved_original_seasons": unresolved_originals,
         "unresolved_lipsync_names": sorted({f"{season_of_lipsync[p['lipsync_id']]}: {p['name']}"
                                             for p in participants if p["queen_id"] is None}),
@@ -262,6 +269,36 @@ def resolve_season_text(text: str, season_id: str, registry: dict) -> str | None
     target = next((f.format(base=base) for pat, f in FRANCHISE_WORDS if re.search(pat, low)), base)
     sid = f"{target}-{int(m.group(1)):02d}"
     return sid if any(s["season_id"] == sid for s in registry["seasons"]) else None
+
+
+def apply_errata(parsed: dict[str, SeasonData], path: Path = Path("errata.yml")) -> list[str]:
+    """Apply the `fix` entries of errata.yml to parsed seasons; return what was applied."""
+    if not path.exists():
+        return []
+    applied = []
+    for e in (yaml.safe_load(path.read_text()) or {}).get("fix") or []:
+        d = parsed.get(e["season_id"])
+        if d is None:
+            continue
+        rows = getattr(d, e["table"])
+        hits = [r for r in rows if all(r.get(k) == v for k, v in e["where"].items())]
+        if len(hits) != 1:
+            raise ValueError(f"errata {e['season_id']} {e['table']} {e['where']}: matched {len(hits)} rows, expected 1")
+        row = hits[0]
+        old_id = row.get("lipsync_id")
+        row.update(e["set"])
+        if e["table"] == "lipsyncs" and "episode" in e["set"]:
+            row["lipsync_id"] = f"{d.season_id}-e{row['episode']:02d}-{row['seq']:02d}"
+            for p in d.lipsync_participants:
+                if p["lipsync_id"] == old_id:
+                    p["lipsync_id"] = row["lipsync_id"]
+        applied.append(f"{e['season_id']} {e['table']} {e['where']} -> {e['set']}")
+    return applied
+
+
+def _int(text: str | None) -> int | None:
+    m = re.match(r"\s*(\d+)", text or "")
+    return int(m.group(1)) if m else None
 
 
 def _unique(ids: set[str] | None) -> str | None:
