@@ -1,0 +1,166 @@
+# Data schema
+
+`drag-race-scrape` writes the same tables three ways into `output/`:
+
+- `parquet/<table>.parquet`, typed, for pandas, polars, R and Observable
+- `csv/<table>.csv`, for spreadsheets and diffs
+- `dragrace.duckdb`, all tables plus the views below
+
+It also writes `report.json`, a build report: row counts, codes with no mapping,
+unresolved names and consistency checks. Read it after every build.
+
+All data comes from English Wikipedia. `seasons.wiki_revision` records the page
+revision each season was parsed from.
+
+## Keys
+
+| key | form | example |
+|---|---|---|
+| `franchise_id` | short code from `seasons.yml` | `us`, `us-as`, `uk-vtw`, `es` |
+| `season_id` | `<franchise_id>-<NN>` | `us-09`, `global-as-01` |
+| `episode` | episode number within the season, as on Wikipedia | `14` |
+| `queen_id` | slug, stable across seasons and franchises | `trinity-the-tuck` |
+| `lipsync_id` | `<season_id>-e<EE>-<seq>` | `us-13-e01-03` |
+
+### How `queen_id` is assigned
+
+1. If the contestants table links the queen to her own Wikipedia article, the id comes
+   from that article after following redirects. "Trinity Taylor" in season 9 and "Trinity
+   the Tuck" in All Stars 4 link to the same article, so they get one id.
+   `queens.wikidata_qid` is set for these queens (527 of 802).
+2. A queen without an article who appears in an All Stars or versus season is matched by
+   name to the seasons listed as her original season(s). The match also works in reverse:
+   a linked returnee identifies her unlinked original appearance.
+3. Any other queen without an article gets an id from her name. A `--<country>` suffix is
+   added only if two queens in different countries would otherwise get the same id.
+4. `aliases.yml` overrides all of the above.
+
+Check: every one of the 298 original-season references resolves to an appearance of
+the same `queen_id`.
+
+## Tables
+
+### `franchises`
+`franchise_id`, `name`, `country`, `format`
+
+`format` is one of:
+- `main`: new queens
+- `all_stars`: returning queens from one franchise
+- `versus`: returning queens from several franchises (vs. the World, Global All Stars,
+  Slaysian Royale, Latina Royale)
+
+### `seasons`
+`season_id`, `franchise_id`, `number`, `format`, `country`, `wiki_page`, `wiki_revision`,
+`premiere_date`, `finale_date`, `n_episodes`, `n_queens`, `network`, `winner_queen_id`
+
+### `queens`
+`queen_id`, `name` (most recent billed name), `names` (every billed name), `wiki_title`,
+`wikidata_qid`
+
+### `appearances`: one row per queen per season
+`season_id`, `queen_id`, `name_as_billed`, `age`, `hometown`, `hometown_wiki`,
+`outcome` (text, e.g. "4th place"), `final_rank` (1 = winner; tied places share a rank),
+`is_winner`, `original_seasons` (list of `season_id`s, returning formats only),
+`original_placements` (parallel to `original_seasons`; a reference that is not a season,
+such as a franchise a queen hosted, is dropped and listed in `report.json`), `extra` (JSON of any other columns, e.g. Team, Points, Stars)
+
+### `results`: one row per queen per episode
+This is the track-record grid in long form. Episodes after a queen has left are omitted.
+
+| column | meaning |
+|---|---|
+| `code` | the cell as written on Wikipedia: `WIN`, `TOP2`, `BTM`, `BVR`… |
+| `code_description` | that season's legend text for the code |
+| `outcome` | the code mapped to the shared vocabulary below |
+| `critique` | `positive` / `negative` / null, taken from the episode summary |
+| `placement` | `outcome`, refined with `critique`: `safe` + positive becomes `high`, `safe` + negative becomes `low` |
+| `won_challenge` | won (or shared) the main challenge, including All Stars `TOP2` |
+| `in_bottom` | up for elimination (`bottom` or `eliminated`) |
+| `award` | season awards shown in the grid: Miss Congeniality, Golden Boot… |
+
+**Vocabulary** for `outcome` and `placement`:
+
+| group | values |
+|---|---|
+| competitive, best to worst | `win` › `high` › `safe` › `low` › `bottom` › `eliminated` |
+| end of season | `winner`, `runner_up` |
+| left otherwise | `quit`, `withdrew`, `disqualified` |
+| not competing | `guest`, `returned` (came back into the competition), `returned_lost` (tried to come back and failed) |
+| anything else | `other` (kept raw; listed in `report.json`) |
+
+Codes mean different things in different seasons. In a main season `TOP2` means "top
+two, lost the lip sync for the win" and maps to `high`. In All Stars it means "won the
+challenge, lost the Lip Sync For Your Legacy" and maps to `win`. `dragrace/codes.py`
+classifies each code from its own season's legend text where there is one, and from a
+default table otherwise. Each season's legend is in `placement_codes`.
+
+> **Why `critique` matters.** English Wikipedia's progress tables now record only
+> WIN / SAFE / BTM / ELIM; HIGH and LOW have been removed. The episode summaries still
+> say who "receive(s) positive/negative critiques". That restores the HIGH and LOW
+> distinction for roughly 3,300 queen-episodes in 82 seasons. Where a summary has no
+> such sentence, `placement` stays `safe`. So treat `safe` as "safe or unknown", and
+> model with that in mind.
+>
+> `report.json → critique_conflicts` lists the 13 cases where a critique contradicts the
+> code. All of them are format quirks rather than errors: All Stars 10/11 `MVQ` queens
+> were praised but placed bottom on points, and in Drag Race Thailand a queen could win
+> the maxi challenge and still land in the bottom.
+
+### `placement_codes`
+`season_id`, `code`, `description`: each season's legend, for auditing the mapping.
+
+### `episodes`
+`season_id`, `episode`, `episode_overall`, `title`, `air_date` (ISO), `air_date_text`,
+`viewers`, `viewers_unit` (only where the page has a ratings table), `summary`,
+`main_challenge`, `challenge_type`, `mini_challenge`, `runway_theme`
+
+`challenge_type` is a keyword heuristic (`dragrace/challenges.py`). Values: `snatch_game`,
+`makeover`, `ball`, `rusical`, `roast`, `talent_show`, `music`, `comedy`, `acting`,
+`design`, `dance`, `branding`, `lip_sync`, `photo_shoot`, `other`. Check it against
+`main_challenge` before relying on it.
+
+### `episode_facts`: every bullet under an episode summary
+`season_id`, `episode`, `key` (normalised, e.g. `guest_judge`, `mini_challenge_winner`,
+`farewell_message`), `key_raw`, `value`, `links` (Wikipedia titles linked in the bullet)
+
+### `judges`
+`season_id`, `episode`, `role` (`guest_judge`, `alternating_judge`, `special_guest`,
+`guest_host`, `coach`), `name`, `wiki_title`
+
+### `lipsyncs`
+`lipsync_id`, `season_id`, `episode`, `seq`, `song`, `artist`, `song_wiki`,
+`artist_wikis`, `participant_header`, `winner_text`, `eliminated_text`, `other` (JSON)
+
+`participant_header` is the column heading of the lip sync: "Bottom contestants", "Top
+All Stars", "Eliminated contestants" and so on. It is the most reliable signal of what was
+at stake (elimination, the win, a return).
+
+### `lipsync_participants`
+`lipsync_id`, `queen_id`, `name`, `team` (All Stars 1 only), `role` (`lipsyncer` /
+`assassin`, where assassin also covers a host), `result` (`won`, `lost`, `tie_won` for a double shantay, `tie_lost` for a
+double sashay), `eliminated`
+
+Lip sync assassins and hosts are not in that season's cast. They are linked to their
+`queen_id` by name. Bracketed names in a participant cell are not participants: in
+"Jimbo (Janey)" or "Priyanka (Jessica, Jimbo)" they are the queen picked for elimination
+or the voters, and they are left out.
+
+All Stars 1 was played in pairs. There the cell names the team and, in brackets, the team
+mate(s) who performed ("Latrila (Manila)"). Each performer gets a row, with `team` set and
+the team's result. The other team mate is not a participant, even when the team was
+eliminated; her elimination is in `results`.
+
+## Views (DuckDB only)
+
+- `track_records`: competitive `results` joined with season, queen, final rank and challenge type
+- `lipsync_pairs`: one row per (winner_id, loser_id) pair, ready for Bradley–Terry or Elo
+- `queen_careers`: seasons, franchises, best rank, titles, challenge wins and bottoms per queen
+
+## Known gaps
+
+- **The Switch Drag Race (Chile)** has no lip sync table. Its progress tables use its
+  own duel format.
+- **Canada's Drag Race season 7** is still airing, so its rows are partial.
+- **Drag Race España 6 and Philippines 4** have summaries without bullet lists, so they
+  have no facts or judges.
+- About 1–2% of names (`report.json`) could not be matched to a cast member.

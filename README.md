@@ -1,39 +1,62 @@
-# RuPaul's Drag Race — Web Scraping
+# Drag Race scraper
 
-This repository contains a Python script for web scraping and data extraction related to various seasons of RuPaul's Drag Race and related shows. The script downloads web pages, processes their content, and extracts information such as contestants, contestant progress, episodes, ratings, guest judges, and lipsyncs.
+Scrapes every season of the *Drag Race* franchise from English Wikipedia into tidy,
+linked tables for analysis and visualisation. That covers 92 seasons across 26
+franchises: the US, All Stars, UK, Canada, Down Under, the vs. the World series, Global
+All Stars, Slaysian Royale, Latina Royale and the national franchises and their All Stars.
 
-The resulting file is a JSON file, which contains all the information, organised in a way that can be used for further data visualisation, data analysis, etc.
+The output is long-format tables keyed by `season_id`, `episode` and a cross-franchise
+`queen_id`: placements, lip syncs, judges, challenges and episode summaries. They are
+written as Parquet, CSV and a DuckDB database. See [SCHEMA.md](SCHEMA.md) for every table
+and for the caveats.
 
-## Prerequisites
+## Usage
 
-Before running the script, make sure you have the following:
+Requires [uv](https://docs.astral.sh/uv/).
 
-- Python 3.x installed
-- Required Python libraries: requests, pathlib, datetime, pyyaml, beautifulsoup4, slugify
+```sh
+uv sync
+uv run drag-race-scrape            # fetch pages (cached for 7 days) and build output/
+uv run drag-race-scrape build      # rebuild from the cache only
+uv run drag-race-scrape --season us-09 --season uk-02   # a subset
+uv run drag-race-scrape fetch --refresh                 # force re-download
+uv run pytest
+```
 
-## Getting Started
+Then, for example:
 
-To get started with the script, follow these steps:
+```sql
+-- duckdb output/dragrace.duckdb
+SELECT queen_name, count(*) FILTER (WHERE placement = 'win') AS wins,
+       count(*) FILTER (WHERE placement = 'high') AS highs,
+       count(*) FILTER (WHERE in_bottom) AS bottoms
+FROM track_records WHERE season_id = 'us-09' GROUP BY 1 ORDER BY 2 DESC;
+```
 
-1. Clone this repository to your local machine.
-2. Install the required Python libraries by running the following command:
+Pages are fetched from the Wikimedia REST API. A `settings.yml` (see
+`settings_template.yml`) is optional and only sets the user agent and token.
 
-   ```sh
-   $ pip install -r requirements.txt
-   ```
+## Adding a season
 
-3. Create a `settings.yml` file in the root directory of the repository. The `settings.yml` file should contain the necessary access tokens and configurations required for accessing the Wikipedia API. Refer to the example `settings_template.yml` file for the required format.
-4. Customise the list of page names (`PAGES`) in the script according to your needs. Add or remove page names to scrape the desired information.
-5. Run the script by executing the following command:
+Add an entry to `seasons.yml` with the page's canonical English Wikipedia title, then run
+the scraper. Check `output/report.json` for codes, names or tables the parser did not
+understand. Placement codes are classified from each season's own legend
+(`dragrace/codes.py`). Identity problems can be fixed in `aliases.yml`.
 
-   ```sh
-   $ python scrape.py
-   ```
+## Layout
 
-The script will download the HTML content of the web pages, process the content, and store the extracted information in JSON format. The output will be saved in separate JSON files for each page as well as a combined JSON file named `all_shows.json`.
+| file | role |
+|---|---|
+| `seasons.yml` | registry of franchises and season pages |
+| `dragrace/fetch.py` | download and cache Parsoid HTML |
+| `dragrace/html.py` | sections, cleaned text, rowspan/colspan-expanded table grids |
+| `dragrace/parse.py` | one season page → contestants, results, lip syncs, episodes, judges |
+| `dragrace/codes.py` | placement codes → shared outcome vocabulary |
+| `dragrace/names.py` | match names in tables and summaries to the cast |
+| `dragrace/identity.py` | cross-season `queen_id`s through Wikipedia redirects and Wikidata |
+| `dragrace/challenges.py` | heuristic challenge-type labels |
+| `dragrace/build.py` | assemble the tables, run consistency checks, write the output |
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
-
-Feel free to customise and extend the script according to your requirements. Contributions are welcome!
+[MIT](LICENSE)

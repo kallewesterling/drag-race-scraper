@@ -1,0 +1,487 @@
+# Registry of seasons to scrape.
+#
+# franchise.format is one of:
+#   main       regular national season with new queens
+#   all_stars  returning queens from the same franchise
+#   versus     returning queens from several franchises (vs. the World, Global All Stars)
+#
+# season_id is stable and is the key in every output table. To add a season,
+# append an entry; `page` is the canonical English Wikipedia title.
+#
+# Deliberately left out: RuPaul's Secret Celebrity Drag Race (celebrity contestants,
+# not drag queens). Not aired yet as of 2026-12: RuPaul's Drag Race season 19
+# (premieres 2027-01-08) and Drag Race South Africa.
+franchises:
+  us:
+    name: RuPaul's Drag Race
+    country: US
+    format: main
+  us-as:
+    name: RuPaul's Drag Race All Stars
+    country: US
+    format: all_stars
+  uk:
+    name: RuPaul's Drag Race UK
+    country: GB
+    format: main
+  uk-vtw:
+    name: 'RuPaul''s Drag Race: UK vs. the World'
+    country: GB
+    format: versus
+  ca:
+    name: Canada's Drag Race
+    country: CA
+    format: main
+  ca-as:
+    name: Canada's Drag Race All Stars
+    country: CA
+    format: all_stars
+  ca-vtw:
+    name: 'Canada''s Drag Race: Canada vs. the World'
+    country: CA
+    format: versus
+  du:
+    name: RuPaul's Drag Race Down Under
+    country: AU/NZ
+    format: main
+  du-vtw:
+    name: Drag Race Down Under vs. the World
+    country: AU/NZ
+    format: versus
+  th:
+    name: Drag Race Thailand
+    country: TH
+    format: main
+  nl:
+    name: Drag Race Holland
+    country: NL
+    format: main
+  es:
+    name: Drag Race España
+    country: ES
+    format: main
+  es-as:
+    name: Drag Race España All Stars
+    country: ES
+    format: all_stars
+  it:
+    name: Drag Race Italia
+    country: IT
+    format: main
+  fr:
+    name: Drag Race France
+    country: FR
+    format: main
+  fr-as:
+    name: Drag Race France All Stars
+    country: FR
+    format: all_stars
+  be:
+    name: Drag Race Belgique
+    country: BE
+    format: main
+  ph:
+    name: Drag Race Philippines
+    country: PH
+    format: main
+  ph-sr:
+    name: 'Drag Race Philippines: Slaysian Royale'
+    country: PH
+    format: versus
+  mx:
+    name: Drag Race México
+    country: MX
+    format: main
+  mx-lr:
+    name: 'Drag Race México: Latina Royale'
+    country: MX
+    format: versus
+  br:
+    name: Drag Race Brasil
+    country: BR
+    format: main
+  se:
+    name: Drag Race Sverige
+    country: SE
+    format: main
+  de:
+    name: Drag Race Germany
+    country: DE
+    format: main
+  cl:
+    name: The Switch Drag Race
+    country: CL
+    format: main
+  global-as:
+    name: RuPaul's Drag Race Global All Stars
+    country: INT
+    format: versus
+seasons:
+- season_id: us-01
+  franchise_id: us
+  number: 1
+  page: RuPaul's Drag Race season 1
+- season_id: us-02
+  franchise_id: us
+  number: 2
+  page: RuPaul's Drag Race season 2
+- season_id: us-03
+  franchise_id: us
+  number: 3
+  page: RuPaul's Drag Race season 3
+- season_id: us-04
+  franchise_id: us
+  number: 4
+  page: RuPaul's Drag Race season 4
+- season_id: us-05
+  franchise_id: us
+  number: 5
+  page: RuPaul's Drag Race season 5
+- season_id: us-06
+  franchise_id: us
+  number: 6
+  page: RuPaul's Drag Race season 6
+- season_id: us-07
+  franchise_id: us
+  number: 7
+  page: RuPaul's Drag Race season 7
+- season_id: us-08
+  franchise_id: us
+  number: 8
+  page: RuPaul's Drag Race season 8
+- season_id: us-09
+  franchise_id: us
+  number: 9
+  page: RuPaul's Drag Race season 9
+- season_id: us-10
+  franchise_id: us
+  number: 10
+  page: RuPaul's Drag Race season 10
+- season_id: us-11
+  franchise_id: us
+  number: 11
+  page: RuPaul's Drag Race season 11
+- season_id: us-12
+  franchise_id: us
+  number: 12
+  page: RuPaul's Drag Race season 12
+- season_id: us-13
+  franchise_id: us
+  number: 13
+  page: RuPaul's Drag Race season 13
+- season_id: us-14
+  franchise_id: us
+  number: 14
+  page: RuPaul's Drag Race season 14
+- season_id: us-15
+  franchise_id: us
+  number: 15
+  page: RuPaul's Drag Race season 15
+- season_id: us-16
+  franchise_id: us
+  number: 16
+  page: RuPaul's Drag Race season 16
+- season_id: us-17
+  franchise_id: us
+  number: 17
+  page: RuPaul's Drag Race season 17
+- season_id: us-18
+  franchise_id: us
+  number: 18
+  page: RuPaul's Drag Race season 18
+- season_id: us-as-01
+  franchise_id: us-as
+  number: 1
+  page: RuPaul's Drag Race All Stars season 1
+- season_id: us-as-02
+  franchise_id: us-as
+  number: 2
+  page: RuPaul's Drag Race All Stars season 2
+- season_id: us-as-03
+  franchise_id: us-as
+  number: 3
+  page: RuPaul's Drag Race All Stars season 3
+- season_id: us-as-04
+  franchise_id: us-as
+  number: 4
+  page: RuPaul's Drag Race All Stars season 4
+- season_id: us-as-05
+  franchise_id: us-as
+  number: 5
+  page: RuPaul's Drag Race All Stars season 5
+- season_id: us-as-06
+  franchise_id: us-as
+  number: 6
+  page: RuPaul's Drag Race All Stars season 6
+- season_id: us-as-07
+  franchise_id: us-as
+  number: 7
+  page: RuPaul's Drag Race All Stars season 7
+- season_id: us-as-08
+  franchise_id: us-as
+  number: 8
+  page: RuPaul's Drag Race All Stars season 8
+- season_id: us-as-09
+  franchise_id: us-as
+  number: 9
+  page: RuPaul's Drag Race All Stars season 9
+- season_id: us-as-10
+  franchise_id: us-as
+  number: 10
+  page: RuPaul's Drag Race All Stars season 10
+- season_id: us-as-11
+  franchise_id: us-as
+  number: 11
+  page: RuPaul's Drag Race All Stars season 11
+- season_id: uk-01
+  franchise_id: uk
+  number: 1
+  page: RuPaul's Drag Race UK series 1
+- season_id: uk-02
+  franchise_id: uk
+  number: 2
+  page: RuPaul's Drag Race UK series 2
+- season_id: uk-03
+  franchise_id: uk
+  number: 3
+  page: RuPaul's Drag Race UK series 3
+- season_id: uk-04
+  franchise_id: uk
+  number: 4
+  page: RuPaul's Drag Race UK series 4
+- season_id: uk-05
+  franchise_id: uk
+  number: 5
+  page: RuPaul's Drag Race UK series 5
+- season_id: uk-06
+  franchise_id: uk
+  number: 6
+  page: RuPaul's Drag Race UK series 6
+- season_id: uk-07
+  franchise_id: uk
+  number: 7
+  page: RuPaul's Drag Race UK series 7
+- season_id: uk-08
+  franchise_id: uk
+  number: 8
+  page: RuPaul's Drag Race UK series 8
+- season_id: uk-vtw-01
+  franchise_id: uk-vtw
+  number: 1
+  page: 'RuPaul''s Drag Race: UK vs. the World series 1'
+- season_id: uk-vtw-02
+  franchise_id: uk-vtw
+  number: 2
+  page: 'RuPaul''s Drag Race: UK vs. the World series 2'
+- season_id: uk-vtw-03
+  franchise_id: uk-vtw
+  number: 3
+  page: 'RuPaul''s Drag Race: UK vs. the World series 3'
+- season_id: ca-01
+  franchise_id: ca
+  number: 1
+  page: Canada's Drag Race season 1
+- season_id: ca-02
+  franchise_id: ca
+  number: 2
+  page: Canada's Drag Race season 2
+- season_id: ca-03
+  franchise_id: ca
+  number: 3
+  page: Canada's Drag Race season 3
+- season_id: ca-04
+  franchise_id: ca
+  number: 4
+  page: Canada's Drag Race season 4
+- season_id: ca-05
+  franchise_id: ca
+  number: 5
+  page: Canada's Drag Race season 5
+- season_id: ca-06
+  franchise_id: ca
+  number: 6
+  page: Canada's Drag Race season 6
+- season_id: ca-07
+  franchise_id: ca
+  number: 7
+  page: Canada's Drag Race season 7
+- season_id: ca-vtw-01
+  franchise_id: ca-vtw
+  number: 1
+  page: 'Canada''s Drag Race: Canada vs. the World season 1'
+- season_id: ca-vtw-02
+  franchise_id: ca-vtw
+  number: 2
+  page: 'Canada''s Drag Race: Canada vs. the World season 2'
+- season_id: ca-as-01
+  franchise_id: ca-as
+  number: 1
+  page: Canada's Drag Race All Stars
+- season_id: du-01
+  franchise_id: du
+  number: 1
+  page: RuPaul's Drag Race Down Under season 1
+- season_id: du-02
+  franchise_id: du
+  number: 2
+  page: RuPaul's Drag Race Down Under season 2
+- season_id: du-03
+  franchise_id: du
+  number: 3
+  page: RuPaul's Drag Race Down Under season 3
+- season_id: du-04
+  franchise_id: du
+  number: 4
+  page: Drag Race Down Under season 4
+- season_id: du-vtw-01
+  franchise_id: du-vtw
+  number: 1
+  page: Drag Race Down Under vs. the World
+- season_id: th-01
+  franchise_id: th
+  number: 1
+  page: Drag Race Thailand season 1
+- season_id: th-02
+  franchise_id: th
+  number: 2
+  page: Drag Race Thailand season 2
+- season_id: th-03
+  franchise_id: th
+  number: 3
+  page: Drag Race Thailand season 3
+- season_id: nl-01
+  franchise_id: nl
+  number: 1
+  page: Drag Race Holland season 1
+- season_id: nl-02
+  franchise_id: nl
+  number: 2
+  page: Drag Race Holland season 2
+- season_id: es-01
+  franchise_id: es
+  number: 1
+  page: Drag Race España season 1
+- season_id: es-02
+  franchise_id: es
+  number: 2
+  page: Drag Race España season 2
+- season_id: es-03
+  franchise_id: es
+  number: 3
+  page: Drag Race España season 3
+- season_id: es-04
+  franchise_id: es
+  number: 4
+  page: Drag Race España season 4
+- season_id: es-05
+  franchise_id: es
+  number: 5
+  page: Drag Race España season 5
+- season_id: es-06
+  franchise_id: es
+  number: 6
+  page: Drag Race España season 6
+- season_id: es-as-01
+  franchise_id: es-as
+  number: 1
+  page: Drag Race España All Stars
+- season_id: it-01
+  franchise_id: it
+  number: 1
+  page: Drag Race Italia season 1
+- season_id: it-02
+  franchise_id: it
+  number: 2
+  page: Drag Race Italia season 2
+- season_id: it-03
+  franchise_id: it
+  number: 3
+  page: Drag Race Italia season 3
+- season_id: fr-01
+  franchise_id: fr
+  number: 1
+  page: Drag Race France season 1
+- season_id: fr-02
+  franchise_id: fr
+  number: 2
+  page: Drag Race France season 2
+- season_id: fr-03
+  franchise_id: fr
+  number: 3
+  page: Drag Race France season 3
+- season_id: fr-04
+  franchise_id: fr
+  number: 4
+  page: Drag Race France season 4
+- season_id: fr-as-01
+  franchise_id: fr-as
+  number: 1
+  page: Drag Race France All Stars
+- season_id: be-01
+  franchise_id: be
+  number: 1
+  page: Drag Race Belgique season 1
+- season_id: be-02
+  franchise_id: be
+  number: 2
+  page: Drag Race Belgique season 2
+- season_id: ph-01
+  franchise_id: ph
+  number: 1
+  page: Drag Race Philippines season 1
+- season_id: ph-02
+  franchise_id: ph
+  number: 2
+  page: Drag Race Philippines season 2
+- season_id: ph-03
+  franchise_id: ph
+  number: 3
+  page: Drag Race Philippines season 3
+- season_id: ph-04
+  franchise_id: ph
+  number: 4
+  page: Drag Race Philippines season 4
+- season_id: ph-sr-01
+  franchise_id: ph-sr
+  number: 1
+  page: 'Drag Race Philippines: Slaysian Royale'
+- season_id: mx-01
+  franchise_id: mx
+  number: 1
+  page: Drag Race México season 1
+- season_id: mx-02
+  franchise_id: mx
+  number: 2
+  page: Drag Race México season 2
+- season_id: mx-lr-01
+  franchise_id: mx-lr
+  number: 1
+  page: 'Drag Race México: Latina Royale'
+- season_id: br-01
+  franchise_id: br
+  number: 1
+  page: Drag Race Brasil season 1
+- season_id: br-02
+  franchise_id: br
+  number: 2
+  page: Drag Race Brasil season 2
+- season_id: se-01
+  franchise_id: se
+  number: 1
+  page: Drag Race Sverige
+- season_id: de-01
+  franchise_id: de
+  number: 1
+  page: Drag Race Germany
+- season_id: cl-01
+  franchise_id: cl
+  number: 1
+  page: The Switch Drag Race season 1
+- season_id: cl-02
+  franchise_id: cl
+  number: 2
+  page: The Switch Drag Race season 2
+- season_id: global-as-01
+  franchise_id: global-as
+  number: 1
+  page: RuPaul's Drag Race Global All Stars

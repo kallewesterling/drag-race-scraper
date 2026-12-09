@@ -2,4 +2,6 @@ settings.yml
 test.ipynb
 cache/
 output/
-__pycache__
+__pycache__/
+.venv/
+.pytest_cache/

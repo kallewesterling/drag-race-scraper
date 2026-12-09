@@ -1,3 +1,5 @@
-ACCESS_TOKEN: <access token provided by Wikipedia API>
-APP_NAME: <app entered into Wikipedia API registration>
-EMAIL: <email address>
+# Optional. Copy to settings.yml to identify yourself to the Wikimedia APIs.
+# Without it, requests are sent anonymously with a generic user agent.
+ACCESS_TOKEN: <personal API token from api.wikimedia.org (optional)>
+APP_NAME: <your app name>
+EMAIL: <contact address for the User-Agent header>
