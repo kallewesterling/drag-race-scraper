@@ -18,7 +18,7 @@ meant to become blog posts, so **decisions and their reasons matter as much as c
 | `SCHEMA.md` | every table and view, column meanings, caveats, known gaps |
 | `docs/decisions.md` | decision log: what was decided, the options, why (blog-post material) |
 | `docs/log.md` | plain chronological work log |
-| `docs/models.md` | the models: method, assumptions, results, limits |
+| `docs/models.md`, `docs/models/*.md` | the models: method, assumptions, results, limits (one page per model) |
 
 ## Keep these in sync
 
@@ -27,7 +27,7 @@ When you change… | also update…
 a table, column or view | `SCHEMA.md`, `dragrace/views.sql`, a test, and anything in `analysis/` or `dashboard/` that reads it
 `seasons.yml` (add/remove seasons) | counts in `README.md` and `SCHEMA.md` (franchises, seasons, references), the "left out" comment at the top of `seasons.yml`
 a code mapping or parsing rule | `SCHEMA.md` if it changes meaning; a unit or cached-page test
-a model | `docs/models.md`, then re-run it and re-export the dashboard data
+a model | its page in `docs/models/`, then re-run it and re-export the dashboard data (`uv run python dashboard/export.py`)
 any number quoted in a doc | take it from `output/report.json` or `output/analysis/*.json` after a fresh build, never from memory
 
 And always:

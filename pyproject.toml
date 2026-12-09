@@ -15,6 +15,11 @@ dependencies = [
 ]
 
 [dependency-groups]
+analysis = [
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+    "statsmodels>=0.15.0",
+]
 dev = [
     "pytest>=9.2.0",
 ]

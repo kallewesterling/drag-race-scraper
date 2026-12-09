@@ -1,0 +1,7 @@
+{
+  "_note": "Dataset definitions of the published dashboard (claude.ai artifact b0998e80-4333-48ba-90c7-49db38db55f0). Each is a file from output/dashboard/, made by dashboard/export.py and uploaded; the url is the uploaded copy.",
+  "summary": {"title": "Headline counts", "file": "summary.json", "url": "/_blob/825209d7dd5147fb9a095ab1316851d4"},
+  "seasons": {"title": "Seasons", "file": "seasons.json", "url": "/_blob/5b8c83c0ecebde61ffe0b3dd055dfcb2"},
+  "track_records": {"title": "Track records", "file": "track_records.json", "url": "/_blob/2c67f508d081343cec8da1a31c23882e"},
+  "careers": {"title": "Careers across franchises", "file": "careers.json", "url": "/_blob/15756c292168f012287ef383705b1a30"}
+}
