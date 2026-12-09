@@ -61,3 +61,12 @@ def test_all_stars_1_teams_link_to_the_queens_who_performed():
             if p["lipsync_id"].startswith("us-as-01-e03-")}
     assert rows == {("Latrila", "Manila Luzon", "lost"), ("Rujubee", "Jujubee", "won")}
     assert all(p["cast_key"] for p in d.lipsync_participants)
+
+
+def test_split_tie_rows_are_one_lip_sync():
+    # US 5 e4: one row spanning two, result cell split: a double sashay
+    d = season("us-05")
+    assert lipsync(d, 4) == {("Honey Mahogany", "lipsyncer", "tie_lost"), ("Vivienne Pinay", "lipsyncer", "tie_lost")}
+    # All Stars 4 finale: co-winners
+    d = season("us-as-04")
+    assert {r for _, _, r in lipsync(d, 10)} == {"tie_won"}

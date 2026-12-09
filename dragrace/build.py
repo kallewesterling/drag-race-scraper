@@ -161,6 +161,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
             results.append({
                 "season_id": r["season_id"],
                 "episode": r["episode"],
+                "stage": r["stage"],
                 "queen_id": qid(r["season_id"], r["cast_key"]),
                 "code": r["code"],
                 "code_description": r["code_description"],

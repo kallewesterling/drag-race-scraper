@@ -1,7 +1,78 @@
 {
   "_note": "Dataset definitions of the published dashboard (claude.ai artifact b0998e80-4333-48ba-90c7-49db38db55f0). Each is a file from output/dashboard/, made by dashboard/export.py and uploaded; the url is the uploaded copy.",
-  "summary": {"title": "Headline counts", "file": "summary.json", "url": "/_blob/825209d7dd5147fb9a095ab1316851d4"},
-  "seasons": {"title": "Seasons", "file": "seasons.json", "url": "/_blob/5b8c83c0ecebde61ffe0b3dd055dfcb2"},
-  "track_records": {"title": "Track records", "file": "track_records.json", "url": "/_blob/2c67f508d081343cec8da1a31c23882e"},
-  "careers": {"title": "Careers across franchises", "file": "careers.json", "url": "/_blob/15756c292168f012287ef383705b1a30"}
+  "summary": {
+    "title": "Headline counts",
+    "file": "summary.json",
+    "url": "/_blob/ceee231d91de666e0beda76359aec69d"
+  },
+  "seasons": {
+    "title": "Seasons",
+    "file": "seasons.json",
+    "url": "/_blob/1eeed9e7dd7ffa3bcfd8f6624a9e0c69"
+  },
+  "track_records": {
+    "title": "Track records",
+    "file": "track_records.json",
+    "url": "/_blob/8e2445b58b43405bb010f692f164567c"
+  },
+  "careers": {
+    "title": "Careers across franchises",
+    "file": "careers.json",
+    "url": "/_blob/3275cc6c7a515e8dab48c684ccbc1c25"
+  },
+  "lipsync_ratings": {
+    "title": "Lip sync strength by queen",
+    "file": "lipsync_ratings.json",
+    "url": "/_blob/c36cc4052ecc944187fb65bc751fa93d"
+  },
+  "lipsync_effects": {
+    "title": "Lip sync model effects",
+    "file": "lipsync_effects.json",
+    "url": "/_blob/c42810fb7878c3c0ac7851c1217f2ffe"
+  },
+  "lipsync_findings": {
+    "title": "Lip sync findings",
+    "file": "lipsync_findings.json",
+    "url": "/_blob/8657db8e17a229a48cab14fa3c29fac5"
+  },
+  "frontrunners": {
+    "title": "Win probability by episode",
+    "file": "frontrunners.json",
+    "url": "/_blob/c806b574562c15cf2278b611a81637bc"
+  },
+  "placement_coefficients": {
+    "title": "Placement model estimates",
+    "file": "placement_coefficients.json",
+    "url": "/_blob/da249ed2a05f288f07cce37b411e1db4"
+  },
+  "casting_coefficients": {
+    "title": "All Stars casting estimates",
+    "file": "casting_coefficients.json",
+    "url": "/_blob/4f038ea100898d90927fe4735e2d1d81"
+  },
+  "winner_favourite_from": {
+    "title": "When the winner became favourite",
+    "file": "winner_favourite_from.json",
+    "url": "/_blob/476e3e92040a669b6390b67f381cc698"
+  },
+  "upsets": {
+    "title": "Biggest comebacks",
+    "file": "upsets.json",
+    "url": "/_blob/f1dcb7a0aade57f2afeced2fa54b24d0"
+  },
+  "casting_by_placement": {
+    "title": "Cast again, by placement",
+    "file": "casting_by_placement.json",
+    "url": "/_blob/178b09456986d175540dd5bc6f76415c"
+  },
+  "high_low_value": {
+    "title": "Value of recovered HIGH and LOW",
+    "file": "high_low_value.json",
+    "url": "/_blob/9ac37de1d7a68f08de518b371b47e33c"
+  },
+  "placement_findings": {
+    "title": "Placement findings",
+    "file": "placement_findings.json",
+    "url": "/_blob/5627a9d42584de28adc26fe84971148b"
+  }
 }

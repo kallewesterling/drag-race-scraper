@@ -205,6 +205,7 @@ def parse_progress(sec: Tag, data: SeasonData, season_format: str, resolver: Cas
             if row[col] is not None and row[col].text:
                 by_key[key]["extra"][label] = row[col].text
         seen: set = set()
+        stages: dict[int, int] = {}  # a finale or award can take several columns of one episode
         for col, ep in episode_cols.items():
             cell = row[col]
             if cell is None or (cell.origin, ep) in seen:
@@ -214,9 +215,11 @@ def parse_progress(sec: Tag, data: SeasonData, season_format: str, resolver: Cas
             p = classify(code, legend.get(code), season_format, cell.style)
             if p.outcome == "absent":
                 continue
+            stages[ep] = stages.get(ep, 0) + 1
             data.results.append({
                 "season_id": data.season_id,
                 "episode": ep,
+                "stage": stages[ep],
                 "cast_key": key,
                 "code": code,
                 "code_description": p.description,
@@ -321,7 +324,9 @@ def parse_lipsyncs(table: Tag, data: SeasonData, resolver: CastResolver) -> None
     for c in data.cast:
         if c["extra"].get("Team"):
             teams.setdefault(norm_name(c["extra"]["Team"]), []).append(c["cast_key"])
-    seq = 0
+    # A tie is often one row whose participant and song cells span two rows, with the result
+    # cell split in two (a name in each). Rows sharing those spanning cells are one lip sync.
+    recs: list[dict] = []
     for row in grid[1:]:
         cells = [c for c in row if c is not None]
         if cells and all(c.is_header for c in cells) and len({c.origin for c in cells}) > 1:
@@ -335,8 +340,19 @@ def parse_lipsyncs(table: Tag, data: SeasonData, resolver: CastResolver) -> None
         if not m:
             continue
         ep = int(m.group(1))
-        seq += 1
-        lipsync_id = f"{data.season_id}-e{ep:02d}-{seq:02d}"
+        song_origin = row[song_col].origin if song_col is not None and row[song_col] else None
+        span_key = (ep, song_origin, tuple(row[i].origin if row[i] else None for i in part_cols))
+        for i in (win_col, elim_col, *other_cols):
+            if i is not None and row[i] is not None and row[i].origin == song_origin:
+                row[i] = None
+        win_cell = row[win_col] if win_col is not None else None
+        elim_cell = row[elim_col] if elim_col is not None else None
+        if recs and song_origin is not None and recs[-1]["span_key"] == span_key:
+            prev = recs[-1]  # second half of a split tie: add its result cells
+            for k, c in (("win_cells", win_cell), ("elim_cells", elim_cell)):
+                if c is not None and all(c.origin != x.origin for x in prev[k]):
+                    prev[k].append(c)
+            continue
         participants: list[tuple[str | None, str, str]] = []
         seen_cells: set = set()
         performers: dict[str, list[tuple[str, str]]] = {}  # team -> the team mates who performed
@@ -353,30 +369,40 @@ def parse_lipsyncs(table: Tag, data: SeasonData, resolver: CastResolver) -> None
             for key, name in _names_in(row[i], resolver, outsiders=role == "assassin"):
                 if all(p[1] != name for p in participants):
                     participants.append((key, name, role))
-        song_origin = row[song_col].origin if song_col is not None and row[song_col] else None
-        for i in (win_col, elim_col, *other_cols):
-            if i is not None and row[i] is not None and row[i].origin == song_origin:
-                row[i] = None
+        recs.append({
+            "span_key": span_key, "ep": ep, "participants": participants, "performers": performers,
+            "win_col": win_col, "elim_col": elim_col, "part_header": part_header,
+            "win_cells": [win_cell] if win_cell is not None else [],
+            "elim_cells": [elim_cell] if elim_cell is not None else [],
+            "song": parse_song(row[song_col] if song_col is not None else None),
+            "other": {other_cols[i]: row[i].text for i in other_cols if row[i] is not None and row[i].text},
+        })
+
+    for seq, rec in enumerate(recs, start=1):
+        ep, participants, performers = rec["ep"], rec["participants"], rec["performers"]
+        lipsync_id = f"{data.season_id}-e{ep:02d}-{seq:02d}"
         outside = {n for k, n, _ in participants if k is None}  # assassins, hosts and teams
-        winners = {n for _, n in _names_in(row[win_col], resolver, known_outsiders=outside)} if win_col is not None else set()
-        losers = {n for _, n in _names_in(row[elim_col], resolver, known_outsiders=outside)} if elim_col is not None else set()
-        win_text = row[win_col].text if win_col is not None and row[win_col] else None
-        elim_text = row[elim_col].text if elim_col is not None and row[elim_col] else None
-        song = parse_song(row[song_col] if song_col is not None else None)
+        winners = {n for c in rec["win_cells"] for _, n in _names_in(c, resolver, known_outsiders=outside)}
+        losers = {n for c in rec["elim_cells"] for _, n in _names_in(c, resolver, known_outsiders=outside)}
+        win_text = " / ".join(c.text for c in rec["win_cells"] if c.text) or None
+        elim_text = " / ".join(c.text for c in rec["elim_cells"] if c.text) or None
         data.lipsyncs.append({
             "lipsync_id": lipsync_id,
             "season_id": data.season_id,
             "episode": ep,
             "seq": seq,
-            **song,
-            "participant_header": part_header,
+            **rec["song"],
+            "participant_header": rec["part_header"],
             "winner_text": win_text,
             "eliminated_text": elim_text,
-            "other": {other_cols[i]: row[i].text for i in other_cols if row[i] is not None and row[i].text},
+            "other": rec["other"],
         })
+        win_col, elim_col = rec["win_col"], rec["elim_col"]
         names = [p[1] for p in participants]
         for key, name, role in participants:
-            if win_col is not None and winners & set(names):
+            if len(names) == 1:
+                result = "no_result"  # a solo performance (e.g. Spain 4's semifinal): nobody to beat
+            elif win_col is not None and winners & set(names):
                 result = "tie_won" if len(winners & set(names)) == len(names) else ("won" if name in winners else "lost")
             elif elim_col is not None:
                 if not losers & set(names):

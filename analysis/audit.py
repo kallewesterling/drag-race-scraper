@@ -193,6 +193,12 @@ def to_markdown(rep: dict) -> str:
 def main():
     con = duckdb.connect(str(DB), read_only=True)
     rep = audit(con)
+    # table-wide: keys that must be unique
+    for table, key in [("results", "season_id, episode, queen_id, stage"), ("appearances", "season_id, queen_id"),
+                       ("lipsyncs", "lipsync_id"), ("episodes", "season_id, episode")]:
+        n = con.execute(f"SELECT count(*) FROM (SELECT 1 FROM {table} GROUP BY {key} HAVING count(*) > 1)").fetchone()[0]
+        if n:
+            print(f"[WARN] {table}: {n} duplicate keys on ({key})")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "audit.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False))
     (OUT / "audit.md").write_text(to_markdown(rep))

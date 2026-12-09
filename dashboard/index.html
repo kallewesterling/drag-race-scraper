@@ -31,6 +31,10 @@
   .dr-table th, .dr-table td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
   .dr-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
   .dr-table td.num, .dr-table th.num { text-align: right; }
+  .dr-h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-md) 0 0; }
+  .dr-findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--cds-gap-md); }
+  .dr-finding { display: grid; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); }
+  .dr-finding p { color: var(--color-fg-muted); }
   .dr-error { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
   .dr details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
   .dr details ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; max-width: 72ch; }
@@ -67,6 +71,57 @@
     </div>
     <div class="dr-legend" data-draw="placement-legend"></div>
     <div class="dr-chart dr-gridwrap" data-draw="track-grid" data-source="track_records" style="min-height:320px"></div>
+    <h3 class="dr-h3" id="frontrunners">Who was the favourite, episode by episode</h3>
+    <p class="dr-muted">Each line is a queen's modelled chance of winning the season, given her track record so far, from a model fitted on all the other seasons.</p>
+    <p data-draw="favourite-from" data-source="winner_favourite_from"></p>
+    <div class="dr-legend" data-draw="frontrunners-legend" data-source="frontrunners"></div>
+    <div class="dr-chart" data-draw="frontrunners" data-source="frontrunners" style="min-height:260px"></div>
+  </section>
+
+  <section class="dr-section" id="placement">
+    <h2>What a track record says about the final placement</h2>
+    <p class="dr-muted">Models fitted on 65 main seasons and 23 All Stars and versus seasons, each tested on seasons it did not see. Chile is left out (its duel format is not comparable).</p>
+    <div class="dr-findings" data-draw="placement-findings" data-source="placement_findings"></div>
+    <h3 class="dr-h3" id="placement-effects">How each part of a record moves the final order</h3>
+    <p class="dr-muted">Change in the log-odds of finishing above a rival, per extra tenth of her episodes spent in each placement (SAFE is the baseline), with 95% intervals. Main seasons.</p>
+    <div class="dr-chart" data-draw="placement-coefs" data-source="placement_coefficients" style="min-height:160px"></div>
+    <h3 class="dr-h3" id="high-low">Recovering HIGH and LOW makes the predictions better</h3>
+    <p class="dr-muted">The same model, tested on unseen seasons, using only the progress-table codes or the codes refined with critiques from the episode summaries.</p>
+    <div class="dr-table-wrap">
+      <table class="dr-table" data-source="high_low_value" data-row-key="metric">
+        <thead><tr><th data-field="label">Measure</th><th data-field="codes_only" class="num">Codes only</th><th data-field="with_critiques" class="num">With critiques</th></tr></thead>
+        <tbody data-draw="highlow-body"></tbody>
+      </table>
+    </div>
+    <h3 class="dr-h3" id="upsets">The biggest comebacks</h3>
+    <p class="dr-muted">Winners with the lowest modelled chance at some point in their season.</p>
+    <div class="dr-table-wrap">
+      <table class="dr-table" data-source="upsets" data-row-key="queen_id">
+        <thead><tr><th data-field="name">Winner</th><th data-field="season_id">Season</th><th data-field="min_p_win" class="num">Lowest chance</th><th data-field="episode" class="num">After episode</th></tr></thead>
+        <tbody data-draw="upsets-body"></tbody>
+      </table>
+    </div>
+    <h3 class="dr-h3" id="casting">Who gets invited back</h3>
+    <p class="dr-muted">Share of queens from main seasons that premiered at least three years ago who were later cast in an All Stars or versus season, by how they placed.</p>
+    <div class="dr-chart" data-draw="casting-bars" data-source="casting_by_placement" style="min-height:200px"></div>
+    <p class="dr-muted">All factors together, as log-odds of being cast, with 95% intervals:</p>
+    <div class="dr-chart" data-draw="casting-coefs" data-source="casting_coefficients" style="min-height:260px"></div>
+  </section>
+
+  <section class="dr-section" id="lipsync">
+    <h2>Is anyone a better lip syncer?</h2>
+    <p class="dr-muted">A Bradley–Terry model of every head-to-head lip sync across the franchises gives each queen a strength, with its uncertainty, so that a win over a strong queen counts for more. How far apart queens are allowed to be is estimated from the data, not assumed.</p>
+    <div class="dr-findings" data-draw="lipsync-findings" data-source="lipsync_findings"></div>
+    <h3 class="dr-h3" id="lipsync-top">The 25 highest estimates, with their uncertainty</h3>
+    <p class="dr-muted">Every interval crosses zero, the average queen: on what Wikipedia records, no queen is a clearly better lip syncer than the rest. Queens with at least four decided lip syncs.</p>
+    <div class="dr-chart" data-draw="lipsync-chart" data-source="lipsync_ratings" style="min-height:420px"></div>
+    <h3 class="dr-h3" id="lipsync-effects">What else shapes a lip sync</h3>
+    <div class="dr-table-wrap">
+      <table class="dr-table" data-source="lipsync_effects" data-row-key="name">
+        <thead><tr><th data-field="meaning">Effect</th><th data-field="estimate" class="num">Estimate</th><th data-field="lo" class="num">95% interval</th></tr></thead>
+        <tbody data-draw="lipsync-effects-body"></tbody>
+      </table>
+    </div>
   </section>
 
   <section class="dr-section" id="careers">
@@ -320,3 +375,5 @@
     }));
   });
 </script>
+
+<script src="models.js"></script>

@@ -69,8 +69,12 @@ the World mole), and seasons still airing),
 `original_placements` (parallel to `original_seasons`; a reference that is not a season,
 such as a franchise a queen hosted, is dropped and listed in `report.json`), `extra` (JSON of any other columns, e.g. Team, Points, Stars)
 
-### `results`: one row per queen per episode
+### `results`: one row per queen per episode (per stage)
 This is the track-record grid in long form. Episodes after a queen has left are omitted.
+`stage` numbers the columns of one episode (1, 2, 3): multi-round finales (US All Stars 10
+and 11, Belgium 2, All Stars 9) and award columns (Miss Congeniality, Fan Favourite) take
+more than one. Rows are unique on (`season_id`, `episode`, `queen_id`, `stage`); to get one
+row per queen per episode, take the last stage.
 
 | column | meaning |
 |---|---|
@@ -143,8 +147,8 @@ at stake (elimination, the win, a return).
 ### `lipsync_participants`
 `lipsync_id`, `queen_id`, `name`, `team` (All Stars 1 only), `role` (`lipsyncer` /
 `assassin`, where assassin also covers a host), `result` (`won`, `lost`, `tie_won` for a
-double shantay, `tie_lost` for a double sashay, `no_result` for showcase and remote-finale
-performances where the table names no winner), `eliminated`
+double shantay, `tie_lost` for a double sashay, `no_result` for solo performances and for
+showcase and remote-finale performances where the table names no winner), `eliminated`
 
 Lip sync assassins and hosts are not in that season's cast. They are linked to their
 `queen_id` by name. Bracketed names in a participant cell are not participants: in

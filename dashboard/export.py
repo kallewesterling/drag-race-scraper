@@ -92,6 +92,8 @@ def main() -> None:
         FROM results r JOIN queens q USING (queen_id)
         LEFT JOIN appearances a USING (season_id, queen_id)
         WHERE r.placement NOT IN ('guest', 'absent')
+        -- multi-round finales: keep each queen's last round of an episode (her result)
+        QUALIFY row_number() OVER (PARTITION BY r.season_id, r.episode, r.queen_id ORDER BY r.stage DESC) = 1
         ORDER BY r.season_id, a.final_rank NULLS LAST, q.name, r.episode""")
     for r in grid:
         r["letter"] = PLACEMENT_LETTER.get(r["placement"], "?")
@@ -143,6 +145,16 @@ def main() -> None:
         write("winner_favourite_from", [{k: clean(v) for k, v in r.items()}
                                         for r in m["unfolding"]["winner_favourite_from"]], src, built_at)
         write("upsets", [{k: clean(v) for k, v in r.items()} for r in m["unfolding"]["upsets"]], src, built_at)
+        cast = m["all_stars_casting"]["cv"].get("cast_share_by_placement", {})
+        write("casting_by_placement", [{"placement": k, "share_cast": v["share"], "n": v["n"]} for k, v in cast.items()],
+              src, built_at)
+        hl = m["high_low_value"]
+        labels = {"mean_spearman": "Order agrees with the true order (mean Spearman)",
+                  "top_pick_is_winner": "Top pick is the winner (share of seasons)",
+                  "winner_log_loss": "Winner log loss (lower is better)"}
+        write("high_low_value", [{"metric": k, "label": lab, "codes_only": hl["codes_only"][k],
+                                  "with_critiques": hl["with_critiques"][k]} for k, lab in labels.items()],
+              src, built_at)
         write("placement_findings", [{"title": f["title"], "text": f["text"]} for f in m.get("findings", [])],
               src, built_at)
 
