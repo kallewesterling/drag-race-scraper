@@ -1,0 +1,6 @@
+# Manual identity overrides, applied after automatic matching.
+# Map "season_id: billed name" to the queen_id it should get, e.g. when a queen
+# without a Wikipedia article returns under a new name:
+#
+# "es-03: Some Queen": some-queen-old-name
+{}

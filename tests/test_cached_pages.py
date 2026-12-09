@@ -1,0 +1,36 @@
+"""Integration checks against cached Wikipedia pages; skipped when nothing is cached."""
+
+import pytest
+import yaml
+
+from dragrace.fetch import cache_path
+from dragrace.parse import parse_season
+
+REG = yaml.safe_load(open("seasons.yml"))
+P2S = {s["page"]: s["season_id"] for s in REG["seasons"]}
+
+
+def season(sid):
+    s = next(s for s in REG["seasons"] if s["season_id"] == sid)
+    path = cache_path(s["page"])
+    if not path.exists():
+        pytest.skip(f"{sid} not cached; run `drag-race-scrape fetch`")
+    return parse_season(path.read_text(), sid, REG["franchises"][s["franchise_id"]]["format"], P2S)
+
+
+def test_us09_known_facts():
+    d = season("us-09")
+    sasha = next(c for c in d.cast if c["name"] == "Sasha Velour")
+    assert sasha["final_rank"] == 1 and sasha["wiki_title"] == "Sasha Velour"
+    trinity = next(c for c in d.cast if c["name"] == "Trinity Taylor")
+    assert trinity["wiki_title"] == "Trinity the Tuck"
+    wins = {r["episode"] for r in d.results if r["cast_key"] == "Sasha Velour" and r["won_challenge"]}
+    assert {4, 9} <= wins
+    final = [p for p in d.lipsync_participants if p["lipsync_id"].startswith("us-09-e14")]
+    assert {(p["name"], p["result"]) for p in final} >= {("Sasha Velour", "won")}
+
+
+def test_all_stars_original_seasons_resolve():
+    d = season("global-as-01")
+    alyssa = next(c for c in d.cast if c["name"] == "Alyssa Edwards")
+    assert alyssa["original_seasons"] == ["us-05", "us-as-02"]

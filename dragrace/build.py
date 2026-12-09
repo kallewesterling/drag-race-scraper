@@ -1,0 +1,274 @@
+"""Parse every cached season page and write the tidy tables (see SCHEMA.md)."""
+
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+import yaml
+
+from .challenges import challenge_type
+from .fetch import cache_path
+from .identity import assign_queen_ids, resolve_titles
+from .names import norm_name
+from .parse import SeasonData, parse_season
+
+OUTPUT = Path("output")
+TABLES = [
+    "franchises", "seasons", "queens", "appearances", "episodes", "results", "placement_codes",
+    "lipsyncs", "lipsync_participants", "judges", "episode_facts",
+]
+
+
+def load_registry(path: Path = Path("seasons.yml")) -> dict:
+    return yaml.safe_load(path.read_text())
+
+
+def load_aliases(path: Path = Path("aliases.yml")) -> dict[str, str]:
+    if not path.exists():
+        return {}
+    return yaml.safe_load(path.read_text()) or {}
+
+
+def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, offline: bool = False) -> dict:
+    franchises: dict = registry["franchises"]
+    seasons_cfg = [s for s in registry["seasons"] if not only or s["season_id"] in only]
+    page_to_season = {s["page"]: s["season_id"] for s in registry["seasons"]}
+
+    parsed: dict[str, SeasonData] = {}
+    revisions: dict[str, str | None] = {}
+    for s in seasons_cfg:
+        path = cache_path(s["page"])
+        if not path.exists():
+            print(f"[WARN] {s['season_id']}: not downloaded, skipping")
+            continue
+        html = path.read_text()
+        m = re.search(r"Special:Redirect/revision/(\d+)", html[:5000])
+        revisions[s["season_id"]] = m.group(1) if m else None
+        fmt = franchises[s["franchise_id"]]["format"]
+        parsed[s["season_id"]] = parse_season(html, s["season_id"], fmt, page_to_season)
+
+    # ---- seasons
+    season_rows = {}
+    for i, s in enumerate(seasons_cfg):
+        d = parsed.get(s["season_id"])
+        if d is None:
+            continue
+        dates = sorted(e["air_date"] for e in d.episodes if e.get("air_date"))
+        f = franchises[s["franchise_id"]]
+        season_rows[s["season_id"]] = {
+            "season_id": s["season_id"],
+            "franchise_id": s["franchise_id"],
+            "number": s["number"],
+            "format": f["format"],
+            "country": f["country"],
+            "wiki_page": s["page"],
+            "wiki_revision": revisions.get(s["season_id"]),
+            "premiere_date": dates[0] if dates else None,
+            "finale_date": dates[-1] if dates else None,
+            "n_episodes": len({e["episode"] for e in d.episodes}),
+            "n_queens": len(d.cast),
+            "network": d.infobox.get("Original network") or d.infobox.get("Network"),
+            "order": i,
+            "sort_key": (dates[0] if dates else "9999", i),
+        }
+
+    # ---- identity
+    all_cast = [c for d in parsed.values() for c in d.cast]
+    titles = resolve_titles({c["wiki_title"] for c in all_cast if c["wiki_title"]}, offline=offline)
+    # original-season links may point at redirects ("wiki:<title>"): resolve them to season_ids
+    season_links = {o[5:] for c in all_cast for o in c["original_seasons"] if o.startswith("wiki:")}
+    if season_links:
+        link_meta = resolve_titles(season_links, offline=offline)
+        for c in all_cast:
+            c["original_seasons"] = [
+                page_to_season.get((link_meta.get(o[5:]) or {}).get("canonical") or "", o[5:])
+                if o.startswith("wiki:") else o
+                for o in c["original_seasons"]
+            ]
+    for c in all_cast:
+        c["original_seasons"] = [
+            o if o in season_rows or o in page_to_season.values()
+            else resolve_season_text(o, c["season_id"], registry) or o
+            for o in c["original_seasons"]
+        ]
+    ids, queens = assign_queen_ids(all_cast, season_rows, franchises, titles, load_aliases())
+
+    def qid(season_id: str, cast_key: str | None) -> str | None:
+        return ids.get((season_id, cast_key)) if cast_key else None
+
+    # ---- appearances
+    appearances = []
+    for c in all_cast:
+        appearances.append({
+            "season_id": c["season_id"],
+            "queen_id": qid(c["season_id"], c["cast_key"]),
+            "name_as_billed": c["name"],
+            "age": c["age"],
+            "hometown": c["hometown"],
+            "hometown_wiki": c["hometown_wiki"],
+            "outcome": c["outcome"],
+            "final_rank": c["final_rank"],
+            "is_winner": c["final_rank"] == 1,
+            "original_seasons": c["original_seasons"] or None,
+            "original_placements": c["original_placements"] or None,
+            "extra": json.dumps(c["extra"], ensure_ascii=False) if c["extra"] else None,
+        })
+    for sid, row in season_rows.items():
+        winners = [a["queen_id"] for a in appearances if a["season_id"] == sid and a["is_winner"]]
+        row["winner_queen_id"] = winners[0] if len(winners) == 1 else None
+
+    # ---- results (+ critiques from the summaries)
+    critiques = {(c["season_id"], c["episode"], c["cast_key"]): c["critique"]
+                 for d in parsed.values() for c in d.critiques}
+    results = []
+    conflicts = []
+    for d in parsed.values():
+        for r in d.results:
+            crit = critiques.get((r["season_id"], r["episode"], r["cast_key"]))
+            placement = r["outcome"]
+            if r["outcome"] == "safe" and crit == "positive":
+                placement = "high"
+            elif r["outcome"] == "safe" and crit == "negative":
+                placement = "low"
+            elif crit and (
+                (crit == "positive" and r["outcome"] in ("low", "bottom", "eliminated"))
+                or (crit == "negative" and r["outcome"] in ("win", "high"))
+            ):
+                conflicts.append(f"{r['season_id']} e{r['episode']} {r['cast_key']}: {r['code']} but {crit} critique")
+            results.append({
+                "season_id": r["season_id"],
+                "episode": r["episode"],
+                "queen_id": qid(r["season_id"], r["cast_key"]),
+                "code": r["code"],
+                "code_description": r["code_description"],
+                "outcome": r["outcome"],
+                "critique": crit,
+                "placement": placement,
+                "won_challenge": r["won_challenge"],
+                "in_bottom": r["in_bottom"],
+                "award": r["award"],
+            })
+
+    # ---- episodes, with a few facts pivoted into columns
+    first_fact: dict[tuple, str] = {}
+    for d in parsed.values():
+        for f in d.facts:
+            first_fact.setdefault((f["season_id"], f["episode"], f["key"]), f["value"])
+    episodes = []
+    for d in parsed.values():
+        for e in d.episodes:
+            k = (e["season_id"], e["episode"])
+            main = first_fact.get((*k, "main_challenge"))
+            episodes.append({
+                **{x: e.get(x) for x in ("season_id", "episode", "episode_overall", "title", "air_date",
+                                         "air_date_text", "viewers", "viewers_unit", "summary")},
+                "main_challenge": main,
+                "challenge_type": challenge_type(main),
+                "mini_challenge": first_fact.get((*k, "mini_challenge")),
+                "runway_theme": first_fact.get((*k, "runway_theme")),
+            })
+
+    # ---- lip syncs
+    lipsyncs = [
+        {**{k: v for k, v in l.items() if k != "other"},
+         "other": json.dumps(l["other"], ensure_ascii=False) if l["other"] else None}
+        for d in parsed.values() for l in d.lipsyncs
+    ]
+    season_of_lipsync = {l["lipsync_id"]: l["season_id"] for l in lipsyncs}
+    # Lip sync assassins and hosts are not in that season's cast: link them by name.
+    by_name: dict[str, set[str]] = {}
+    for q in queens:
+        for n in q["names"]:
+            by_name.setdefault(norm_name(n), set()).add(q["queen_id"])
+    participants = []
+    for d in parsed.values():
+        for p in d.lipsync_participants:
+            participants.append({
+                "lipsync_id": p["lipsync_id"],
+                "queen_id": qid(season_of_lipsync[p["lipsync_id"]], p["cast_key"])
+                or _unique(by_name.get(norm_name(p["name"]))),
+                "name": p["name"],
+                "role": p["role"],
+                "result": p["result"],
+                "eliminated": p["eliminated"],
+            })
+
+    tables = {
+        "franchises": [{"franchise_id": k, **v} for k, v in franchises.items()],
+        "seasons": [{k: v for k, v in r.items() if k not in ("order", "sort_key")} for r in season_rows.values()],
+        "queens": queens,
+        "appearances": appearances,
+        "episodes": episodes,
+        "results": results,
+        "placement_codes": [x for d in parsed.values() for x in d.legend],
+        "lipsyncs": lipsyncs,
+        "lipsync_participants": participants,
+        "judges": [x for d in parsed.values() for x in d.judges],
+        "episode_facts": [x for d in parsed.values() for x in d.facts],
+    }
+
+    report = {
+        "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "rows": {k: len(v) for k, v in tables.items()},
+        "outcomes": dict(Counter(r["outcome"] for r in results).most_common()),
+        "placements": dict(Counter(r["placement"] for r in results).most_common()),
+        "unmapped_codes": dict(Counter(f"{r['season_id']}: {r['code']}" for r in results
+                                       if r["outcome"] == "other").most_common()),
+        "critique_conflicts": conflicts,
+        "unresolved_lipsync_names": sorted({f"{season_of_lipsync[p['lipsync_id']]}: {p['name']}"
+                                            for p in participants if p["queen_id"] is None}),
+        "season_warnings": {sid: d.warnings for sid, d in parsed.items() if d.warnings},
+    }
+    write(tables, report, out_dir)
+    return report
+
+
+FRANCHISE_WORDS = [
+    (r"all stars", "{base}-as"), (r"\buk\b|united kingdom", "uk"), (r"canada", "ca"),
+    (r"down under|australia|new zealand", "du"), (r"philippines", "ph"), (r"thailand", "th"),
+    (r"holland|netherlands", "nl"), (r"españa|espana|spain", "es"), (r"italia|italy", "it"),
+    (r"france", "fr"), (r"belgique|belgium", "be"), (r"méxico|mexico", "mx"), (r"brasil|brazil", "br"),
+    (r"sverige|sweden", "se"), (r"germany", "de"), (r"switch|chile", "cl"), (r"\bus\b|rupaul's drag race season", "us"),
+]
+
+
+def resolve_season_text(text: str, season_id: str, registry: dict) -> str | None:
+    """'Season 2', 'UK Series 3', 'All Stars 2', 'Philippines season 1' -> a season_id."""
+    m = re.search(r"(\d+)\s*$", text.strip())
+    if not m:
+        return None
+    franchise = next(s["franchise_id"] for s in registry["seasons"] if s["season_id"] == season_id)
+    base = franchise.split("-")[0] if franchise.endswith("-as") else "us"
+    low = text.lower()
+    target = next((f.format(base=base) for pat, f in FRANCHISE_WORDS if re.search(pat, low)), base)
+    sid = f"{target}-{int(m.group(1)):02d}"
+    return sid if any(s["season_id"] == sid for s in registry["seasons"]) else None
+
+
+def _unique(ids: set[str] | None) -> str | None:
+    return next(iter(ids)) if ids and len(ids) == 1 else None
+
+
+def write(tables: dict[str, list[dict]], report: dict, out_dir: Path) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "csv").mkdir(exist_ok=True)
+    (out_dir / "parquet").mkdir(exist_ok=True)
+    db_path = out_dir / "dragrace.duckdb"
+    db_path.unlink(missing_ok=True)
+    con = duckdb.connect(str(db_path))
+    for name in TABLES:
+        df = pd.DataFrame(tables[name])
+        df.to_parquet(out_dir / "parquet" / f"{name}.parquet", index=False)
+        df.to_csv(out_dir / "csv" / f"{name}.csv", index=False)
+        con.register("_df", df)
+        con.execute(f"CREATE TABLE {name} AS SELECT * FROM _df")
+        con.unregister("_df")
+    con.execute((Path(__file__).parent / "views.sql").read_text())
+    con.close()
+    (out_dir / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
