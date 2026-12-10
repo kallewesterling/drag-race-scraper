@@ -115,8 +115,12 @@ understand. Placement codes are classified from each season's own legend
 
 ## Linked data
 
-- **Wikidata.** Every franchise and season, and every queen with a Wikipedia article, carries
-  its Wikidata ID (`wikidata_qid`), so the tables join to anything in Wikidata.
+- **Wikidata.** Columns ending `_qid` hold Wikidata IDs: every franchise (and its countries)
+  and season (and its networks), 644 of 802 queens, guest judges, lip sync songs and
+  artists, and hometowns, so the tables join to anything in Wikidata. Each link is checked
+  for the right kind of item; queens without a Wikipedia article are matched through
+  Wikidata's own list of each season's participants (`dragrace/wikidata.py`), and a few
+  by hand (`wikidata.yml`).
 - **CSV on the Web.** `web/downloads/csv/csv-metadata.json` (also in the CSV zip) describes
   every table in the W3C [CSVW](https://www.w3.org/TR/tabular-data-primer/) format: column
   types, primary and foreign keys, and URIs. Each queen, season and franchise is identified

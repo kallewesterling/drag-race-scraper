@@ -95,9 +95,15 @@ def csv_metadata(con, tables: dict[str, str], built_at: str, warn=print) -> dict
         columns = []
         for col, duck in cols:
             c = {"name": col, "titles": col, "datatype": _datatype(con, name, col, duck)}
-            if col == "wikidata_qid":
+            if col == "wikidata_qid" and name in ABOUT:
+                # the row's own thing (queen, season, franchise) is the same as this item
                 c["propertyUrl"] = "http://www.w3.org/2002/07/owl#sameAs"
                 c["valueUrl"] = WIKIDATA % col
+            elif col == "wikidata_qid" or (col.endswith("_qid") and not duck.endswith("[]")):
+                # a thing the row mentions (a judge, a song, a hometown): link to its item
+                c["valueUrl"] = WIKIDATA % col
+            elif col.endswith("_qids"):
+                c["dc:description"] = "Wikidata items (http://www.wikidata.org/entity/<id>), a JSON array; null where an item was not found or not of the right kind"
             elif col in ENTITY and ABOUT.get(name) != col:
                 c["valueUrl"] = ENTITY[col]
             elif col == "winner_queen_id":
@@ -158,7 +164,7 @@ def dataset_jsonld(summary: dict, downloads: list[dict], built_at: str, countrie
                         f"English Wikipedia into linked tables: seasons, episodes, {summary['queens']} queens with one id "
                         f"across franchises, every placement and {summary['lipsyncs']} lip syncs, with judges, challenges "
                         "and episode summaries; plus models of final placement, All Stars casting and lip sync strength. "
-                        "Queens, seasons and franchises are linked to Wikidata."),
+                        "Queens, seasons, franchises, judges, songs, artists, hometowns, networks and countries are linked to Wikidata."),
         "url": SITE,
         "identifier": f"https://doi.org/{DOI}",
         "sameAs": [REPO, f"https://doi.org/{DOI}"],

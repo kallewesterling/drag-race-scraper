@@ -1,1475 +1,1475 @@
-season_id,episode,role,name,wiki_title
-us-01,1,guest_judge,Bob Mackie,Bob Mackie
-us-01,1,guest_judge,Mike Ruiz,Mike Ruiz
-us-01,2,guest_judge,Frank Gatson,Frank Gatson Jr.
-us-01,2,guest_judge,Michelle Williams,Michelle Williams (singer)
-us-01,3,guest_judge,Howard Bragman,Howard Bragman
-us-01,3,guest_judge,Debra Wilson,Debra Wilson
-us-01,4,guest_judge,Gordon Espinet,
-us-01,4,guest_judge,Jenny Shimizu,Jenny Shimizu
-us-01,5,guest_judge,Lucy Lawless,Lucy Lawless
-us-01,5,guest_judge,Robin Antin,Robin Antin
-us-01,6,special_guest,Charo,Charo
-us-01,6,guest_judge,Jeffrey Moran,
-us-01,6,guest_judge,María Conchita Alonso,María Conchita Alonso
-us-02,1,guest_judge,Mike Ruiz,Mike Ruiz
-us-02,1,guest_judge,Kathy Griffin,Kathy Griffin
-us-02,2,guest_judge,Kim Coles,Kim Coles
-us-02,2,guest_judge,Dita Von Teese,Dita Von Teese
-us-02,3,guest_judge,Kathy Najimy,Kathy Najimy
-us-02,3,guest_judge,Tanya Tucker,Tanya Tucker
-us-02,4,guest_judge,Lisa Rinna,Lisa Rinna
-us-02,4,guest_judge,Niecy Nash,Niecy Nash
-us-02,5,guest_judge,Mathu Andersen,Mathu Andersen
-us-02,5,guest_judge,Martha Wash,Martha Wash
-us-02,6,guest_judge,Henry Rollins,Henry Rollins
-us-02,6,guest_judge,Terri Nunn,Terri Nunn
-us-02,7,guest_judge,Gigi Levangie,Gigi Levangie
-us-02,7,guest_judge,Jackie Collins,Jackie Collins
-us-02,8,guest_judge,Debbie Reynolds,Debbie Reynolds
-us-02,8,guest_judge,Cloris Leachman,Cloris Leachman
-us-02,8,guest_judge,Toni Ko,
-us-02,9,guest_judge,Tatum O'Neal,Tatum O'Neal
-us-02,9,guest_judge,Marissa Jaret Winokur,Marissa Jaret Winokur
-us-03,2,guest_judge,Bruce Vilanch,Bruce Vilanch
-us-03,2,guest_judge,Mike Ruiz,Mike Ruiz
-us-03,2,guest_judge,Vanessa Williams,Vanessa Williams
-us-03,3,guest_judge,Lily Tomlin,Lily Tomlin
-us-03,3,guest_judge,Alessandra Torresani,Alessandra Torresani
-us-03,4,guest_judge,Billy B,
-us-03,4,guest_judge,La Toya Jackson,La Toya Jackson
-us-03,4,guest_judge,Susan Powter,Susan Powter
-us-03,5,guest_judge,Billy B,
-us-03,5,guest_judge,Chloë Sevigny,Chloë Sevigny
-us-03,5,guest_judge,Debbie Matenopoulos,Debbie Matenopoulos
-us-03,6,guest_judge,Aisha Tyler,Aisha Tyler
-us-03,6,guest_judge,Amber Rose,Amber Rose
-us-03,7,guest_judge,Billy B,
-us-03,7,guest_judge,Eliza Dushku,Eliza Dushku
-us-03,7,guest_judge,Sara Rue,Sara Rue
-us-03,8,guest_judge,Billy B,
-us-03,8,guest_judge,Rita Rudner,Rita Rudner
-us-03,8,guest_judge,Arden Myrin,Arden Myrin
-us-03,9,guest_judge,Cheryl Tiegs,Cheryl Tiegs
-us-03,9,guest_judge,Johnny Weir,Johnny Weir
-us-03,10,guest_judge,Jeffrey Moran,
-us-03,10,guest_judge,Jody Watley,Jody Watley
-us-03,10,guest_judge,Carmen Electra,Carmen Electra
-us-03,11,guest_judge,Wayne Brady,Wayne Brady
-us-03,11,guest_judge,Fantasia Barrino,Fantasia Barrino
-us-03,12,guest_judge,Mike Ruiz,Mike Ruiz
-us-03,12,guest_judge,Margaret Cho,Margaret Cho
-us-03,12,guest_judge,Sharon Osbourne,Sharon Osbourne
-us-03,13,guest_judge,Mike Ruiz,Mike Ruiz
-us-03,13,guest_judge,La Toya Jackson,La Toya Jackson
-us-03,13,guest_judge,Gigi Levangie,Gigi Levangie
-us-04,1,guest_judge,Elvira,
-us-04,1,guest_judge,Mistress of the Dark,
-us-04,1,guest_judge,Mike Ruiz,Mike Ruiz
-us-04,2,guest_judge,Rick Fox,Rick Fox
-us-04,2,guest_judge,John Salley,John Salley
-us-04,3,guest_judge,Amber Riley,Amber Riley
-us-04,3,guest_judge,Natalie Cole,Natalie Cole
-us-04,4,guest_judge,Billy B,
-us-04,4,guest_judge,Nicole Sullivan,Nicole Sullivan
-us-04,4,guest_judge,Max Mutchnick,Max Mutchnick
-us-04,5,guest_judge,Loretta Devine,Loretta Devine
-us-04,5,guest_judge,Ross Mathews,Ross Mathews
-us-04,6,guest_judge,Billy B,
-us-04,6,guest_judge,Kelly Osbourne,Kelly Osbourne
-us-04,6,guest_judge,Pauley Perrette,Pauley Perrette
-us-04,7,guest_judge,Regina King,Regina King
-us-04,7,guest_judge,Pam Tillis,Pam Tillis
-us-04,8,guest_judge,Lucian Piane,Lucian Piane
-us-04,8,guest_judge,Pamela Anderson,Pamela Anderson
-us-04,8,guest_judge,Jennifer Tilly,Jennifer Tilly
-us-04,9,guest_judge,Dan Savage,Dan Savage
-us-04,9,guest_judge,Jeffrey Moran,
-us-04,10,guest_judge,Jesse Tyler Ferguson,Jesse Tyler Ferguson
-us-04,10,guest_judge,Jennifer Love Hewitt,Jennifer Love Hewitt
-us-04,11,guest_judge,Rose McGowan,Rose McGowan
-us-04,11,guest_judge,Wynonna Judd,Wynonna Judd
-us-04,13,special_guest,Candis Cayne,Candis Cayne
-us-04,13,special_guest,Mathu Andersen,Mathu Andersen
-us-05,1,guest_judge,Camille Grammer,Camille Grammer
-us-05,1,guest_judge,Mike Ruiz,Mike Ruiz
-us-05,2,guest_judge,Kristen Johnston,Kristen Johnston
-us-05,2,guest_judge,Juliette Lewis,Juliette Lewis
-us-05,3,guest_judge,Coco Austin,Coco Austin
-us-05,3,guest_judge,Paulina Porizkova,Paulina Porizkova
-us-05,4,guest_judge,Chaz Bono,Chaz Bono
-us-05,4,guest_judge,Travis Wall,Travis Wall
-us-05,5,guest_judge,Julie Brown,Julie Brown
-us-05,5,guest_judge,Downtown Julie Brown,Downtown Julie Brown
-us-05,6,guest_judge,La Toya Jackson,La Toya Jackson
-us-05,6,guest_judge,The Pointer Sisters,
-us-05,7,guest_judge,Leslie Jordan,Leslie Jordan
-us-05,7,guest_judge,Jeffrey Moran,
-us-05,8,guest_judge,Aubrey O'Day,Aubrey O'Day
-us-05,8,guest_judge,Joan Van Ark,Joan Van Ark
-us-05,9,guest_judge,María Conchita Alonso,María Conchita Alonso
-us-05,9,guest_judge,Jamie-Lynn Sigler,Jamie-Lynn Sigler
-us-05,10,guest_judge,Clinton Kelly,Clinton Kelly (TV personality)
-us-05,10,guest_judge,George Kotsiopoulos,George Kotsiopoulos
-us-05,11,guest_judge,Marg Helgenberger,Marg Helgenberger
-us-05,11,guest_judge,Bob Mackie,Bob Mackie
-us-05,12,special_guest,Gloria Allred,Gloria Allred
-us-05,12,special_guest,Candis Cayne,Candis Cayne
-us-05,12,special_guest,Mathu Andersen,Mathu Andersen
-us-06,1,guest_judge,Adam Lambert,Adam Lambert
-us-06,1,guest_judge,Mike Ruiz,Mike Ruiz
-us-06,2,guest_judge,Khloe Kardashian,Khloe Kardashian
-us-06,3,guest_judge,Lena Headey,Lena Headey
-us-06,3,guest_judge,Linda Blair,Linda Blair
-us-06,4,guest_judge,Lucian Piane,Lucian Piane
-us-06,4,guest_judge,Sheryl Lee Ralph,Sheryl Lee Ralph
-us-06,5,guest_judge,Gillian Jacobs,Gillian Jacobs
-us-06,5,guest_judge,Heather McDonald,Heather McDonald
-us-06,6,guest_judge,Eve,Eve (entertainer)
-us-06,6,guest_judge,Trina,Trina
-us-06,7,guest_judge,Leah Remini,Leah Remini
-us-06,7,guest_judge,Lainie Kazan,Lainie Kazan
-us-06,8,guest_judge,Bruce Vilanch,Bruce Vilanch
-us-06,8,guest_judge,Jaime Pressly,Jaime Pressly
-us-06,9,guest_judge,Chaz Bono,Chaz Bono
-us-06,9,guest_judge,Georgia Holt,Georgia Holt
-us-06,9,guest_judge,Paula Abdul,Paula Abdul
-us-06,10,guest_judge,Neil Patrick Harris,Neil Patrick Harris
-us-06,10,guest_judge,David Burtka,David Burtka
-us-06,11,guest_judge,Bob Mackie,Bob Mackie
-us-06,11,guest_judge,Khloe Kardashian,Khloe Kardashian
-us-06,12,special_guest,Mathu Andersen,Mathu Andersen
-us-06,12,special_guest,Jamal Sims,Jamal Sims
-us-07,1,guest_judge,Kathy Griffin,Kathy Griffin
-us-07,1,alternating_judge,Ross Mathews,
-us-07,1,alternating_judge,Carson Kressley,
-us-07,2,guest_judge,Jordin Sparks,Jordin Sparks
-us-07,2,guest_judge,Olivia Newton-John,Olivia Newton-John
-us-07,2,alternating_judge,Carson Kressley,
-us-07,3,guest_judge,Mel B,Mel B
-us-07,3,guest_judge,Kat Dennings,Kat Dennings
-us-07,3,alternating_judge,Carson Kressley,
-us-07,4,guest_judge,Jessica Alba,Jessica Alba
-us-07,4,guest_judge,Lucian Piane,Lucian Piane
-us-07,4,alternating_judge,Ross Mathews,
-us-07,5,guest_judge,Isaac Mizrahi,Isaac Mizrahi
-us-07,5,alternating_judge,Ross Mathews,
-us-07,6,guest_judge,Ariana Grande,Ariana Grande
-us-07,6,guest_judge,Merle Ginsberg,
-us-07,6,alternating_judge,Ross Mathews,
-us-07,7,guest_judge,Michael Urie,Michael Urie
-us-07,7,guest_judge,Tamar Braxton,Tamar Braxton
-us-07,7,alternating_judge,Ross Mathews,
-us-07,8,guest_judge,LeAnn Rimes,LeAnn Rimes
-us-07,8,guest_judge,Nelsan Ellis,Nelsan Ellis
-us-07,8,alternating_judge,Ross Mathews,
-us-07,9,guest_judge,Demi Lovato,Demi Lovato
-us-07,9,guest_judge,John Waters,John Waters
-us-07,9,alternating_judge,Carson Kressley,
-us-07,10,guest_judge,Alyssa Milano,Alyssa Milano
-us-07,10,guest_judge,Rachael Harris,Rachael Harris
-us-07,10,alternating_judge,Carson Kressley,
-us-07,11,guest_judge,Rebecca Romijn,Rebecca Romijn
-us-07,11,guest_judge,Santino Rice,Santino Rice
-us-07,11,alternating_judge,Carson Kressley,
-us-07,12,alternating_judge,Ross Mathews,
-us-07,12,alternating_judge,Carson Kressley,
-us-08,1,guest_judge,Nicole Richie,Nicole Richie
-us-08,1,alternating_judge,Carson Kressley,
-us-08,1,alternating_judge,Ross Mathews,
-us-08,2,guest_judge,Ester Dean,Ester Dean
-us-08,2,guest_judge,Lucian Piane,Lucian Piane
-us-08,2,guest_judge,Jamal Sims,
-us-08,3,guest_judge,Faith Evans,Faith Evans
-us-08,3,guest_judge,Tasha Smith,Tasha Smith
-us-08,3,alternating_judge,Carson Kressley,
-us-08,4,guest_judge,Debbie Harry,Debbie Harry
-us-08,4,guest_judge,Chris Stein,Chris Stein
-us-08,4,guest_judge,Lucian Piane,Lucian Piane
-us-08,5,guest_judge,Gigi Hadid,Gigi Hadid
-us-08,5,guest_judge,Chanel Iman,Chanel Iman
-us-08,5,alternating_judge,Carson Kressley,
-us-08,6,guest_judge,Todrick Hall,Todrick Hall
-us-08,6,guest_judge,Marc Jacobs,Marc Jacobs
-us-08,6,alternating_judge,Ross Mathews,
-us-08,7,guest_judge,Thomas Roberts,Thomas Roberts (television journalist)
-us-08,7,guest_judge,Vivica A. Fox,Vivica A. Fox
-us-08,7,alternating_judge,Carson Kressley,
-us-08,8,guest_judge,Amy Sedaris,Amy Sedaris
-us-08,8,guest_judge,David Sedaris,David Sedaris
-us-08,8,alternating_judge,Ross Mathews,
-us-08,9,special_guest,Jayson Whitmore,
-us-08,9,alternating_judge,Ross Mathews,
-us-08,9,alternating_judge,Carson Kressley,
-us-09,1,guest_judge,Lady Gaga,Lady Gaga
-us-09,1,alternating_judge,Carson Kressley,
-us-09,1,alternating_judge,Ross Mathews,
-us-09,2,guest_judge,The B-52's,The B-52's
-us-09,2,alternating_judge,Ross Mathews,
-us-09,3,guest_judge,Todrick Hall,Todrick Hall
-us-09,3,guest_judge,Cheyenne Jackson,Cheyenne Jackson
-us-09,3,alternating_judge,Carson Kressley,
-us-09,4,guest_judge,Jeffrey Bowyer-Chapman,Jeffrey Bowyer-Chapman
-us-09,4,guest_judge,Naya Rivera,Naya Rivera
-us-09,4,alternating_judge,Ross Mathews,
-us-09,5,guest_judge,Meghan Trainor,Meghan Trainor
-us-09,5,guest_judge,Todrick Hall,Todrick Hall
-us-09,5,alternating_judge,Carson Kressley,
-us-09,6,guest_judge,Candis Cayne,Candis Cayne
-us-09,6,guest_judge,Denis O'Hare,Denis O'Hare
-us-09,6,alternating_judge,Ross Mathews,
-us-09,7,guest_judge,Jennie Garth,Jennie Garth
-us-09,7,guest_judge,Tori Spelling,Tori Spelling
-us-09,7,alternating_judge,Carson Kressley,
-us-09,8,guest_judge,Fortune Feimster,Fortune Feimster
-us-09,8,guest_judge,Tamar Braxton,Tamar Braxton
-us-09,8,alternating_judge,Ross Mathews,
-us-09,9,guest_judge,Lisa Robertson,
-us-09,9,guest_judge,Noah Galvin,Noah Galvin
-us-09,9,alternating_judge,Carson Kressley,
-us-09,10,guest_judge,Kesha,Kesha
-us-09,10,guest_judge,Zaldy,Zaldy
-us-09,10,alternating_judge,Ross Mathews,
-us-09,11,guest_judge,Andie MacDowell,Andie MacDowell
-us-09,11,guest_judge,Joan Smalls,Joan Smalls
-us-09,11,alternating_judge,Carson Kressley,
-us-09,12,alternating_judge,Carson Kressley,
-us-09,12,alternating_judge,Ross Mathews,
-us-10,1,guest_judge,Christina Aguilera,Christina Aguilera
-us-10,1,alternating_judge,Carson Kressley,Carson Kressley
-us-10,1,alternating_judge,Ross Mathews,Ross Mathews
-us-10,2,guest_judge,Halsey,Halsey (singer)
-us-10,2,guest_judge,Padma Lakshmi,Padma Lakshmi
-us-10,2,alternating_judge,Ross Mathews,
-us-10,3,guest_judge,Courtney Love,Courtney Love
-us-10,3,guest_judge,Nico Tortorella,Nico Tortorella
-us-10,3,alternating_judge,Carson Kressley,
-us-10,4,guest_judge,Logan Browning,Logan Browning
-us-10,4,guest_judge,Tisha Campbell,Tisha Campbell
-us-10,4,alternating_judge,Ross Mathews,
-us-10,5,guest_judge,Carrie Preston,Carrie Preston
-us-10,5,guest_judge,Shania Twain,Shania Twain
-us-10,5,alternating_judge,Carson Kressley,
-us-10,6,guest_judge,Kumail Nanjiani,Kumail Nanjiani
-us-10,6,guest_judge,Emily V. Gordon,Emily V. Gordon
-us-10,6,alternating_judge,Ross Mathews,
-us-10,7,guest_judge,Audra McDonald,Audra McDonald
-us-10,7,guest_judge,Kate Upton,Kate Upton
-us-10,7,alternating_judge,Carson Kressley,
-us-10,8,guest_judge,Billy Eichner,Billy Eichner
-us-10,8,guest_judge,Andrew Rannells,Andrew Rannells
-us-10,8,alternating_judge,Carson Kressley,
-us-10,9,guest_judge,Abbi Jacobson,Abbi Jacobson
-us-10,9,guest_judge,Ilana Glazer,Ilana Glazer
-us-10,9,alternating_judge,Ross Mathews,
-us-10,10,guest_judge,Miles Heizer,Miles Heizer
-us-10,10,guest_judge,Lizzo,Lizzo
-us-10,10,alternating_judge,Ross Mathews,
-us-10,11,guest_judge,Lena Dunham,Lena Dunham
-us-10,11,guest_judge,Ashanti,Ashanti (singer)
-us-10,11,alternating_judge,Carson Kressley,
-us-10,12,guest_judge,Todrick Hall,Todrick Hall
-us-10,12,alternating_judge,Carson Kressley,
-us-10,12,alternating_judge,Ross Mathews,
-us-11,1,guest_judge,Miley Cyrus,Miley Cyrus
-us-11,1,alternating_judge,Carson Kressley,Carson Kressley
-us-11,1,alternating_judge,Ross Mathews,Ross Mathews
-us-11,2,guest_judge,Sydelle Noel,Sydelle Noel
-us-11,2,guest_judge,Bobby Moynihan,Bobby Moynihan
-us-11,2,alternating_judge,Ross Mathews,
-us-11,3,guest_judge,Guillermo Díaz,Guillermo Díaz (actor)
-us-11,3,guest_judge,Troye Sivan,Troye Sivan
-us-11,3,alternating_judge,Ross Mathews,
-us-11,4,guest_judge,Tiffany Pollard,Tiffany Pollard
-us-11,4,guest_judge,Joel McHale,Joel McHale
-us-11,4,alternating_judge,Ross Mathews,
-us-11,5,guest_judge,Cara Delevingne,Cara Delevingne
-us-11,5,guest_judge,Elvira,Cassandra Peterson
-us-11,5,alternating_judge,Ross Mathews,
-us-11,6,guest_judge,Travis Wall,Travis Wall
-us-11,6,guest_judge,Mirai Nagasu,Mirai Nagasu
-us-11,6,guest_judge,Adam Rippon,Adam Rippon
-us-11,7,guest_judge,Kandi Burruss,Kandi Burruss
-us-11,7,guest_judge,Amber Valletta,Amber Valletta
-us-11,7,alternating_judge,Ross Mathews,
-us-11,8,guest_judge,Tony Hale,Tony Hale
-us-11,8,guest_judge,Clea DuVall,Clea DuVall
-us-11,8,alternating_judge,Ross Mathews,
-us-11,9,guest_judge,Fortune Feimster,Fortune Feimster
-us-11,9,guest_judge,Cheyenne Jackson,Cheyenne Jackson
-us-11,9,guest_judge,Natasha Lyonne,Natasha Lyonne
-us-11,10,guest_judge,Katherine Langford,Katherine Langford
-us-11,10,guest_judge,Gina Rodriguez,Gina Rodriguez
-us-11,10,alternating_judge,Ross Mathews,
-us-11,11,guest_judge,Lena Waithe,Lena Waithe
-us-11,11,guest_judge,Wanda Sykes,Wanda Sykes
-us-11,11,alternating_judge,Ross Mathews,
-us-11,12,guest_judge,Todrick Hall,Todrick Hall
-us-11,12,alternating_judge,Carson Kressley,
-us-11,12,alternating_judge,Ross Mathews,
-us-12,1,guest_judge,Nicki Minaj,Nicki Minaj
-us-12,1,alternating_judge,Carson Kressley,Carson Kressley
-us-12,2,guest_judge,Robyn,Robyn
-us-12,2,guest_judge,Thandie Newton,Thandiwe Newton
-us-12,2,alternating_judge,Ross Mathews,Ross Mathews
-us-12,3,guest_judge,Olivia Munn,Olivia Munn
-us-12,3,alternating_judge,Ross Mathews,Ross Mathews
-us-12,3,alternating_judge,Carson Kressley,Carson Kressley
-us-12,4,guest_judge,Leslie Jones,Leslie Jones (comedian)
-us-12,4,alternating_judge,Ross Mathews,Ross Mathews
-us-12,5,guest_judge,Normani,Normani
-us-12,5,alternating_judge,Carson Kressley,Carson Kressley
-us-12,6,guest_judge,Daniel Franzese,Daniel Franzese
-us-12,6,guest_judge,Jonathan Bennett,Jonathan Bennett (actor)
-us-12,6,alternating_judge,Carson Kressley,Carson Kressley
-us-12,7,guest_judge,Alexandria Ocasio-Cortez,Alexandria Ocasio-Cortez
-us-12,7,guest_judge,Winnie Harlow,Winnie Harlow
-us-12,7,alternating_judge,Carson Kressley,Carson Kressley
-us-12,8,guest_judge,Chaka Khan,Chaka Khan
-us-12,8,alternating_judge,Ross Mathews,Ross Mathews
-us-12,9,guest_judge,Jeff Goldblum,Jeff Goldblum
-us-12,9,guest_judge,Rachel Bloom,Rachel Bloom
-us-12,9,alternating_judge,Carson Kressley,Carson Kressley
-us-12,10,guest_judge,Daisy Ridley,Daisy Ridley
-us-12,10,alternating_judge,Ross Mathews,Ross Mathews
-us-12,11,guest_judge,Whoopi Goldberg,Whoopi Goldberg
-us-12,11,alternating_judge,Ross Mathews,Ross Mathews
-us-12,12,guest_judge,Jamal Sims,
-us-12,12,alternating_judge,Carson Kressley,
-us-12,12,alternating_judge,Ross Mathews,
-us-13,1,alternating_judge,Carson Kressley,Carson Kressley
-us-13,1,alternating_judge,Ross Mathews,Ross Mathews
-us-13,2,guest_judge,Jamal Sims,
-us-13,2,alternating_judge,Ross Mathews,Ross Mathews
-us-13,3,guest_judge,Nicole Byer,Nicole Byer
-us-13,3,alternating_judge,Ross Mathews,Ross Mathews
-us-13,4,guest_judge,Loni Love,Loni Love
-us-13,4,alternating_judge,Ross Mathews,Ross Mathews
-us-13,5,guest_judge,Nicole Byer,Nicole Byer
-us-13,5,alternating_judge,Carson Kressley,Carson Kressley
-us-13,6,guest_judge,Loni Love,Loni Love
-us-13,6,alternating_judge,Carson Kressley,Carson Kressley
-us-13,7,guest_judge,Ts Madison,Ts Madison
-us-13,7,alternating_judge,Ross Mathews,Ross Mathews
-us-13,8,guest_judge,Jamal Sims,Jamal Sims
-us-13,8,alternating_judge,Ross Mathews,Ross Mathews
-us-13,9,guest_judge,Ts Madison,Ts Madison
-us-13,9,alternating_judge,Carson Kressley,Carson Kressley
-us-13,10,guest_judge,Loni Love,Loni Love
-us-13,10,alternating_judge,Carson Kressley,Carson Kressley
-us-13,11,alternating_judge,Carson Kressley,Carson Kressley
-us-13,11,alternating_judge,Ross Mathews,Ross Mathews
-us-13,12,guest_judge,Loni Love,Loni Love
-us-13,12,alternating_judge,Ross Mathews,Ross Mathews
-us-13,13,guest_judge,Cynthia Erivo,Cynthia Erivo
-us-13,13,alternating_judge,Carson Kressley,Carson Kressley
-us-13,14,alternating_judge,Carson Kressley,Carson Kressley
-us-13,14,alternating_judge,Ross Mathews,Ross Mathews
-us-14,1,guest_judge,Lizzo,Lizzo
-us-14,1,alternating_judge,Ross Mathews,Ross Mathews
-us-14,2,guest_judge,Alicia Keys,Alicia Keys
-us-14,2,alternating_judge,Carson Kressley,Carson Kressley
-us-14,3,guest_judge,Christine Chiu,Bling Empire
-us-14,3,alternating_judge,Carson Kressley,Carson Kressley
-us-14,4,guest_judge,Loni Love,Loni Love
-us-14,4,alternating_judge,Ross Mathews,Ross Mathews
-us-14,5,guest_judge,Ava Max,Ava Max
-us-14,5,alternating_judge,Ross Mathews,Ross Mathews
-us-14,6,guest_judge,Taraji P. Henson,Taraji P. Henson
-us-14,6,alternating_judge,Carson Kressley,Carson Kressley
-us-14,7,guest_judge,Ts Madison,Ts Madison
-us-14,7,alternating_judge,Ross Mathews,Ross Mathews
-us-14,8,guest_judge,Alec Mapa,Alec Mapa
-us-14,8,alternating_judge,Carson Kressley,Carson Kressley
-us-14,9,guest_judge,Nicole Byer,Nicole Byer
-us-14,9,alternating_judge,Carson Kressley,Carson Kressley
-us-14,10,guest_judge,Dove Cameron,Dove Cameron
-us-14,10,alternating_judge,Carson Kressley,Carson Kressley
-us-14,11,alternating_judge,Carson Kressley,Carson Kressley
-us-14,11,alternating_judge,Ross Mathews,Ross Mathews
-us-14,12,alternating_judge,Ross Mathews,Ross Mathews
-us-14,12,guest_judge,Andra Day,Andra Day
-us-14,13,alternating_judge,Ross Mathews,Ross Mathews
-us-14,13,guest_judge,Dulcé Sloan,Dulcé Sloan
-us-15,1,special_guest,Ariana Grande,Ariana Grande
-us-15,1,special_guest,Vivacious,Vivacious (drag queen)
-us-15,2,guest_judge,Ariana Grande,Ariana Grande
-us-15,2,alternating_judge,Ross Mathews,
-us-15,3,guest_judge,Maren Morris,Maren Morris
-us-15,3,alternating_judge,Ts Madison,
-us-15,4,guest_judge,Amandla Stenberg,Amandla Stenberg
-us-15,4,alternating_judge,Carson Kressley,
-us-15,5,guest_judge,Janelle Monáe,Janelle Monáe
-us-15,5,alternating_judge,Ross Mathews,
-us-15,6,guest_judge,Megan Stalter,Megan Stalter
-us-15,6,alternating_judge,Ross Mathews,
-us-15,7,guest_judge,Harvey Guillén,Harvey Guillén
-us-15,7,alternating_judge,Carson Kressley,
-us-15,8,alternating_judge,Ross Mathews,
-us-15,9,guest_judge,Julia Garner,Julia Garner
-us-15,9,alternating_judge,Carson Kressley,
-us-15,10,alternating_judge,Ts Madison,
-us-15,11,guest_judge,Ali Wong,Ali Wong
-us-15,11,alternating_judge,Ts Madison,
-us-15,12,guest_judge,Orville Peck,Orville Peck
-us-15,12,alternating_judge,Ross Mathews,
-us-15,13,guest_judge,Hayley Kiyoko,Hayley Kiyoko
-us-15,13,alternating_judge,Ross Mathews,
-us-15,14,alternating_judge,Ross Mathews,
-us-16,1,guest_judge,Charlize Theron,Charlize Theron
-us-16,1,alternating_judge,Carson Kressley,Carson Kressley
-us-16,2,guest_judge,Becky G,Becky G
-us-16,2,alternating_judge,Ross Mathews,Ross Mathews
-us-16,3,guest_judge,Isaac Mizrahi,Isaac Mizrahi
-us-16,3,alternating_judge,Carson Kressley,Carson Kressley
-us-16,4,guest_judge,Sarah Michelle Gellar,Sarah Michelle Gellar
-us-16,4,alternating_judge,Ross Mathews,Ross Mathews
-us-16,5,guest_judge,Icona Pop,Icona Pop
-us-16,5,alternating_judge,Ts Madison,Ts Madison
-us-16,6,guest_judge,Law Roach,Law Roach
-us-16,6,alternating_judge,Ts Madison,Ts Madison
-us-16,7,guest_judge,Adam Shankman,Adam Shankman
-us-16,7,alternating_judge,Ross Mathews,Ross Mathews
-us-16,8,guest_judge,Kyra Sedgwick,Kyra Sedgwick
-us-16,8,alternating_judge,Carson Kressley,Carson Kressley
-us-16,9,guest_judge,Kaia Gerber,Kaia Gerber
-us-16,9,alternating_judge,Carson Kressley,Carson Kressley
-us-16,10,guest_judge,Jamal Sims,Jamal Sims
-us-16,10,alternating_judge,Ross Mathews,Ross Mathews
-us-16,11,guest_judge,Joel Kim Booster,Joel Kim Booster
-us-16,11,alternating_judge,Ross Mathews,Ross Mathews
-us-16,12,guest_judge,Mayan Lopez,
-us-16,12,alternating_judge,Carson Kressley,Carson Kressley
-us-16,13,guest_judge,Kelsea Ballerini,Kelsea Ballerini
-us-16,13,alternating_judge,Ts Madison,Ts Madison
-us-16,14,guest_judge,Ronan Farrow,Ronan Farrow
-us-16,14,alternating_judge,Ts Madison,Ts Madison
-us-16,15,alternating_judge,Ts Madison,Ts Madison
-us-17,1,guest_judge,Katy Perry,Katy Perry
-us-17,1,alternating_judge,Carson Kressley,Carson Kressley
-us-17,2,guest_judge,Doechii,Doechii
-us-17,2,alternating_judge,Ts Madison,Ts Madison
-us-17,3,guest_judge,Sandra Bernhard,Sandra Bernhard
-us-17,3,alternating_judge,Ts Madison,
-us-17,4,guest_judge,Julia Schlaepfer,Julia Schlaepfer
-us-17,4,alternating_judge,Carson Kressley,Carson Kressley
-us-17,5,guest_judge,Paul W. Downs,Paul W. Downs
-us-17,5,alternating_judge,Ross Mathews,Ross Mathews
-us-17,6,guest_judge,Hunter Schafer,Hunter Schafer
-us-17,6,alternating_judge,Law Roach,Law Roach
-us-17,7,guest_judge,Quinta Brunson,Quinta Brunson
-us-17,7,alternating_judge,Ross Mathews,Ross Mathews
-us-17,8,guest_judge,Adam Lambert,Adam Lambert
-us-17,8,alternating_judge,Jamal Sims,Jamal Sims
-us-17,9,guest_judge,Betsey Johnson,Betsey Johnson
-us-17,9,alternating_judge,Carson Kressley,Carson Kressley
-us-17,10,guest_judge,Whitney Cummings,Whitney Cummings
-us-17,10,alternating_judge,Ts Madison,Ts Madison
-us-17,11,guest_judge,Sam Smith,Sam Smith
-us-17,11,alternating_judge,Ross Matthews,Ross Matthews
-us-17,12,guest_judge,Jerrod Carmichael,Jerrod Carmichael
-us-17,12,alternating_judge,Ts Madison,Ts Madison
-us-17,13,guest_judge,June Diane Raphael,June Diane Raphael
-us-17,13,alternating_judge,Law Roach,Law Roach
-us-17,14,guest_judge,Tracee Ellis Ross,Tracee Ellis Ross
-us-17,14,alternating_judge,Ross Mathews,Ross Mathews
-us-17,15,alternating_judge,Ts Madison,Ts Madison
-us-17,16,alternating_judge,Carson Kressley,Carson Kressley
-us-17,16,alternating_judge,Jamal Sims,Jamal Sims
-us-18,1,guest_judge,Cardi B,Cardi B
-us-18,1,alternating_judge,Carson Kressley,Carson Kressley
-us-18,2,guest_judge,Dove Cameron,Dove Cameron
-us-18,2,alternating_judge,Ts Madison,Ts Madison
-us-18,3,guest_judge,Sarah Sherman,Sarah Sherman
-us-18,3,alternating_judge,Ts Madison,Ts Madison
-us-18,4,guest_judge,Annaleigh Ashford,Annaleigh Ashford
-us-18,4,alternating_judge,Law Roach,Law Roach
-us-18,5,guest_judge,Zara Larsson,Zara Larsson
-us-18,5,alternating_judge,Ross Matthews,Ross Matthews
-us-18,6,guest_judge,Amy Taylor,Amy Taylor (musician)
-us-18,6,alternating_judge,Ross Matthews,Ross Matthews
-us-18,7,guest_judge,Leland,Leland (musician)
-us-18,7,alternating_judge,Jamal Sims,Jamal Sims
-us-18,8,guest_judge,Brooke Shields,Brooke Shields
-us-18,8,alternating_judge,Carson Kressley,Carson Kressley
-us-18,9,guest_judge,Benny Blanco,Benny Blanco
-us-18,9,alternating_judge,Jamal Sims,Jamal Sims
-us-18,10,guest_judge,Iman,Iman (model)
-us-18,10,alternating_judge,Carson Kressley,Carson Kressley
-us-18,11,guest_judge,Atsuko Okatsuka,Atsuko Okatsuka
-us-18,11,alternating_judge,Ross Matthews,Ross Matthews
-us-18,12,guest_judge,Danielle Pinnock,Danielle Pinnock
-us-18,12,alternating_judge,Law Roach,Law Roach
-us-18,13,guest_judge,Julianne Nicholson,Julianne Nicholson
-us-18,13,alternating_judge,Ts Madison,Ts Madison
-us-18,14,guest_judge,Teyana Taylor,Teyana Taylor
-us-18,14,alternating_judge,Ross Matthews,Ross Matthews
-us-18,15,alternating_judge,Jamal Sims,
-us-18,16,alternating_judge,Carson Kressley,Carson Kressley
-us-18,16,alternating_judge,Jamal Sims,Jamal Sims
-us-as-01,1,guest_judge,Rachel Hunter,Rachel Hunter
-us-as-01,1,guest_judge,Ross Mathews,Ross Mathews
-us-as-01,2,guest_judge,Busy Philipps,Busy Philipps
-us-as-01,2,guest_judge,Vicki Lawrence,Vicki Lawrence
-us-as-01,3,guest_judge,Rachel Dratch,Rachel Dratch
-us-as-01,3,guest_judge,Janice Dickinson,Janice Dickinson
-us-as-01,4,guest_judge,Mary Wilson,Mary Wilson (singer)
-us-as-01,4,guest_judge,Rosie Perez,Rosie Perez
-us-as-01,5,guest_judge,Wendi McLendon-Covey,Wendi McLendon-Covey
-us-as-01,5,guest_judge,Elvira,
-us-as-01,5,guest_judge,Mistress of the Dark,
-us-as-01,6,guest_judge,Beth Ditto,Beth Ditto
-us-as-01,6,guest_judge,Cheri Oteri,Cheri Oteri
-us-as-02,1,guest_judge,Raven-Symoné,Raven-Symoné
-us-as-02,2,guest_judge,Ross Mathews,Ross Mathews
-us-as-02,3,guest_judge,Jeremy Scott,Jeremy Scott
-us-as-02,4,guest_judge,Nicole Scherzinger,Nicole Scherzinger
-us-as-02,5,guest_judge,Ross Mathews,
-us-as-02,6,guest_judge,Graham Norton,Graham Norton
-us-as-02,7,guest_judge,Aubrey Plaza,Aubrey Plaza
-us-as-03,1,guest_judge,Vanessa Hudgens,Vanessa Hudgens
-us-as-03,2,guest_judge,Todrick Hall,Todrick Hall
-us-as-03,2,guest_judge,Vanessa Williams,Vanessa Williams
-us-as-03,2,alternating_judge,Carson Kressley,Carson Kressley
-us-as-03,3,guest_judge,Constance Zimmer,Constance Zimmer
-us-as-03,3,guest_judge,Jeffrey Bowyer-Chapman,Jeffrey Bowyer-Chapman
-us-as-03,3,alternating_judge,Ross Mathews,Ross Mathews
-us-as-03,4,guest_judge,Kristin Chenoweth,Kristin Chenoweth
-us-as-03,4,guest_judge,Nicole Byer,Nicole Byer
-us-as-03,4,alternating_judge,Carson Kressley,
-us-as-03,5,guest_judge,Tituss Burgess,Tituss Burgess
-us-as-03,5,guest_judge,Shay Mitchell,Shay Mitchell
-us-as-03,5,alternating_judge,Ross Mathews,
-us-as-03,6,guest_judge,Adam Lambert,Adam Lambert
-us-as-03,6,guest_judge,Emma Bunton,Emma Bunton
-us-as-03,6,alternating_judge,Carson Kressley,
-us-as-03,7,guest_judge,Chris Colfer,Chris Colfer
-us-as-03,7,guest_judge,Garcelle Beauvais,Garcelle Beauvais
-us-as-03,7,alternating_judge,Ross Mathews,
-us-as-04,1,guest_judge,Jenifer Lewis,Jenifer Lewis
-us-as-04,2,guest_judge,Kacey Musgraves,Kacey Musgraves
-us-as-04,2,guest_judge,Ciara,Ciara
-us-as-04,3,guest_judge,Gus Kenworthy,Gus Kenworthy
-us-as-04,3,guest_judge,Keiynan Lonsdale,Keiynan Lonsdale
-us-as-04,4,guest_judge,Zoe Kravitz,Zoe Kravitz
-us-as-04,4,guest_judge,Erica Ash,Erica Ash
-us-as-04,5,guest_judge,Cecily Strong,Cecily Strong
-us-as-04,5,guest_judge,Yvette Nicole Brown,Yvette Nicole Brown
-us-as-04,7,guest_judge,Rita Ora,Rita Ora
-us-as-04,7,guest_judge,Susanne Bartsch,Susanne Bartsch
-us-as-04,8,guest_judge,Frances Bean Cobain,Frances Bean Cobain
-us-as-04,8,guest_judge,Ellen Pompeo,Ellen Pompeo
-us-as-04,9,guest_judge,Jason Wu,Jason Wu
-us-as-04,9,guest_judge,Felicity Huffman,Felicity Huffman
-us-as-04,10,guest_judge,Todrick Hall,Todrick Hall
-us-as-05,1,guest_judge,Ricky Martin,Ricky Martin
-us-as-05,2,guest_judge,Madison Beer,Madison Beer
-us-as-05,2,guest_judge,Tessa Thompson,Tessa Thompson
-us-as-05,3,guest_judge,Nicole Byer,Nicole Byer
-us-as-05,3,guest_judge,Martyn Lawrence Bullard,Martyn Lawrence Bullard
-us-as-05,4,guest_judge,Sarah Hyland,Sarah Hyland
-us-as-05,5,guest_judge,Jeffrey Bowyer-Chapman,Jeffrey Bowyer-Chapman
-us-as-05,5,guest_judge,Tommy Dorfman,Tommy Dorfman
-us-as-05,6,guest_judge,Bebe Rexha,Bebe Rexha
-us-as-05,7,guest_judge,Jane Krakowski,Jane Krakowski
-us-as-05,7,guest_judge,Sam Richardson,Sam Richardson (actor)
-us-as-05,8,guest_judge,Todrick Hall,Todrick Hall
-us-as-06,2,guest_judge,Big Freedia,Big Freedia
-us-as-06,3,guest_judge,Tia Mowry,Tia Mowry
-us-as-06,4,guest_judge,Jamal Sims,Jamal Sims
-us-as-06,5,guest_judge,Aisha Tyler,Aisha Tyler
-us-as-06,6,guest_judge,Emma Roberts,Emma Roberts
-us-as-06,7,guest_judge,Zaldy,Zaldy
-us-as-06,8,guest_judge,Tina Knowles,Tina Knowles
-us-as-06,9,guest_judge,Charli XCX,Charli XCX
-us-as-06,11,guest_judge,Justin Simien,Justin Simien
-us-as-07,1,guest_judge,Cameron Diaz,Cameron Diaz
-us-as-07,1,alternating_judge,Carson Kressley,Carson Kressley
-us-as-07,2,guest_judge,Daphne Guinness,Daphne Guinness
-us-as-07,2,alternating_judge,Ross Mathews,Ross Mathews
-us-as-07,3,guest_judge,Kirby Howell-Baptiste,Kirby Howell-Baptiste
-us-as-07,3,alternating_judge,Carson Kressley,Carson Kressley
-us-as-07,4,guest_judge,Jeffrey Bowyer-Chapman,Jeffrey Bowyer-Chapman
-us-as-07,4,alternating_judge,Ross Mathews,Ross Mathews
-us-as-07,5,guest_judge,Nikki Glaser,Nikki Glaser
-us-as-07,5,alternating_judge,Carson Kressley,Carson Kressley
-us-as-07,6,guest_judge,Tove Lo,Tove Lo
-us-as-07,6,alternating_judge,Ross Mathews,Ross Mathews
-us-as-07,7,guest_judge,Betsey Johnson,Betsey Johnson
-us-as-07,7,alternating_judge,Carson Kressley,Carson Kressley
-us-as-07,8,guest_judge,Janicza Bravo,Janicza Bravo
-us-as-07,8,alternating_judge,Ross Mathews,Ross Mathews
-us-as-07,9,guest_judge,Ben Platt,Ben Platt
-us-as-07,9,alternating_judge,Carson Kressley,Carson Kressley
-us-as-07,10,guest_judge,Ronan Farrow,Ronan Farrow
-us-as-07,10,alternating_judge,Ross Mathews,Ross Mathews
-us-as-07,11,guest_judge,Hannah Einbinder,Hannah Einbinder
-us-as-07,11,alternating_judge,Carson Kressley,Carson Kressley
-us-as-08,1,guest_judge,Idina Menzel,Idina Menzel
-us-as-08,1,alternating_judge,Ross Mathews,Ross Mathews
-us-as-08,2,guest_judge,Robin Thede,Robin Thede
-us-as-08,2,alternating_judge,Carson Kressley,Carson Kressley
-us-as-08,3,guest_judge,Jojo Siwa,Jojo Siwa
-us-as-08,3,alternating_judge,Ts Madison,Ts Madison
-us-as-08,4,guest_judge,Maude Apatow,Maude Apatow
-us-as-08,4,alternating_judge,Ts Madison,
-us-as-08,5,guest_judge,Bowen Yang,Bowen Yang
-us-as-08,5,guest_judge,Matt Rogers,Matt Rogers (comedian)
-us-as-08,5,alternating_judge,Ross Mathews,
-us-as-08,6,guest_judge,Adam Shankman,Adam Shankman
-us-as-08,6,alternating_judge,Ts Madison,
-us-as-08,7,guest_judge,Javicia Leslie,Javicia Leslie
-us-as-08,7,alternating_judge,Carson Kressley,
-us-as-08,8,guest_judge,Brandon Boyd,Brandon Boyd
-us-as-08,8,alternating_judge,Ross Mathews,
-us-as-08,9,guest_judge,Thom Filicia,Thom Filicia
-us-as-08,9,alternating_judge,Carson Kressley,
-us-as-08,10,guest_judge,Zooey Deschanel,Zooey Deschanel
-us-as-08,10,alternating_judge,Carson Kressley,
-us-as-08,11,guest_judge,Ego Nwodim,Ego Nwodim
-us-as-08,11,alternating_judge,Ross Mathews,
-us-as-08,12,alternating_judge,Carson Kressley,
-us-as-08,12,alternating_judge,Ross Mathews,
-us-as-09,1,guest_judge,Keke Palmer,Keke Palmer
-us-as-09,1,alternating_judge,Ross Mathews,Ross Mathews
-us-as-09,2,guest_judge,Stephanie Hsu,Stephanie Hsu
-us-as-09,2,alternating_judge,Ross Mathews,Ross Mathews
-us-as-09,3,guest_judge,Anitta,Anitta (singer)
-us-as-09,3,alternating_judge,Carson Kressley,Carson Kressley
-us-as-09,4,guest_judge,Brothers Osborne,Brothers Osborne
-us-as-09,4,alternating_judge,Ross Mathews,Ross Mathews
-us-as-09,5,guest_judge,Alec Mapa,Alec Mapa
-us-as-09,5,alternating_judge,Carson Kressley,Carson Kressley
-us-as-09,6,guest_judge,Ruta Lee,Ruta Lee
-us-as-09,6,alternating_judge,Carson Kressley,Carson Kressley
-us-as-09,7,guest_judge,Colton Haynes,Colton Haynes
-us-as-09,7,alternating_judge,Carson Kressley,Carson Kressley
-us-as-09,8,guest_judge,Jeremy Scott,Jeremy Scott
-us-as-09,8,alternating_judge,Ts Madison,Ts Madison
-us-as-09,9,guest_judge,Kristine W,Kristine W
-us-as-09,9,alternating_judge,Ts Madison,Ts Madison
-us-as-09,10,alternating_judge,Ross Mathews,Ross Mathews
-us-as-09,12,guest_judge,Connie Britton,Connie Britton
-us-as-09,12,alternating_judge,Ross Mathews,Ross Mathews
-us-as-10,1,guest_judge,Ice Spice,Ice Spice
-us-as-10,1,alternating_judge,Ross Mathews,Ross Mathews
-us-as-10,2,guest_judge,Colman Domingo,Colman Domingo
-us-as-10,2,alternating_judge,Carson Kressley,Carson Kressley
-us-as-10,3,guest_judge,Kate Beckinsale,Kate Beckinsale
-us-as-10,3,alternating_judge,Ts Madison,Ts Madison
-us-as-10,4,guest_judge,Susanne Bartsch,Susanne Bartsch
-us-as-10,4,alternating_judge,Ts Madison,Ts Madison
-us-as-10,5,guest_judge,Chappell Roan,Chappell Roan
-us-as-10,5,alternating_judge,Ross Matthews,Ross Matthews
-us-as-10,6,guest_judge,Adam Shankman,Adam Shankman
-us-as-10,6,alternating_judge,Carson Kressley,Carson Kressley
-us-as-10,7,guest_judge,Ariana Grande,Ariana Grande
-us-as-10,7,guest_judge,Cynthia Erivo,Cynthia Erivo
-us-as-10,7,alternating_judge,Law Roach,Law Roach
-us-as-10,8,guest_judge,Jamal Sims,Jamal Sims
-us-as-10,8,alternating_judge,Ross Matthews,Ross Matthews
-us-as-10,9,guest_judge,Mayan Lopez,
-us-as-10,9,alternating_judge,Ts Madison,Ts Madison
-us-as-10,10,guest_judge,Sarah Michelle Gellar,Sarah Michelle Gellar
-us-as-10,10,alternating_judge,Carson Kressley,Carson Kressley
-us-as-10,11,guest_judge,Devery Jacobs,Devery Jacobs
-us-as-10,11,alternating_judge,Law Roach,Law Roach
-us-as-10,12,alternating_judge,Carson Kressley,Carson Kressley
-us-as-10,12,alternating_judge,Ross Mathews,Ross Mathews
-us-as-11,1,guest_judge,La Toya Jackson,La Toya Jackson
-us-as-11,1,alternating_judge,Law Roach,Law Roach
-us-as-11,2,guest_judge,Kate Hudson,Kate Hudson
-us-as-11,2,alternating_judge,Carson Kressley,Carson Kressley
-us-as-11,3,guest_judge,Christina Ricci,Christina Ricci
-us-as-11,3,alternating_judge,Ts Madison,Ts Madison
-us-as-11,4,guest_judge,Reneé Rapp,Reneé Rapp
-us-as-11,4,alternating_judge,Jamal Sims,Jamal Sims
-us-as-11,5,guest_judge,Gina Gershon,Gina Gershon
-us-as-11,5,alternating_judge,Carson Kressley,Carson Kressley
-us-as-11,6,guest_judge,Janelle James,Janelle James
-us-as-11,6,alternating_judge,Ross Matthews,Ross Matthews
-us-as-11,7,guest_judge,Juno Temple,Juno Temple
-us-as-11,7,alternating_judge,Ross Matthews,Ross Matthews
-us-as-11,8,guest_judge,Brian Tyree Henry,Brian Tyree Henry
-us-as-11,8,alternating_judge,Jamal Sims,Jamal Sims
-us-as-11,9,guest_judge,Bronwyn Newport,Bronwyn Newport
-us-as-11,9,alternating_judge,Law Roach,Law Roach
-us-as-11,10,guest_judge,Evan Mulrooney,
-us-as-11,10,alternating_judge,Carson Kressley,Carson Kressley
-us-as-11,11,guest_judge,Cooper Koch,Cooper Koch
-us-as-11,11,alternating_judge,Ts Madison,Ts Madison
-us-as-11,12,alternating_judge,Jamal Sims,Jamal Sims
-us-as-11,12,alternating_judge,Ross Matthews,Ross Matthews
-uk-01,1,guest_judge,Andrew Garfield,Andrew Garfield
-uk-01,1,alternating_judge,Alan Carr,Alan Carr
-uk-01,2,guest_judge,Maisie Williams,Maisie Williams
-uk-01,2,alternating_judge,Graham Norton,Graham Norton
-uk-01,3,guest_judge,Twiggy,Twiggy
-uk-01,3,alternating_judge,Graham Norton,Graham Norton
-uk-01,4,guest_judge,Geri Halliwell,Geri Halliwell
-uk-01,4,alternating_judge,Alan Carr,Alan Carr
-uk-01,5,guest_judge,Jade Thirlwall,Jade Thirlwall
-uk-01,5,alternating_judge,Graham Norton,Graham Norton
-uk-01,6,guest_judge,Cheryl,Cheryl (singer)
-uk-01,6,alternating_judge,Graham Norton,Graham Norton
-uk-01,7,guest_judge,Michaela Coel,Michaela Coel
-uk-01,7,alternating_judge,Alan Carr,Alan Carr
-uk-01,8,alternating_judge,Alan Carr,Alan Carr
-uk-01,8,alternating_judge,Graham Norton,Graham Norton
-uk-02,1,guest_judge,Elizabeth Hurley,Elizabeth Hurley
-uk-02,1,alternating_judge,Graham Norton,Graham Norton
-uk-02,2,guest_judge,Sheridan Smith,Sheridan Smith
-uk-02,2,alternating_judge,Alan Carr,Alan Carr
-uk-02,3,guest_judge,Jourdan Dunn,Jourdan Dunn
-uk-02,3,alternating_judge,Graham Norton,Graham Norton
-uk-02,4,guest_judge,Lorraine Kelly,Lorraine Kelly
-uk-02,4,alternating_judge,Alan Carr,Alan Carr
-uk-02,5,guest_judge,MNEK,MNEK
-uk-02,5,alternating_judge,Graham Norton,Graham Norton
-uk-02,6,guest_judge,Jessie Ware,Jessie Ware
-uk-02,6,alternating_judge,Alan Carr,Alan Carr
-uk-02,7,guest_judge,Maya Jama,Maya Jama
-uk-02,7,alternating_judge,Graham Norton,Graham Norton
-uk-02,8,guest_judge,Dawn French,Dawn French
-uk-02,8,alternating_judge,Alan Carr,Alan Carr
-uk-02,9,alternating_judge,Graham Norton,Graham Norton
-uk-02,10,alternating_judge,Alan Carr,Alan Carr
-uk-02,10,alternating_judge,Graham Norton,Graham Norton
-uk-03,1,guest_judge,Matt Lucas,Matt Lucas
-uk-03,1,alternating_judge,Graham Norton,Graham Norton
-uk-03,2,guest_judge,Oti Mabuse,Oti Mabuse
-uk-03,2,alternating_judge,Alan Carr,Alan Carr
-uk-03,3,guest_judge,Nicola Coughlan,Nicola Coughlan
-uk-03,3,alternating_judge,Graham Norton,Graham Norton
-uk-03,4,guest_judge,Emma Bunton,Emma Bunton
-uk-03,4,alternating_judge,Alan Carr,Alan Carr
-uk-03,5,guest_judge,Leigh-Anne Pinnock,Leigh-Anne Pinnock
-uk-03,5,alternating_judge,Alan Carr,Alan Carr
-uk-03,6,guest_judge,Lulu,Lulu (singer)
-uk-03,6,alternating_judge,Graham Norton,Graham Norton
-uk-03,7,guest_judge,Alesha Dixon,Alesha Dixon
-uk-03,7,alternating_judge,Alan Carr,Alan Carr
-uk-03,8,guest_judge,Russell Tovey,Russell Tovey
-uk-03,8,alternating_judge,Graham Norton,Graham Norton
-uk-03,9,guest_judge,Kathy Burke,Kathy Burke
-uk-03,9,alternating_judge,Alan Carr,Alan Carr
-uk-03,10,alternating_judge,Alan Carr,Alan Carr
-uk-03,10,alternating_judge,Graham Norton,Graham Norton
-uk-04,1,guest_judge,Dame Joanna Lumley,Joanna Lumley
-uk-04,1,alternating_judge,Graham Norton,Graham Norton
-uk-04,2,guest_judge,FKA Twigs,FKA Twigs
-uk-04,2,alternating_judge,Graham Norton,Graham Norton
-uk-04,3,guest_judge,Leomie Anderson,Leomie Anderson
-uk-04,3,alternating_judge,Alan Carr,Alan Carr
-uk-04,4,guest_judge,Alison Hammond,Alison Hammond
-uk-04,4,alternating_judge,Alan Carr,Alan Carr
-uk-04,5,guest_judge,Hannah Waddingham,Hannah Waddingham
-uk-04,5,alternating_judge,Alan Carr,Alan Carr
-uk-04,6,guest_judge,Mel B,Mel B
-uk-04,6,alternating_judge,Alan Carr,Alan Carr
-uk-04,7,guest_judge,Raven,Raven (drag queen)
-uk-04,7,guest_judge,Boy George,Boy George
-uk-04,7,alternating_judge,Graham Norton,Graham Norton
-uk-04,8,guest_judge,Lorraine Pascale,Lorraine Pascale
-uk-04,8,alternating_judge,Alan Carr,Alan Carr
-uk-04,9,guest_judge,Olly Alexander,Olly Alexander
-uk-04,9,alternating_judge,Alan Carr,Alan Carr
-uk-04,10,alternating_judge,Alan Carr,Alan Carr
-uk-04,10,alternating_judge,Graham Norton,Graham Norton
-uk-05,1,guest_judge,Kristen McMenamy,Kristen McMenamy
-uk-05,1,alternating_judge,Alan Carr,Alan Carr
-uk-05,2,guest_judge,Yasmin Finney,Yasmin Finney
-uk-05,2,alternating_judge,Graham Norton,Graham Norton
-uk-05,3,guest_judge,Sophie Ellis-Bextor,Sophie Ellis-Bextor
-uk-05,3,alternating_judge,Graham Norton,Graham Norton
-uk-05,4,guest_judge,Suranne Jones,Suranne Jones
-uk-05,4,alternating_judge,Alan Carr,Alan Carr
-uk-05,5,guest_judge,Cush Jumbo,Cush Jumbo
-uk-05,5,alternating_judge,Graham Norton,Graham Norton
-uk-05,6,guest_judge,Alexandra Burke,Alexandra Burke
-uk-05,6,alternating_judge,Alan Carr,Alan Carr
-uk-05,7,guest_judge,Joel Dommett,Joel Dommett
-uk-05,7,alternating_judge,Alan Carr,Alan Carr
-uk-05,8,guest_judge,Daphne Guinness,Daphne Guinness
-uk-05,8,alternating_judge,Graham Norton,Graham Norton
-uk-05,9,guest_judge,Aisling Bea,Aisling Bea
-uk-05,9,alternating_judge,Alan Carr,Alan Carr
-uk-05,10,alternating_judge,Alan Carr,Alan Carr
-uk-05,10,alternating_judge,Graham Norton,Graham Norton
-uk-06,1,guest_judge,Alison Goldfrapp,Alison Goldfrapp
-uk-06,1,alternating_judge,Alan Carr,Alan Carr
-uk-06,2,guest_judge,Kristen McMenamy,Kristen McMenamy
-uk-06,2,alternating_judge,Graham Norton,Graham Norton
-uk-06,3,guest_judge,Simon Le Bon,Simon Le Bon
-uk-06,3,alternating_judge,Alan Carr,Alan Carr
-uk-06,4,guest_judge,Mabel,Mabel (singer)
-uk-06,4,alternating_judge,Graham Norton,Graham Norton
-uk-06,5,guest_judge,Claire Richards,Claire Richards
-uk-06,5,alternating_judge,Graham Norton,Graham Norton
-uk-06,6,guest_judge,Amanda Holden,Amanda Holden
-uk-06,6,alternating_judge,Alan Carr,Alan Carr
-uk-06,7,guest_judge,Beverley Knight,Beverley Knight
-uk-06,7,alternating_judge,Graham Norton,Graham Norton
-uk-06,8,guest_judge,AJ Odudu,AJ Odudu
-uk-06,8,alternating_judge,Alan Carr,Alan Carr
-uk-06,9,guest_judge,Siobhán McSweeney,Siobhán McSweeney
-uk-06,9,alternating_judge,Alan Carr,Alan Carr
-uk-06,10,alternating_judge,Alan Carr,Alan Carr
-uk-06,10,alternating_judge,Graham Norton,Graham Norton
-uk-07,1,guest_judge,Joel Dommett,Joel Dommett
-uk-07,1,alternating_judge,Alan Carr,Alan Carr
-uk-07,2,guest_judge,Michelle de Swarte,Michelle de Swarte
-uk-07,2,alternating_judge,Graham Norton,Graham Norton
-uk-07,3,guest_judge,Nadine Coyle,Nadine Coyle
-uk-07,3,alternating_judge,Graham Norton,Graham Norton
-uk-07,4,guest_judge,Jane Horrocks,Jane Horrocks
-uk-07,4,alternating_judge,Alan Carr,Alan Carr
-uk-07,5,guest_judge,Jamie-Lee O'Donnell,Jamie-Lee O'Donnell
-uk-07,5,alternating_judge,Alan Carr,Alan Carr
-uk-07,6,guest_judge,Mazz Murray,Mazz Murray
-uk-07,6,alternating_judge,Graham Norton,Graham Norton
-uk-07,7,guest_judge,Susan Wokoma,Susan Wokoma
-uk-07,7,alternating_judge,Alan Carr,Alan Carr
-uk-07,8,guest_judge,Mutya Buena,Mutya Buena
-uk-07,8,alternating_judge,Graham Norton,Graham Norton
-uk-07,9,guest_judge,Sophie Willan,Sophie Willan
-uk-07,9,alternating_judge,Alan Carr,Alan Carr
-uk-07,10,alternating_judge,Alan Carr,Alan Carr
-uk-07,10,alternating_judge,Graham Norton,Graham Norton
-uk-08,1,guest_judge,Thandiwe Newton,Thandiwe Newton
-uk-08,1,alternating_judge,Alan Carr,Alan Carr
-uk-08,2,guest_judge,Erin O'Connor,Erin O'Connor
-uk-08,2,alternating_judge,Graham Norton,Graham Norton
-uk-08,3,guest_judge,Martin Fry,Martin Fry
-uk-08,3,alternating_judge,Alan Carr,Alan Carr
-uk-08,4,guest_judge,Layton Williams,Layton Williams
-uk-08,4,alternating_judge,Graham Norton,Graham Norton
-uk-08,5,guest_judge,Michèle Lamy,Michèle Lamy
-uk-08,5,guest_judge,Rick Astley,Rick Astley
-uk-08,5,alternating_judge,Graham Norton,Graham Norton
-uk-08,6,guest_judge,Anne-Marie,Anne-Marie
-uk-08,6,alternating_judge,Alan Carr,Alan Carr
-uk-08,7,guest_judge,Kadiff Kirwan,Kadiff Kirwan
-uk-08,7,alternating_judge,Graham Norton,Graham Norton
-uk-08,8,guest_judge,Cat Burns,Cat Burns
-uk-08,8,alternating_judge,Alan Carr,Alan Carr
-uk-08,9,guest_judge,Michelle de Swarte,Michelle de Swarte
-uk-08,9,alternating_judge,Alan Carr,Alan Carr
-uk-vtw-01,1,guest_judge,Melanie C,Melanie C
-uk-vtw-01,1,alternating_judge,Graham Norton,Graham Norton
-uk-vtw-01,2,guest_judge,Daisy May Cooper,Daisy May Cooper
-uk-vtw-01,2,alternating_judge,Alan Carr,Alan Carr
-uk-vtw-01,3,guest_judge,Jonathan Bailey,Jonathan Bailey
-uk-vtw-01,3,alternating_judge,Graham Norton,Graham Norton
-uk-vtw-01,4,guest_judge,Clara Amfo,Clara Amfo
-uk-vtw-01,4,guest_judge,Michelle Keegan,Michelle Keegan
-uk-vtw-01,5,guest_judge,Jade Thirlwall,Jade Thirlwall
-uk-vtw-01,5,alternating_judge,Graham Norton,Graham Norton
-uk-vtw-01,6,alternating_judge,Graham Norton,Graham Norton
-uk-vtw-02,1,guest_judge,Richard E. Grant,Richard E. Grant
-uk-vtw-02,1,alternating_judge,Alan Carr,Alan Carr
-uk-vtw-02,2,guest_judge,Adwoa Aboah,Adwoa Aboah
-uk-vtw-02,2,alternating_judge,Graham Norton,Graham Norton
-uk-vtw-02,3,guest_judge,Kim Petras,Kim Petras
-uk-vtw-02,3,alternating_judge,Alan Carr,Alan Carr
-uk-vtw-02,4,guest_judge,Tom Daley,Tom Daley
-uk-vtw-02,4,alternating_judge,Alan Carr,Alan Carr
-uk-vtw-02,5,guest_judge,Self Esteem,Self Esteem (musician)
-uk-vtw-02,5,alternating_judge,Graham Norton,Graham Norton
-uk-vtw-02,6,guest_judge,Motsi Mabuse,Motsi Mabuse
-uk-vtw-02,6,alternating_judge,Alan Carr,Alan Carr
-uk-vtw-02,7,guest_judge,Katherine Ryan,Katherine Ryan
-uk-vtw-02,7,alternating_judge,Graham Norton,Graham Norton
-uk-vtw-02,8,alternating_judge,Alan Carr,Alan Carr
-uk-vtw-02,8,alternating_judge,Graham Norton,Graham Norton
-uk-vtw-03,1,guest_judge,Loreen,Loreen
-uk-vtw-03,1,alternating_judge,Graham Norton,Graham Norton
-uk-vtw-03,2,guest_judge,Kristen McMenamy,Kristen McMenamy
-uk-vtw-03,2,alternating_judge,Alan Carr,Alan Carr
-uk-vtw-03,3,guest_judge,Jade Thirlwall,Jade Thirlwall
-uk-vtw-03,3,alternating_judge,Alan Carr,Alan Carr
-uk-vtw-03,4,guest_judge,Keren Woodward,Keren Woodward
-uk-vtw-03,4,guest_judge,Sara Dallin,Sara Dallin
-uk-vtw-03,4,alternating_judge,Graham Norton,Graham Norton
-uk-vtw-03,5,guest_judge,Will Poulter,Will Poulter
-uk-vtw-03,5,alternating_judge,Alan Carr,Alan Carr
-uk-vtw-03,6,guest_judge,Lucy Punch,Lucy Punch
-uk-vtw-03,6,alternating_judge,Graham Norton,Graham Norton
-uk-vtw-03,7,guest_judge,Anastacia,Anastacia
-uk-vtw-03,7,alternating_judge,Graham Norton,Graham Norton
-uk-vtw-03,8,alternating_judge,Alan Carr,Alan Carr
-uk-vtw-03,8,alternating_judge,Graham Norton,Graham Norton
-ca-01,1,guest_host,Elisha Cuthbert,Elisha Cuthbert
-ca-01,2,guest_host,Jade Hassouné,Jade Hassouné
-ca-01,3,guest_host,Deborah Cox,Deborah Cox
-ca-01,4,guest_host,Evan Biddell,Evan Biddell
-ca-01,5,guest_host,Mary Walsh,Mary Walsh (actress)
-ca-01,6,guest_host,Tom Green,Tom Green
-ca-01,7,guest_host,Allie X,Allie X
-ca-01,8,guest_host,Amanda Brugel,Amanda Brugel
-ca-01,9,guest_host,Michelle Visage,Michelle Visage
-ca-01,10,guest_host,Traci Melchor,Traci Melchor
-ca-02,1,guest_judge,Caitlin Cronenberg,Caitlin Cronenberg
-ca-02,1,alternating_judge,Amanda Brugel,Amanda Brugel
-ca-02,2,guest_judge,Hollywood Jade,Hollywood Jade
-ca-02,2,alternating_judge,Traci Melchor,Traci Melchor
-ca-02,3,guest_judge,Fefe Dobson,Fefe Dobson
-ca-02,3,alternating_judge,Amanda Brugel,Amanda Brugel
-ca-02,4,guest_judge,Connor Jessup,Connor Jessup
-ca-02,4,alternating_judge,Traci Melchor,Traci Melchor
-ca-02,5,guest_judge,Bif Naked,Bif Naked
-ca-02,5,alternating_judge,Traci Melchor,Traci Melchor
-ca-02,6,guest_judge,Gigi Gorgeous,Gigi Gorgeous
-ca-02,6,alternating_judge,Amanda Brugel,Amanda Brugel
-ca-02,7,guest_judge,Emma Hunter,Emma Hunter (actress)
-ca-02,7,alternating_judge,Amanda Brugel,Amanda Brugel
-ca-02,8,guest_judge,Mitsou,Mitsou
-ca-02,8,alternating_judge,Traci Melchor,Traci Melchor
-ca-02,9,alternating_judge,Traci Melchor,Traci Melchor
-ca-02,9,alternating_judge,Amanda Brugel,Amanda Brugel
-ca-02,10,alternating_judge,Traci Melchor,Traci Melchor
-ca-02,10,alternating_judge,Amanda Brugel,Amanda Brugel
-ca-03,1,guest_judge,Monika Schnarre,Monika Schnarre
-ca-03,2,guest_judge,Carole Pope,Carole Pope
-ca-03,3,guest_judge,Vanessa Vanjie Mateo,Vanessa Vanjie Mateo
-ca-03,3,guest_judge,Hollywood Jade,Hollywood Jade
-ca-03,4,guest_judge,Sarain Fox,Sarain Fox
-ca-03,4,guest_judge,Jimbo,Jimbo (drag queen)
-ca-03,5,guest_judge,Sarain Fox,Sarain Fox
-ca-03,6,guest_judge,Mei Pang,
-ca-03,7,guest_judge,Jeremy Dutcher,Jeremy Dutcher
-ca-03,8,guest_judge,Lesley Hampton,Lesley Hampton
-ca-03,9,guest_judge,Sarah Nurse,Sarah Nurse
-ca-04,1,guest_judge,Tegan,
-ca-04,1,guest_judge,Sara,
-ca-04,2,guest_judge,Ra'Jah O'Hara,Ra'Jah O'Hara
-ca-04,3,guest_judge,Rêve,Rêve (singer)
-ca-04,4,guest_judge,Christian Allaire,Christian Allaire
-ca-04,5,guest_judge,Jaida Essence Hall,Jaida Essence Hall
-ca-04,6,guest_judge,Winnie Harlow,Winnie Harlow
-ca-04,7,guest_judge,Luann de Lesseps,Luann de Lesseps
-ca-04,8,guest_judge,Sarain Fox,Sarain Fox
-ca-04,9,guest_judge,Nelly Furtado,Nelly Furtado
-ca-05,1,guest_judge,Lu Kala,Lu Kala
-ca-05,2,guest_judge,Peaches,Peaches (musician)
-ca-05,2,guest_judge,Sarain Fox,
-ca-05,3,guest_judge,Shea Couleé,Shea Couleé
-ca-05,4,guest_judge,Lauren Chan,Lauren Chan
-ca-05,5,guest_judge,Simone Denny,Simone Denny
-ca-05,6,guest_judge,Steph Tolev,Steph Tolev
-ca-05,7,guest_judge,Sarain Fox,Sarain Fox
-ca-05,8,guest_judge,Ts Madison,Ts Madison
-ca-05,9,guest_judge,Orville Peck,Orville Peck
-ca-06,1,guest_judge,Paula Abdul,Paula Abdul
-ca-06,1,alternating_judge,Hollywood Jade,Hollywood Jade
-ca-06,2,guest_judge,Glamzilla,
-ca-06,2,alternating_judge,Carson Kressley,Carson Kressley
-ca-06,3,guest_judge,Icesis Couture,Icesis Couture
-ca-06,3,alternating_judge,Carson Kressley,Carson Kressley
-ca-06,4,guest_judge,Alyssa Edwards,Alyssa Edwards
-ca-06,4,alternating_judge,Carson Kressley,Carson Kressley
-ca-06,5,guest_judge,Kiesza,Kiesza
-ca-06,5,alternating_judge,Carson Kressley,Carson Kressley
-ca-06,6,alternating_judge,Sarain Fox,Sarain Fox
-ca-06,7,guest_judge,Erdem Moralıoğlu,Erdem Moralıoğlu
-ca-06,7,alternating_judge,Sarain Fox,Sarain Fox
-ca-06,8,guest_judge,Allison Russell,Allison Russell
-ca-06,8,alternating_judge,Sarain Fox,Sarain Fox
-ca-06,9,guest_judge,Rufus Wainwright,Rufus Wainwright
-ca-06,9,alternating_judge,Hollywood Jade,Hollywood Jade
-ca-07,1,guest_judge,Sasha Colby,Sasha Colby
-ca-07,1,alternating_judge,Sarain Fox,Sarain Fox
-ca-07,1,alternating_judge,Hollywood Jade,Hollywood Jade
-ca-07,2,guest_judge,Wally Baram,Wally Baram
-ca-07,2,alternating_judge,Sarain Fox,
-ca-07,2,alternating_judge,Carson Kressley,Carson Kressley
-ca-07,3,special_guest,Luna DuBois,Luna DuBois
-ca-07,3,special_guest,Minhi Wang,Minhi Wang
-ca-07,3,alternating_judge,Carson Kressley,
-ca-07,3,alternating_judge,Traci Melchor,Traci Melchor
-ca-07,4,guest_judge,Joel Kim Booster,Joel Kim Booster
-ca-07,4,alternating_judge,Carson Kressley,
-ca-07,4,alternating_judge,Traci Melchor,
-ca-vtw-01,1,guest_judge,Anjulie,Anjulie
-ca-vtw-01,2,guest_judge,Priyanka,Priyanka (drag queen)
-ca-vtw-01,2,guest_judge,Sarain Fox,Sarain Fox
-ca-vtw-01,3,guest_judge,Hollywood Jade,Hollywood Jade
-ca-vtw-01,3,guest_judge,Jeanne Beker,Jeanne Beker
-ca-vtw-01,4,guest_judge,Gary Janetti,Gary Janetti
-ca-vtw-01,5,guest_judge,Joe Zee,Joe Zee
-ca-vtw-01,6,guest_judge,Monét X Change,Monét X Change
-ca-vtw-02,1,guest_judge,Charlotte Cardin,Charlotte Cardin
-ca-vtw-02,2,guest_judge,Lisa Rinna,Lisa Rinna
-ca-vtw-02,3,guest_judge,Kirk Pickersgill,
-ca-vtw-02,4,guest_judge,Samantha Bee,Samantha Bee
-ca-vtw-02,4,guest_judge,Sarain Fox,Sarain Fox
-ca-vtw-02,5,guest_judge,Alessia Cara,Alessia Cara
-ca-vtw-02,5,guest_judge,Sarain Fox,Sarain Fox
-ca-vtw-02,6,guest_judge,Sarain Fox,Sarain Fox
-ca-vtw-02,6,guest_judge,Ra'Jah O'Hara,Ra'Jah O'Hara
-ca-as-01,1,guest_judge,Kathy Griffin,Kathy Griffin
-ca-as-01,2,guest_judge,Rebecca Black,Rebecca Black
-ca-as-01,3,guest_judge,Christian Allaire,Christian Allaire
-ca-as-01,4,guest_judge,Robby Hoffman,Robby Hoffman
-ca-as-01,5,guest_judge,Lemon,Lemon (drag queen)
-du-01,4,guest_judge,Elz Carrad,
-du-01,5,guest_judge,Rena Owen,Rena Owen
-du-02,2,guest_judge,Lucy Lawless,Lucy Lawless
-du-02,3,guest_judge,Urzila Carlson,Urzila Carlson
-du-03,1,guest_judge,Deva Mahal,Deva Mahal
-du-03,2,guest_judge,Maria Thattil,Maria Thattil
-du-03,3,guest_judge,Adam Lambert,Adam Lambert
-du-03,4,guest_judge,Keiynan Lonsdale,Keiynan Lonsdale
-du-03,5,guest_judge,Rachel Hunter,Rachel Hunter
-du-03,6,guest_judge,Amy Taylor,
-du-03,7,guest_judge,Josh Cavallo,Josh Cavallo
-du-04,1,guest_judge,Sasha Colby,Sasha Colby
-du-04,1,coach,Isis Avis Loren,Isis Avis Loren
-du-04,2,guest_judge,Kween Kong,Kween Kong
-du-04,2,coach,Isis Avis Loren,Isis Avis Loren
-du-04,3,guest_judge,Ladyhawke,Ladyhawke (musician)
-du-04,3,coach,Kita Mean,Kita Mean
-du-04,4,guest_judge,G Flip,G Flip
-du-04,4,coach,Isis Avis Loren,Isis Avis Loren
-du-04,5,guest_judge,Peach PRC,Peach PRC
-du-04,5,coach,Spankie Jackzon,Spankie Jackzon
-du-04,6,guest_judge,Matt Okine,Matt Okine
-du-04,6,coach,Isis Avis Loren,
-du-04,7,guest_judge,Anita Wigl'it,Anita Wigl'it
-du-04,7,coach,Kita Mean,Kita Mean
-du-04,8,guest_judge,Sophie Monk,Sophie Monk
-du-04,8,coach,Isis Avis Loren,Isis Avis Loren
-du-vtw-01,1,guest_judge,Beks,
-du-vtw-01,3,guest_judge,Markella Kavenagh,Markella Kavenagh
-du-vtw-01,4,guest_judge,Blu Hydrangea,Blu Hydrangea
-du-vtw-01,5,guest_judge,Keiynan Lonsdale,Keiynan Lonsdale
-th-01,1,guest_judge,Madame Mod,
-th-01,1,guest_judge,Madeaw,
-th-01,1,guest_judge,Pa-Tue,
-th-01,2,guest_judge,Marsha Vadhanapanich,Marsha Vadhanapanich
-th-01,2,guest_judge,Jai Sira,
-th-01,3,guest_judge,Mae Baan Mee Nuad,
-th-01,3,guest_judge,Prapakas,
-th-01,3,guest_judge,Cris Horwang,Cris Horwang
-th-01,4,guest_judge,Ananda Everingham,Ananda Everingham
-th-01,4,guest_judge,Sinjai Plengpanich,Sinjai Plengpanich
-th-01,4,guest_judge,Pattriya Na Nakorn,
-th-01,5,guest_judge,Metinee Kingpayom,Metinee Kingpayom
-th-01,5,guest_judge,Polpat Asavaprapha,Polpat Asavaprapha
-th-01,6,guest_judge,Araya A. Hargate,Araya A. Hargate
-th-01,6,guest_judge,Ornapa Krisadee [th],
-th-01,6,guest_judge,Pavarisa Chumvigrant,
-th-01,7,guest_judge,Ploy Chermarn,Laila Boonyasak
-th-01,7,guest_judge,Utt Uttsada,Utt Panichkul
-th-01,7,guest_judge,Chom,
-th-02,1,guest_judge,Yai Amat Nimitpark,
-th-02,1,guest_judge,Pitt Karchai,
-th-02,1,guest_judge,Tae Piyarat Kaljareuk,
-th-02,2,guest_judge,Nut Prakopsantisook,
-th-02,2,guest_judge,Sonya Couling,Sonya Couling
-th-02,3,guest_judge,Sakuntala Thianphairot,
-th-02,3,guest_judge,Vatanika,
-th-02,4,guest_judge,Robert Poonpipat,
-th-02,4,guest_judge,Surivipa Poonpipat,
-th-02,5,guest_judge,Cindy Bishop,Cindy Bishop
-th-02,5,guest_judge,Pae Arak,
-th-02,6,guest_judge,Maria Lynn Ehren,
-th-02,6,guest_judge,John Winyu,
-th-02,6,guest_judge,Moo Asava,
-th-02,7,guest_judge,James Rusameekae Fagerlund,
-th-02,7,guest_judge,Madame Mod,
-th-02,7,guest_judge,Tae Piyarat Kaljareuk,
-th-02,8,guest_judge,Hungry,
-th-02,8,guest_judge,Metinee Kingpayom,Metinee Kingpayom
-th-02,8,guest_judge,"Khemanit ""Pancake"" Jamikorn",Khemanit Jamikorn
-th-02,9,guest_judge,Apaporn Nakornsawan,
-th-02,9,guest_judge,Jennifer Kim,
-th-02,9,guest_judge,"Sombat ""Tue"" Tirasaroj",
-th-02,10,guest_judge,New,
-th-02,10,guest_judge,Jiew,
-th-02,10,guest_judge,New Atiwat,
-th-02,10,guest_judge,Petch Paopetch,
-th-02,11,guest_judge,Gene Kasidit,
-th-02,11,guest_judge,Jai Sira,
-th-03,1,guest_judge,Rhatha Phongam,Rhatha Phongam
-th-03,2,guest_judge,Maria Lynn Ehren,Maria Lynn Ehren
-th-03,3,guest_judge,Badmixy,
-th-03,3,guest_judge,Paolo Ballesteros,Paolo Ballesteros
-th-03,4,guest_judge,Title Kittiphak,
-th-03,5,guest_judge,Cindy Bishop,Cindy Bishop
-th-03,6,guest_judge,Mintita Wattanakul,Mintita Wattanakul
-th-03,6,guest_judge,Silvy Pavida,
-th-03,7,guest_judge,Kanticha Chumma,Kanticha Chumma
-th-03,8,guest_judge,Eyeta,
-th-03,8,guest_judge,Nicky Doll,Nicky Doll
-th-03,9,guest_judge,Pa-Tue,
-th-03,10,guest_judge,Christina Aguilar,Christina Aguilar
-nl-01,1,alternating_judge,Claes Iversen [nl],
-nl-01,1,alternating_judge,Sanne Wallis de Vries [nl],
-nl-01,2,guest_judge,Nikkie de Jager,Nikkie de Jager
-nl-01,2,alternating_judge,Roxeanne Hazes [nl],
-nl-01,3,guest_judge,Rick Paul van Mulligen,
-nl-01,3,alternating_judge,Claes Iversen,
-nl-01,4,guest_judge,Amber Vineyard,
-nl-01,4,alternating_judge,Sanne Wallis de Vries,
-nl-01,5,guest_judge,Carlo Boszhard,Carlo Boszhard
-nl-01,5,guest_judge,Ruth Jacott,Ruth Jacott
-nl-01,6,guest_judge,Ryanne van Dorst [nl],
-nl-01,6,guest_judge,Loiza Lamers,Loiza Lamers
-nl-01,7,guest_judge,Edsilia Rombley,Edsilia Rombley
-nl-01,7,alternating_judge,Roxeanne Hazes,
-nl-01,8,guest_judge,Nikkie de Jager,Nikkie de Jager
-nl-01,8,alternating_judge,Sanne Wallis de Vries,
-nl-01,8,alternating_judge,Claes Iversen,
-nl-02,1,alternating_judge,Carlo Boszhard,Carlo Boszhard
-nl-02,1,guest_judge,Elise Schaap,Elise Schaap
-nl-02,2,alternating_judge,Carlo Boszhard,Carlo Boszhard
-nl-02,2,guest_judge,Soundos El Ahmadi [nl],
-nl-02,3,alternating_judge,Carlo Boszhard,Carlo Boszhard
-nl-02,3,guest_judge,Buddy Vedder,Buddy Vedder
-nl-02,4,alternating_judge,Raven van Dorst,Raven van Dorst
-nl-02,4,guest_judge,Freek Bartels [nl],
-nl-02,5,alternating_judge,Raven van Dorst,Raven van Dorst
-nl-02,5,guest_judge,Alex Klaasen [nl],
-nl-02,6,alternating_judge,Carlo Boszhard,Carlo Boszhard
-nl-02,6,guest_judge,Merol,Merel Baldé
-nl-02,7,guest_judge,Glennis Grace,Glennis Grace
-nl-02,7,guest_judge,Tina de Bruin,Tina de Bruin
-nl-02,8,alternating_judge,Carlo Boszhard,Carlo Boszhard
-nl-02,8,alternating_judge,Raven van Dorst,Raven van Dorst
-nl-02,8,guest_judge,Envy Peru,Envy Peru
-es-01,1,guest_judge,Jon Kortajarena,Jon Kortajarena
-es-01,2,guest_judge,Paca la Piraña,Paca la Piraña
-es-01,3,guest_judge,Carlos Areces,Carlos Areces
-es-01,4,guest_judge,Bad Gyal,Bad Gyal
-es-01,5,guest_judge,Alaska,Alaska (singer)
-es-01,6,guest_judge,Susi Caramelo [es],
-es-01,7,guest_judge,Envy Peru,Envy Peru
-es-02,1,guest_judge,Gloria Trevi,Gloria Trevi
-es-02,2,guest_judge,La Zowi,La Zowi
-es-02,3,guest_judge,Eduardo Casanova,Eduardo Casanova
-es-02,4,guest_judge,La Prohibida,La Prohibida
-es-02,5,guest_judge,María León,María León (actress)
-es-02,6,guest_judge,Choriza May,Choriza May
-es-02,7,guest_judge,Ruth Lorenzo,Ruth Lorenzo
-es-02,8,guest_judge,Anabel Alonso,Anabel Alonso
-es-02,9,guest_judge,Alexis Mateo,Alexis Mateo
-es-03,1,guest_judge,Paco León,Paco León
-es-03,2,guest_judge,Soraya,Soraya Arnelas
-es-03,3,guest_judge,Palomo Spain [es],
-es-03,4,guest_judge,Paco Plaza,Paco Plaza
-es-03,5,guest_judge,La Terremoto de Alcorcón,La Terremoto de Alcorcón
-es-03,6,guest_judge,Mónica Cruz,Mónica Cruz
-es-03,7,guest_judge,Eva Soriano,Eva Soriano
-es-03,8,guest_judge,María Peláe,María Peláe
-es-03,9,guest_judge,Valentina,Valentina (drag queen)
-es-04,1,guest_judge,Boris Izaguirre,Boris Izaguirre
-es-04,2,guest_judge,Manuela Trasobares,Manuela Trasobares
-es-04,3,guest_judge,Loles León,Loles León
-es-04,4,guest_judge,Belén Aguilera,Belén Aguilera
-es-04,5,guest_judge,Valeria Vegas,Valeria Vegas
-es-04,6,guest_judge,Melody,Melody (Spanish singer)
-es-04,7,guest_judge,Eduardo Navarrete,
-es-04,8,guest_judge,Valeria Ros,Valeria Ros
-es-05,1,guest_judge,Amaia,Amaia (singer)
-es-05,2,guest_judge,Yolanda Ramos,Yolanda Ramos
-es-05,3,guest_judge,Rossy de Palma,Rossy de Palma
-es-05,4,guest_judge,Rebeca,Rebeca (singer)
-es-05,5,guest_judge,Brays Efe,Brays Efe
-es-05,6,guest_judge,La Dani,La Dani
-es-as-01,1,guest_judge,Bárbara Rey,Bárbara Rey
-es-as-01,2,guest_judge,Silvia Abril,Silvia Abril
-es-as-01,3,guest_judge,Laura Sánchez,Laura Sánchez (model)
-es-as-01,4,guest_judge,Nathy Peluso,Nathy Peluso
-es-as-01,5,guest_judge,Inés Hernand,Inés Hernand
-it-01,1,guest_judge,Cristina D'Avena,Cristina D'Avena
-it-01,2,guest_judge,Fabio Mollo,Fabio Mollo
-it-01,2,guest_judge,Gianmarco Saurino [it],
-it-01,3,guest_judge,Vladimir Luxuria,Vladimir Luxuria
-it-01,3,guest_judge,Nick Cerioni,
-it-01,4,guest_judge,Donatella Rettore,Donatella Rettore
-it-01,4,guest_judge,Giancarlo Commare,
-it-01,5,guest_judge,Coco Rebecca Edogamhe,
-it-01,5,guest_judge,Enzo Miccio,Enzo Miccio
-it-01,6,guest_judge,Ambra Angiolini,Ambra Angiolini
-it-02,1,guest_judge,Patty Pravo,Patty Pravo
-it-02,2,guest_judge,Ludovico Tersigni,Ludovico Tersigni
-it-02,2,guest_judge,Nancy Brilli,Nancy Brilli
-it-02,3,guest_judge,Sandra Milo,Sandra Milo
-it-02,4,guest_judge,Alessandra Celentano [it],
-it-02,5,guest_judge,Nick Cerioni,
-it-02,5,guest_judge,Vito Coppola,Vito Coppola
-it-02,6,guest_judge,Claudia Gerini,Claudia Gerini
-it-02,7,guest_judge,Michela Giraud,Michela Giraud
-it-02,7,guest_judge,Supremme de Luxe,Supremme de Luxe
-it-02,8,guest_judge,Luca Tomassini,
-it-02,8,guest_judge,Paola Iezzi,Paola & Chiara
-it-03,1,guest_judge,Myss Keta,Myss Keta
-it-03,2,guest_judge,Alessandra Mastronardi,Alessandra Mastronardi
-it-03,3,guest_judge,Chiara Iezzi,Chiara Iezzi
-it-03,4,guest_judge,Ciro Immobile,Ciro Immobile
-it-03,4,guest_judge,Jessica Melena,
-it-03,5,guest_judge,Rosa Chemical,Rosa Chemical
-it-03,6,guest_judge,Tiziano Ferro,Tiziano Ferro
-it-03,7,guest_judge,Andreas Müller [it],
-it-03,7,guest_judge,Veronica Peparini [it],
-it-03,8,guest_judge,Anna Dello Russo,Anna Dello Russo
-it-03,9,guest_judge,Filippo Timi,Filippo Timi
-it-03,10,guest_judge,Sabrina Salerno,Sabrina Salerno
-it-03,10,guest_judge,Jo Squillo,Jo Squillo
-it-03,12,guest_judge,Melissa Satta,Melissa Satta
-fr-01,1,guest_judge,Iris Mittenaere,Iris Mittenaere
-fr-01,1,guest_judge,Jean-Paul Gaultier,Jean-Paul Gaultier
-fr-01,2,guest_judge,Marianne James,Marianne James
-fr-01,3,guest_judge,Chantal Thomass,
-fr-01,3,guest_judge,Véronique Philipponnat,
-fr-01,4,guest_judge,Bilal Hassani,Bilal Hassani
-fr-01,5,guest_judge,Shy'm,Shy'm
-fr-01,5,guest_judge,Yanis Marshall,Yanis Marshall
-fr-01,6,guest_judge,Alexandre Mattiussi,
-fr-01,6,guest_judge,Yseult,Yseult (singer)
-fr-01,7,guest_judge,Loïc Prigent,
-fr-01,7,guest_judge,Raya Martigny,
-fr-01,8,guest_judge,Olivier Rousteing,Olivier Rousteing
-fr-01,8,guest_judge,Nicolas Huchard,
-fr-02,1,guest_judge,Chris,Christine and the Queens
-fr-02,1,guest_judge,Nicola Sirkis,Nicola Sirkis
-fr-02,2,guest_judge,Zahia Dehar,Zahia Dehar
-fr-02,3,guest_judge,Loïc Prigent,Loïc Prigent
-fr-02,3,guest_judge,Rossy de Palma,Rossy de Palma
-fr-02,4,guest_judge,Amanda Lear,Amanda Lear
-fr-02,4,guest_judge,Eddy de Pretto,Eddy de Pretto
-fr-02,5,guest_judge,Barbara Butch,Barbara Butch
-fr-02,5,guest_judge,Juliette Armanet,Juliette Armanet
-fr-02,6,guest_judge,Léna Situations,Léna Situations
-fr-02,6,guest_judge,Christian Louboutin,Christian Louboutin
-fr-02,7,guest_judge,Victor Weinsanto,
-fr-02,7,guest_judge,Virginie Despentes,Virginie Despentes
-fr-02,8,guest_judge,La Zarra,La Zarra
-fr-02,8,guest_judge,Nicholas Huchard,
-fr-03,1,guest_judge,Charles de Vilmorin,Charles de Vilmorin
-fr-03,1,guest_judge,Jenifer,Jenifer (singer)
-fr-03,2,guest_judge,Guillaume Diop,Guillaume Diop
-fr-03,2,guest_judge,Virginie Efira,Virginie Efira
-fr-03,3,guest_judge,Clara Luciani,Clara Luciani
-fr-03,3,guest_judge,Loïc Prigent,Loïc Prigent
-fr-03,4,guest_judge,Louane,Louane (singer)
-fr-03,4,guest_judge,Woodkid,Yoann Lemoine
-fr-03,5,guest_judge,Cristina Córdula,Cristina Córdula
-fr-03,5,guest_judge,Tahnee [fr],
-fr-03,6,guest_judge,Béatrice Dalle,Béatrice Dalle
-fr-03,6,guest_judge,Meryl Bie,
-fr-03,7,guest_judge,Diane Kruger,Diane Kruger
-fr-03,7,guest_judge,Panayotis Pascot [fr],
-fr-04,1,guest_judge,Isabelle Adjani,Isabelle Adjani
-fr-04,2,guest_judge,Bilal Hassani,Bilal Hassani
-fr-04,2,guest_judge,Kevin Germanier,
-fr-04,3,guest_judge,Camille Cottin,Camille Cottin
-fr-04,3,guest_judge,Noam Sinseau,
-fr-04,4,guest_judge,Fatou Guinea [fr],
-fr-04,4,guest_judge,Jessé Rémond Lacroix [fr],
-fr-04,5,guest_judge,Ebony,Ebony Cham
-fr-04,5,guest_judge,Marguerite,Marguerite (singer)
-fr-04,6,guest_judge,Galia Salimo [fr],
-fr-04,6,guest_judge,Vinii Revlon,Vinii Revlon
-fr-as-01,1,guest_judge,Thomas Jolly,Thomas Jolly
-fr-as-01,2,guest_judge,Marion Cotillard,Marion Cotillard
-fr-as-01,3,guest_judge,Camille Razat,Camille Razat
-fr-as-01,3,guest_judge,Noam Sinseau,
-fr-as-01,4,guest_judge,Yelle,Yelle
-fr-as-01,6,guest_judge,Judith Godrèche,Judith Godrèche
-fr-as-01,6,guest_judge,Mehdi Kerkouche,
-fr-as-01,7,guest_judge,Santa,Santa (singer)
-fr-as-01,7,guest_judge,Marcus,
-be-01,1,guest_judge,Fanny Ruwet [fr],
-be-01,1,guest_judge,Rokia Bamba,
-be-01,2,guest_judge,BJ Scott,Beverly Jo Scott
-be-01,2,guest_judge,Jarry,Jarry (comedian)
-be-01,3,guest_judge,Jean-Paul Lespagnard [fr],
-be-01,4,guest_judge,Anne Gruwez [fr],
-be-01,5,guest_judge,Plastic Bertrand,Plastic Bertrand
-be-01,6,guest_judge,David Jeanmotte [fr],
-be-01,6,guest_judge,Sandra Kim,Sandra Kim
-be-01,7,guest_judge,Lio,Lio (singer)
-be-01,8,guest_judge,Elena Gambardella,
-be-01,8,guest_judge,Vanessa Van Cartier,Vanessa Van Cartier
-be-02,1,guest_judge,Paloma,Paloma (drag queen)
-be-02,1,guest_judge,Tatiana Silva,Tatiana Silva
-be-02,2,guest_judge,Elvis Pompilio,Elvis Pompilio
-be-02,2,guest_judge,Marie Guérin,
-be-02,3,guest_judge,Gaëlle Garcia Diaz [fr],
-be-02,4,guest_judge,Gustaph,Gustaph (singer)
-be-02,5,guest_judge,Cécile Djunga [fr],
-be-02,5,guest_judge,Charles [fr],
-be-02,6,guest_judge,Coralie Barbier,
-be-02,7,guest_judge,Loïc Nottet,Loïc Nottet
-be-02,8,guest_judge,Nick Coutsier,
-be-02,8,guest_judge,Santa,
-ph-01,1,guest_judge,Pops Fernandez,Pops Fernandez
-ph-01,1,alternating_judge,BJ Pascual,
-ph-01,2,guest_judge,Pokwang,Pokwang
-ph-01,2,alternating_judge,Rajo Laurel,Rajo Laurel
-ph-01,3,guest_judge,Nadine Lustre,Nadine Lustre
-ph-01,3,alternating_judge,Rajo Laurel,Rajo Laurel
-ph-01,4,guest_judge,Regine Velasquez,Regine Velasquez
-ph-01,4,alternating_judge,Jon Santos,
-ph-01,5,guest_judge,Pia Wurtzbach,Pia Wurtzbach
-ph-01,5,alternating_judge,Rajo Laurel,Rajo Laurel
-ph-01,6,alternating_judge,Jon Santos,
-ph-01,6,alternating_judge,BJ Pascual,
-ph-01,7,alternating_judge,BJ Pascual,
-ph-01,7,alternating_judge,Rajo Laurel,
-ph-01,8,guest_judge,Patrick Starrr,Patrick Starrr
-ph-01,8,alternating_judge,Rajo Laurel,
-ph-01,9,guest_judge,Boy Abunda,Boy Abunda
-ph-01,9,alternating_judge,Jon Santos,
-ph-01,10,alternating_judge,Rajo Laurel,
-ph-01,10,alternating_judge,Jon Santos,
-ph-02,1,guest_judge,Almira,
-ph-02,1,guest_judge,Mylene Cercado,
-ph-02,1,alternating_judge,BJ Pascual,
-ph-02,2,guest_judge,Celina,
-ph-02,2,guest_judge,Irene Cercado,
-ph-02,2,alternating_judge,BJ Pascual,
-ph-02,3,guest_judge,Tessa Prieto,Tessa Prieto
-ph-02,3,alternating_judge,Jon Santos,
-ph-02,3,alternating_judge,Rajo Laurel,
-ph-02,4,guest_judge,Kim Molina,Kim Molina
-ph-02,4,alternating_judge,Jon Santos,
-ph-02,5,guest_judge,Anne Curtis,Anne Curtis
-ph-02,5,alternating_judge,Jon Santos,
-ph-02,6,guest_judge,Maricel Soriano,Maricel Soriano
-ph-02,6,alternating_judge,Jon Santos,
-ph-02,7,guest_judge,Gloria Diaz,Gloria Diaz
-ph-02,7,alternating_judge,Rajo Laurel,
-ph-02,8,guest_judge,Pangina Heals,Pangina Heals
-ph-02,8,alternating_judge,BJ Pascual,
-ph-02,9,guest_judge,Bretman Rock,Bretman Rock
-ph-02,9,alternating_judge,Jon Santos,
-ph-02,10,alternating_judge,BJ Pascual,
-ph-02,10,alternating_judge,Jon Santos,
-ph-02,10,alternating_judge,Rajo Laurel,
-ph-03,1,guest_judge,Jolina Magdangal-Escueta,Jolina Magdangal
-ph-03,1,alternating_judge,Jon Santos,
-ph-03,2,guest_judge,R'Bonney Gabriel,R'Bonney Gabriel
-ph-03,3,guest_judge,Angeline Quinto,Angeline Quinto
-ph-03,3,alternating_judge,BJ Pascual,
-ph-03,4,guest_judge,Melai Cantiveros,Melai Cantiveros
-ph-03,4,alternating_judge,BJ Pascual,
-ph-03,5,guest_judge,Kyle Echarri,Kyle Echarri
-ph-03,5,alternating_judge,Jon Santos,
-ph-03,6,guest_judge,Precious Paula Nicole,Precious Paula Nicole
-ph-03,6,alternating_judge,Jon Santos,
-ph-03,7,guest_judge,Sharon Cuneta,Sharon Cuneta
-ph-03,7,alternating_judge,Rajo Laurel,
-ph-03,8,alternating_judge,BJ Pascual,
-ph-03,8,alternating_judge,Jon Santos,
-ph-03,9,guest_judge,Janella Salvador,Janella Salvador
-ph-03,9,alternating_judge,BJ Pascual,
-ph-03,10,alternating_judge,BJ Pascual,
-ph-03,10,alternating_judge,Jon Santos,
-ph-03,10,alternating_judge,Rajo Laurel,
-ph-sr-01,1,guest_judge,Jimbo,Jimbo (drag queen)
-ph-sr-01,1,guest_judge,Maxie,Maxie (drag queen)
-ph-sr-01,2,guest_judge,Jimbo,Jimbo (drag queen)
-ph-sr-01,2,guest_judge,Maxie,Maxie (drag queen)
-ph-sr-01,3,guest_judge,KaladKaren,KaladKaren
-ph-sr-01,3,guest_judge,Pangina Heals,Pangina Heals
-ph-sr-01,4,special_guest,Cecile Martinez,
-ph-sr-01,4,guest_judge,Jervi Wrightson,Jervi Wrightson
-ph-sr-01,4,guest_judge,Pangina Heals,Pangina Heals
-ph-sr-01,5,special_guest,Norvina,Norvina
-ph-sr-01,5,guest_judge,Alyssa Edwards,Alyssa Edwards
-ph-sr-01,5,guest_judge,Captivating Katkat,Captivating Katkat
-ph-sr-01,6,guest_judge,Alyssa Edwards,Alyssa Edwards
-ph-sr-01,6,guest_judge,Captivating Katkat,Captivating Katkat
-ph-sr-01,7,special_guest,Lola Amour,Lola Amour
-ph-sr-01,7,guest_judge,Precious Paula Nicole,Precious Paula Nicole
-ph-sr-01,7,guest_judge,Sasha Colby,Sasha Colby
-ph-sr-01,8,special_guest,Seven Barretto,
-ph-sr-01,8,guest_judge,Alyssa Edwards,Alyssa Edwards
-ph-sr-01,8,guest_judge,Captivating Katkat,Captivating Katkat
-ph-sr-01,9,special_guest,Jervi Wrightson,Jervi Wrightson
-ph-sr-01,9,special_guest,Moophs,Moophs
-ph-sr-01,9,special_guest,Nunoy Revlon,
-ph-sr-01,9,special_guest,REYN4,
-ph-sr-01,9,special_guest,Seven Barretto,
-ph-sr-01,9,guest_judge,Marina Summers,Marina Summers
-ph-sr-01,9,guest_judge,Nymphia Wind,Nymphia Wind
-ph-sr-01,10,guest_judge,Marina Summers,Marina Summers
-ph-sr-01,10,guest_judge,Nymphia Wind,Nymphia Wind
-mx-01,1,guest_judge,Christian Chávez,Christian Chávez
-mx-01,2,guest_judge,Rojstar,
-mx-01,3,guest_judge,Danna Paola,Danna Paola
-mx-01,4,guest_judge,Karime Pindter,
-mx-01,5,guest_judge,Alejandra Bogue,Alejandra Bogue
-mx-01,6,guest_judge,Mauricio Martínez,Mauricio Martínez (actor)
-mx-01,7,guest_judge,Alan Estrada,Alan Estrada
-mx-01,8,guest_judge,Mabel Cadena,Mabel Cadena
-mx-01,9,guest_judge,Manu NNa,
-mx-01,10,guest_judge,Laura Carmine,Laura Carmine
-mx-02,1,guest_judge,Lucía Méndez,Lucía Méndez
-mx-02,2,guest_judge,Herly RG,
-mx-02,3,guest_judge,Polo Morín,Polo Morín
-mx-02,4,guest_judge,Victoria Volkova,
-mx-02,5,guest_judge,Turbulence,
-mx-02,5,guest_judge,Burrita Burrona,
-mx-02,6,guest_judge,Jhonny Caz,Grupo Firme
-mx-02,7,guest_judge,Chantal Andere,Chantal Andere
-mx-02,8,guest_judge,La Supermana,Desde Gayola
-mx-02,9,guest_judge,Manolo Caro,Manolo Caro
-mx-02,10,guest_judge,Benito Santos,
-mx-lr-01,1,guest_judge,Envy Peru,Envy Peru
-mx-lr-01,2,guest_judge,Grag Queen,Grag Queen
-mx-lr-01,3,guest_judge,Grag Queen,Grag Queen
-mx-lr-01,4,guest_judge,Cristian Peralta,Cristian Peralta
-mx-lr-01,5,guest_judge,Cristian Peralta,Cristian Peralta
-br-01,1,guest_judge,Gretchen,Gretchen (singer)
-br-01,2,guest_judge,Flávio Verne,
-br-01,3,guest_judge,Hugo Gloss,Hugo Gloss
-br-01,4,guest_judge,Raphael Dumaresq,The Circle (Brazilian TV series)
-br-01,5,guest_judge,Esse Menino,
-br-01,6,guest_judge,Kéfera Buchmann,Kéfera Buchmann
-br-01,7,guest_judge,Maria Casadevall,Maria Casadevall
-br-01,8,guest_judge,Bruna Linzmeyer,Bruna Linzmeyer
-br-01,9,guest_judge,Júnior Chicó,
-br-01,10,guest_judge,Mauro Sousa,
-br-02,1,guest_judge,Blogueirinha,Blogueirinha
-br-02,2,guest_judge,Fontana,Fontana (drag queen)
-br-02,3,guest_judge,Bielo Pereira,
-br-02,4,guest_judge,Bielo Pereira,
-br-02,5,guest_judge,Kelly Heelton,Kelly Heelton
-br-02,6,guest_judge,Victoria Shakespears,Victoria Shakespears
-br-02,7,guest_judge,Cláudia Raia,Cláudia Raia
-br-02,8,guest_judge,Keiona,Keiona Revlon
-se-01,1,guest_judge,Daniela Rathana,Daniela Rathana
-se-01,2,guest_judge,Siw Malmkvist,Siw Malmkvist
-se-01,2,guest_judge,Tone Sekelius,Tone Sekelius
-se-01,3,guest_judge,Christer Lindarw,Christer Lindarw
-se-01,3,guest_judge,Fredrik Robertsson,
-se-01,4,guest_judge,Arantxa Alvarez,Arantxa Alvarez
-se-01,4,guest_judge,Omar Rudberg,Omar Rudberg
-se-01,5,guest_judge,Loreen,Loreen (singer)
-se-01,6,guest_judge,Caroline Hjelt,Caroline Hjelt
-se-01,7,guest_judge,Shima Niavarani,Shima Niavarani
-de-01,1,guest_judge,Shirin David,Shirin David
-de-01,3,guest_judge,KonstantinosTheStylist,
-de-01,4,guest_judge,Denis We,
-de-01,5,guest_judge,KonstantinosTheStylist,
-de-01,6,guest_judge,Raffaela Zollo,
-de-01,7,guest_judge,Estefania Elisa,
-de-01,8,guest_judge,Estefania Elisa,
-de-01,9,guest_judge,Estefania Elisa,
-de-01,10,guest_judge,Sasha Velour,Sasha Velour
-global-as-01,1,guest_judge,Adriana Lima,Adriana Lima
-global-as-01,2,guest_judge,Danna,Danna Paola
-global-as-01,3,guest_judge,Matt Rogers,Matt Rogers (comedian)
-global-as-01,4,guest_judge,Ross Matthews,Ross Matthews
-global-as-01,5,guest_judge,Carson Kressley,Carson Kressley
-global-as-01,6,guest_judge,Jasmine Tookes,Jasmine Tookes
-global-as-01,7,guest_judge,Javier Calvo,Javier Calvo (actor)
-global-as-01,7,guest_judge,Javier Ambrossi,Javier Ambrossi
-global-as-01,8,guest_judge,Graham Norton,Graham Norton
-global-as-01,9,guest_judge,Dianne Brill,Dianne Brill
-global-as-01,10,guest_judge,Ts Madison,Ts Madison
-global-as-01,12,guest_judge,Ariadna Gutiérrez,Ariadna Gutiérrez
+season_id,episode,role,name,wiki_title,wikidata_qid
+us-01,1,guest_judge,Bob Mackie,Bob Mackie,Q3435802
+us-01,1,guest_judge,Mike Ruiz,Mike Ruiz,Q6848652
+us-01,2,guest_judge,Frank Gatson,Frank Gatson Jr.,Q16972218
+us-01,2,guest_judge,Michelle Williams,Michelle Williams (singer),Q229153
+us-01,3,guest_judge,Howard Bragman,Howard Bragman,Q5919157
+us-01,3,guest_judge,Debra Wilson,Debra Wilson,Q194032
+us-01,4,guest_judge,Gordon Espinet,,
+us-01,4,guest_judge,Jenny Shimizu,Jenny Shimizu,Q432710
+us-01,5,guest_judge,Lucy Lawless,Lucy Lawless,Q133112
+us-01,5,guest_judge,Robin Antin,Robin Antin,Q257865
+us-01,6,special_guest,Charo,Charo,Q453949
+us-01,6,guest_judge,Jeffrey Moran,,
+us-01,6,guest_judge,María Conchita Alonso,María Conchita Alonso,Q271145
+us-02,1,guest_judge,Mike Ruiz,Mike Ruiz,Q6848652
+us-02,1,guest_judge,Kathy Griffin,Kathy Griffin,Q432437
+us-02,2,guest_judge,Kim Coles,Kim Coles,Q1741476
+us-02,2,guest_judge,Dita Von Teese,Dita Von Teese,Q244214
+us-02,3,guest_judge,Kathy Najimy,Kathy Najimy,Q235460
+us-02,3,guest_judge,Tanya Tucker,Tanya Tucker,Q463983
+us-02,4,guest_judge,Lisa Rinna,Lisa Rinna,Q239576
+us-02,4,guest_judge,Niecy Nash,Niecy Nash,Q4328437
+us-02,5,guest_judge,Mathu Andersen,Mathu Andersen,Q124738096
+us-02,5,guest_judge,Martha Wash,Martha Wash,Q465302
+us-02,6,guest_judge,Henry Rollins,Henry Rollins,Q318509
+us-02,6,guest_judge,Terri Nunn,Terri Nunn,Q434025
+us-02,7,guest_judge,Gigi Levangie,Gigi Levangie,Q3103782
+us-02,7,guest_judge,Jackie Collins,Jackie Collins,Q1837775
+us-02,8,guest_judge,Debbie Reynolds,Debbie Reynolds,Q263696
+us-02,8,guest_judge,Cloris Leachman,Cloris Leachman,Q230131
+us-02,8,guest_judge,Toni Ko,,
+us-02,9,guest_judge,Tatum O'Neal,Tatum O'Neal,Q230138
+us-02,9,guest_judge,Marissa Jaret Winokur,Marissa Jaret Winokur,Q459363
+us-03,2,guest_judge,Bruce Vilanch,Bruce Vilanch,Q991864
+us-03,2,guest_judge,Mike Ruiz,Mike Ruiz,Q6848652
+us-03,2,guest_judge,Vanessa Williams,Vanessa Williams,Q202801
+us-03,3,guest_judge,Lily Tomlin,Lily Tomlin,Q229271
+us-03,3,guest_judge,Alessandra Torresani,Alessandra Torresani,Q442720
+us-03,4,guest_judge,Billy B,,
+us-03,4,guest_judge,La Toya Jackson,La Toya Jackson,Q217427
+us-03,4,guest_judge,Susan Powter,Susan Powter,Q7648301
+us-03,5,guest_judge,Billy B,,
+us-03,5,guest_judge,Chloë Sevigny,Chloë Sevigny,Q235870
+us-03,5,guest_judge,Debbie Matenopoulos,Debbie Matenopoulos,Q1181430
+us-03,6,guest_judge,Aisha Tyler,Aisha Tyler,Q241800
+us-03,6,guest_judge,Amber Rose,Amber Rose,Q290856
+us-03,7,guest_judge,Billy B,,
+us-03,7,guest_judge,Eliza Dushku,Eliza Dushku,Q210200
+us-03,7,guest_judge,Sara Rue,Sara Rue,Q240199
+us-03,8,guest_judge,Billy B,,
+us-03,8,guest_judge,Rita Rudner,Rita Rudner,Q3433258
+us-03,8,guest_judge,Arden Myrin,Arden Myrin,Q336824
+us-03,9,guest_judge,Cheryl Tiegs,Cheryl Tiegs,Q2408009
+us-03,9,guest_judge,Johnny Weir,Johnny Weir,Q352193
+us-03,10,guest_judge,Jeffrey Moran,,
+us-03,10,guest_judge,Jody Watley,Jody Watley,Q465897
+us-03,10,guest_judge,Carmen Electra,Carmen Electra,Q185122
+us-03,11,guest_judge,Wayne Brady,Wayne Brady,Q1397155
+us-03,11,guest_judge,Fantasia Barrino,Fantasia Barrino,Q232288
+us-03,12,guest_judge,Mike Ruiz,Mike Ruiz,Q6848652
+us-03,12,guest_judge,Margaret Cho,Margaret Cho,Q257243
+us-03,12,guest_judge,Sharon Osbourne,Sharon Osbourne,Q1806985
+us-03,13,guest_judge,Mike Ruiz,Mike Ruiz,Q6848652
+us-03,13,guest_judge,La Toya Jackson,La Toya Jackson,Q217427
+us-03,13,guest_judge,Gigi Levangie,Gigi Levangie,Q3103782
+us-04,1,guest_judge,Elvira,,
+us-04,1,guest_judge,Mistress of the Dark,,
+us-04,1,guest_judge,Mike Ruiz,Mike Ruiz,Q6848652
+us-04,2,guest_judge,Rick Fox,Rick Fox,Q380802
+us-04,2,guest_judge,John Salley,John Salley,Q982558
+us-04,3,guest_judge,Amber Riley,Amber Riley,Q230420
+us-04,3,guest_judge,Natalie Cole,Natalie Cole,Q231942
+us-04,4,guest_judge,Billy B,,
+us-04,4,guest_judge,Nicole Sullivan,Nicole Sullivan,Q273107
+us-04,4,guest_judge,Max Mutchnick,Max Mutchnick,Q1285959
+us-04,5,guest_judge,Loretta Devine,Loretta Devine,Q257271
+us-04,5,guest_judge,Ross Mathews,Ross Mathews,Q7369503
+us-04,6,guest_judge,Billy B,,
+us-04,6,guest_judge,Kelly Osbourne,Kelly Osbourne,Q231182
+us-04,6,guest_judge,Pauley Perrette,Pauley Perrette,Q231815
+us-04,7,guest_judge,Regina King,Regina King,Q234544
+us-04,7,guest_judge,Pam Tillis,Pam Tillis,Q464232
+us-04,8,guest_judge,Lucian Piane,Lucian Piane,Q6696719
+us-04,8,guest_judge,Pamela Anderson,Pamela Anderson,Q83325
+us-04,8,guest_judge,Jennifer Tilly,Jennifer Tilly,Q495549
+us-04,9,guest_judge,Dan Savage,Dan Savage,Q649667
+us-04,9,guest_judge,Jeffrey Moran,,
+us-04,10,guest_judge,Jesse Tyler Ferguson,Jesse Tyler Ferguson,Q455781
+us-04,10,guest_judge,Jennifer Love Hewitt,Jennifer Love Hewitt,Q175104
+us-04,11,guest_judge,Rose McGowan,Rose McGowan,Q211040
+us-04,11,guest_judge,Wynonna Judd,Wynonna Judd,Q465130
+us-04,13,special_guest,Candis Cayne,Candis Cayne,Q2639039
+us-04,13,special_guest,Mathu Andersen,Mathu Andersen,Q124738096
+us-05,1,guest_judge,Camille Grammer,Camille Grammer,Q2034653
+us-05,1,guest_judge,Mike Ruiz,Mike Ruiz,Q6848652
+us-05,2,guest_judge,Kristen Johnston,Kristen Johnston,Q234096
+us-05,2,guest_judge,Juliette Lewis,Juliette Lewis,Q230523
+us-05,3,guest_judge,Coco Austin,Coco Austin,Q814
+us-05,3,guest_judge,Paulina Porizkova,Paulina Porizkova,Q236154
+us-05,4,guest_judge,Chaz Bono,Chaz Bono,Q979387
+us-05,4,guest_judge,Travis Wall,Travis Wall,Q7836395
+us-05,5,guest_judge,Julie Brown,Julie Brown,Q454119
+us-05,5,guest_judge,Downtown Julie Brown,Downtown Julie Brown,Q5303476
+us-05,6,guest_judge,La Toya Jackson,La Toya Jackson,Q217427
+us-05,6,guest_judge,The Pointer Sisters,,
+us-05,7,guest_judge,Leslie Jordan,Leslie Jordan,Q684370
+us-05,7,guest_judge,Jeffrey Moran,,
+us-05,8,guest_judge,Aubrey O'Day,Aubrey O'Day,Q2724748
+us-05,8,guest_judge,Joan Van Ark,Joan Van Ark,Q272007
+us-05,9,guest_judge,María Conchita Alonso,María Conchita Alonso,Q271145
+us-05,9,guest_judge,Jamie-Lynn Sigler,Jamie-Lynn Sigler,Q234715
+us-05,10,guest_judge,Clinton Kelly,Clinton Kelly (TV personality),Q5134173
+us-05,10,guest_judge,George Kotsiopoulos,George Kotsiopoulos,Q5541421
+us-05,11,guest_judge,Marg Helgenberger,Marg Helgenberger,Q229577
+us-05,11,guest_judge,Bob Mackie,Bob Mackie,Q3435802
+us-05,12,special_guest,Gloria Allred,Gloria Allred,Q5571314
+us-05,12,special_guest,Candis Cayne,Candis Cayne,Q2639039
+us-05,12,special_guest,Mathu Andersen,Mathu Andersen,Q124738096
+us-06,1,guest_judge,Adam Lambert,Adam Lambert,Q190231
+us-06,1,guest_judge,Mike Ruiz,Mike Ruiz,Q6848652
+us-06,2,guest_judge,Khloe Kardashian,Khloe Kardashian,Q231270
+us-06,3,guest_judge,Lena Headey,Lena Headey,Q228789
+us-06,3,guest_judge,Linda Blair,Linda Blair,Q232280
+us-06,4,guest_judge,Lucian Piane,Lucian Piane,Q6696719
+us-06,4,guest_judge,Sheryl Lee Ralph,Sheryl Lee Ralph,Q457180
+us-06,5,guest_judge,Gillian Jacobs,Gillian Jacobs,Q439800
+us-06,5,guest_judge,Heather McDonald,Heather McDonald,Q5693980
+us-06,6,guest_judge,Eve,Eve (entertainer),Q239464
+us-06,6,guest_judge,Trina,Trina,Q257150
+us-06,7,guest_judge,Leah Remini,Leah Remini,Q242580
+us-06,7,guest_judge,Lainie Kazan,Lainie Kazan,Q434500
+us-06,8,guest_judge,Bruce Vilanch,Bruce Vilanch,Q991864
+us-06,8,guest_judge,Jaime Pressly,Jaime Pressly,Q231197
+us-06,9,guest_judge,Chaz Bono,Chaz Bono,Q979387
+us-06,9,guest_judge,Georgia Holt,Georgia Holt,Q4348188
+us-06,9,guest_judge,Paula Abdul,Paula Abdul,Q185465
+us-06,10,guest_judge,Neil Patrick Harris,Neil Patrick Harris,Q485310
+us-06,10,guest_judge,David Burtka,David Burtka,Q984397
+us-06,11,guest_judge,Bob Mackie,Bob Mackie,Q3435802
+us-06,11,guest_judge,Khloe Kardashian,Khloe Kardashian,Q231270
+us-06,12,special_guest,Mathu Andersen,Mathu Andersen,Q124738096
+us-06,12,special_guest,Jamal Sims,Jamal Sims,Q101084480
+us-07,1,guest_judge,Kathy Griffin,Kathy Griffin,Q432437
+us-07,1,alternating_judge,Ross Mathews,,
+us-07,1,alternating_judge,Carson Kressley,,
+us-07,2,guest_judge,Jordin Sparks,Jordin Sparks,Q215300
+us-07,2,guest_judge,Olivia Newton-John,Olivia Newton-John,Q185165
+us-07,2,alternating_judge,Carson Kressley,,
+us-07,3,guest_judge,Mel B,Mel B,Q236005
+us-07,3,guest_judge,Kat Dennings,Kat Dennings,Q231751
+us-07,3,alternating_judge,Carson Kressley,,
+us-07,4,guest_judge,Jessica Alba,Jessica Alba,Q44077
+us-07,4,guest_judge,Lucian Piane,Lucian Piane,Q6696719
+us-07,4,alternating_judge,Ross Mathews,,
+us-07,5,guest_judge,Isaac Mizrahi,Isaac Mizrahi,Q1673431
+us-07,5,alternating_judge,Ross Mathews,,
+us-07,6,guest_judge,Ariana Grande,Ariana Grande,Q151892
+us-07,6,guest_judge,Merle Ginsberg,,
+us-07,6,alternating_judge,Ross Mathews,,
+us-07,7,guest_judge,Michael Urie,Michael Urie,Q356331
+us-07,7,guest_judge,Tamar Braxton,Tamar Braxton,Q437375
+us-07,7,alternating_judge,Ross Mathews,,
+us-07,8,guest_judge,LeAnn Rimes,LeAnn Rimes,Q120533
+us-07,8,guest_judge,Nelsan Ellis,Nelsan Ellis,Q40299
+us-07,8,alternating_judge,Ross Mathews,,
+us-07,9,guest_judge,Demi Lovato,Demi Lovato,Q41173
+us-07,9,guest_judge,John Waters,John Waters,Q314926
+us-07,9,alternating_judge,Carson Kressley,,
+us-07,10,guest_judge,Alyssa Milano,Alyssa Milano,Q189067
+us-07,10,guest_judge,Rachael Harris,Rachael Harris,Q267400
+us-07,10,alternating_judge,Carson Kressley,,
+us-07,11,guest_judge,Rebecca Romijn,Rebecca Romijn,Q202792
+us-07,11,guest_judge,Santino Rice,Santino Rice,Q7420438
+us-07,11,alternating_judge,Carson Kressley,,
+us-07,12,alternating_judge,Ross Mathews,,
+us-07,12,alternating_judge,Carson Kressley,,
+us-08,1,guest_judge,Nicole Richie,Nicole Richie,Q232495
+us-08,1,alternating_judge,Carson Kressley,,
+us-08,1,alternating_judge,Ross Mathews,,
+us-08,2,guest_judge,Ester Dean,Ester Dean,Q271119
+us-08,2,guest_judge,Lucian Piane,Lucian Piane,Q6696719
+us-08,2,guest_judge,Jamal Sims,,
+us-08,3,guest_judge,Faith Evans,Faith Evans,Q236318
+us-08,3,guest_judge,Tasha Smith,Tasha Smith,Q2394970
+us-08,3,alternating_judge,Carson Kressley,,
+us-08,4,guest_judge,Debbie Harry,Debbie Harry,Q215026
+us-08,4,guest_judge,Chris Stein,Chris Stein,Q861227
+us-08,4,guest_judge,Lucian Piane,Lucian Piane,Q6696719
+us-08,5,guest_judge,Gigi Hadid,Gigi Hadid,Q16843706
+us-08,5,guest_judge,Chanel Iman,Chanel Iman,Q235158
+us-08,5,alternating_judge,Carson Kressley,,
+us-08,6,guest_judge,Todrick Hall,Todrick Hall,Q16205820
+us-08,6,guest_judge,Marc Jacobs,Marc Jacobs,Q313108
+us-08,6,alternating_judge,Ross Mathews,,
+us-08,7,guest_judge,Thomas Roberts,Thomas Roberts (television journalist),Q7793584
+us-08,7,guest_judge,Vivica A. Fox,Vivica A. Fox,Q220396
+us-08,7,alternating_judge,Carson Kressley,,
+us-08,8,guest_judge,Amy Sedaris,Amy Sedaris,Q262170
+us-08,8,guest_judge,David Sedaris,David Sedaris,Q1176577
+us-08,8,alternating_judge,Ross Mathews,,
+us-08,9,special_guest,Jayson Whitmore,,
+us-08,9,alternating_judge,Ross Mathews,,
+us-08,9,alternating_judge,Carson Kressley,,
+us-09,1,guest_judge,Lady Gaga,Lady Gaga,Q19848
+us-09,1,alternating_judge,Carson Kressley,,
+us-09,1,alternating_judge,Ross Mathews,,
+us-09,2,guest_judge,The B-52's,The B-52's,Q950309
+us-09,2,alternating_judge,Ross Mathews,,
+us-09,3,guest_judge,Todrick Hall,Todrick Hall,Q16205820
+us-09,3,guest_judge,Cheyenne Jackson,Cheyenne Jackson,Q935217
+us-09,3,alternating_judge,Carson Kressley,,
+us-09,4,guest_judge,Jeffrey Bowyer-Chapman,Jeffrey Bowyer-Chapman,Q22958604
+us-09,4,guest_judge,Naya Rivera,Naya Rivera,Q229364
+us-09,4,alternating_judge,Ross Mathews,,
+us-09,5,guest_judge,Meghan Trainor,Meghan Trainor,Q17403494
+us-09,5,guest_judge,Todrick Hall,Todrick Hall,Q16205820
+us-09,5,alternating_judge,Carson Kressley,,
+us-09,6,guest_judge,Candis Cayne,Candis Cayne,Q2639039
+us-09,6,guest_judge,Denis O'Hare,Denis O'Hare,Q629696
+us-09,6,alternating_judge,Ross Mathews,,
+us-09,7,guest_judge,Jennie Garth,Jennie Garth,Q230015
+us-09,7,guest_judge,Tori Spelling,Tori Spelling,Q229050
+us-09,7,alternating_judge,Carson Kressley,,
+us-09,8,guest_judge,Fortune Feimster,Fortune Feimster,Q22277760
+us-09,8,guest_judge,Tamar Braxton,Tamar Braxton,Q437375
+us-09,8,alternating_judge,Ross Mathews,,
+us-09,9,guest_judge,Lisa Robertson,,
+us-09,9,guest_judge,Noah Galvin,Noah Galvin,Q22959195
+us-09,9,alternating_judge,Carson Kressley,,
+us-09,10,guest_judge,Kesha,Kesha,Q33605
+us-09,10,guest_judge,Zaldy,Zaldy,Q30305555
+us-09,10,alternating_judge,Ross Mathews,,
+us-09,11,guest_judge,Andie MacDowell,Andie MacDowell,Q208558
+us-09,11,guest_judge,Joan Smalls,Joan Smalls,Q453340
+us-09,11,alternating_judge,Carson Kressley,,
+us-09,12,alternating_judge,Carson Kressley,,
+us-09,12,alternating_judge,Ross Mathews,,
+us-10,1,guest_judge,Christina Aguilera,Christina Aguilera,Q41594
+us-10,1,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-10,1,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-10,2,guest_judge,Halsey,Halsey (singer),Q18534249
+us-10,2,guest_judge,Padma Lakshmi,Padma Lakshmi,Q464835
+us-10,2,alternating_judge,Ross Mathews,,
+us-10,3,guest_judge,Courtney Love,Courtney Love,Q222071
+us-10,3,guest_judge,Nico Tortorella,Nico Tortorella,Q185679
+us-10,3,alternating_judge,Carson Kressley,,
+us-10,4,guest_judge,Logan Browning,Logan Browning,Q1965719
+us-10,4,guest_judge,Tisha Campbell,Tisha Campbell,Q264960
+us-10,4,alternating_judge,Ross Mathews,,
+us-10,5,guest_judge,Carrie Preston,Carrie Preston,Q238855
+us-10,5,guest_judge,Shania Twain,Shania Twain,Q131433
+us-10,5,alternating_judge,Carson Kressley,,
+us-10,6,guest_judge,Kumail Nanjiani,Kumail Nanjiani,Q6443390
+us-10,6,guest_judge,Emily V. Gordon,Emily V. Gordon,Q27057681
+us-10,6,alternating_judge,Ross Mathews,,
+us-10,7,guest_judge,Audra McDonald,Audra McDonald,Q267676
+us-10,7,guest_judge,Kate Upton,Kate Upton,Q231536
+us-10,7,alternating_judge,Carson Kressley,,
+us-10,8,guest_judge,Billy Eichner,Billy Eichner,Q4912515
+us-10,8,guest_judge,Andrew Rannells,Andrew Rannells,Q560516
+us-10,8,alternating_judge,Carson Kressley,,
+us-10,9,guest_judge,Abbi Jacobson,Abbi Jacobson,Q16730126
+us-10,9,guest_judge,Ilana Glazer,Ilana Glazer,Q16730037
+us-10,9,alternating_judge,Ross Mathews,,
+us-10,10,guest_judge,Miles Heizer,Miles Heizer,Q3314078
+us-10,10,guest_judge,Lizzo,Lizzo,Q16232225
+us-10,10,alternating_judge,Ross Mathews,,
+us-10,11,guest_judge,Lena Dunham,Lena Dunham,Q288359
+us-10,11,guest_judge,Ashanti,Ashanti (singer),Q161877
+us-10,11,alternating_judge,Carson Kressley,,
+us-10,12,guest_judge,Todrick Hall,Todrick Hall,Q16205820
+us-10,12,alternating_judge,Carson Kressley,,
+us-10,12,alternating_judge,Ross Mathews,,
+us-11,1,guest_judge,Miley Cyrus,Miley Cyrus,Q4235
+us-11,1,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-11,1,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-11,2,guest_judge,Sydelle Noel,Sydelle Noel,Q30558378
+us-11,2,guest_judge,Bobby Moynihan,Bobby Moynihan,Q2907990
+us-11,2,alternating_judge,Ross Mathews,,
+us-11,3,guest_judge,Guillermo Díaz,Guillermo Díaz (actor),Q1140031
+us-11,3,guest_judge,Troye Sivan,Troye Sivan,Q1362028
+us-11,3,alternating_judge,Ross Mathews,,
+us-11,4,guest_judge,Tiffany Pollard,Tiffany Pollard,Q530355
+us-11,4,guest_judge,Joel McHale,Joel McHale,Q311993
+us-11,4,alternating_judge,Ross Mathews,,
+us-11,5,guest_judge,Cara Delevingne,Cara Delevingne,Q1395624
+us-11,5,guest_judge,Elvira,Cassandra Peterson,Q253942
+us-11,5,alternating_judge,Ross Mathews,,
+us-11,6,guest_judge,Travis Wall,Travis Wall,Q7836395
+us-11,6,guest_judge,Mirai Nagasu,Mirai Nagasu,Q628161
+us-11,6,guest_judge,Adam Rippon,Adam Rippon,Q350722
+us-11,7,guest_judge,Kandi Burruss,Kandi Burruss,Q3192597
+us-11,7,guest_judge,Amber Valletta,Amber Valletta,Q133820
+us-11,7,alternating_judge,Ross Mathews,,
+us-11,8,guest_judge,Tony Hale,Tony Hale,Q601032
+us-11,8,guest_judge,Clea DuVall,Clea DuVall,Q233347
+us-11,8,alternating_judge,Ross Mathews,,
+us-11,9,guest_judge,Fortune Feimster,Fortune Feimster,Q22277760
+us-11,9,guest_judge,Cheyenne Jackson,Cheyenne Jackson,Q935217
+us-11,9,guest_judge,Natasha Lyonne,Natasha Lyonne,Q234207
+us-11,10,guest_judge,Katherine Langford,Katherine Langford,Q29155310
+us-11,10,guest_judge,Gina Rodriguez,Gina Rodriguez,Q16729296
+us-11,10,alternating_judge,Ross Mathews,,
+us-11,11,guest_judge,Lena Waithe,Lena Waithe,Q21872808
+us-11,11,guest_judge,Wanda Sykes,Wanda Sykes,Q237194
+us-11,11,alternating_judge,Ross Mathews,,
+us-11,12,guest_judge,Todrick Hall,Todrick Hall,Q16205820
+us-11,12,alternating_judge,Carson Kressley,,
+us-11,12,alternating_judge,Ross Mathews,,
+us-12,1,guest_judge,Nicki Minaj,Nicki Minaj,Q162202
+us-12,1,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-12,2,guest_judge,Robyn,Robyn,Q229445
+us-12,2,guest_judge,Thandie Newton,Thandiwe Newton,Q229029
+us-12,2,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-12,3,guest_judge,Olivia Munn,Olivia Munn,Q236475
+us-12,3,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-12,3,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-12,4,guest_judge,Leslie Jones,Leslie Jones (comedian),Q6530936
+us-12,4,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-12,5,guest_judge,Normani,Normani,Q28148022
+us-12,5,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-12,6,guest_judge,Daniel Franzese,Daniel Franzese,Q1160718
+us-12,6,guest_judge,Jonathan Bennett,Jonathan Bennett (actor),Q471163
+us-12,6,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-12,7,guest_judge,Alexandria Ocasio-Cortez,Alexandria Ocasio-Cortez,Q55223040
+us-12,7,guest_judge,Winnie Harlow,Winnie Harlow,Q19791141
+us-12,7,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-12,8,guest_judge,Chaka Khan,Chaka Khan,Q229498
+us-12,8,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-12,9,guest_judge,Jeff Goldblum,Jeff Goldblum,Q106706
+us-12,9,guest_judge,Rachel Bloom,Rachel Bloom,Q16199509
+us-12,9,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-12,10,guest_judge,Daisy Ridley,Daisy Ridley,Q16738674
+us-12,10,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-12,11,guest_judge,Whoopi Goldberg,Whoopi Goldberg,Q49001
+us-12,11,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-12,12,guest_judge,Jamal Sims,,
+us-12,12,alternating_judge,Carson Kressley,,
+us-12,12,alternating_judge,Ross Mathews,,
+us-13,1,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-13,1,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-13,2,guest_judge,Jamal Sims,,
+us-13,2,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-13,3,guest_judge,Nicole Byer,Nicole Byer,Q26856968
+us-13,3,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-13,4,guest_judge,Loni Love,Loni Love,Q1305094
+us-13,4,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-13,5,guest_judge,Nicole Byer,Nicole Byer,Q26856968
+us-13,5,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-13,6,guest_judge,Loni Love,Loni Love,Q1305094
+us-13,6,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-13,7,guest_judge,Ts Madison,Ts Madison,Q18044716
+us-13,7,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-13,8,guest_judge,Jamal Sims,Jamal Sims,Q101084480
+us-13,8,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-13,9,guest_judge,Ts Madison,Ts Madison,Q18044716
+us-13,9,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-13,10,guest_judge,Loni Love,Loni Love,Q1305094
+us-13,10,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-13,11,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-13,11,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-13,12,guest_judge,Loni Love,Loni Love,Q1305094
+us-13,12,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-13,13,guest_judge,Cynthia Erivo,Cynthia Erivo,Q21592474
+us-13,13,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-13,14,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-13,14,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-14,1,guest_judge,Lizzo,Lizzo,Q16232225
+us-14,1,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-14,2,guest_judge,Alicia Keys,Alicia Keys,Q121507
+us-14,2,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-14,3,guest_judge,Christine Chiu,Bling Empire,
+us-14,3,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-14,4,guest_judge,Loni Love,Loni Love,Q1305094
+us-14,4,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-14,5,guest_judge,Ava Max,Ava Max,Q56755505
+us-14,5,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-14,6,guest_judge,Taraji P. Henson,Taraji P. Henson,Q235511
+us-14,6,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-14,7,guest_judge,Ts Madison,Ts Madison,Q18044716
+us-14,7,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-14,8,guest_judge,Alec Mapa,Alec Mapa,Q510713
+us-14,8,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-14,9,guest_judge,Nicole Byer,Nicole Byer,Q26856968
+us-14,9,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-14,10,guest_judge,Dove Cameron,Dove Cameron,Q13560423
+us-14,10,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-14,11,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-14,11,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-14,12,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-14,12,guest_judge,Andra Day,Andra Day,Q21004826
+us-14,13,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-14,13,guest_judge,Dulcé Sloan,Dulcé Sloan,Q38803872
+us-15,1,special_guest,Ariana Grande,Ariana Grande,Q151892
+us-15,1,special_guest,Vivacious,Vivacious (drag queen),Q61827704
+us-15,2,guest_judge,Ariana Grande,Ariana Grande,Q151892
+us-15,2,alternating_judge,Ross Mathews,,
+us-15,3,guest_judge,Maren Morris,Maren Morris,Q21622122
+us-15,3,alternating_judge,Ts Madison,,
+us-15,4,guest_judge,Amandla Stenberg,Amandla Stenberg,Q195691
+us-15,4,alternating_judge,Carson Kressley,,
+us-15,5,guest_judge,Janelle Monáe,Janelle Monáe,Q234356
+us-15,5,alternating_judge,Ross Mathews,,
+us-15,6,guest_judge,Megan Stalter,Megan Stalter,Q95208332
+us-15,6,alternating_judge,Ross Mathews,,
+us-15,7,guest_judge,Harvey Guillén,Harvey Guillén,Q55395897
+us-15,7,alternating_judge,Carson Kressley,,
+us-15,8,alternating_judge,Ross Mathews,,
+us-15,9,guest_judge,Julia Garner,Julia Garner,Q13560358
+us-15,9,alternating_judge,Carson Kressley,,
+us-15,10,alternating_judge,Ts Madison,,
+us-15,11,guest_judge,Ali Wong,Ali Wong,Q16832136
+us-15,11,alternating_judge,Ts Madison,,
+us-15,12,guest_judge,Orville Peck,Orville Peck,Q64729746
+us-15,12,alternating_judge,Ross Mathews,,
+us-15,13,guest_judge,Hayley Kiyoko,Hayley Kiyoko,Q239195
+us-15,13,alternating_judge,Ross Mathews,,
+us-15,14,alternating_judge,Ross Mathews,,
+us-16,1,guest_judge,Charlize Theron,Charlize Theron,Q80046
+us-16,1,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-16,2,guest_judge,Becky G,Becky G,Q1393997
+us-16,2,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-16,3,guest_judge,Isaac Mizrahi,Isaac Mizrahi,Q1673431
+us-16,3,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-16,4,guest_judge,Sarah Michelle Gellar,Sarah Michelle Gellar,Q180665
+us-16,4,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-16,5,guest_judge,Icona Pop,Icona Pop,Q808703
+us-16,5,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-16,6,guest_judge,Law Roach,Law Roach,Q95920109
+us-16,6,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-16,7,guest_judge,Adam Shankman,Adam Shankman,Q350903
+us-16,7,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-16,8,guest_judge,Kyra Sedgwick,Kyra Sedgwick,Q229572
+us-16,8,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-16,9,guest_judge,Kaia Gerber,Kaia Gerber,Q22673974
+us-16,9,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-16,10,guest_judge,Jamal Sims,Jamal Sims,Q101084480
+us-16,10,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-16,11,guest_judge,Joel Kim Booster,Joel Kim Booster,Q60048482
+us-16,11,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-16,12,guest_judge,Mayan Lopez,,
+us-16,12,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-16,13,guest_judge,Kelsea Ballerini,Kelsea Ballerini,Q18637137
+us-16,13,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-16,14,guest_judge,Ronan Farrow,Ronan Farrow,Q7365461
+us-16,14,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-16,15,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-17,1,guest_judge,Katy Perry,Katy Perry,Q42493
+us-17,1,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-17,2,guest_judge,Doechii,Doechii,Q106629186
+us-17,2,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-17,3,guest_judge,Sandra Bernhard,Sandra Bernhard,Q236181
+us-17,3,alternating_judge,Ts Madison,,
+us-17,4,guest_judge,Julia Schlaepfer,Julia Schlaepfer,Q116189466
+us-17,4,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-17,5,guest_judge,Paul W. Downs,Paul W. Downs,Q19560381
+us-17,5,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-17,6,guest_judge,Hunter Schafer,Hunter Schafer,Q59248250
+us-17,6,alternating_judge,Law Roach,Law Roach,Q95920109
+us-17,7,guest_judge,Quinta Brunson,Quinta Brunson,Q59522684
+us-17,7,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-17,8,guest_judge,Adam Lambert,Adam Lambert,Q190231
+us-17,8,alternating_judge,Jamal Sims,Jamal Sims,Q101084480
+us-17,9,guest_judge,Betsey Johnson,Betsey Johnson,Q467665
+us-17,9,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-17,10,guest_judge,Whitney Cummings,Whitney Cummings,Q3298525
+us-17,10,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-17,11,guest_judge,Sam Smith,Sam Smith,Q15123969
+us-17,11,alternating_judge,Ross Matthews,Ross Matthews,Q7369503
+us-17,12,guest_judge,Jerrod Carmichael,Jerrod Carmichael,Q20973967
+us-17,12,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-17,13,guest_judge,June Diane Raphael,June Diane Raphael,Q1713263
+us-17,13,alternating_judge,Law Roach,Law Roach,Q95920109
+us-17,14,guest_judge,Tracee Ellis Ross,Tracee Ellis Ross,Q534371
+us-17,14,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-17,15,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-17,16,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-17,16,alternating_judge,Jamal Sims,Jamal Sims,Q101084480
+us-18,1,guest_judge,Cardi B,Cardi B,Q29033668
+us-18,1,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-18,2,guest_judge,Dove Cameron,Dove Cameron,Q13560423
+us-18,2,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-18,3,guest_judge,Sarah Sherman,Sarah Sherman,Q108739322
+us-18,3,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-18,4,guest_judge,Annaleigh Ashford,Annaleigh Ashford,Q4767815
+us-18,4,alternating_judge,Law Roach,Law Roach,Q95920109
+us-18,5,guest_judge,Zara Larsson,Zara Larsson,Q4177928
+us-18,5,alternating_judge,Ross Matthews,Ross Matthews,Q7369503
+us-18,6,guest_judge,Amy Taylor,Amy Taylor (musician),Q131594057
+us-18,6,alternating_judge,Ross Matthews,Ross Matthews,Q7369503
+us-18,7,guest_judge,Leland,Leland (musician),Q21066441
+us-18,7,alternating_judge,Jamal Sims,Jamal Sims,Q101084480
+us-18,8,guest_judge,Brooke Shields,Brooke Shields,Q189400
+us-18,8,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-18,9,guest_judge,Benny Blanco,Benny Blanco,Q818048
+us-18,9,alternating_judge,Jamal Sims,Jamal Sims,Q101084480
+us-18,10,guest_judge,Iman,Iman (model),Q256531
+us-18,10,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-18,11,guest_judge,Atsuko Okatsuka,Atsuko Okatsuka,Q96323443
+us-18,11,alternating_judge,Ross Matthews,Ross Matthews,Q7369503
+us-18,12,guest_judge,Danielle Pinnock,Danielle Pinnock,Q110236251
+us-18,12,alternating_judge,Law Roach,Law Roach,Q95920109
+us-18,13,guest_judge,Julianne Nicholson,Julianne Nicholson,Q259663
+us-18,13,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-18,14,guest_judge,Teyana Taylor,Teyana Taylor,Q7708542
+us-18,14,alternating_judge,Ross Matthews,Ross Matthews,Q7369503
+us-18,15,alternating_judge,Jamal Sims,,
+us-18,16,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-18,16,alternating_judge,Jamal Sims,Jamal Sims,Q101084480
+us-as-01,1,guest_judge,Rachel Hunter,Rachel Hunter,Q259993
+us-as-01,1,guest_judge,Ross Mathews,Ross Mathews,Q7369503
+us-as-01,2,guest_judge,Busy Philipps,Busy Philipps,Q235740
+us-as-01,2,guest_judge,Vicki Lawrence,Vicki Lawrence,Q292103
+us-as-01,3,guest_judge,Rachel Dratch,Rachel Dratch,Q261977
+us-as-01,3,guest_judge,Janice Dickinson,Janice Dickinson,Q230911
+us-as-01,4,guest_judge,Mary Wilson,Mary Wilson (singer),Q2302368
+us-as-01,4,guest_judge,Rosie Perez,Rosie Perez,Q234076
+us-as-01,5,guest_judge,Wendi McLendon-Covey,Wendi McLendon-Covey,Q165296
+us-as-01,5,guest_judge,Elvira,,
+us-as-01,5,guest_judge,Mistress of the Dark,,
+us-as-01,6,guest_judge,Beth Ditto,Beth Ditto,Q12827
+us-as-01,6,guest_judge,Cheri Oteri,Cheri Oteri,Q456178
+us-as-02,1,guest_judge,Raven-Symoné,Raven-Symoné,Q188648
+us-as-02,2,guest_judge,Ross Mathews,Ross Mathews,Q7369503
+us-as-02,3,guest_judge,Jeremy Scott,Jeremy Scott,Q14484510
+us-as-02,4,guest_judge,Nicole Scherzinger,Nicole Scherzinger,Q167696
+us-as-02,5,guest_judge,Ross Mathews,,
+us-as-02,6,guest_judge,Graham Norton,Graham Norton,Q19154
+us-as-02,7,guest_judge,Aubrey Plaza,Aubrey Plaza,Q210547
+us-as-03,1,guest_judge,Vanessa Hudgens,Vanessa Hudgens,Q123174
+us-as-03,2,guest_judge,Todrick Hall,Todrick Hall,Q16205820
+us-as-03,2,guest_judge,Vanessa Williams,Vanessa Williams,Q202801
+us-as-03,2,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-03,3,guest_judge,Constance Zimmer,Constance Zimmer,Q442013
+us-as-03,3,guest_judge,Jeffrey Bowyer-Chapman,Jeffrey Bowyer-Chapman,Q22958604
+us-as-03,3,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-as-03,4,guest_judge,Kristin Chenoweth,Kristin Chenoweth,Q231811
+us-as-03,4,guest_judge,Nicole Byer,Nicole Byer,Q26856968
+us-as-03,4,alternating_judge,Carson Kressley,,
+us-as-03,5,guest_judge,Tituss Burgess,Tituss Burgess,Q7810343
+us-as-03,5,guest_judge,Shay Mitchell,Shay Mitchell,Q234709
+us-as-03,5,alternating_judge,Ross Mathews,,
+us-as-03,6,guest_judge,Adam Lambert,Adam Lambert,Q190231
+us-as-03,6,guest_judge,Emma Bunton,Emma Bunton,Q219878
+us-as-03,6,alternating_judge,Carson Kressley,,
+us-as-03,7,guest_judge,Chris Colfer,Chris Colfer,Q211566
+us-as-03,7,guest_judge,Garcelle Beauvais,Garcelle Beauvais,Q450219
+us-as-03,7,alternating_judge,Ross Mathews,,
+us-as-04,1,guest_judge,Jenifer Lewis,Jenifer Lewis,Q542262
+us-as-04,2,guest_judge,Kacey Musgraves,Kacey Musgraves,Q2783855
+us-as-04,2,guest_judge,Ciara,Ciara,Q203223
+us-as-04,3,guest_judge,Gus Kenworthy,Gus Kenworthy,Q9282773
+us-as-04,3,guest_judge,Keiynan Lonsdale,Keiynan Lonsdale,Q17523865
+us-as-04,4,guest_judge,Zoe Kravitz,Zoe Kravitz,Q227129
+us-as-04,4,guest_judge,Erica Ash,Erica Ash,Q5387851
+us-as-04,5,guest_judge,Cecily Strong,Cecily Strong,Q5056524
+us-as-04,5,guest_judge,Yvette Nicole Brown,Yvette Nicole Brown,Q444344
+us-as-04,7,guest_judge,Rita Ora,Rita Ora,Q229760
+us-as-04,7,guest_judge,Susanne Bartsch,Susanne Bartsch,Q7648747
+us-as-04,8,guest_judge,Frances Bean Cobain,Frances Bean Cobain,Q426999
+us-as-04,8,guest_judge,Ellen Pompeo,Ellen Pompeo,Q215849
+us-as-04,9,guest_judge,Jason Wu,Jason Wu,Q3807444
+us-as-04,9,guest_judge,Felicity Huffman,Felicity Huffman,Q190519
+us-as-04,10,guest_judge,Todrick Hall,Todrick Hall,Q16205820
+us-as-05,1,guest_judge,Ricky Martin,Ricky Martin,Q128799
+us-as-05,2,guest_judge,Madison Beer,Madison Beer,Q15059490
+us-as-05,2,guest_judge,Tessa Thompson,Tessa Thompson,Q271500
+us-as-05,3,guest_judge,Nicole Byer,Nicole Byer,Q26856968
+us-as-05,3,guest_judge,Martyn Lawrence Bullard,Martyn Lawrence Bullard,Q16196851
+us-as-05,4,guest_judge,Sarah Hyland,Sarah Hyland,Q233085
+us-as-05,5,guest_judge,Jeffrey Bowyer-Chapman,Jeffrey Bowyer-Chapman,Q22958604
+us-as-05,5,guest_judge,Tommy Dorfman,Tommy Dorfman,Q30105342
+us-as-05,6,guest_judge,Bebe Rexha,Bebe Rexha,Q16185856
+us-as-05,7,guest_judge,Jane Krakowski,Jane Krakowski,Q230268
+us-as-05,7,guest_judge,Sam Richardson,Sam Richardson (actor),Q24050468
+us-as-05,8,guest_judge,Todrick Hall,Todrick Hall,Q16205820
+us-as-06,2,guest_judge,Big Freedia,Big Freedia,Q4905738
+us-as-06,3,guest_judge,Tia Mowry,Tia Mowry,Q956479
+us-as-06,4,guest_judge,Jamal Sims,Jamal Sims,Q101084480
+us-as-06,5,guest_judge,Aisha Tyler,Aisha Tyler,Q241800
+us-as-06,6,guest_judge,Emma Roberts,Emma Roberts,Q228598
+us-as-06,7,guest_judge,Zaldy,Zaldy,Q30305555
+us-as-06,8,guest_judge,Tina Knowles,Tina Knowles,Q2623520
+us-as-06,9,guest_judge,Charli XCX,Charli XCX,Q5084390
+us-as-06,11,guest_judge,Justin Simien,Justin Simien,Q18386329
+us-as-07,1,guest_judge,Cameron Diaz,Cameron Diaz,Q44380
+us-as-07,1,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-07,2,guest_judge,Daphne Guinness,Daphne Guinness,Q798174
+us-as-07,2,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-as-07,3,guest_judge,Kirby Howell-Baptiste,Kirby Howell-Baptiste,Q56876940
+us-as-07,3,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-07,4,guest_judge,Jeffrey Bowyer-Chapman,Jeffrey Bowyer-Chapman,Q22958604
+us-as-07,4,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-as-07,5,guest_judge,Nikki Glaser,Nikki Glaser,Q7035226
+us-as-07,5,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-07,6,guest_judge,Tove Lo,Tove Lo,Q15948790
+us-as-07,6,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-as-07,7,guest_judge,Betsey Johnson,Betsey Johnson,Q467665
+us-as-07,7,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-07,8,guest_judge,Janicza Bravo,Janicza Bravo,Q27773793
+us-as-07,8,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-as-07,9,guest_judge,Ben Platt,Ben Platt,Q16236455
+us-as-07,9,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-07,10,guest_judge,Ronan Farrow,Ronan Farrow,Q7365461
+us-as-07,10,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-as-07,11,guest_judge,Hannah Einbinder,Hannah Einbinder,Q106873503
+us-as-07,11,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-08,1,guest_judge,Idina Menzel,Idina Menzel,Q157400
+us-as-08,1,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-as-08,2,guest_judge,Robin Thede,Robin Thede,Q7352823
+us-as-08,2,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-08,3,guest_judge,Jojo Siwa,Jojo Siwa,Q24174947
+us-as-08,3,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-as-08,4,guest_judge,Maude Apatow,Maude Apatow,Q16147452
+us-as-08,4,alternating_judge,Ts Madison,,
+us-as-08,5,guest_judge,Bowen Yang,Bowen Yang,Q60737294
+us-as-08,5,guest_judge,Matt Rogers,Matt Rogers (comedian),Q102338984
+us-as-08,5,alternating_judge,Ross Mathews,,
+us-as-08,6,guest_judge,Adam Shankman,Adam Shankman,Q350903
+us-as-08,6,alternating_judge,Ts Madison,,
+us-as-08,7,guest_judge,Javicia Leslie,Javicia Leslie,Q66722739
+us-as-08,7,alternating_judge,Carson Kressley,,
+us-as-08,8,guest_judge,Brandon Boyd,Brandon Boyd,Q446586
+us-as-08,8,alternating_judge,Ross Mathews,,
+us-as-08,9,guest_judge,Thom Filicia,Thom Filicia,Q3545095
+us-as-08,9,alternating_judge,Carson Kressley,,
+us-as-08,10,guest_judge,Zooey Deschanel,Zooey Deschanel,Q191719
+us-as-08,10,alternating_judge,Carson Kressley,,
+us-as-08,11,guest_judge,Ego Nwodim,Ego Nwodim,Q56685718
+us-as-08,11,alternating_judge,Ross Mathews,,
+us-as-08,12,alternating_judge,Carson Kressley,,
+us-as-08,12,alternating_judge,Ross Mathews,,
+us-as-09,1,guest_judge,Keke Palmer,Keke Palmer,Q273044
+us-as-09,1,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-as-09,2,guest_judge,Stephanie Hsu,Stephanie Hsu,Q63381497
+us-as-09,2,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-as-09,3,guest_judge,Anitta,Anitta (singer),Q13476301
+us-as-09,3,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-09,4,guest_judge,Brothers Osborne,Brothers Osborne,Q16208058
+us-as-09,4,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-as-09,5,guest_judge,Alec Mapa,Alec Mapa,Q510713
+us-as-09,5,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-09,6,guest_judge,Ruta Lee,Ruta Lee,Q459211
+us-as-09,6,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-09,7,guest_judge,Colton Haynes,Colton Haynes,Q932975
+us-as-09,7,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-09,8,guest_judge,Jeremy Scott,Jeremy Scott,Q14484510
+us-as-09,8,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-as-09,9,guest_judge,Kristine W,Kristine W,Q456964
+us-as-09,9,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-as-09,10,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-as-09,12,guest_judge,Connie Britton,Connie Britton,Q235519
+us-as-09,12,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-as-10,1,guest_judge,Ice Spice,Ice Spice,Q114114977
+us-as-10,1,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-as-10,2,guest_judge,Colman Domingo,Colman Domingo,Q5147723
+us-as-10,2,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-10,3,guest_judge,Kate Beckinsale,Kate Beckinsale,Q179414
+us-as-10,3,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-as-10,4,guest_judge,Susanne Bartsch,Susanne Bartsch,Q7648747
+us-as-10,4,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-as-10,5,guest_judge,Chappell Roan,Chappell Roan,Q110281146
+us-as-10,5,alternating_judge,Ross Matthews,Ross Matthews,Q7369503
+us-as-10,6,guest_judge,Adam Shankman,Adam Shankman,Q350903
+us-as-10,6,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-10,7,guest_judge,Ariana Grande,Ariana Grande,Q151892
+us-as-10,7,guest_judge,Cynthia Erivo,Cynthia Erivo,Q21592474
+us-as-10,7,alternating_judge,Law Roach,Law Roach,Q95920109
+us-as-10,8,guest_judge,Jamal Sims,Jamal Sims,Q101084480
+us-as-10,8,alternating_judge,Ross Matthews,Ross Matthews,Q7369503
+us-as-10,9,guest_judge,Mayan Lopez,,
+us-as-10,9,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-as-10,10,guest_judge,Sarah Michelle Gellar,Sarah Michelle Gellar,Q180665
+us-as-10,10,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-10,11,guest_judge,Devery Jacobs,Devery Jacobs,Q16211498
+us-as-10,11,alternating_judge,Law Roach,Law Roach,Q95920109
+us-as-10,12,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-10,12,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
+us-as-11,1,guest_judge,La Toya Jackson,La Toya Jackson,Q217427
+us-as-11,1,alternating_judge,Law Roach,Law Roach,Q95920109
+us-as-11,2,guest_judge,Kate Hudson,Kate Hudson,Q169946
+us-as-11,2,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-11,3,guest_judge,Christina Ricci,Christina Ricci,Q184103
+us-as-11,3,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-as-11,4,guest_judge,Reneé Rapp,Reneé Rapp,Q64733275
+us-as-11,4,alternating_judge,Jamal Sims,Jamal Sims,Q101084480
+us-as-11,5,guest_judge,Gina Gershon,Gina Gershon,Q229325
+us-as-11,5,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-11,6,guest_judge,Janelle James,Janelle James,Q99316716
+us-as-11,6,alternating_judge,Ross Matthews,Ross Matthews,Q7369503
+us-as-11,7,guest_judge,Juno Temple,Juno Temple,Q234434
+us-as-11,7,alternating_judge,Ross Matthews,Ross Matthews,Q7369503
+us-as-11,8,guest_judge,Brian Tyree Henry,Brian Tyree Henry,Q26924801
+us-as-11,8,alternating_judge,Jamal Sims,Jamal Sims,Q101084480
+us-as-11,9,guest_judge,Bronwyn Newport,Bronwyn Newport,Q136412483
+us-as-11,9,alternating_judge,Law Roach,Law Roach,Q95920109
+us-as-11,10,guest_judge,Evan Mulrooney,,
+us-as-11,10,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+us-as-11,11,guest_judge,Cooper Koch,Cooper Koch,Q110823038
+us-as-11,11,alternating_judge,Ts Madison,Ts Madison,Q18044716
+us-as-11,12,alternating_judge,Jamal Sims,Jamal Sims,Q101084480
+us-as-11,12,alternating_judge,Ross Matthews,Ross Matthews,Q7369503
+uk-01,1,guest_judge,Andrew Garfield,Andrew Garfield,Q23891
+uk-01,1,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-01,2,guest_judge,Maisie Williams,Maisie Williams,Q234363
+uk-01,2,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-01,3,guest_judge,Twiggy,Twiggy,Q229442
+uk-01,3,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-01,4,guest_judge,Geri Halliwell,Geri Halliwell,Q19845
+uk-01,4,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-01,5,guest_judge,Jade Thirlwall,Jade Thirlwall,Q19750540
+uk-01,5,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-01,6,guest_judge,Cheryl,Cheryl (singer),Q212772
+uk-01,6,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-01,7,guest_judge,Michaela Coel,Michaela Coel,Q18637243
+uk-01,7,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-01,8,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-01,8,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-02,1,guest_judge,Elizabeth Hurley,Elizabeth Hurley,Q75622
+uk-02,1,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-02,2,guest_judge,Sheridan Smith,Sheridan Smith,Q3355676
+uk-02,2,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-02,3,guest_judge,Jourdan Dunn,Jourdan Dunn,Q2357124
+uk-02,3,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-02,4,guest_judge,Lorraine Kelly,Lorraine Kelly,Q3259652
+uk-02,4,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-02,5,guest_judge,MNEK,MNEK,Q6716905
+uk-02,5,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-02,6,guest_judge,Jessie Ware,Jessie Ware,Q218042
+uk-02,6,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-02,7,guest_judge,Maya Jama,Maya Jama,Q40548765
+uk-02,7,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-02,8,guest_judge,Dawn French,Dawn French,Q236309
+uk-02,8,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-02,9,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-02,10,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-02,10,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-03,1,guest_judge,Matt Lucas,Matt Lucas,Q317251
+uk-03,1,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-03,2,guest_judge,Oti Mabuse,Oti Mabuse,Q19513558
+uk-03,2,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-03,3,guest_judge,Nicola Coughlan,Nicola Coughlan,Q38769353
+uk-03,3,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-03,4,guest_judge,Emma Bunton,Emma Bunton,Q219878
+uk-03,4,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-03,5,guest_judge,Leigh-Anne Pinnock,Leigh-Anne Pinnock,Q19750811
+uk-03,5,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-03,6,guest_judge,Lulu,Lulu (singer),Q229716
+uk-03,6,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-03,7,guest_judge,Alesha Dixon,Alesha Dixon,Q19182
+uk-03,7,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-03,8,guest_judge,Russell Tovey,Russell Tovey,Q716998
+uk-03,8,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-03,9,guest_judge,Kathy Burke,Kathy Burke,Q444306
+uk-03,9,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-03,10,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-03,10,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-04,1,guest_judge,Dame Joanna Lumley,Joanna Lumley,Q254886
+uk-04,1,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-04,2,guest_judge,FKA Twigs,FKA Twigs,Q15291033
+uk-04,2,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-04,3,guest_judge,Leomie Anderson,Leomie Anderson,Q38048850
+uk-04,3,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-04,4,guest_judge,Alison Hammond,Alison Hammond,Q4727087
+uk-04,4,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-04,5,guest_judge,Hannah Waddingham,Hannah Waddingham,Q5648978
+uk-04,5,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-04,6,guest_judge,Mel B,Mel B,Q236005
+uk-04,6,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-04,7,guest_judge,Raven,Raven (drag queen),Q7296390
+uk-04,7,guest_judge,Boy George,Boy George,Q312883
+uk-04,7,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-04,8,guest_judge,Lorraine Pascale,Lorraine Pascale,Q4346480
+uk-04,8,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-04,9,guest_judge,Olly Alexander,Olly Alexander,Q7088396
+uk-04,9,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-04,10,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-04,10,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-05,1,guest_judge,Kristen McMenamy,Kristen McMenamy,Q1751689
+uk-05,1,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-05,2,guest_judge,Yasmin Finney,Yasmin Finney,Q106629302
+uk-05,2,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-05,3,guest_judge,Sophie Ellis-Bextor,Sophie Ellis-Bextor,Q216899
+uk-05,3,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-05,4,guest_judge,Suranne Jones,Suranne Jones,Q2647107
+uk-05,4,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-05,5,guest_judge,Cush Jumbo,Cush Jumbo,Q517935
+uk-05,5,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-05,6,guest_judge,Alexandra Burke,Alexandra Burke,Q234161
+uk-05,6,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-05,7,guest_judge,Joel Dommett,Joel Dommett,Q16204224
+uk-05,7,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-05,8,guest_judge,Daphne Guinness,Daphne Guinness,Q798174
+uk-05,8,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-05,9,guest_judge,Aisling Bea,Aisling Bea,Q4120200
+uk-05,9,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-05,10,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-05,10,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-06,1,guest_judge,Alison Goldfrapp,Alison Goldfrapp,Q168555
+uk-06,1,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-06,2,guest_judge,Kristen McMenamy,Kristen McMenamy,Q1751689
+uk-06,2,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-06,3,guest_judge,Simon Le Bon,Simon Le Bon,Q436150
+uk-06,3,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-06,4,guest_judge,Mabel,Mabel (singer),Q39069621
+uk-06,4,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-06,5,guest_judge,Claire Richards,Claire Richards,Q5125290
+uk-06,5,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-06,6,guest_judge,Amanda Holden,Amanda Holden,Q237204
+uk-06,6,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-06,7,guest_judge,Beverley Knight,Beverley Knight,Q508171
+uk-06,7,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-06,8,guest_judge,AJ Odudu,AJ Odudu,Q16148087
+uk-06,8,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-06,9,guest_judge,Siobhán McSweeney,Siobhán McSweeney,Q26736706
+uk-06,9,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-06,10,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-06,10,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-07,1,guest_judge,Joel Dommett,Joel Dommett,Q16204224
+uk-07,1,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-07,2,guest_judge,Michelle de Swarte,Michelle de Swarte,Q6837305
+uk-07,2,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-07,3,guest_judge,Nadine Coyle,Nadine Coyle,Q977999
+uk-07,3,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-07,4,guest_judge,Jane Horrocks,Jane Horrocks,Q237178
+uk-07,4,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-07,5,guest_judge,Jamie-Lee O'Donnell,Jamie-Lee O'Donnell,Q68033055
+uk-07,5,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-07,6,guest_judge,Mazz Murray,Mazz Murray,Q16214526
+uk-07,6,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-07,7,guest_judge,Susan Wokoma,Susan Wokoma,Q17581409
+uk-07,7,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-07,8,guest_judge,Mutya Buena,Mutya Buena,Q233268
+uk-07,8,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-07,9,guest_judge,Sophie Willan,Sophie Willan,Q39001771
+uk-07,9,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-07,10,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-07,10,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-08,1,guest_judge,Thandiwe Newton,Thandiwe Newton,Q229029
+uk-08,1,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-08,2,guest_judge,Erin O'Connor,Erin O'Connor,Q1884047
+uk-08,2,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-08,3,guest_judge,Martin Fry,Martin Fry,Q3736302
+uk-08,3,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-08,4,guest_judge,Layton Williams,Layton Williams,Q6505720
+uk-08,4,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-08,5,guest_judge,Michèle Lamy,Michèle Lamy,Q3311289
+uk-08,5,guest_judge,Rick Astley,Rick Astley,Q219237
+uk-08,5,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-08,6,guest_judge,Anne-Marie,Anne-Marie,Q25396976
+uk-08,6,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-08,7,guest_judge,Kadiff Kirwan,Kadiff Kirwan,Q58104104
+uk-08,7,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-08,8,guest_judge,Cat Burns,Cat Burns,Q111303070
+uk-08,8,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-08,9,guest_judge,Michelle de Swarte,Michelle de Swarte,Q6837305
+uk-08,9,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-vtw-01,1,guest_judge,Melanie C,Melanie C,Q151830
+uk-vtw-01,1,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-vtw-01,2,guest_judge,Daisy May Cooper,Daisy May Cooper,Q36490045
+uk-vtw-01,2,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-vtw-01,3,guest_judge,Jonathan Bailey,Jonathan Bailey,Q6272488
+uk-vtw-01,3,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-vtw-01,4,guest_judge,Clara Amfo,Clara Amfo,Q19609571
+uk-vtw-01,4,guest_judge,Michelle Keegan,Michelle Keegan,Q3304414
+uk-vtw-01,5,guest_judge,Jade Thirlwall,Jade Thirlwall,Q19750540
+uk-vtw-01,5,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-vtw-01,6,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-vtw-02,1,guest_judge,Richard E. Grant,Richard E. Grant,Q380856
+uk-vtw-02,1,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-vtw-02,2,guest_judge,Adwoa Aboah,Adwoa Aboah,Q28967562
+uk-vtw-02,2,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-vtw-02,3,guest_judge,Kim Petras,Kim Petras,Q60964
+uk-vtw-02,3,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-vtw-02,4,guest_judge,Tom Daley,Tom Daley,Q313885
+uk-vtw-02,4,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-vtw-02,5,guest_judge,Self Esteem,Self Esteem (musician),Q65029061
+uk-vtw-02,5,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-vtw-02,6,guest_judge,Motsi Mabuse,Motsi Mabuse,Q1950037
+uk-vtw-02,6,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-vtw-02,7,guest_judge,Katherine Ryan,Katherine Ryan,Q6376537
+uk-vtw-02,7,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-vtw-02,8,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-vtw-02,8,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-vtw-03,1,guest_judge,Loreen,Loreen,Q483376
+uk-vtw-03,1,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-vtw-03,2,guest_judge,Kristen McMenamy,Kristen McMenamy,Q1751689
+uk-vtw-03,2,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-vtw-03,3,guest_judge,Jade Thirlwall,Jade Thirlwall,Q19750540
+uk-vtw-03,3,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-vtw-03,4,guest_judge,Keren Woodward,Keren Woodward,Q6393817
+uk-vtw-03,4,guest_judge,Sara Dallin,Sara Dallin,Q1141579
+uk-vtw-03,4,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-vtw-03,5,guest_judge,Will Poulter,Will Poulter,Q1319882
+uk-vtw-03,5,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-vtw-03,6,guest_judge,Lucy Punch,Lucy Punch,Q261579
+uk-vtw-03,6,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-vtw-03,7,guest_judge,Anastacia,Anastacia,Q34584
+uk-vtw-03,7,alternating_judge,Graham Norton,Graham Norton,Q19154
+uk-vtw-03,8,alternating_judge,Alan Carr,Alan Carr,Q32795
+uk-vtw-03,8,alternating_judge,Graham Norton,Graham Norton,Q19154
+ca-01,1,guest_host,Elisha Cuthbert,Elisha Cuthbert,Q188500
+ca-01,2,guest_host,Jade Hassouné,Jade Hassouné,Q47069662
+ca-01,3,guest_host,Deborah Cox,Deborah Cox,Q457622
+ca-01,4,guest_host,Evan Biddell,Evan Biddell,
+ca-01,5,guest_host,Mary Walsh,Mary Walsh (actress),Q3296255
+ca-01,6,guest_host,Tom Green,Tom Green,Q315826
+ca-01,7,guest_host,Allie X,Allie X,Q16150821
+ca-01,8,guest_host,Amanda Brugel,Amanda Brugel,Q4739577
+ca-01,9,guest_host,Michelle Visage,Michelle Visage,Q6837278
+ca-01,10,guest_host,Traci Melchor,Traci Melchor,Q19519434
+ca-02,1,guest_judge,Caitlin Cronenberg,Caitlin Cronenberg,Q56855485
+ca-02,1,alternating_judge,Amanda Brugel,Amanda Brugel,Q4739577
+ca-02,2,guest_judge,Hollywood Jade,Hollywood Jade,Q108877492
+ca-02,2,alternating_judge,Traci Melchor,Traci Melchor,Q19519434
+ca-02,3,guest_judge,Fefe Dobson,Fefe Dobson,Q292386
+ca-02,3,alternating_judge,Amanda Brugel,Amanda Brugel,Q4739577
+ca-02,4,guest_judge,Connor Jessup,Connor Jessup,Q1126413
+ca-02,4,alternating_judge,Traci Melchor,Traci Melchor,Q19519434
+ca-02,5,guest_judge,Bif Naked,Bif Naked,Q451278
+ca-02,5,alternating_judge,Traci Melchor,Traci Melchor,Q19519434
+ca-02,6,guest_judge,Gigi Gorgeous,Gigi Gorgeous,Q1545337
+ca-02,6,alternating_judge,Amanda Brugel,Amanda Brugel,Q4739577
+ca-02,7,guest_judge,Emma Hunter,Emma Hunter (actress),Q47542822
+ca-02,7,alternating_judge,Amanda Brugel,Amanda Brugel,Q4739577
+ca-02,8,guest_judge,Mitsou,Mitsou,Q2300760
+ca-02,8,alternating_judge,Traci Melchor,Traci Melchor,Q19519434
+ca-02,9,alternating_judge,Traci Melchor,Traci Melchor,Q19519434
+ca-02,9,alternating_judge,Amanda Brugel,Amanda Brugel,Q4739577
+ca-02,10,alternating_judge,Traci Melchor,Traci Melchor,Q19519434
+ca-02,10,alternating_judge,Amanda Brugel,Amanda Brugel,Q4739577
+ca-03,1,guest_judge,Monika Schnarre,Monika Schnarre,Q459736
+ca-03,2,guest_judge,Carole Pope,Carole Pope,Q5044723
+ca-03,3,guest_judge,Vanessa Vanjie Mateo,Vanessa Vanjie Mateo,Q52106707
+ca-03,3,guest_judge,Hollywood Jade,Hollywood Jade,Q108877492
+ca-03,4,guest_judge,Sarain Fox,Sarain Fox,Q106615937
+ca-03,4,guest_judge,Jimbo,Jimbo (drag queen),Q104844641
+ca-03,5,guest_judge,Sarain Fox,Sarain Fox,Q106615937
+ca-03,6,guest_judge,Mei Pang,,
+ca-03,7,guest_judge,Jeremy Dutcher,Jeremy Dutcher,Q55092446
+ca-03,8,guest_judge,Lesley Hampton,Lesley Hampton,Q112626139
+ca-03,9,guest_judge,Sarah Nurse,Sarah Nurse,Q21622238
+ca-04,1,guest_judge,Tegan,,
+ca-04,1,guest_judge,Sara,,
+ca-04,2,guest_judge,Ra'Jah O'Hara,Ra'Jah O'Hara,Q64224739
+ca-04,3,guest_judge,Rêve,Rêve (singer),Q111943020
+ca-04,4,guest_judge,Christian Allaire,Christian Allaire,Q123674228
+ca-04,5,guest_judge,Jaida Essence Hall,Jaida Essence Hall,Q95684633
+ca-04,6,guest_judge,Winnie Harlow,Winnie Harlow,Q19791141
+ca-04,7,guest_judge,Luann de Lesseps,Luann de Lesseps,Q6694780
+ca-04,8,guest_judge,Sarain Fox,Sarain Fox,Q106615937
+ca-04,9,guest_judge,Nelly Furtado,Nelly Furtado,Q80424
+ca-05,1,guest_judge,Lu Kala,Lu Kala,Q98349429
+ca-05,2,guest_judge,Peaches,Peaches (musician),Q235095
+ca-05,2,guest_judge,Sarain Fox,,
+ca-05,3,guest_judge,Shea Couleé,Shea Couleé,Q48688208
+ca-05,4,guest_judge,Lauren Chan,Lauren Chan,Q112659363
+ca-05,5,guest_judge,Simone Denny,Simone Denny,Q7520295
+ca-05,6,guest_judge,Steph Tolev,Steph Tolev,Q83978599
+ca-05,7,guest_judge,Sarain Fox,Sarain Fox,Q106615937
+ca-05,8,guest_judge,Ts Madison,Ts Madison,Q18044716
+ca-05,9,guest_judge,Orville Peck,Orville Peck,Q64729746
+ca-06,1,guest_judge,Paula Abdul,Paula Abdul,Q185465
+ca-06,1,alternating_judge,Hollywood Jade,Hollywood Jade,Q108877492
+ca-06,2,guest_judge,Glamzilla,,
+ca-06,2,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+ca-06,3,guest_judge,Icesis Couture,Icesis Couture,Q110054905
+ca-06,3,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+ca-06,4,guest_judge,Alyssa Edwards,Alyssa Edwards,Q16201417
+ca-06,4,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+ca-06,5,guest_judge,Kiesza,Kiesza,Q16730833
+ca-06,5,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+ca-06,6,alternating_judge,Sarain Fox,Sarain Fox,Q106615937
+ca-06,7,guest_judge,Erdem Moralıoğlu,Erdem Moralıoğlu,Q1349083
+ca-06,7,alternating_judge,Sarain Fox,Sarain Fox,Q106615937
+ca-06,8,guest_judge,Allison Russell,Allison Russell,Q96337353
+ca-06,8,alternating_judge,Sarain Fox,Sarain Fox,Q106615937
+ca-06,9,guest_judge,Rufus Wainwright,Rufus Wainwright,Q192402
+ca-06,9,alternating_judge,Hollywood Jade,Hollywood Jade,Q108877492
+ca-07,1,guest_judge,Sasha Colby,Sasha Colby,Q115689986
+ca-07,1,alternating_judge,Sarain Fox,Sarain Fox,Q106615937
+ca-07,1,alternating_judge,Hollywood Jade,Hollywood Jade,Q108877492
+ca-07,2,guest_judge,Wally Baram,Wally Baram,Q107546391
+ca-07,2,alternating_judge,Sarain Fox,,
+ca-07,2,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
+ca-07,3,special_guest,Luna DuBois,Luna DuBois,Q123848702
+ca-07,3,special_guest,Minhi Wang,Minhi Wang,Q130627892
+ca-07,3,alternating_judge,Carson Kressley,,
+ca-07,3,alternating_judge,Traci Melchor,Traci Melchor,Q19519434
+ca-07,4,guest_judge,Joel Kim Booster,Joel Kim Booster,Q60048482
+ca-07,4,alternating_judge,Carson Kressley,,
+ca-07,4,alternating_judge,Traci Melchor,,
+ca-vtw-01,1,guest_judge,Anjulie,Anjulie,Q4765883
+ca-vtw-01,2,guest_judge,Priyanka,Priyanka (drag queen),Q98901190
+ca-vtw-01,2,guest_judge,Sarain Fox,Sarain Fox,Q106615937
+ca-vtw-01,3,guest_judge,Hollywood Jade,Hollywood Jade,Q108877492
+ca-vtw-01,3,guest_judge,Jeanne Beker,Jeanne Beker,Q6172025
+ca-vtw-01,4,guest_judge,Gary Janetti,Gary Janetti,Q5525312
+ca-vtw-01,5,guest_judge,Joe Zee,Joe Zee,Q6213110
+ca-vtw-01,6,guest_judge,Monét X Change,Monét X Change,Q55092372
+ca-vtw-02,1,guest_judge,Charlotte Cardin,Charlotte Cardin,Q27581861
+ca-vtw-02,2,guest_judge,Lisa Rinna,Lisa Rinna,Q239576
+ca-vtw-02,3,guest_judge,Kirk Pickersgill,,
+ca-vtw-02,4,guest_judge,Samantha Bee,Samantha Bee,Q4273978
+ca-vtw-02,4,guest_judge,Sarain Fox,Sarain Fox,Q106615937
+ca-vtw-02,5,guest_judge,Alessia Cara,Alessia Cara,Q20090091
+ca-vtw-02,5,guest_judge,Sarain Fox,Sarain Fox,Q106615937
+ca-vtw-02,6,guest_judge,Sarain Fox,Sarain Fox,Q106615937
+ca-vtw-02,6,guest_judge,Ra'Jah O'Hara,Ra'Jah O'Hara,Q64224739
+ca-as-01,1,guest_judge,Kathy Griffin,Kathy Griffin,Q432437
+ca-as-01,2,guest_judge,Rebecca Black,Rebecca Black,Q18804
+ca-as-01,3,guest_judge,Christian Allaire,Christian Allaire,Q123674228
+ca-as-01,4,guest_judge,Robby Hoffman,Robby Hoffman,Q105044503
+ca-as-01,5,guest_judge,Lemon,Lemon (drag queen),Q107723113
+du-01,4,guest_judge,Elz Carrad,,
+du-01,5,guest_judge,Rena Owen,Rena Owen,Q434301
+du-02,2,guest_judge,Lucy Lawless,Lucy Lawless,Q133112
+du-02,3,guest_judge,Urzila Carlson,Urzila Carlson,Q62057888
+du-03,1,guest_judge,Deva Mahal,Deva Mahal,Q50822230
+du-03,2,guest_judge,Maria Thattil,Maria Thattil,Q101084146
+du-03,3,guest_judge,Adam Lambert,Adam Lambert,Q190231
+du-03,4,guest_judge,Keiynan Lonsdale,Keiynan Lonsdale,Q17523865
+du-03,5,guest_judge,Rachel Hunter,Rachel Hunter,Q259993
+du-03,6,guest_judge,Amy Taylor,,
+du-03,7,guest_judge,Josh Cavallo,Josh Cavallo,Q80846210
+du-04,1,guest_judge,Sasha Colby,Sasha Colby,Q115689986
+du-04,1,coach,Isis Avis Loren,Isis Avis Loren,Q122609435
+du-04,2,guest_judge,Kween Kong,Kween Kong,Q113510469
+du-04,2,coach,Isis Avis Loren,Isis Avis Loren,Q122609435
+du-04,3,guest_judge,Ladyhawke,Ladyhawke (musician),Q237197
+du-04,3,coach,Kita Mean,Kita Mean,Q107271376
+du-04,4,guest_judge,G Flip,G Flip,Q55237964
+du-04,4,coach,Isis Avis Loren,Isis Avis Loren,Q122609435
+du-04,5,guest_judge,Peach PRC,Peach PRC,Q105687525
+du-04,5,coach,Spankie Jackzon,Spankie Jackzon,Q112960558
+du-04,6,guest_judge,Matt Okine,Matt Okine,Q17612856
+du-04,6,coach,Isis Avis Loren,,
+du-04,7,guest_judge,Anita Wigl'it,Anita Wigl'it,Q107271380
+du-04,7,coach,Kita Mean,Kita Mean,Q107271376
+du-04,8,guest_judge,Sophie Monk,Sophie Monk,Q189132
+du-04,8,coach,Isis Avis Loren,Isis Avis Loren,Q122609435
+du-vtw-01,1,guest_judge,Beks,,
+du-vtw-01,3,guest_judge,Markella Kavenagh,Markella Kavenagh,Q75669730
+du-vtw-01,4,guest_judge,Blu Hydrangea,Blu Hydrangea,Q104176022
+du-vtw-01,5,guest_judge,Keiynan Lonsdale,Keiynan Lonsdale,Q17523865
+th-01,1,guest_judge,Madame Mod,,
+th-01,1,guest_judge,Madeaw,,
+th-01,1,guest_judge,Pa-Tue,,
+th-01,2,guest_judge,Marsha Vadhanapanich,Marsha Vadhanapanich,Q3182888
+th-01,2,guest_judge,Jai Sira,,
+th-01,3,guest_judge,Mae Baan Mee Nuad,,
+th-01,3,guest_judge,Prapakas,,
+th-01,3,guest_judge,Cris Horwang,Cris Horwang,Q13013719
+th-01,4,guest_judge,Ananda Everingham,Ananda Everingham,Q485748
+th-01,4,guest_judge,Sinjai Plengpanich,Sinjai Plengpanich,Q4924374
+th-01,4,guest_judge,Pattriya Na Nakorn,,
+th-01,5,guest_judge,Metinee Kingpayom,Metinee Kingpayom,Q16138844
+th-01,5,guest_judge,Polpat Asavaprapha,Polpat Asavaprapha,Q31191090
+th-01,6,guest_judge,Araya A. Hargate,Araya A. Hargate,Q13023986
+th-01,6,guest_judge,Ornapa Krisadee [th],,
+th-01,6,guest_judge,Pavarisa Chumvigrant,,
+th-01,7,guest_judge,Ploy Chermarn,Laila Boonyasak,Q2056133
+th-01,7,guest_judge,Utt Uttsada,Utt Panichkul,Q1627393
+th-01,7,guest_judge,Chom,,
+th-02,1,guest_judge,Yai Amat Nimitpark,,
+th-02,1,guest_judge,Pitt Karchai,,
+th-02,1,guest_judge,Tae Piyarat Kaljareuk,,
+th-02,2,guest_judge,Nut Prakopsantisook,,
+th-02,2,guest_judge,Sonya Couling,Sonya Couling,Q4272902
+th-02,3,guest_judge,Sakuntala Thianphairot,,
+th-02,3,guest_judge,Vatanika,,
+th-02,4,guest_judge,Robert Poonpipat,,
+th-02,4,guest_judge,Surivipa Poonpipat,,
+th-02,5,guest_judge,Cindy Bishop,Cindy Bishop,Q2972733
+th-02,5,guest_judge,Pae Arak,,
+th-02,6,guest_judge,Maria Lynn Ehren,,
+th-02,6,guest_judge,John Winyu,,
+th-02,6,guest_judge,Moo Asava,,
+th-02,7,guest_judge,James Rusameekae Fagerlund,,
+th-02,7,guest_judge,Madame Mod,,
+th-02,7,guest_judge,Tae Piyarat Kaljareuk,,
+th-02,8,guest_judge,Hungry,,
+th-02,8,guest_judge,Metinee Kingpayom,Metinee Kingpayom,Q16138844
+th-02,8,guest_judge,"Khemanit ""Pancake"" Jamikorn",Khemanit Jamikorn,Q13024483
+th-02,9,guest_judge,Apaporn Nakornsawan,,
+th-02,9,guest_judge,Jennifer Kim,,
+th-02,9,guest_judge,"Sombat ""Tue"" Tirasaroj",,
+th-02,10,guest_judge,New,,
+th-02,10,guest_judge,Jiew,,
+th-02,10,guest_judge,New Atiwat,,
+th-02,10,guest_judge,Petch Paopetch,,
+th-02,11,guest_judge,Gene Kasidit,,
+th-02,11,guest_judge,Jai Sira,,
+th-03,1,guest_judge,Rhatha Phongam,Rhatha Phongam,Q13019248
+th-03,2,guest_judge,Maria Lynn Ehren,Maria Lynn Ehren,Q33952045
+th-03,3,guest_judge,Badmixy,,
+th-03,3,guest_judge,Paolo Ballesteros,Paolo Ballesteros,Q7132143
+th-03,4,guest_judge,Title Kittiphak,,
+th-03,5,guest_judge,Cindy Bishop,Cindy Bishop,Q2972733
+th-03,6,guest_judge,Mintita Wattanakul,Mintita Wattanakul,Q13019008
+th-03,6,guest_judge,Silvy Pavida,,
+th-03,7,guest_judge,Kanticha Chumma,Kanticha Chumma,Q25541173
+th-03,8,guest_judge,Eyeta,,
+th-03,8,guest_judge,Nicky Doll,Nicky Doll,Q95478879
+th-03,9,guest_judge,Pa-Tue,,
+th-03,10,guest_judge,Christina Aguilar,Christina Aguilar,Q5110740
+nl-01,1,alternating_judge,Claes Iversen [nl],,
+nl-01,1,alternating_judge,Sanne Wallis de Vries [nl],,
+nl-01,2,guest_judge,Nikkie de Jager,Nikkie de Jager,Q28112642
+nl-01,2,alternating_judge,Roxeanne Hazes [nl],,
+nl-01,3,guest_judge,Rick Paul van Mulligen,,
+nl-01,3,alternating_judge,Claes Iversen,,
+nl-01,4,guest_judge,Amber Vineyard,,
+nl-01,4,alternating_judge,Sanne Wallis de Vries,,
+nl-01,5,guest_judge,Carlo Boszhard,Carlo Boszhard,Q1041909
+nl-01,5,guest_judge,Ruth Jacott,Ruth Jacott,Q289881
+nl-01,6,guest_judge,Ryanne van Dorst [nl],,
+nl-01,6,guest_judge,Loiza Lamers,Loiza Lamers,Q21259502
+nl-01,7,guest_judge,Edsilia Rombley,Edsilia Rombley,Q463424
+nl-01,7,alternating_judge,Roxeanne Hazes,,
+nl-01,8,guest_judge,Nikkie de Jager,Nikkie de Jager,Q28112642
+nl-01,8,alternating_judge,Sanne Wallis de Vries,,
+nl-01,8,alternating_judge,Claes Iversen,,
+nl-02,1,alternating_judge,Carlo Boszhard,Carlo Boszhard,Q1041909
+nl-02,1,guest_judge,Elise Schaap,Elise Schaap,Q2056490
+nl-02,2,alternating_judge,Carlo Boszhard,Carlo Boszhard,Q1041909
+nl-02,2,guest_judge,Soundos El Ahmadi [nl],,
+nl-02,3,alternating_judge,Carlo Boszhard,Carlo Boszhard,Q1041909
+nl-02,3,guest_judge,Buddy Vedder,Buddy Vedder,Q20873952
+nl-02,4,alternating_judge,Raven van Dorst,Raven van Dorst,Q1893906
+nl-02,4,guest_judge,Freek Bartels [nl],,
+nl-02,5,alternating_judge,Raven van Dorst,Raven van Dorst,Q1893906
+nl-02,5,guest_judge,Alex Klaasen [nl],,
+nl-02,6,alternating_judge,Carlo Boszhard,Carlo Boszhard,Q1041909
+nl-02,6,guest_judge,Merol,Merel Baldé,Q22786422
+nl-02,7,guest_judge,Glennis Grace,Glennis Grace,Q281959
+nl-02,7,guest_judge,Tina de Bruin,Tina de Bruin,Q2424758
+nl-02,8,alternating_judge,Carlo Boszhard,Carlo Boszhard,Q1041909
+nl-02,8,alternating_judge,Raven van Dorst,Raven van Dorst,Q1893906
+nl-02,8,guest_judge,Envy Peru,Envy Peru,Q99342660
+es-01,1,guest_judge,Jon Kortajarena,Jon Kortajarena,Q716527
+es-01,2,guest_judge,Paca la Piraña,Paca la Piraña,Q100573746
+es-01,3,guest_judge,Carlos Areces,Carlos Areces,Q2687792
+es-01,4,guest_judge,Bad Gyal,Bad Gyal,Q25432114
+es-01,5,guest_judge,Alaska,Alaska (singer),Q1199942
+es-01,6,guest_judge,Susi Caramelo [es],,
+es-01,7,guest_judge,Envy Peru,Envy Peru,Q99342660
+es-02,1,guest_judge,Gloria Trevi,Gloria Trevi,Q388035
+es-02,2,guest_judge,La Zowi,La Zowi,Q62008751
+es-02,3,guest_judge,Eduardo Casanova,Eduardo Casanova,Q3626210
+es-02,4,guest_judge,La Prohibida,La Prohibida,Q2536304
+es-02,5,guest_judge,María León,María León (actress),Q6004136
+es-02,6,guest_judge,Choriza May,Choriza May,Q108150847
+es-02,7,guest_judge,Ruth Lorenzo,Ruth Lorenzo,Q6723363
+es-02,8,guest_judge,Anabel Alonso,Anabel Alonso,Q4750585
+es-02,9,guest_judge,Alexis Mateo,Alexis Mateo,Q4721490
+es-03,1,guest_judge,Paco León,Paco León,Q3621855
+es-03,2,guest_judge,Soraya,Soraya Arnelas,Q230340
+es-03,3,guest_judge,Palomo Spain [es],,
+es-03,4,guest_judge,Paco Plaza,Paco Plaza,Q577959
+es-03,5,guest_judge,La Terremoto de Alcorcón,La Terremoto de Alcorcón,Q3089692
+es-03,6,guest_judge,Mónica Cruz,Mónica Cruz,Q237152
+es-03,7,guest_judge,Eva Soriano,Eva Soriano,Q61424063
+es-03,8,guest_judge,María Peláe,María Peláe,Q111336885
+es-03,9,guest_judge,Valentina,Valentina (drag queen),Q54948269
+es-04,1,guest_judge,Boris Izaguirre,Boris Izaguirre,Q708841
+es-04,2,guest_judge,Manuela Trasobares,Manuela Trasobares,Q2469656
+es-04,3,guest_judge,Loles León,Loles León,Q265719
+es-04,4,guest_judge,Belén Aguilera,Belén Aguilera,Q111311248
+es-04,5,guest_judge,Valeria Vegas,Valeria Vegas,Q61538759
+es-04,6,guest_judge,Melody,Melody (Spanish singer),Q466111
+es-04,7,guest_judge,Eduardo Navarrete,,
+es-04,8,guest_judge,Valeria Ros,Valeria Ros,Q50360111
+es-05,1,guest_judge,Amaia,Amaia (singer),Q45212227
+es-05,2,guest_judge,Yolanda Ramos,Yolanda Ramos,Q3572483
+es-05,3,guest_judge,Rossy de Palma,Rossy de Palma,Q266626
+es-05,4,guest_judge,Rebeca,Rebeca (singer),Q7301634
+es-05,5,guest_judge,Brays Efe,Brays Efe,Q28482664
+es-05,6,guest_judge,La Dani,La Dani,Q118363564
+es-as-01,1,guest_judge,Bárbara Rey,Bárbara Rey,Q2929242
+es-as-01,2,guest_judge,Silvia Abril,Silvia Abril,Q129501
+es-as-01,3,guest_judge,Laura Sánchez,Laura Sánchez (model),Q3041832
+es-as-01,4,guest_judge,Nathy Peluso,Nathy Peluso,Q57208379
+es-as-01,5,guest_judge,Inés Hernand,Inés Hernand,Q110734916
+it-01,1,guest_judge,Cristina D'Avena,Cristina D'Avena,Q869804
+it-01,2,guest_judge,Fabio Mollo,Fabio Mollo,Q28924408
+it-01,2,guest_judge,Gianmarco Saurino [it],,
+it-01,3,guest_judge,Vladimir Luxuria,Vladimir Luxuria,Q258305
+it-01,3,guest_judge,Nick Cerioni,,
+it-01,4,guest_judge,Donatella Rettore,Donatella Rettore,Q403587
+it-01,4,guest_judge,Giancarlo Commare,,
+it-01,5,guest_judge,Coco Rebecca Edogamhe,,
+it-01,5,guest_judge,Enzo Miccio,Enzo Miccio,Q2612164
+it-01,6,guest_judge,Ambra Angiolini,Ambra Angiolini,Q437455
+it-02,1,guest_judge,Patty Pravo,Patty Pravo,Q466422
+it-02,2,guest_judge,Ludovico Tersigni,Ludovico Tersigni,Q60296845
+it-02,2,guest_judge,Nancy Brilli,Nancy Brilli,Q1040975
+it-02,3,guest_judge,Sandra Milo,Sandra Milo,Q291915
+it-02,4,guest_judge,Alessandra Celentano [it],,
+it-02,5,guest_judge,Nick Cerioni,,
+it-02,5,guest_judge,Vito Coppola,Vito Coppola,Q111503908
+it-02,6,guest_judge,Claudia Gerini,Claudia Gerini,Q468793
+it-02,7,guest_judge,Michela Giraud,Michela Giraud,Q63396754
+it-02,7,guest_judge,Supremme de Luxe,Supremme de Luxe,Q106646411
+it-02,8,guest_judge,Luca Tomassini,,
+it-02,8,guest_judge,Paola Iezzi,Paola & Chiara,Q1247752
+it-03,1,guest_judge,Myss Keta,Myss Keta,Q56260243
+it-03,2,guest_judge,Alessandra Mastronardi,Alessandra Mastronardi,Q254500
+it-03,3,guest_judge,Chiara Iezzi,Chiara Iezzi,Q11723267
+it-03,4,guest_judge,Ciro Immobile,Ciro Immobile,Q458101
+it-03,4,guest_judge,Jessica Melena,,
+it-03,5,guest_judge,Rosa Chemical,Rosa Chemical,Q100268282
+it-03,6,guest_judge,Tiziano Ferro,Tiziano Ferro,Q492029
+it-03,7,guest_judge,Andreas Müller [it],,
+it-03,7,guest_judge,Veronica Peparini [it],,
+it-03,8,guest_judge,Anna Dello Russo,Anna Dello Russo,Q2461630
+it-03,9,guest_judge,Filippo Timi,Filippo Timi,Q551820
+it-03,10,guest_judge,Sabrina Salerno,Sabrina Salerno,Q232479
+it-03,10,guest_judge,Jo Squillo,Jo Squillo,Q3808524
+it-03,12,guest_judge,Melissa Satta,Melissa Satta,Q1102536
+fr-01,1,guest_judge,Iris Mittenaere,Iris Mittenaere,Q21782661
+fr-01,1,guest_judge,Jean-Paul Gaultier,Jean-Paul Gaultier,Q242868
+fr-01,2,guest_judge,Marianne James,Marianne James,Q1896838
+fr-01,3,guest_judge,Chantal Thomass,,
+fr-01,3,guest_judge,Véronique Philipponnat,,
+fr-01,4,guest_judge,Bilal Hassani,Bilal Hassani,Q60458248
+fr-01,5,guest_judge,Shy'm,Shy'm,Q242432
+fr-01,5,guest_judge,Yanis Marshall,Yanis Marshall,Q54358658
+fr-01,6,guest_judge,Alexandre Mattiussi,,
+fr-01,6,guest_judge,Yseult,Yseult (singer),Q29788794
+fr-01,7,guest_judge,Loïc Prigent,,
+fr-01,7,guest_judge,Raya Martigny,,
+fr-01,8,guest_judge,Olivier Rousteing,Olivier Rousteing,Q18209916
+fr-01,8,guest_judge,Nicolas Huchard,,
+fr-02,1,guest_judge,Chris,Christine and the Queens,Q15838567
+fr-02,1,guest_judge,Nicola Sirkis,Nicola Sirkis,Q1411001
+fr-02,2,guest_judge,Zahia Dehar,Zahia Dehar,Q3574603
+fr-02,3,guest_judge,Loïc Prigent,Loïc Prigent,Q16661427
+fr-02,3,guest_judge,Rossy de Palma,Rossy de Palma,Q266626
+fr-02,4,guest_judge,Amanda Lear,Amanda Lear,Q454010
+fr-02,4,guest_judge,Eddy de Pretto,Eddy de Pretto,Q42150367
+fr-02,5,guest_judge,Barbara Butch,Barbara Butch,Q112243712
+fr-02,5,guest_judge,Juliette Armanet,Juliette Armanet,Q29591607
+fr-02,6,guest_judge,Léna Situations,Léna Situations,Q93549102
+fr-02,6,guest_judge,Christian Louboutin,Christian Louboutin,Q452136
+fr-02,7,guest_judge,Victor Weinsanto,,
+fr-02,7,guest_judge,Virginie Despentes,Virginie Despentes,Q295015
+fr-02,8,guest_judge,La Zarra,La Zarra,Q111269595
+fr-02,8,guest_judge,Nicholas Huchard,,
+fr-03,1,guest_judge,Charles de Vilmorin,Charles de Vilmorin,Q108701882
+fr-03,1,guest_judge,Jenifer,Jenifer (singer),Q270335
+fr-03,2,guest_judge,Guillaume Diop,Guillaume Diop,Q115768118
+fr-03,2,guest_judge,Virginie Efira,Virginie Efira,Q3560737
+fr-03,3,guest_judge,Clara Luciani,Clara Luciani,Q55128479
+fr-03,3,guest_judge,Loïc Prigent,Loïc Prigent,Q16661427
+fr-03,4,guest_judge,Louane,Louane (singer),Q18684181
+fr-03,4,guest_judge,Woodkid,Yoann Lemoine,Q1888059
+fr-03,5,guest_judge,Cristina Córdula,Cristina Córdula,Q3002878
+fr-03,5,guest_judge,Tahnee [fr],,
+fr-03,6,guest_judge,Béatrice Dalle,Béatrice Dalle,Q273394
+fr-03,6,guest_judge,Meryl Bie,,
+fr-03,7,guest_judge,Diane Kruger,Diane Kruger,Q57118
+fr-03,7,guest_judge,Panayotis Pascot [fr],,
+fr-04,1,guest_judge,Isabelle Adjani,Isabelle Adjani,Q106383
+fr-04,2,guest_judge,Bilal Hassani,Bilal Hassani,Q60458248
+fr-04,2,guest_judge,Kevin Germanier,,
+fr-04,3,guest_judge,Camille Cottin,Camille Cottin,Q16535251
+fr-04,3,guest_judge,Noam Sinseau,,
+fr-04,4,guest_judge,Fatou Guinea [fr],,
+fr-04,4,guest_judge,Jessé Rémond Lacroix [fr],,
+fr-04,5,guest_judge,Ebony,Ebony Cham,Q130569483
+fr-04,5,guest_judge,Marguerite,Marguerite (singer),Q136480598
+fr-04,6,guest_judge,Galia Salimo [fr],,
+fr-04,6,guest_judge,Vinii Revlon,Vinii Revlon,Q135975516
+fr-as-01,1,guest_judge,Thomas Jolly,Thomas Jolly,Q3525264
+fr-as-01,2,guest_judge,Marion Cotillard,Marion Cotillard,Q8927
+fr-as-01,3,guest_judge,Camille Razat,Camille Razat,Q27919040
+fr-as-01,3,guest_judge,Noam Sinseau,,
+fr-as-01,4,guest_judge,Yelle,Yelle,Q18574071
+fr-as-01,6,guest_judge,Judith Godrèche,Judith Godrèche,Q267542
+fr-as-01,6,guest_judge,Mehdi Kerkouche,,
+fr-as-01,7,guest_judge,Santa,Santa (singer),Q123370607
+fr-as-01,7,guest_judge,Marcus,,
+be-01,1,guest_judge,Fanny Ruwet [fr],,
+be-01,1,guest_judge,Rokia Bamba,,
+be-01,2,guest_judge,BJ Scott,Beverly Jo Scott,Q2900392
+be-01,2,guest_judge,Jarry,Jarry (comedian),Q16645075
+be-01,3,guest_judge,Jean-Paul Lespagnard [fr],,
+be-01,4,guest_judge,Anne Gruwez [fr],,
+be-01,5,guest_judge,Plastic Bertrand,Plastic Bertrand,Q558440
+be-01,6,guest_judge,David Jeanmotte [fr],,
+be-01,6,guest_judge,Sandra Kim,Sandra Kim,Q231291
+be-01,7,guest_judge,Lio,Lio (singer),Q462403
+be-01,8,guest_judge,Elena Gambardella,,
+be-01,8,guest_judge,Vanessa Van Cartier,Vanessa Van Cartier,Q108698046
+be-02,1,guest_judge,Paloma,Paloma (drag queen),Q113499260
+be-02,1,guest_judge,Tatiana Silva,Tatiana Silva,Q2465253
+be-02,2,guest_judge,Elvis Pompilio,Elvis Pompilio,Q967523
+be-02,2,guest_judge,Marie Guérin,,
+be-02,3,guest_judge,Gaëlle Garcia Diaz [fr],,
+be-02,4,guest_judge,Gustaph,Gustaph (singer),Q106916412
+be-02,5,guest_judge,Cécile Djunga [fr],,
+be-02,5,guest_judge,Charles [fr],,
+be-02,6,guest_judge,Coralie Barbier,,
+be-02,7,guest_judge,Loïc Nottet,Loïc Nottet,Q18439233
+be-02,8,guest_judge,Nick Coutsier,,
+be-02,8,guest_judge,Santa,,
+ph-01,1,guest_judge,Pops Fernandez,Pops Fernandez,Q3543396
+ph-01,1,alternating_judge,BJ Pascual,,
+ph-01,2,guest_judge,Pokwang,Pokwang,Q7208757
+ph-01,2,alternating_judge,Rajo Laurel,Rajo Laurel,
+ph-01,3,guest_judge,Nadine Lustre,Nadine Lustre,Q6957803
+ph-01,3,alternating_judge,Rajo Laurel,Rajo Laurel,
+ph-01,4,guest_judge,Regine Velasquez,Regine Velasquez,Q446854
+ph-01,4,alternating_judge,Jon Santos,,
+ph-01,5,guest_judge,Pia Wurtzbach,Pia Wurtzbach,Q19405355
+ph-01,5,alternating_judge,Rajo Laurel,Rajo Laurel,
+ph-01,6,alternating_judge,Jon Santos,,
+ph-01,6,alternating_judge,BJ Pascual,,
+ph-01,7,alternating_judge,BJ Pascual,,
+ph-01,7,alternating_judge,Rajo Laurel,,
+ph-01,8,guest_judge,Patrick Starrr,Patrick Starrr,Q113565074
+ph-01,8,alternating_judge,Rajo Laurel,,
+ph-01,9,guest_judge,Boy Abunda,Boy Abunda,Q4952054
+ph-01,9,alternating_judge,Jon Santos,,
+ph-01,10,alternating_judge,Rajo Laurel,,
+ph-01,10,alternating_judge,Jon Santos,,
+ph-02,1,guest_judge,Almira,,
+ph-02,1,guest_judge,Mylene Cercado,,
+ph-02,1,alternating_judge,BJ Pascual,,
+ph-02,2,guest_judge,Celina,,
+ph-02,2,guest_judge,Irene Cercado,,
+ph-02,2,alternating_judge,BJ Pascual,,
+ph-02,3,guest_judge,Tessa Prieto,Tessa Prieto,Q115592267
+ph-02,3,alternating_judge,Jon Santos,,
+ph-02,3,alternating_judge,Rajo Laurel,,
+ph-02,4,guest_judge,Kim Molina,Kim Molina,Q24006724
+ph-02,4,alternating_judge,Jon Santos,,
+ph-02,5,guest_judge,Anne Curtis,Anne Curtis,Q3550254
+ph-02,5,alternating_judge,Jon Santos,,
+ph-02,6,guest_judge,Maricel Soriano,Maricel Soriano,Q3291420
+ph-02,6,alternating_judge,Jon Santos,,
+ph-02,7,guest_judge,Gloria Diaz,Gloria Diaz,Q2713606
+ph-02,7,alternating_judge,Rajo Laurel,,
+ph-02,8,guest_judge,Pangina Heals,Pangina Heals,Q108389830
+ph-02,8,alternating_judge,BJ Pascual,,
+ph-02,9,guest_judge,Bretman Rock,Bretman Rock,Q66360945
+ph-02,9,alternating_judge,Jon Santos,,
+ph-02,10,alternating_judge,BJ Pascual,,
+ph-02,10,alternating_judge,Jon Santos,,
+ph-02,10,alternating_judge,Rajo Laurel,,
+ph-03,1,guest_judge,Jolina Magdangal-Escueta,Jolina Magdangal,Q468456
+ph-03,1,alternating_judge,Jon Santos,,
+ph-03,2,guest_judge,R'Bonney Gabriel,R'Bonney Gabriel,Q114395063
+ph-03,3,guest_judge,Angeline Quinto,Angeline Quinto,Q4762765
+ph-03,3,alternating_judge,BJ Pascual,,
+ph-03,4,guest_judge,Melai Cantiveros,Melai Cantiveros,Q6812590
+ph-03,4,alternating_judge,BJ Pascual,,
+ph-03,5,guest_judge,Kyle Echarri,Kyle Echarri,Q28741200
+ph-03,5,alternating_judge,Jon Santos,,
+ph-03,6,guest_judge,Precious Paula Nicole,Precious Paula Nicole,Q114827915
+ph-03,6,alternating_judge,Jon Santos,,
+ph-03,7,guest_judge,Sharon Cuneta,Sharon Cuneta,Q466942
+ph-03,7,alternating_judge,Rajo Laurel,,
+ph-03,8,alternating_judge,BJ Pascual,,
+ph-03,8,alternating_judge,Jon Santos,,
+ph-03,9,guest_judge,Janella Salvador,Janella Salvador,Q16226196
+ph-03,9,alternating_judge,BJ Pascual,,
+ph-03,10,alternating_judge,BJ Pascual,,
+ph-03,10,alternating_judge,Jon Santos,,
+ph-03,10,alternating_judge,Rajo Laurel,,
+ph-sr-01,1,guest_judge,Jimbo,Jimbo (drag queen),Q104844641
+ph-sr-01,1,guest_judge,Maxie,Maxie (drag queen),Q127421515
+ph-sr-01,2,guest_judge,Jimbo,Jimbo (drag queen),Q104844641
+ph-sr-01,2,guest_judge,Maxie,Maxie (drag queen),Q127421515
+ph-sr-01,3,guest_judge,KaladKaren,KaladKaren,Q113535556
+ph-sr-01,3,guest_judge,Pangina Heals,Pangina Heals,Q108389830
+ph-sr-01,4,special_guest,Cecile Martinez,,
+ph-sr-01,4,guest_judge,Jervi Wrightson,Jervi Wrightson,Q113535556
+ph-sr-01,4,guest_judge,Pangina Heals,Pangina Heals,Q108389830
+ph-sr-01,5,special_guest,Norvina,Norvina,Q127694955
+ph-sr-01,5,guest_judge,Alyssa Edwards,Alyssa Edwards,Q16201417
+ph-sr-01,5,guest_judge,Captivating Katkat,Captivating Katkat,Q122903435
+ph-sr-01,6,guest_judge,Alyssa Edwards,Alyssa Edwards,Q16201417
+ph-sr-01,6,guest_judge,Captivating Katkat,Captivating Katkat,Q122903435
+ph-sr-01,7,special_guest,Lola Amour,Lola Amour,Q68224613
+ph-sr-01,7,guest_judge,Precious Paula Nicole,Precious Paula Nicole,Q114827915
+ph-sr-01,7,guest_judge,Sasha Colby,Sasha Colby,Q115689986
+ph-sr-01,8,special_guest,Seven Barretto,,
+ph-sr-01,8,guest_judge,Alyssa Edwards,Alyssa Edwards,Q16201417
+ph-sr-01,8,guest_judge,Captivating Katkat,Captivating Katkat,Q122903435
+ph-sr-01,9,special_guest,Jervi Wrightson,Jervi Wrightson,Q113535556
+ph-sr-01,9,special_guest,Moophs,Moophs,Q141458638
+ph-sr-01,9,special_guest,Nunoy Revlon,,
+ph-sr-01,9,special_guest,REYN4,,
+ph-sr-01,9,special_guest,Seven Barretto,,
+ph-sr-01,9,guest_judge,Marina Summers,Marina Summers,Q118500145
+ph-sr-01,9,guest_judge,Nymphia Wind,Nymphia Wind,Q123688341
+ph-sr-01,10,guest_judge,Marina Summers,Marina Summers,Q118500145
+ph-sr-01,10,guest_judge,Nymphia Wind,Nymphia Wind,Q123688341
+mx-01,1,guest_judge,Christian Chávez,Christian Chávez,Q638209
+mx-01,2,guest_judge,Rojstar,,
+mx-01,3,guest_judge,Danna Paola,Danna Paola,Q138824
+mx-01,4,guest_judge,Karime Pindter,,
+mx-01,5,guest_judge,Alejandra Bogue,Alejandra Bogue,Q4714441
+mx-01,6,guest_judge,Mauricio Martínez,Mauricio Martínez (actor),Q6007013
+mx-01,7,guest_judge,Alan Estrada,Alan Estrada,Q4706588
+mx-01,8,guest_judge,Mabel Cadena,Mabel Cadena,Q41796284
+mx-01,9,guest_judge,Manu NNa,,
+mx-01,10,guest_judge,Laura Carmine,Laura Carmine,Q375064
+mx-02,1,guest_judge,Lucía Méndez,Lucía Méndez,Q1834613
+mx-02,2,guest_judge,Herly RG,,
+mx-02,3,guest_judge,Polo Morín,Polo Morín,Q17364441
+mx-02,4,guest_judge,Victoria Volkova,,
+mx-02,5,guest_judge,Turbulence,,
+mx-02,5,guest_judge,Burrita Burrona,,
+mx-02,6,guest_judge,Jhonny Caz,Grupo Firme,Q99733765
+mx-02,7,guest_judge,Chantal Andere,Chantal Andere,Q653635
+mx-02,8,guest_judge,La Supermana,Desde Gayola,
+mx-02,9,guest_judge,Manolo Caro,Manolo Caro,Q59974187
+mx-02,10,guest_judge,Benito Santos,,
+mx-lr-01,1,guest_judge,Envy Peru,Envy Peru,Q99342660
+mx-lr-01,2,guest_judge,Grag Queen,Grag Queen,Q111531803
+mx-lr-01,3,guest_judge,Grag Queen,Grag Queen,Q111531803
+mx-lr-01,4,guest_judge,Cristian Peralta,Cristian Peralta,Q121841161
+mx-lr-01,5,guest_judge,Cristian Peralta,Cristian Peralta,Q121841161
+br-01,1,guest_judge,Gretchen,Gretchen (singer),Q1791104
+br-01,2,guest_judge,Flávio Verne,,
+br-01,3,guest_judge,Hugo Gloss,Hugo Gloss,Q27843003
+br-01,4,guest_judge,Raphael Dumaresq,The Circle (Brazilian TV series),
+br-01,5,guest_judge,Esse Menino,,
+br-01,6,guest_judge,Kéfera Buchmann,Kéfera Buchmann,Q18708005
+br-01,7,guest_judge,Maria Casadevall,Maria Casadevall,Q16337882
+br-01,8,guest_judge,Bruna Linzmeyer,Bruna Linzmeyer,Q4978841
+br-01,9,guest_judge,Júnior Chicó,,
+br-01,10,guest_judge,Mauro Sousa,,
+br-02,1,guest_judge,Blogueirinha,Blogueirinha,
+br-02,2,guest_judge,Fontana,Fontana (drag queen),Q119228957
+br-02,3,guest_judge,Bielo Pereira,,
+br-02,4,guest_judge,Bielo Pereira,,
+br-02,5,guest_judge,Kelly Heelton,Kelly Heelton,Q123376200
+br-02,6,guest_judge,Victoria Shakespears,Victoria Shakespears,Q123143482
+br-02,7,guest_judge,Cláudia Raia,Cláudia Raia,Q2980489
+br-02,8,guest_judge,Keiona,Keiona Revlon,Q57313365
+se-01,1,guest_judge,Daniela Rathana,Daniela Rathana,Q105406247
+se-01,2,guest_judge,Siw Malmkvist,Siw Malmkvist,Q285469
+se-01,2,guest_judge,Tone Sekelius,Tone Sekelius,Q28125359
+se-01,3,guest_judge,Christer Lindarw,Christer Lindarw,Q5109196
+se-01,3,guest_judge,Fredrik Robertsson,,
+se-01,4,guest_judge,Arantxa Alvarez,Arantxa Alvarez,Q19976320
+se-01,4,guest_judge,Omar Rudberg,Omar Rudberg,Q61742923
+se-01,5,guest_judge,Loreen,Loreen (singer),Q483376
+se-01,6,guest_judge,Caroline Hjelt,Caroline Hjelt,Q808703
+se-01,7,guest_judge,Shima Niavarani,Shima Niavarani,Q4969343
+de-01,1,guest_judge,Shirin David,Shirin David,Q27031148
+de-01,3,guest_judge,KonstantinosTheStylist,,
+de-01,4,guest_judge,Denis We,,
+de-01,5,guest_judge,KonstantinosTheStylist,,
+de-01,6,guest_judge,Raffaela Zollo,,
+de-01,7,guest_judge,Estefania Elisa,,
+de-01,8,guest_judge,Estefania Elisa,,
+de-01,9,guest_judge,Estefania Elisa,,
+de-01,10,guest_judge,Sasha Velour,Sasha Velour,Q29913296
+global-as-01,1,guest_judge,Adriana Lima,Adriana Lima,Q151866
+global-as-01,2,guest_judge,Danna,Danna Paola,Q138824
+global-as-01,3,guest_judge,Matt Rogers,Matt Rogers (comedian),Q102338984
+global-as-01,4,guest_judge,Ross Matthews,Ross Matthews,Q7369503
+global-as-01,5,guest_judge,Carson Kressley,Carson Kressley,Q2470009
+global-as-01,6,guest_judge,Jasmine Tookes,Jasmine Tookes,Q6161799
+global-as-01,7,guest_judge,Javier Calvo,Javier Calvo (actor),Q2665604
+global-as-01,7,guest_judge,Javier Ambrossi,Javier Ambrossi,Q5927386
+global-as-01,8,guest_judge,Graham Norton,Graham Norton,Q19154
+global-as-01,9,guest_judge,Dianne Brill,Dianne Brill,Q106597725
+global-as-01,10,guest_judge,Ts Madison,Ts Madison,Q18044716
+global-as-01,12,guest_judge,Ariadna Gutiérrez,Ariadna Gutiérrez,Q18558450

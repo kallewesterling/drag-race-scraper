@@ -1,0 +1,15 @@
+# Wikidata links checked by hand, for queens the build can't link on its own (no English
+# Wikipedia article linked from her season page, and not listed as a participant in her
+# season on Wikidata). Each was an exact name match described as a drag performer from the
+# country of her franchise; reviewed 2026-12-10. The build marks them wikidata_source: reviewed.
+queens:
+  maria-bonita: Q135660430        # Mexico 2; "Mexican drag performer"
+  jenary-bloom: Q128426353        # Mexico 2; "Mexican drag performer"
+  vermelha-noir: Q135853867       # Mexico 1; "Mexican drag artist"
+  denebola-murnau: Q136744594     # España 5; "Spanish drag artist"
+  paige-three: Q136334936         # UK 7; "British drag performer"; has an English Wikipedia article
+  nyongbella: Q136391137          # UK 7; "Cameroonian-born British drag performer"; has an article
+  elle-vosque: Q136380376         # UK 7; "Northern Irish drag performer"; has an article
+  olivia-dreams: Q131198860       # Down Under 4; "drag performer"; has an article
+  mandy-moobs: Q130646722         # Down Under 4; "Australian drag performer"; has an article
+  lucina-innocence: Q135866936    # Down Under 4; "New Zealand drag performer"; has an article

@@ -17,6 +17,7 @@ from .fetch import cache_path
 from .identity import assign_queen_ids, resolve_titles
 from .names import norm_name
 from .parse import SeasonData, parse_season
+from . import wikidata
 
 OUTPUT = Path("output")
 TABLES = [
@@ -30,6 +31,13 @@ def load_registry(path: Path = Path("seasons.yml")) -> dict:
 
 
 def load_aliases(path: Path = Path("aliases.yml")) -> dict[str, str]:
+    if not path.exists():
+        return {}
+    return yaml.safe_load(path.read_text()) or {}
+
+
+def load_wikidata_overrides(path: Path = Path("wikidata.yml")) -> dict:
+    """Links checked by hand (wikidata.yml): {"queens": {queen_id: QID}}."""
     if not path.exists():
         return {}
     return yaml.safe_load(path.read_text()) or {}
@@ -218,21 +226,93 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
                 "eliminated": p["eliminated"],
             })
 
-    # ---- Wikidata items: a franchise's article is titled as the franchise (or `page` in the
-    # registry); a season's is its own page. A season without an article of its own
-    # redirects to the franchise's, so it gets no item (rather than the franchise's).
+    # ---- Wikidata
+    # Items come from the Wikipedia articles we already link to (their pageprops), checked
+    # for kind: a song without an article redirects to its album or artist, whose item must
+    # not become the song's. Queens without an English article are matched by name to the
+    # items Wikidata lists as participants in her season. See dragrace/wikidata.py.
+    judges = [x for d in parsed.values() for x in d.judges]
     fr_page = {k: v.get("page", v["name"]) for k, v in franchises.items()}
-    page_meta = resolve_titles(set(fr_page.values()) | {r["wiki_page"] for r in season_rows.values()}, offline=offline)
+    def links(sid):
+        lk = parsed[sid].infobox.get("_links", {})
+        return lk.get("Original network") or lk.get("Network") or []
+    net_links = {sid: links(sid) for sid in season_rows}
+    wanted = (set(fr_page.values()) | {r["wiki_page"] for r in season_rows.values()}
+              | {j["wiki_title"] for j in judges if j.get("wiki_title")}
+              | {l["song_wiki"] for l in lipsyncs if l.get("song_wiki")}
+              | {t for l in lipsyncs for t in (l.get("artist_wikis") or [])}
+              | {a["hometown_wiki"] for a in appearances if a.get("hometown_wiki")}
+              | {t for v in net_links.values() for t in v})
+    page_meta = resolve_titles(wanted, offline=offline)
     meta = lambda t: page_meta.get(t) or {}
+    item = lambda t: None if not t or meta(t).get("disambiguation") else meta(t).get("qid")
+    kind_of = wikidata.kinds({item(t) for t in wanted} - {None}, offline=offline)
+    def typed(t, kind):
+        # the item must be of the right kind; an item with no kind recorded is trusted only
+        # when the link went straight to its article (no redirect)
+        q = item(t)
+        k = kind_of.get(q, []) if q else []
+        ok = kind in k or ("unclassified" in k and meta(t).get("canonical") == t)
+        return q if ok else None
+
+    # franchises and seasons: a season without an article of its own redirects to the
+    # franchise's; it gets no item, unless the franchise has only that one season
     fr_canonical = {k: meta(t).get("canonical") for k, t in fr_page.items()}
-    for r in season_rows.values():
+    n_in = Counter(r["franchise_id"] for r in season_rows.values())
+    for sid, r in season_rows.items():
         m = meta(r["wiki_page"])
         own = m.get("canonical") and m.get("canonical") != fr_canonical.get(r["franchise_id"])
-        r["wikidata_qid"] = m.get("qid") if own or len([x for x in season_rows.values() if x["franchise_id"] == r["franchise_id"]]) == 1 else None
+        r["wikidata_qid"] = m.get("qid") if own or n_in[r["franchise_id"]] == 1 else None
+        r["network_wikis"] = net_links[sid] or None
+        r["network_qids"] = [typed(t, "broadcaster") for t in net_links[sid]] or None
+    franchise_rows = [{"franchise_id": k, **{a: b for a, b in v.items() if a != "page"}, "wiki_page": fr_page[k],
+                       "wikidata_qid": meta(fr_page[k]).get("qid"),
+                       "country_qids": [wikidata.COUNTRIES[c] for c in (v.get("country") or "").split("/")
+                                        if c in wikidata.COUNTRIES] or None}
+                      for k, v in franchises.items()]
+    for j in judges:
+        j["wikidata_qid"] = typed(j.get("wiki_title"), "performer")
+    for l in lipsyncs:
+        artists = [typed(t, "performer") for t in (l.get("artist_wikis") or [])]
+        song = typed(l.get("song_wiki"), "musical_work")
+        l["song_qid"] = song if song not in artists else None
+        l["artist_qids"] = artists or None
+    for a in appearances:
+        a["hometown_qid"] = typed(a.get("hometown_wiki"), "place")
+
+    # queens: from her article; else the one participant item of her season with her name
+    for q in queens:
+        q["wikidata_source"] = "wikipedia" if q.get("wikidata_qid") else None
+    parts = wikidata.participants({sid: r["wikidata_qid"] for sid, r in season_rows.items() if r["wikidata_qid"]},
+                                  offline=offline)
+    taken = {q["wikidata_qid"] for q in queens if q.get("wikidata_qid")}
+    by_id = {q["queen_id"]: q for q in queens}
+    found: dict[str, set[str]] = {}
+    for a in appearances:
+        q = by_id.get(a["queen_id"])
+        if q is None or q.get("wikidata_qid"):
+            continue
+        names = {norm_name(q["name"]), norm_name(a["name_as_billed"] or "")} - {""}
+        hits = {p["qid"] for p in parts.get(a["season_id"], []) if norm_name(p["label"]) in names}
+        if len(hits) == 1:
+            found.setdefault(q["queen_id"], set()).update(hits)
+        elif len(hits) > 1:
+            found.setdefault(q["queen_id"], set()).update({"?"})
+    reviewed = (load_wikidata_overrides() or {}).get("queens", {})
+    matched_twice = Counter(next(iter(v)) for v in found.values() if len(v) == 1)
+    wikidata_unmatched = []
+    for qid_, hits in found.items():
+        h = next(iter(hits))
+        if len(hits) == 1 and h != "?" and h not in taken and matched_twice[h] == 1:
+            by_id[qid_]["wikidata_qid"], by_id[qid_]["wikidata_source"] = h, "wikidata_season"
+        else:
+            wikidata_unmatched.append(f"{qid_}: {sorted(hits)}")
+    for qid_, item_ in reviewed.items():
+        if qid_ in by_id and not by_id[qid_].get("wikidata_qid"):
+            by_id[qid_]["wikidata_qid"], by_id[qid_]["wikidata_source"] = item_, "reviewed"
 
     tables = {
-        "franchises": [{"franchise_id": k, **{a: b for a, b in v.items() if a != "page"}, "wiki_page": fr_page[k],
-                        "wikidata_qid": meta(fr_page[k]).get("qid")} for k, v in franchises.items()],
+        "franchises": franchise_rows,
         "seasons": [{k: v for k, v in r.items() if k not in ("order", "sort_key")} for r in season_rows.values()],
         "queens": queens,
         "appearances": appearances,
@@ -241,7 +321,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
         "placement_codes": [x for d in parsed.values() for x in d.legend],
         "lipsyncs": lipsyncs,
         "lipsync_participants": participants,
-        "judges": [x for d in parsed.values() for x in d.judges],
+        "judges": judges,
         "episode_facts": [x for d in parsed.values() for x in d.facts],
     }
 
@@ -253,6 +333,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
         "unmapped_codes": dict(Counter(f"{r['season_id']}: {r['code']}" for r in results
                                        if r["outcome"] == "other").most_common()),
         "critique_conflicts": conflicts,
+        "wikidata_queens_unmatched": wikidata_unmatched,
         "errata_applied": errata_applied,
         "unresolved_original_seasons": unresolved_originals,
         "unresolved_lipsync_names": sorted({f"{season_of_lipsync[p['lipsync_id']]}: {p['name']}"

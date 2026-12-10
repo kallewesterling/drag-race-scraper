@@ -85,11 +85,13 @@ def parse_infobox(soup) -> dict:
     box = soup.find("table", class_="infobox")
     if box is None:
         return {}
-    out = {}
+    out, links = {}, {}
     for tr in box.find_all("tr"):
         th, td = tr.find("th", class_="infobox-label"), tr.find("td", class_="infobox-data")
         if th and td:
             out[clean_text(th)] = clean_text(td)
+            links[clean_text(th)] = wiki_links(td)
+    out["_links"] = links   # label -> article titles linked in that row (networks, for Wikidata)
     return out
 
 
