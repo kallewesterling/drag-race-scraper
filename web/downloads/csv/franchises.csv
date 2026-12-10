@@ -1,27 +1,27 @@
-franchise_id,name,country,format
-us,RuPaul's Drag Race,US,main
-us-as,RuPaul's Drag Race All Stars,US,all_stars
-uk,RuPaul's Drag Race UK,GB,main
-uk-vtw,RuPaul's Drag Race: UK vs. the World,GB,versus
-ca,Canada's Drag Race,CA,main
-ca-as,Canada's Drag Race All Stars,CA,all_stars
-ca-vtw,Canada's Drag Race: Canada vs. the World,CA,versus
-du,RuPaul's Drag Race Down Under,AU/NZ,main
-du-vtw,Drag Race Down Under vs. the World,AU/NZ,versus
-th,Drag Race Thailand,TH,main
-nl,Drag Race Holland,NL,main
-es,Drag Race España,ES,main
-es-as,Drag Race España All Stars,ES,all_stars
-it,Drag Race Italia,IT,main
-fr,Drag Race France,FR,main
-fr-as,Drag Race France All Stars,FR,all_stars
-be,Drag Race Belgique,BE,main
-ph,Drag Race Philippines,PH,main
-ph-sr,Drag Race Philippines: Slaysian Royale,PH,versus
-mx,Drag Race México,MX,main
-mx-lr,Drag Race México: Latina Royale,MX,versus
-br,Drag Race Brasil,BR,main
-se,Drag Race Sverige,SE,main
-de,Drag Race Germany,DE,main
-cl,The Switch Drag Race,CL,main
-global-as,RuPaul's Drag Race Global All Stars,INT,versus
+franchise_id,name,country,format,wiki_page,wikidata_qid
+us,RuPaul's Drag Race,US,main,RuPaul's Drag Race,Q169844
+us-as,RuPaul's Drag Race All Stars,US,all_stars,RuPaul's Drag Race All Stars,Q26727256
+uk,RuPaul's Drag Race UK,GB,main,RuPaul's Drag Race UK,Q65091388
+uk-vtw,RuPaul's Drag Race: UK vs. the World,GB,versus,RuPaul's Drag Race: UK vs. the World,Q110263840
+ca,Canada's Drag Race,CA,main,Canada's Drag Race,Q65051879
+ca-as,Canada's Drag Race All Stars,CA,all_stars,Canada's Drag Race All Stars,Q138354693
+ca-vtw,Canada's Drag Race: Canada vs. the World,CA,versus,Canada's Drag Race: Canada vs. the World,Q117829690
+du,RuPaul's Drag Race Down Under,AU/NZ,main,RuPaul's Drag Race Down Under,Q70068406
+du-vtw,Drag Race Down Under vs. the World,AU/NZ,versus,Drag Race Down Under vs. the World,Q136211134
+th,Drag Race Thailand,TH,main,Drag Race Thailand,Q47459620
+nl,Drag Race Holland,NL,main,Drag Race Holland,Q98429903
+es,Drag Race España,ES,main,Drag Race España,Q102003275
+es-as,Drag Race España All Stars,ES,all_stars,Drag Race España All Stars,Q120409988
+it,Drag Race Italia,IT,main,Drag Race Italia,Q109115650
+fr,Drag Race France,FR,main,Drag Race France,Q109616588
+fr-as,Drag Race France All Stars,FR,all_stars,Drag Race France All Stars,Q131394565
+be,Drag Race Belgique,BE,main,Drag Race Belgique,Q112967616
+ph,Drag Race Philippines,PH,main,Drag Race Philippines,Q109115798
+ph-sr,Drag Race Philippines: Slaysian Royale,PH,versus,Drag Race Philippines: Slaysian Royale,Q133579420
+mx,Drag Race México,MX,main,Drag Race México,Q118288760
+mx-lr,Drag Race México: Latina Royale,MX,versus,Drag Race México: Latina Royale,Q136678937
+br,Drag Race Brasil,BR,main,Drag Race Brasil,Q120635175
+se,Drag Race Sverige,SE,main,Drag Race Sverige,Q112077488
+de,Drag Race Germany,DE,main,Drag Race Germany,Q121484232
+cl,The Switch Drag Race,CL,main,The Switch Drag Race,Q21503422
+global-as,RuPaul's Drag Race Global All Stars,INT,versus,RuPaul's Drag Race Global All Stars,Q127460554

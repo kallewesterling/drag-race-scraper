@@ -1,0 +1,799 @@
+{
+ "@context": [
+  "http://www.w3.org/ns/csvw",
+  {
+   "@language": "en"
+  }
+ ],
+ "dc:title": "The Werkroom: Drag Race in data",
+ "dc:creator": "Kalle Westerling",
+ "dc:license": {
+  "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "dc:source": "English Wikipedia's Drag Race season pages, by their contributors",
+ "dc:modified": {
+  "@value": "2026-12-10",
+  "@type": "xsd:date"
+ },
+ "dc:description": "Column meanings and known gaps: https://github.com/kallewesterling/the-werkroom/blob/main/SCHEMA.md",
+ "dialect": {
+  "header": true,
+  "encoding": "utf-8"
+ },
+ "null": "",
+ "tables": [
+  {
+   "url": "seasons.csv",
+   "dc:title": "seasons",
+   "dc:description": "One row per one season (dates, cast size, winner, Wikipedia revision).",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "season_id",
+      "titles": "season_id",
+      "datatype": "string"
+     },
+     {
+      "name": "franchise_id",
+      "titles": "franchise_id",
+      "datatype": "string",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=franchises&franchise={franchise_id}"
+     },
+     {
+      "name": "number",
+      "titles": "number",
+      "datatype": "integer"
+     },
+     {
+      "name": "format",
+      "titles": "format",
+      "datatype": "string"
+     },
+     {
+      "name": "country",
+      "titles": "country",
+      "datatype": "string"
+     },
+     {
+      "name": "wiki_page",
+      "titles": "wiki_page",
+      "datatype": "string"
+     },
+     {
+      "name": "wiki_revision",
+      "titles": "wiki_revision",
+      "datatype": "string"
+     },
+     {
+      "name": "premiere_date",
+      "titles": "premiere_date",
+      "datatype": "date"
+     },
+     {
+      "name": "finale_date",
+      "titles": "finale_date",
+      "datatype": "date"
+     },
+     {
+      "name": "n_episodes",
+      "titles": "n_episodes",
+      "datatype": "integer"
+     },
+     {
+      "name": "n_queens",
+      "titles": "n_queens",
+      "datatype": "integer"
+     },
+     {
+      "name": "network",
+      "titles": "network",
+      "datatype": "string"
+     },
+     {
+      "name": "infobox_n_episodes",
+      "titles": "infobox_n_episodes",
+      "datatype": "integer"
+     },
+     {
+      "name": "infobox_n_contestants",
+      "titles": "infobox_n_contestants",
+      "datatype": "double"
+     },
+     {
+      "name": "infobox_winner",
+      "titles": "infobox_winner",
+      "datatype": "string"
+     },
+     {
+      "name": "infobox_release",
+      "titles": "infobox_release",
+      "datatype": "string"
+     },
+     {
+      "name": "winner_queen_id",
+      "titles": "winner_queen_id",
+      "datatype": "string",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=queens&queen={winner_queen_id}"
+     },
+     {
+      "name": "wikidata_qid",
+      "titles": "wikidata_qid",
+      "datatype": "string",
+      "propertyUrl": "http://www.w3.org/2002/07/owl#sameAs",
+      "valueUrl": "http://www.wikidata.org/entity/{wikidata_qid}"
+     }
+    ],
+    "aboutUrl": "https://westerling.nu/the-werkroom/?tab=seasons&season={season_id}",
+    "primaryKey": "season_id",
+    "foreignKeys": [
+     {
+      "columnReference": "franchise_id",
+      "reference": {
+       "resource": "franchises.csv",
+       "columnReference": "franchise_id"
+      }
+     },
+     {
+      "columnReference": "winner_queen_id",
+      "reference": {
+       "resource": "queens.csv",
+       "columnReference": "queen_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "url": "franchises.csv",
+   "dc:title": "franchises",
+   "dc:description": "One row per one franchise: a country's show, an All Stars series or a versus series.",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "franchise_id",
+      "titles": "franchise_id",
+      "datatype": "string"
+     },
+     {
+      "name": "name",
+      "titles": "name",
+      "datatype": "string"
+     },
+     {
+      "name": "country",
+      "titles": "country",
+      "datatype": "string"
+     },
+     {
+      "name": "format",
+      "titles": "format",
+      "datatype": "string"
+     },
+     {
+      "name": "wiki_page",
+      "titles": "wiki_page",
+      "datatype": "string"
+     },
+     {
+      "name": "wikidata_qid",
+      "titles": "wikidata_qid",
+      "datatype": "string",
+      "propertyUrl": "http://www.w3.org/2002/07/owl#sameAs",
+      "valueUrl": "http://www.wikidata.org/entity/{wikidata_qid}"
+     }
+    ],
+    "aboutUrl": "https://westerling.nu/the-werkroom/?tab=franchises&franchise={franchise_id}",
+    "primaryKey": "franchise_id"
+   }
+  },
+  {
+   "url": "queens.csv",
+   "dc:title": "queens",
+   "dc:description": "One row per one queen, across all her seasons and franchises.",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "queen_id",
+      "titles": "queen_id",
+      "datatype": "string"
+     },
+     {
+      "name": "name",
+      "titles": "name",
+      "datatype": "string"
+     },
+     {
+      "name": "names",
+      "titles": "names",
+      "datatype": {
+       "base": "string",
+       "dc:description": "a list, written as a JSON array"
+      }
+     },
+     {
+      "name": "wiki_title",
+      "titles": "wiki_title",
+      "datatype": "string"
+     },
+     {
+      "name": "wikidata_qid",
+      "titles": "wikidata_qid",
+      "datatype": "string",
+      "propertyUrl": "http://www.w3.org/2002/07/owl#sameAs",
+      "valueUrl": "http://www.wikidata.org/entity/{wikidata_qid}"
+     }
+    ],
+    "aboutUrl": "https://westerling.nu/the-werkroom/?tab=queens&queen={queen_id}",
+    "primaryKey": "queen_id"
+   }
+  },
+  {
+   "url": "appearances.csv",
+   "dc:title": "appearances",
+   "dc:description": "One row per one queen in one season (age, hometown, final placement).",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "season_id",
+      "titles": "season_id",
+      "datatype": "string",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=seasons&season={season_id}"
+     },
+     {
+      "name": "queen_id",
+      "titles": "queen_id",
+      "datatype": "string",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=queens&queen={queen_id}"
+     },
+     {
+      "name": "name_as_billed",
+      "titles": "name_as_billed",
+      "datatype": "string"
+     },
+     {
+      "name": "age",
+      "titles": "age",
+      "datatype": "integer"
+     },
+     {
+      "name": "hometown",
+      "titles": "hometown",
+      "datatype": "string"
+     },
+     {
+      "name": "hometown_wiki",
+      "titles": "hometown_wiki",
+      "datatype": "string"
+     },
+     {
+      "name": "outcome",
+      "titles": "outcome",
+      "datatype": "string"
+     },
+     {
+      "name": "final_rank",
+      "titles": "final_rank",
+      "datatype": "double"
+     },
+     {
+      "name": "is_winner",
+      "titles": "is_winner",
+      "datatype": {
+       "base": "boolean",
+       "format": "True|False"
+      }
+     },
+     {
+      "name": "original_seasons",
+      "titles": "original_seasons",
+      "datatype": {
+       "base": "string",
+       "dc:description": "a list, written as a JSON array"
+      }
+     },
+     {
+      "name": "original_placements",
+      "titles": "original_placements",
+      "datatype": {
+       "base": "string",
+       "dc:description": "a list, written as a JSON array"
+      }
+     },
+     {
+      "name": "extra",
+      "titles": "extra",
+      "datatype": "string"
+     }
+    ],
+    "primaryKey": [
+     "season_id",
+     "queen_id"
+    ],
+    "foreignKeys": [
+     {
+      "columnReference": "season_id",
+      "reference": {
+       "resource": "seasons.csv",
+       "columnReference": "season_id"
+      }
+     },
+     {
+      "columnReference": "queen_id",
+      "reference": {
+       "resource": "queens.csv",
+       "columnReference": "queen_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "url": "results.csv",
+   "dc:title": "results",
+   "dc:description": "One row per one queen in one episode: the track record (per stage in multi-round finales).",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "season_id",
+      "titles": "season_id",
+      "datatype": "string",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=seasons&season={season_id}"
+     },
+     {
+      "name": "episode",
+      "titles": "episode",
+      "datatype": "integer"
+     },
+     {
+      "name": "stage",
+      "titles": "stage",
+      "datatype": "integer"
+     },
+     {
+      "name": "queen_id",
+      "titles": "queen_id",
+      "datatype": "string",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=queens&queen={queen_id}"
+     },
+     {
+      "name": "code",
+      "titles": "code",
+      "datatype": "string"
+     },
+     {
+      "name": "code_description",
+      "titles": "code_description",
+      "datatype": "string"
+     },
+     {
+      "name": "outcome",
+      "titles": "outcome",
+      "datatype": "string"
+     },
+     {
+      "name": "critique",
+      "titles": "critique",
+      "datatype": "string"
+     },
+     {
+      "name": "placement",
+      "titles": "placement",
+      "datatype": "string"
+     },
+     {
+      "name": "won_challenge",
+      "titles": "won_challenge",
+      "datatype": {
+       "base": "boolean",
+       "format": "True|False"
+      }
+     },
+     {
+      "name": "in_bottom",
+      "titles": "in_bottom",
+      "datatype": {
+       "base": "boolean",
+       "format": "True|False"
+      }
+     },
+     {
+      "name": "award",
+      "titles": "award",
+      "datatype": "string"
+     }
+    ],
+    "primaryKey": [
+     "season_id",
+     "episode",
+     "queen_id",
+     "stage"
+    ],
+    "foreignKeys": [
+     {
+      "columnReference": "season_id",
+      "reference": {
+       "resource": "seasons.csv",
+       "columnReference": "season_id"
+      }
+     },
+     {
+      "columnReference": "queen_id",
+      "reference": {
+       "resource": "queens.csv",
+       "columnReference": "queen_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "url": "lipsyncs.csv",
+   "dc:title": "lipsyncs",
+   "dc:description": "One row per one lip sync (episode, song, artist).",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "lipsync_id",
+      "titles": "lipsync_id",
+      "datatype": "string"
+     },
+     {
+      "name": "season_id",
+      "titles": "season_id",
+      "datatype": "string",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=seasons&season={season_id}"
+     },
+     {
+      "name": "episode",
+      "titles": "episode",
+      "datatype": "integer"
+     },
+     {
+      "name": "seq",
+      "titles": "seq",
+      "datatype": "integer"
+     },
+     {
+      "name": "song",
+      "titles": "song",
+      "datatype": "string"
+     },
+     {
+      "name": "artist",
+      "titles": "artist",
+      "datatype": "string"
+     },
+     {
+      "name": "song_wiki",
+      "titles": "song_wiki",
+      "datatype": "string"
+     },
+     {
+      "name": "artist_wikis",
+      "titles": "artist_wikis",
+      "datatype": {
+       "base": "string",
+       "dc:description": "a list, written as a JSON array"
+      }
+     },
+     {
+      "name": "participant_header",
+      "titles": "participant_header",
+      "datatype": "string"
+     },
+     {
+      "name": "winner_text",
+      "titles": "winner_text",
+      "datatype": "string"
+     },
+     {
+      "name": "eliminated_text",
+      "titles": "eliminated_text",
+      "datatype": "string"
+     },
+     {
+      "name": "other",
+      "titles": "other",
+      "datatype": "string"
+     }
+    ],
+    "primaryKey": "lipsync_id",
+    "foreignKeys": [
+     {
+      "columnReference": "season_id",
+      "reference": {
+       "resource": "seasons.csv",
+       "columnReference": "season_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "url": "lipsync_participants.csv",
+   "dc:title": "lipsync_participants",
+   "dc:description": "One row per one queen in one lip sync, with her result.",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "lipsync_id",
+      "titles": "lipsync_id",
+      "datatype": "string"
+     },
+     {
+      "name": "queen_id",
+      "titles": "queen_id",
+      "datatype": "string",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=queens&queen={queen_id}"
+     },
+     {
+      "name": "name",
+      "titles": "name",
+      "datatype": "string"
+     },
+     {
+      "name": "team",
+      "titles": "team",
+      "datatype": "string"
+     },
+     {
+      "name": "role",
+      "titles": "role",
+      "datatype": "string"
+     },
+     {
+      "name": "result",
+      "titles": "result",
+      "datatype": "string"
+     },
+     {
+      "name": "eliminated",
+      "titles": "eliminated",
+      "datatype": {
+       "base": "boolean",
+       "format": "True|False"
+      }
+     }
+    ],
+    "foreignKeys": [
+     {
+      "columnReference": "queen_id",
+      "reference": {
+       "resource": "queens.csv",
+       "columnReference": "queen_id"
+      }
+     },
+     {
+      "columnReference": "lipsync_id",
+      "reference": {
+       "resource": "lipsyncs.csv",
+       "columnReference": "lipsync_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "url": "episodes.csv",
+   "dc:title": "episodes",
+   "dc:description": "One row per one episode (title, air date, viewers, challenge, runway, summary).",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "season_id",
+      "titles": "season_id",
+      "datatype": "string",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=seasons&season={season_id}"
+     },
+     {
+      "name": "episode",
+      "titles": "episode",
+      "datatype": "integer"
+     },
+     {
+      "name": "episode_overall",
+      "titles": "episode_overall",
+      "datatype": "double"
+     },
+     {
+      "name": "title",
+      "titles": "title",
+      "datatype": "string"
+     },
+     {
+      "name": "air_date",
+      "titles": "air_date",
+      "datatype": "date"
+     },
+     {
+      "name": "air_date_text",
+      "titles": "air_date_text",
+      "datatype": "string"
+     },
+     {
+      "name": "viewers",
+      "titles": "viewers",
+      "datatype": "double"
+     },
+     {
+      "name": "viewers_unit",
+      "titles": "viewers_unit",
+      "datatype": "string"
+     },
+     {
+      "name": "summary",
+      "titles": "summary",
+      "datatype": "string"
+     },
+     {
+      "name": "main_challenge",
+      "titles": "main_challenge",
+      "datatype": "string"
+     },
+     {
+      "name": "challenge_type",
+      "titles": "challenge_type",
+      "datatype": "string"
+     },
+     {
+      "name": "mini_challenge",
+      "titles": "mini_challenge",
+      "datatype": "string"
+     },
+     {
+      "name": "runway_theme",
+      "titles": "runway_theme",
+      "datatype": "string"
+     }
+    ],
+    "primaryKey": [
+     "season_id",
+     "episode"
+    ],
+    "foreignKeys": [
+     {
+      "columnReference": "season_id",
+      "reference": {
+       "resource": "seasons.csv",
+       "columnReference": "season_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "url": "episode_facts.csv",
+   "dc:title": "episode_facts",
+   "dc:description": "One row per one bullet from an episode summary on Wikipedia.",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "season_id",
+      "titles": "season_id",
+      "datatype": "string",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=seasons&season={season_id}"
+     },
+     {
+      "name": "episode",
+      "titles": "episode",
+      "datatype": "integer"
+     },
+     {
+      "name": "key",
+      "titles": "key",
+      "datatype": "string"
+     },
+     {
+      "name": "key_raw",
+      "titles": "key_raw",
+      "datatype": "string"
+     },
+     {
+      "name": "value",
+      "titles": "value",
+      "datatype": "string"
+     },
+     {
+      "name": "links",
+      "titles": "links",
+      "datatype": {
+       "base": "string",
+       "dc:description": "a list, written as a JSON array"
+      }
+     }
+    ],
+    "foreignKeys": [
+     {
+      "columnReference": "season_id",
+      "reference": {
+       "resource": "seasons.csv",
+       "columnReference": "season_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "url": "judges.csv",
+   "dc:title": "judges",
+   "dc:description": "One row per one judge on one episode.",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "season_id",
+      "titles": "season_id",
+      "datatype": "string",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=seasons&season={season_id}"
+     },
+     {
+      "name": "episode",
+      "titles": "episode",
+      "datatype": "integer"
+     },
+     {
+      "name": "role",
+      "titles": "role",
+      "datatype": "string"
+     },
+     {
+      "name": "name",
+      "titles": "name",
+      "datatype": "string"
+     },
+     {
+      "name": "wiki_title",
+      "titles": "wiki_title",
+      "datatype": "string"
+     }
+    ],
+    "foreignKeys": [
+     {
+      "columnReference": "season_id",
+      "reference": {
+       "resource": "seasons.csv",
+       "columnReference": "season_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "url": "placement_codes.csv",
+   "dc:title": "placement_codes",
+   "dc:description": "One row per one code in a season's progress-table legend, as Wikipedia defines it.",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "season_id",
+      "titles": "season_id",
+      "datatype": "string",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=seasons&season={season_id}"
+     },
+     {
+      "name": "code",
+      "titles": "code",
+      "datatype": "string"
+     },
+     {
+      "name": "description",
+      "titles": "description",
+      "datatype": "string"
+     }
+    ],
+    "primaryKey": [
+     "season_id",
+     "code"
+    ],
+    "foreignKeys": [
+     {
+      "columnReference": "season_id",
+      "reference": {
+       "resource": "seasons.csv",
+       "columnReference": "season_id"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}
