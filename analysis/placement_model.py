@@ -367,14 +367,83 @@ def predict_sets(t, m):
     return np.exp(s - mx[g]) / z[g]
 
 
+# ---- calibration (temperature by queens left) and uncertainty (coefficient draws)
+#
+# The raw model is overconfident late in a season (record counts grow, so differences
+# between queens look bigger than they are). Its score is multiplied by a temperature
+# tau = exp(a + b * log(n_left / 8)), with (a, b) fitted on the other seasons' held-out
+# scores. Only for main seasons: in returning seasons no form beat no calibration held out
+# (docs/decisions.md, 2026-12-10). whatif-engine.js applies the same formula.
+
+CALIBRATED = {"main"}
+N_DRAWS, DRAW_SEED = 200, 20261210  # coefficient draws for the 80% ranges; same in the engine
+RANGE = (20, 179)                    # 10th and 90th percentile of 200 sorted draws
+
+
+def mulberry32(seed: int):
+    """The small seeded generator also used by web/js/whatif-engine.js (same numbers)."""
+    a = seed & 0xFFFFFFFF
+    imul = lambda x, y: (x * y) & 0xFFFFFFFF
+
+    def nxt() -> float:
+        nonlocal a
+        a = (a + 0x6D2B79F5) & 0xFFFFFFFF
+        t = imul(a ^ (a >> 15), a | 1)
+        t = ((t + imul(t ^ (t >> 7), t | 61)) & 0xFFFFFFFF) ^ t
+        return ((t ^ (t >> 14)) & 0xFFFFFFFF) / 4294967296
+    return nxt
+
+
+def normal_draws(n: int = N_DRAWS, d: int = len(B_FEATS), seed: int = DRAW_SEED) -> np.ndarray:
+    """n x d standard normals by Box-Muller on mulberry32, in the engine's order."""
+    rnd = mulberry32(seed)
+    out = []
+    for _ in range(n * d):
+        u1, u2 = 1.0 - rnd(), rnd()
+        out.append(math.sqrt(-2.0 * math.log(u1)) * math.cos(2.0 * math.pi * u2))
+    return np.array(out).reshape(n, d)
+
+
+def temperature(x, n_left):
+    return np.exp(x[0] + x[1] * np.log(np.asarray(n_left, float) / 8.0))
+
+
+def set_softmax(s, group):
+    g = pd.factorize(np.asarray(group))[0]
+    mx = np.full(g.max() + 1, -np.inf)
+    np.maximum.at(mx, g, s)
+    e = np.exp(s - mx[g])
+    z = np.zeros(g.max() + 1)
+    np.add.at(z, g, e)
+    return e / z[g]
+
+
+def fit_temperature(d: pd.DataFrame) -> np.ndarray:
+    """(a, b) maximising the held-out winners' log likelihood; d has s, n_left, group, chosen."""
+    win = d.chosen.values == 1
+
+    def nll(x):
+        return -np.log(np.clip(set_softmax(d.s.values * temperature(x, d.n_left.values), d.group.values)[win], 1e-12, None)).sum()
+    return optimize.minimize(nll, [0.0, 0.0], method="Nelder-Mead", options={"xatol": 1e-6, "fatol": 1e-8}).x
+
+
+def chol(cov: np.ndarray) -> np.ndarray:
+    w, v = np.linalg.eigh((cov + cov.T) / 2)
+    return np.linalg.cholesky(v @ np.diag(np.clip(w, 1e-12, None)) @ v.T)
+
+
 def run_unfolding(t, seasons, pred_eps):
     """LOSO probabilities for completed seasons; airing seasons use all completed ones.
 
-    Returns the table with `p_win`, the full fit per family, and each season's own
-    coefficients (the ones its probabilities came from), for the what-if page.
+    Returns the table with `p_win` (calibrated), `p_raw`, `p_lo`/`p_hi` (80% range from
+    the coefficients' uncertainty), the full fit per family, and each season's own model
+    (coefficients, temperature, Cholesky factor of the coefficients' covariance), for the
+    what-if page.
     """
-    p = pd.Series(np.nan, index=t.index)
-    fits, coefs = {}, {}
+    t = t.copy()
+    t["n_left"] = t.groupby("group").queen_id.transform("size")
+    t["s"] = np.nan
+    fits, models = {}, {}
     for fam in ("main", "returning"):
         tf = t[(t.family == fam)]
         done = tf[tf.completed]
@@ -387,10 +456,60 @@ def run_unfolding(t, seasons, pred_eps):
                 m = GroupedLogit().fit(tr[B_FEATS], tr.group, tr.chosen, tr.season_id)
             else:
                 m = full
-            coefs[sid] = [round(float(c), 6) for c in m.coef_]
-            p.loc[te.index] = predict_sets(te, m)
-    t = t.assign(p_win=p.values)
-    return t, fits, coefs
+            models[sid] = m
+            t.loc[te.index, "s"] = m.score(te[B_FEATS])
+    # temperature: per season, fitted on the other completed seasons' held-out scores
+    temps = {}
+    for fam in ("main", "returning"):
+        tf = t[t.family == fam]
+        done = tf[tf.completed]
+        full_x = fit_temperature(done) if fam in CALIBRATED else np.zeros(2)
+        for sid in sorted(tf.season_id.unique()):
+            if fam not in CALIBRATED:
+                temps[sid] = np.zeros(2)
+            elif tf[tf.season_id == sid].completed.iloc[0]:
+                temps[sid] = fit_temperature(done[done.season_id != sid])
+            else:
+                temps[sid] = full_x
+    tau = np.array([temperature(temps[sid], n) for sid, n in zip(t.season_id, t.n_left)])
+    t["p_raw"] = set_softmax(t.s.values, t.group.values)
+    t["p_win"] = set_softmax(t.s.values * tau, t.group.values)
+    # 80% ranges: the same model with coefficients drawn from their (season-clustered) uncertainty
+    Z = normal_draws()
+    X = t[B_FEATS].to_numpy(float)
+    lo, hi = np.full(len(t), np.nan), np.full(len(t), np.nan)
+    out_models = {}
+    for sid, m in models.items():
+        idx = np.flatnonzero(t.season_id.values == sid)
+        L = chol(m.cov_)
+        B = m.coef_[None, :] + Z @ L.T                       # draws x features
+        S = (X[idx] @ B.T) * tau[idx, None]                  # rows x draws
+        P = np.column_stack([set_softmax(S[:, k], t.group.values[idx]) for k in range(S.shape[1])])
+        P.sort(axis=1)
+        lo[idx], hi[idx] = P[:, RANGE[0]], P[:, RANGE[1]]
+        out_models[sid] = {"coef": [round(float(c), 6) for c in m.coef_],
+                           "temp": [round(float(x), 6) for x in temps[sid]],
+                           "chol": [[round(float(v), 8) for v in row] for row in L]}
+    t["p_lo"], t["p_hi"] = lo, hi
+    return t, fits, out_models
+
+
+def calibration(t: pd.DataFrame, col: str) -> dict:
+    """Held-out calibration of completed seasons: bins of predicted chance vs. how often it happened."""
+    d = t[t.completed & t.family.isin(CALIBRATED | {"returning"})]
+    edges = [0, .05, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1.0001]
+    out = {}
+    for fam in ("main", "returning"):
+        f = d[d.family == fam]
+        b = pd.cut(f[col], edges, right=False)
+        g = f.groupby(b, observed=True).agg(n=(col, "size"), predicted=(col, "mean"), actual=("is_winner", "mean"))
+        out[fam] = {"bins": [{"from": float(i.left), "to": min(float(i.right), 1.0), "n": int(r.n),
+                              "predicted": round(float(r.predicted), 4), "actual": round(float(r.actual), 4)}
+                             for i, r in g.iterrows()],
+                    "brier": round(float(((f[col] - f.is_winner) ** 2).mean()), 5),
+                    "winner_log_loss": round(float(-np.log(f[f.is_winner][col].clip(1e-12)).mean()), 4),
+                    "n": int(len(f))}
+    return out
 
 
 EVENT_CODE = {"win": "W", "high": "H", "low": "L", "bottom": "B"}
@@ -430,14 +549,17 @@ def summarise_unfolding(t, seasons, pred_eps):
         g = t[t.season_id == sid]
         eps = pred_eps[sid]
         wide = g.pivot(index="queen_id", columns="episode", values="p_win").reindex(columns=eps)
+        wlo = g.pivot(index="queen_id", columns="episode", values="p_lo").reindex(columns=eps)
+        whi = g.pivot(index="queen_id", columns="episode", values="p_hi").reindex(columns=eps)
         info = g.drop_duplicates("queen_id").set_index("queen_id")
         queens = []
         order = info.sort_values(["final_rank", "queen_id"], na_position="last").index
         for q in order:
-            vals = [None if pd.isna(v) else round(float(v), 4) for v in wide.loc[q].values]
+            rnd = lambda w: [None if pd.isna(v) else round(float(v), 4) for v in w.loc[q].values]
             fr = info.final_rank[q]
             queens.append({"queen_id": q, "name": info.name[q],
-                           "final_rank": None if pd.isna(fr) else int(fr), "p_win": vals})
+                           "final_rank": None if pd.isna(fr) else int(fr), "p_win": rnd(wide),
+                           "p_lo": rnd(wlo), "p_hi": rnd(whi)})
         out_seasons.append({"season_id": sid, "family": fam[sid], "airing": not bool(comp[sid]),
                             "episodes": [int(e) for e in eps], "queens": queens})
         if not comp[sid]:
@@ -660,9 +782,11 @@ def main():
         unf[col] = (t, pred_eps, fits, *summarise_unfolding(t, seasons, pred_eps), season_coefs)
     t_b, pred_eps, fits_b, useasons, fav_from, upsets, cv_b, coefs_b = unf["placement"]
     cv_b_codes = unf["outcome"][-2]
-    # what-if page: each season's coefficients and coded events, to replay any scenario
+    calib = {"raw": calibration(t_b, "p_raw"), "calibrated": calibration(t_b, "p_win")}
+    in_range = t_b[t_b.completed]
+    # what-if page: each season's model and coded events, to replay any scenario
     for us in useasons:
-        us["coef"] = coefs_b[us["season_id"]]
+        us.update(coefs_b[us["season_id"]])
         us["events"] = season_events(res[res.season_id == us["season_id"]], "placement")
 
     def fav_summary(fav, fam):
@@ -797,6 +921,15 @@ def main():
         "unfolding": {
             "coefficients": {fam: coef_table(B_FEATS, m) for fam, m in fits_b.items()},
             "cv": cv_b,
+            "calibration": calib,
+            "calibration_method": ("Score times tau = exp(a + b * log(queens left / 8)), (a, b) fitted on the other "
+                                   "seasons' held-out predictions; main seasons only (returning seasons: tau = 1)."),
+            "ranges": {"level": 0.8, "draws": N_DRAWS, "seed": DRAW_SEED,
+                       "covered": round(float(((in_range.p_lo <= in_range.p_win) & (in_range.p_win <= in_range.p_hi)).mean()), 4),
+                       "median_width": round(float((in_range.p_hi - in_range.p_lo).median()), 4),
+                       "median_width_when_p_over_0.2": round(float((in_range.p_hi - in_range.p_lo)[in_range.p_win > 0.2].median()), 4),
+                       "method": ("Coefficients drawn from a normal with the season-clustered covariance of the model "
+                                  "the season's probabilities came from; 10th and 90th percentile of 200 draws.")},
             "seasons": useasons,
             "winner_favourite_from": fav_from,
             "winner_favourite_summary": {f: fav_summary(fav_from, f) for f in ("main", "returning")},

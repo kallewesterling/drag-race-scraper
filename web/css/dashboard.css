@@ -117,8 +117,9 @@ main.dr { padding-top: var(--cds-gap-md); }
 .dr-chance { display: grid; grid-template-columns: minmax(7em, 11em) 1fr 3.2em 3.4em; gap: 8px; align-items: center; font-size: var(--cds-font-size-caption); }
 .dr-chance-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dr-chance-name a { color: var(--color-fg); }
-.dr-chance-track { height: 14px; background: var(--cds-chart-grid); border-radius: 4px; overflow: hidden; }
-.dr-chance-bar { display: block; height: 100%; border-radius: 4px; transition: width 0.35s ease; }
+.dr-chance-track { position: relative; height: 14px; background: var(--cds-chart-grid); border-radius: 4px; overflow: hidden; }
+.dr-chance-range { position: absolute; top: 0; bottom: 0; opacity: 0.28; border-radius: 4px; }
+.dr-chance-bar { position: relative; display: block; height: 100%; border-radius: 4px; transition: width 0.35s ease; }
 .dr-chance-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
 .dr-chance-delta { font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .dr-chance-delta.up { color: var(--color-fg); }
@@ -140,7 +141,7 @@ button.dr-node:focus-visible { outline: 2px solid var(--series-1); outline-offse
 .dr-node-real { border-style: dashed; }
 .dr-fan-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: var(--cds-font-weight-medium); margin-top: var(--cds-gap-sm); }
 .dr-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
-.dr-seg button { font: inherit; border: 0; background: var(--color-panel); color: var(--color-fg-muted); padding: 6px 10px; cursor: pointer; }
+.dr-seg button { font: inherit; border: 0; background: var(--color-panel); color: var(--color-fg-muted); padding: 6px 10px; cursor: pointer; white-space: nowrap; }
 .dr-seg button[aria-pressed="true"] { background: var(--series-1); color: #fff; }
 .dr-finale { font-weight: var(--cds-font-weight-medium); padding: 8px 0; }
 .dr-picktable { width: auto; }

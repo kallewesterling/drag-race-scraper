@@ -50,6 +50,7 @@ every table as CSV and Parquet (also zipped), the DuckDB database and the model 
 
 ```sh
 uv run --group analysis python analysis/placement_model.py   # models → output/analysis/
+uv run --group analysis python analysis/season_sim.py        # after placement_model.py
 uv run --group analysis python analysis/lipsync_model.py
 uv run python dashboard/export.py                            # datasets → web/data/
 python3 -m http.server -d web 8000                           # preview on http://localhost:8000

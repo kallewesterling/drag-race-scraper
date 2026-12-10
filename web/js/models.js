@@ -15,13 +15,16 @@
       .sort((a, b) => a.final_rank - b.final_rank || a.queen.localeCompare(b.queen)).slice(0, 3);
     return new Map(top.map((r, i) => [r.queen_id, i]));
   };
+  dash.draw('frontrunners-measure', (el) => { el.replaceChildren(drChanceSwitch('Chance to')); });
+
   dash.draw('frontrunners', (el) => {
     const d = dash.data('frontrunners');
     clear(el);
     if (d.status === 'error') return err(el, 'The win probabilities could not be loaded.');
     const sid = drSeason();
     if (d.status !== 'ok' || !sid) return;
-    const rows = d.data.filter((r) => r.season_id === sid);
+    const [measure, field, what] = drChance();
+    const rows = d.data.filter((r) => r.season_id === sid && r[field] != null);
     if (!rows.length) {
       const p = document.createElement('p'); p.className = 'dr-muted dr-note';
       p.textContent = 'No win probabilities for this season (Chile is left out of the models).'; el.append(p); return;
@@ -31,9 +34,11 @@
     const eps = [...new Set(rows.map((r) => +r.episode))].sort((a, b) => a - b);
     const W = el.clientWidth, H = 272, m = { t: 10, r: 12, b: 40, l: 40 };
     const x = d3.scaleLinear().domain(d3.extent(eps)).range([m.l, W - m.r]);
-    const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+    const top = measure === 'out' ? Math.min(1, Math.max(0.2, d3.max(rows, (r) => r[field]) * 1.1)) : 1;
+    const y = d3.scaleLinear().domain([0, top]).nice().range([H - m.b, m.t]);
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
-      .attr('aria-label', `Lines: each queen's modelled chance of winning ${sid}, after each episode; the top three finishers are coloured.`);
+      .attr('aria-label', `Lines: each queen's modelled chance of ${what} in ${sid}, after each episode; the top three finishers are coloured`
+        + (measure === 'win' ? ', with shaded 80% ranges.' : '.'));
     svg.append('g').attr('class', 'dr-grid').attr('transform', `translate(${m.l},0)`)
       .call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
     svg.append('g').attr('transform', `translate(0,${H - m.b})`)
@@ -42,8 +47,13 @@
     svg.append('text').attr('class', 'dr-axis-label').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('after episode');
     const slots = topSlots(rows);
     const color = (q) => (slots.has(q.id) ? dash.colors[slots.get(q.id)] : 'var(--cds-chart-muted)');
-    const line = d3.line().x((r) => x(+r.episode)).y((r) => y(+r.p_win));
+    const line = d3.line().x((r) => x(+r.episode)).y((r) => y(+r[field]));
     const ordered = [...queens].reverse(); // top finishers drawn last, on top
+    if (measure === 'win') {
+      const area = d3.area().x((r) => x(+r.episode)).y0((r) => y(+r.p_lo)).y1((r) => y(+r.p_hi));
+      svg.append('g').selectAll('path').data(ordered.filter((q) => slots.has(q.id) && q.rs.every((r) => r.p_lo != null))).join('path')
+        .attr('d', (q) => area(q.rs)).style('fill', color).attr('opacity', 0.16);
+    }
     svg.append('g').selectAll('path').data(ordered).join('path').attr('d', (q) => line(q.rs)).attr('fill', 'none')
       .style('stroke', color).attr('stroke-width', (q) => (slots.has(q.id) ? 2 : 1)).attr('stroke-linejoin', 'round');
     // hover: crosshair and the leaders at that episode
@@ -54,8 +64,9 @@
         const [px] = d3.pointer(event);
         const ep = eps.reduce((a, b) => (Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a));
         cross.attr('x1', x(ep)).attr('x2', x(ep)).attr('visibility', 'visible');
-        const at = queens.map((q) => ({ q, r: q.rs.find((r) => +r.episode === ep) })).filter((o) => o.r).sort((a, b) => b.r.p_win - a.r.p_win).slice(0, 5);
-        tip.show(event, [`After episode ${ep}`, ...at.map((o) => `${o.q.name}: ${pct(o.r.p_win)}${o.q.rank === 1 ? ' (winner)' : ''}`)]);
+        const at = queens.map((q) => ({ q, r: q.rs.find((r) => +r.episode === ep) })).filter((o) => o.r).sort((a, b) => b.r[field] - a.r[field]).slice(0, 5);
+        const range = (r) => (measure === 'win' && r.p_lo != null ? ` (${pct(r.p_lo)}–${pct(r.p_hi)})` : '');
+        tip.show(event, [`After episode ${ep}: chance of ${what}`, ...at.map((o) => `${o.q.name}: ${pct(o.r[field])}${range(o.r)}${o.q.rank === 1 ? ' · winner' : ''}`)]);
       })
       .on('pointerleave', () => { cross.attr('visibility', 'hidden'); tip.hide(); });
   });
@@ -100,6 +111,60 @@
     }));
   };
   dash.draw('placement-findings', findings('placement_findings'));
+  dash.draw('sim-findings', findings('season_sim_findings'));
+
+  dash.draw('sim-cv-body', (tb) => {
+    const d = dash.data('season_sim_cv');
+    if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    const fam = { main: 'Main', returning: 'All Stars, versus' };
+    tb.replaceChildren(...d.data.map((r, i) => {
+      const tr = document.createElement('tr'); tr.dataset.source = 'season_sim_cv'; tr.dataset.row = String(i);
+      [r.label, fam[r.family] || r.family, f2(r.model) + (r.win_model != null ? ` (win model ${f2(r.win_model)})` : ''), f2(r.baseline), d3.format(',')(r.n)]
+        .forEach((v, k) => { const td = document.createElement('td'); td.textContent = v; if (k >= 2) td.className = 'num'; tr.append(td); });
+      return tr;
+    }));
+  });
+
+  // ---------- calibration: predicted vs. how often it happened, before and after the fix
+  const CAL = [['raw', 'Model alone'], ['calibrated', 'Published chances']];
+  dash.draw('calibration-legend', (el) => {
+    el.replaceChildren(...CAL.map(([, label], k) => {
+      const s = document.createElement('span'); const sw = document.createElement('i');
+      sw.className = 'dr-swatch'; sw.style.background = dash.colors[k ? 0 : 1]; s.append(sw, document.createTextNode(label)); return s;
+    }), (() => { const s = document.createElement('span'); s.textContent = 'dashed: chances that mean what they say'; return s; })());
+  });
+  dash.draw('calibration', (el) => {
+    const d = dash.data('calibration');
+    clear(el);
+    if (d.status === 'error') return err(el, 'The calibration could not be loaded.');
+    if (d.status !== 'ok') return;
+    const rows = d.data.filter((r) => r.family === 'main' && r.n >= 10);
+    const W = el.clientWidth, H = Math.min(320, Math.max(240, W * 0.6)), m = { t: 10, r: 14, b: 40, l: 44 };
+    const x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Chance of winning given by the model (across) against the share who won (up), for the model alone and the published chances, main seasons, held out.');
+    svg.append('g').attr('class', 'dr-grid').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(5).tickFormat(pct).tickSizeOuter(0));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(pct).tickSizeOuter(0)).call((g) => g.select('.domain').remove());
+    svg.append('text').attr('class', 'dr-axis-label').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('the model said');
+    svg.append('text').attr('class', 'dr-axis-label').attr('x', m.l + 4).attr('y', m.t + 10).text('share who won');
+    svg.append('line').attr('x1', x(0)).attr('y1', y(0)).attr('x2', x(1)).attr('y2', y(1))
+      .style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 4');
+    const tip = drTip(el);
+    CAL.forEach(([ver, label], k) => {
+      const pts = rows.filter((r) => r.version === ver);
+      const c = dash.colors[k ? 0 : 1];
+      svg.append('path').datum(pts).attr('d', d3.line().x((r) => x(r.predicted)).y((r) => y(r.actual)))
+        .attr('fill', 'none').style('stroke', c).attr('stroke-width', 2).attr('stroke-linejoin', 'round');
+      svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (r) => x(r.predicted)).attr('cy', (r) => y(r.actual))
+        .attr('r', 4.5).style('fill', c).style('stroke', 'var(--color-panel)').attr('stroke-width', 2)
+        .on('pointerenter pointermove', (event, r) => tip.show(event, [label, `Said ${pct(r.from)}–${pct(r.to)} (on average ${pct(r.predicted)})`,
+          `Won: ${pct(r.actual)} of ${d3.format(',')(r.n)}`]))
+        .on('pointerleave', () => tip.hide());
+    });
+  });
   dash.draw('lipsync-findings', findings('lipsync_findings'));
 
   // ---------- estimates with intervals (dot + whisker), horizontal
