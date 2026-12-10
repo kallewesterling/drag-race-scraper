@@ -307,3 +307,27 @@ server and nothing to keep patched; any host can serve it. The data are small (2
   with a dark scheme that follows the reader's system setting.
 - The chosen season lives in the URL (`?season=us-16`), so a season can be linked.
 - The claude.ai artifact stays as it was and is no longer updated.
+
+## 2026-12-10 · Dashboard tabs: whole show, franchise, season, queen, models
+
+**Decision.** Split the one long page into five tabs, each a different scale: the whole
+show, one franchise across its seasons, one season, one queen, and the models. Every view
+is in the URL. Tables sort by any column; names and seasons link across tabs.
+
+**Why.** The page only looked inside one season. Cross-season questions (has the show
+changed? how do franchises differ? who comes back?) need their own views, and one long
+page was hard to use on a phone.
+
+**Consequences.**
+- Two new datasets: `season_records` (one row per queen per season: wins, highs, lows,
+  bottoms, lip syncs, Miss Congeniality, age) and `lipsyncs` (every lip sync with its
+  queens and results). `seasons` gains runner-up, Miss Congeniality and tie counts.
+- Miss Congeniality is the "Miss C" award code only. The unexplained `MC` code (US 16,
+  Philippines: Slaysian Royale) is left out until its meaning is known. Many seasons don't
+  mark Miss Congeniality in their progress table at all (UK 1–5), so blanks mean "not
+  recorded", not "not awarded".
+- *The Switch* (Chile) is left out of the show-wide records: its duel format gives far
+  more "wins" than any other show. It keeps its own records on its franchise tab.
+
+**For the write-up.** Show-wide records are where format differences bite: a record list
+across franchises is only fair if the formats count the same things.

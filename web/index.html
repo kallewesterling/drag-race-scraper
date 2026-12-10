@@ -14,17 +14,20 @@
   <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
-<main>
-<div class="dr">
-  <header id="top">
+<a class="dr-skip" href="#content">Skip to content</a>
+<header class="dr-top">
+  <div class="dr-top-inner">
+    <a class="dr-brand" href="?" data-nav>Drag Race, across every franchise</a>
+    <nav class="dr-tabs" role="tablist" aria-label="Sections" data-draw="tabs"></nav>
+  </div>
+</header>
+<main class="dr" id="content">
+
+<div data-panel="overview" class="dr-panel">
+  <header>
     <h1>Drag Race, across every franchise</h1>
     <p class="dr-lede"><b data-draw="n-seasons" data-source="summary" data-field="seasons" data-row="0" class="dash-skeleton"></b> seasons in <b data-draw="n-franchises" data-source="summary" data-field="franchises" data-row="0" class="dash-skeleton"></b> franchises from <span data-draw="first-year" data-source="summary" data-field="first_year" data-row="0" class="dash-skeleton"></span> to <span data-draw="last-year" data-source="summary" data-field="last_year" data-row="0" class="dash-skeleton"></span>: <b data-draw="n-queens" data-source="summary" data-field="queens" data-row="0" class="dash-skeleton"></b> queens, <span data-draw="n-lipsyncs2" data-source="summary" data-field="lipsyncs" data-row="0" class="dash-skeleton"></span> lip syncs, and <b data-draw="n-multi" data-source="summary" data-field="multi_franchise_queens" data-row="0" class="dash-skeleton"></b> queens who competed in more than one franchise.</p>
-    <nav class="dr-nav" aria-label="Sections">
-      <a href="#growth">Seasons</a><a href="#track">Track records</a><a href="#placement">Placement</a>
-      <a href="#lipsync">Lip syncs</a><a href="#careers">Careers</a><a href="#about">About the data</a>
-    </nav>
   </header>
-
   <div class="dr-tiles" id="headline">
     <div class="dr-card"><div class="dr-tile-label">Seasons</div><div class="dr-tile-value dash-skeleton" data-draw="t-seasons" data-source="summary" data-field="seasons" data-row="0"></div></div>
     <div class="dr-card"><div class="dr-tile-label">Franchises</div><div class="dr-tile-value dash-skeleton" data-draw="t-franchises" data-source="summary" data-field="franchises" data-row="0"></div></div>
@@ -37,25 +40,161 @@
     <h2>Seasons premiered each year, by format</h2>
     <p class="dr-muted">Main seasons bring new queens; All Stars bring back queens from one franchise; versus seasons (vs. the World, Global All Stars, the Royales) bring them from several.</p>
     <div class="dr-legend" data-draw="growth-legend"></div>
-    <div class="dr-chart" data-draw="growth" data-source="seasons_by_year" style="min-height:240px"></div>
+    <div class="dr-chart" data-draw="growth" style="min-height:220px"></div>
   </section>
 
-  <section class="dr-section" id="track">
-    <h2>Every season's track record</h2>
-    <p class="dr-muted">Each row is a queen, in her final order; each column an episode. HIGH and LOW are recovered from the episode summaries' critiques, so a grey SAFE means "safe, or no critique recorded".</p>
+  <section class="dr-section" id="trend">
+    <h2>The show over time</h2>
+    <p class="dr-muted">One dot per season, by premiere date; the grey line is the average per year. Tap a dot to open the season.</p>
     <div class="dr-controls">
-      <select class="dash-select" data-draw="season-select" aria-label="Season" data-source="seasons"></select>
-      <span class="dr-muted" data-draw="season-caption" data-source="seasons"></span>
+      <label class="dr-muted" for="trend-select">Measure</label>
+      <select id="trend-select" class="dash-select" data-draw="trend-select"></select>
     </div>
+    <div class="dr-legend" data-draw="trend-legend"></div>
+    <div class="dr-chart" data-draw="trend" style="min-height:260px"></div>
+  </section>
+
+  <section class="dr-section" id="franchises-compared">
+    <h2>Franchises compared</h2>
+    <p class="dr-muted">Tap a column to sort. "Winner was favourite": share of finished seasons whose winner was already the model's favourite before the finale (see Models).</p>
+    <div class="dr-table-wrap"><table class="dr-table dr-table-sticky" data-draw="franchise-table"></table></div>
+  </section>
+
+  <section class="dr-section" id="returns">
+    <h2>Who gets invited back, by franchise</h2>
+    <p class="dr-muted">Queens from each franchise's main seasons who were later cast in All Stars or a versus season, with the share of all its queens.</p>
+    <div class="dr-legend" data-draw="returns-legend"></div>
+    <div class="dr-chart" data-draw="returns" style="min-height:200px"></div>
+  </section>
+
+  <section class="dr-section" id="records">
+    <h2>Records</h2>
+    <p class="dr-muted">Excluding <i>The Switch</i> (Chile), whose duel format makes its counts incomparable; its records are on its franchise page.</p>
+    <div class="dr-records" data-draw="records"></div>
+  </section>
+
+  <section class="dr-section" id="songs">
+    <h2>The most lip-synced songs and artists</h2>
+    <div class="dr-two">
+      <div class="dr-table-wrap"><table class="dr-table" data-draw="songs"></table></div>
+      <div class="dr-table-wrap"><table class="dr-table" data-draw="artists"></table></div>
+    </div>
+  </section>
+</div>
+
+<div data-panel="franchises" class="dr-panel" hidden>
+  <header class="dr-section">
+    <h1>Franchises</h1>
+    <div class="dr-controls">
+      <select class="dash-select" aria-label="Franchise" data-draw="franchise-select"></select>
+    </div>
+  </header>
+  <div class="dr-tiles" data-draw="franchise-tiles"></div>
+
+  <section class="dr-section">
+    <h2>Every season</h2>
+    <p class="dr-muted">Tap a season to open it, a column to sort.</p>
+    <div class="dr-table-wrap"><table class="dr-table dr-table-sticky" data-draw="franchise-seasons"></table></div>
+  </section>
+
+  <section class="dr-section">
+    <h2>How each winner got there</h2>
+    <p class="dr-muted">Her placements across the season, counted. Bottoms include the lip syncs she survived.</p>
+    <div class="dr-legend" data-draw="franchise-winners-legend"></div>
+    <div class="dr-chart" data-draw="franchise-winners" style="min-height:120px"></div>
+  </section>
+
+  <section class="dr-section">
+    <h2>Records</h2>
+    <div class="dr-records" data-draw="records" data-scope="franchise"></div>
+  </section>
+
+  <section class="dr-section">
+    <h2>Queens who also competed elsewhere</h2>
+    <div class="dr-table-wrap"><table class="dr-table dr-table-wrapcells" data-draw="franchise-returnees"></table></div>
+  </section>
+
+  <section class="dr-section">
+    <h2>Songs and artists used more than once</h2>
+    <div class="dr-two">
+      <div class="dr-table-wrap"><table class="dr-table" data-draw="songs" data-scope="franchise"></table></div>
+      <div class="dr-table-wrap"><table class="dr-table" data-draw="artists" data-scope="franchise"></table></div>
+    </div>
+  </section>
+</div>
+
+<div data-panel="seasons" class="dr-panel" hidden>
+  <header class="dr-section">
+    <h1>Seasons</h1>
+    <div class="dr-controls">
+      <select class="dash-select" aria-label="Season" data-draw="season-select"></select>
+    </div>
+    <p class="dr-muted" data-draw="season-caption"></p>
+  </header>
+  <div class="dr-tiles" data-draw="season-tiles"></div>
+
+  <section class="dr-section" id="track">
+    <h2>Track record</h2>
+    <p class="dr-muted">Each row is a queen, in her final order; each column an episode. HIGH and LOW are recovered from the episode summaries' critiques, so a grey SAFE means "safe, or no critique recorded".</p>
     <div class="dr-legend" data-draw="placement-legend"></div>
-    <div class="dr-chart dr-gridwrap" data-draw="track-grid" data-source="track_records" style="min-height:320px"></div>
-    <h3 class="dr-h3" id="frontrunners">Who was the favourite, episode by episode</h3>
+    <div class="dr-chart dr-gridwrap" data-draw="track-grid" style="min-height:200px"></div>
+  </section>
+
+  <section class="dr-section">
+    <h2>Who was the favourite, episode by episode</h2>
     <p class="dr-muted">Each line is a queen's modelled chance of winning the season, given her track record so far, from a model fitted on all the other seasons.</p>
     <p data-draw="favourite-from" data-source="winner_favourite_from"></p>
     <div class="dr-legend" data-draw="frontrunners-legend" data-source="frontrunners"></div>
     <div class="dr-chart" data-draw="frontrunners" data-source="frontrunners" style="min-height:260px"></div>
   </section>
 
+  <section class="dr-section">
+    <h2>The queens, in numbers</h2>
+    <div class="dr-table-wrap"><table class="dr-table dr-table-sticky" data-draw="season-queens"></table></div>
+  </section>
+
+  <section class="dr-section">
+    <h2>Every lip sync</h2>
+    <p class="dr-muted">Winners in bold.</p>
+    <div class="dr-table-wrap"><table class="dr-table dr-table-wrapcells" data-draw="season-lipsyncs"></table></div>
+  </section>
+</div>
+
+<div data-panel="queens" class="dr-panel" hidden>
+  <header class="dr-section">
+    <div class="dr-controls">
+      <input type="search" class="dash-select dr-search" list="queen-names" aria-label="Find a queen" data-draw="queen-search" autocomplete="off">
+      <datalist id="queen-names"></datalist>
+    </div>
+    <h1 data-draw="queen-name"></h1>
+    <p class="dr-muted" data-draw="queen-caption"></p>
+  </header>
+  <div class="dr-tiles" data-draw="queen-tiles"></div>
+
+  <section class="dr-section">
+    <h2>Seasons</h2>
+    <div class="dr-table-wrap"><table class="dr-table dr-table-sticky" data-draw="queen-seasons"></table></div>
+    <div class="dr-legend" data-draw="placement-legend"></div>
+    <div class="dr-chart dr-gridwrap" data-draw="queen-grid" style="min-height:60px"></div>
+  </section>
+
+  <section class="dr-section">
+    <h2>Lip syncs</h2>
+    <p class="dr-muted" data-draw="queen-strength"></p>
+    <div class="dr-table-wrap"><table class="dr-table dr-table-wrapcells" data-draw="queen-lipsyncs"></table></div>
+  </section>
+
+  <section class="dr-section" id="careers">
+    <h2>Queens with the most seasons</h2>
+    <p class="dr-muted">Lip sync record counts double shantays as wins and double sashays as losses.</p>
+    <div class="dr-table-wrap"><table class="dr-table dr-table-sticky" data-draw="careers-body"></table></div>
+  </section>
+</div>
+
+<div data-panel="models" class="dr-panel" hidden>
+  <header><h1>Models</h1>
+    <p class="dr-lede">What a track record predicts, who gets cast again, and whether anyone is a better lip syncer. Each model is tested on seasons it did not see; methods and limits are in the repository's <a href="https://github.com/kallewesterling/drag-race-scraper/blob/main/docs/models.md">docs/models.md</a>.</p>
+  </header>
   <section class="dr-section" id="placement">
     <h2>What a track record says about the final placement</h2>
     <p class="dr-muted">Models fitted on 65 main seasons and 23 All Stars and versus seasons, each tested on seasons it did not see. Chile is left out (its duel format is not comparable).</p>
@@ -101,26 +240,7 @@
       </table>
     </div>
   </section>
-
-  <section class="dr-section" id="careers">
-    <h2>Careers across franchises</h2>
-    <p class="dr-muted">Queens with the most seasons. Lip sync record counts double shantays as wins and double sashays as losses.</p>
-    <div class="dr-table-wrap">
-      <table class="dr-table" data-source="careers" data-row-key="queen_id">
-        <thead><tr>
-          <th data-field="name">Queen</th>
-          <th data-field="n_seasons" class="num">Seasons</th>
-          <th data-field="n_franchises" class="num">Franchises</th>
-          <th data-field="n_titles" class="num">Titles</th>
-          <th data-field="best_rank" class="num">Best place</th>
-          <th data-field="challenge_wins" class="num">Challenge wins</th>
-          <th data-field="lipsync_wins" class="num">Lip syncs won</th>
-          <th data-field="lipsync_losses" class="num">Lost</th>
-        </tr></thead>
-        <tbody data-draw="careers-body"></tbody>
-      </table>
-    </div>
-  </section>
+</div>
 
   <details id="about">
     <summary>About the data</summary>
@@ -132,6 +252,7 @@
       <li>Left out: Secret Celebrity Drag Race (celebrity contestants). Not yet aired: US season 19, Drag Race South Africa.</li>
     </ul>
   </details>
+
   <footer class="dr-footer">
     <p>Data: English Wikipedia's <i>Drag Race</i> season pages, by their contributors, licensed
       <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The tables and model results here
@@ -139,12 +260,15 @@
     <p>Scraper, models and this page: <a href="https://github.com/kallewesterling/drag-race-scraper">github.com/kallewesterling/drag-race-scraper</a>.
       Charts drawn with <a href="https://d3js.org">d3</a> (ISC licence). Data built <span data-draw="built-at"></span>.</p>
   </footer>
-</div>
 </main>
 <noscript><p style="text-align:center">This page draws its charts with JavaScript.</p></noscript>
 <script src="vendor/d3/d3.min.js"></script>
 <script src="js/runtime.js"></script>
-<script src="js/app.js"></script>
+<script src="js/common.js"></script>
+<script src="js/overview.js"></script>
+<script src="js/franchise.js"></script>
+<script src="js/season.js"></script>
+<script src="js/queen.js"></script>
 <script src="js/models.js"></script>
 </body>
 </html>

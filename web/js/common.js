@@ -1,0 +1,274 @@
+// Shared helpers: tabs, links between tabs, lookups, tables, the track-record grid, tooltips.
+// Loaded after runtime.js and before the tab scripts.
+
+(function () {
+  const fmt = d3.format(',');
+  window.drFmt = fmt;
+  window.drPct = d3.format('.0%');
+
+  // ---------- tabs
+  const TABS = [['overview', 'Overview'], ['franchises', 'Franchises'], ['seasons', 'Seasons'], ['queens', 'Queens'], ['models', 'Models']];
+  window.drTab = () => {
+    const p = dash.params();
+    if (TABS.some(([k]) => k === p.tab)) return p.tab;
+    if (p.season) return 'seasons';
+    if (p.queen) return 'queens';
+    if (p.franchise) return 'franchises';
+    return 'overview';
+  };
+  dash.draw('tabs', (nav) => {
+    const tab = drTab();
+    document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== tab; });
+    nav.replaceChildren(...TABS.map(([k, label]) => {
+      const a = drLink(label, { ...dash.params(), tab: k });
+      a.setAttribute('role', 'tab');
+      a.setAttribute('aria-selected', String(k === tab));
+      if (k === tab) a.setAttribute('aria-current', 'page');
+      return a;
+    }));
+    const cur = nav.querySelector('[aria-selected="true"]');
+    if (cur && cur.scrollIntoView && nav.scrollWidth > nav.clientWidth) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    const label = TABS.find(([k]) => k === tab)[1];
+    document.title = tab === 'overview' ? 'Drag Race, across every franchise' : `${label} · Drag Race, across every franchise`;
+  });
+
+  // ---------- links between tabs
+  window.drLink = (text, params, cls) => {
+    const a = document.createElement('a');
+    a.href = '?' + new URLSearchParams(Object.entries(params).filter(([, v]) => v != null && v !== '')).toString();
+    a.dataset.nav = '';
+    if (cls) a.className = cls;
+    a.textContent = text;
+    return a;
+  };
+  window.drQueenLink = (id, name) => (id ? drLink(name, { tab: 'queens', queen: id }) : document.createTextNode(name || '–'));
+  // short: drop the franchise name where the context already gives it ("Season 2")
+  window.drSeasonLink = (sid, short) => drLink(short ? drSeasonShort(sid) : drSeasonLabel(sid), { tab: 'seasons', season: sid });
+  window.drFranchiseLink = (fid, name) => drLink(name, { tab: 'franchises', franchise: fid });
+
+  // ---------- lookups (cached per loaded dataset)
+  const cache = new WeakMap();
+  const memo = (arr, key, make) => {
+    let m = cache.get(arr); if (!m) { m = {}; cache.set(arr, m); }
+    if (!(key in m)) m[key] = make();
+    return m[key];
+  };
+  window.drBy = (id, field) => {
+    const d = dash.data(id);
+    return d.status === 'ok' ? memo(d.data, 'by:' + field, () => new Map(d.data.map((r) => [r[field], r]))) : new Map();
+  };
+  window.drGroup = (id, field) => {
+    const d = dash.data(id);
+    return d.status === 'ok' ? memo(d.data, 'group:' + field, () => d3.group(d.data, (r) => r[field])) : new Map();
+  };
+  window.drSeasonLabel = (sid) => {
+    const s = drBy('seasons', 'season_id').get(sid);
+    return s ? s.label : sid;
+  };
+  window.drSeasonShort = (sid) => {
+    const s = drBy('seasons', 'season_id').get(sid);
+    if (!s) return sid;
+    const rest = s.label.replace(s.franchise, '').trim();
+    return rest ? rest[0].toUpperCase() + rest.slice(1) : s.label;
+  };
+  window.drReady = (...ids) => {
+    const st = ids.map((id) => dash.data(id).status);
+    return st.includes('error') ? 'error' : st.every((s) => s === 'ok') ? 'ok' : 'loading';
+  };
+  window.drMessage = (el, status, what) => {
+    el.querySelectorAll(':scope > .dr-error, :scope > .dr-note').forEach((n) => n.remove());
+    if (status === 'error') { const p = document.createElement('p'); p.className = 'dr-error'; p.textContent = `${what} could not be loaded.`; el.append(p); }
+    if (status === 'loading') { const p = document.createElement('p'); p.className = 'dr-muted dr-note'; p.textContent = 'Loading…'; el.append(p); }
+  };
+  window.drRankText = (rank) => {
+    if (rank == null) return '–';
+    const n = Math.round(+rank);
+    if (n === 1) return 'Winner';
+    const s = ['th', 'st', 'nd', 'rd'], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  };
+
+  // ---------- current choices (from the URL, with defaults)
+  window.drSeason = () => {
+    const s = dash.data('seasons');
+    if (s.status !== 'ok') return null;
+    const p = dash.params().season;
+    if (p && s.data.some((r) => r.season_id === p)) return p;
+    const done = s.data.filter((r) => r.franchise_id === 'us' && r.winner);
+    return (done[done.length - 1] || s.data[0]).season_id;
+  };
+  window.drFranchise = () => {
+    const s = dash.data('seasons');
+    if (s.status !== 'ok') return null;
+    const p = dash.params().franchise;
+    return p && s.data.some((r) => r.franchise_id === p) ? p : 'us';
+  };
+  window.drQueen = () => {
+    const c = dash.data('careers');
+    if (c.status !== 'ok') return null;
+    const p = dash.params().queen;
+    return p && c.data.some((r) => r.queen_id === p) ? p : c.data[0].queen_id;
+  };
+
+  // ---------- tables: drTable(tableEl, rows, cols, {sort, dir, limit, empty})
+  // cols: [{key, label, num, cell(r) -> string | Node, sortValue(r)}]; click a header to sort.
+  window.drTable = (table, rows, cols, opts = {}) => {
+    const state = table._sort || { key: opts.sort, dir: opts.dir || -1 };
+    const col = cols.find((c) => c.key === state.key);
+    let sorted = rows;
+    if (col) {
+      const v = col.sortValue || ((r) => r[col.key]);
+      sorted = [...rows].sort((a, b) => {
+        const x = v(a), y = v(b);
+        if (x == null && y == null) return 0;
+        if (x == null) return 1;
+        if (y == null) return -1;
+        return (typeof x === 'string' ? x.localeCompare(y) : x - y) * state.dir;
+      });
+    }
+    if (opts.limit) sorted = sorted.slice(0, opts.limit);
+    const thead = document.createElement('thead'); const hr = document.createElement('tr');
+    cols.forEach((c) => {
+      const th = document.createElement('th'); th.scope = 'col';
+      if (c.num) th.className = 'num';
+      if (c.nosort) { th.textContent = c.label; } else {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'dr-sort';
+        b.textContent = c.label + (state.key === c.key ? (state.dir > 0 ? ' ↑' : ' ↓') : '');
+        th.setAttribute('aria-sort', state.key === c.key ? (state.dir > 0 ? 'ascending' : 'descending') : 'none');
+        b.onclick = () => {
+          table._sort = { key: c.key, dir: state.key === c.key ? -state.dir : (c.num ? -1 : 1) };
+          dash.setParams({});
+        };
+        th.append(b);
+      }
+      hr.append(th);
+    });
+    thead.append(hr);
+    const tb = document.createElement('tbody');
+    if (!sorted.length && opts.empty) {
+      const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols.length;
+      td.className = 'dr-muted'; td.textContent = opts.empty; tr.append(td); tb.append(tr);
+    }
+    sorted.forEach((r) => {
+      const tr = document.createElement('tr');
+      cols.forEach((c) => {
+        const td = document.createElement('td'); if (c.num) td.className = 'num';
+        const v = c.cell ? c.cell(r) : r[c.key];
+        if (v instanceof Node) td.append(v); else td.textContent = v == null || v === '' ? '–' : (typeof v === 'number' ? fmt(v) : v);
+        tr.append(td);
+      });
+      tb.append(tr);
+    });
+    table.replaceChildren(thead, tb);
+  };
+
+  // ---------- tiles: drTiles(el, [[label, value | Node], ...])
+  window.drTiles = (el, items) => {
+    el.replaceChildren(...items.map(([label, value]) => {
+      const card = document.createElement('div'); card.className = 'dr-card';
+      const l = document.createElement('div'); l.className = 'dr-tile-label'; l.textContent = label;
+      const v = document.createElement('div'); v.className = 'dr-tile-value' + (typeof value === 'string' && value.length > 8 ? ' dr-tile-text' : '');
+      if (value instanceof Node) { v.classList.add('dr-tile-text'); v.append(value); } else v.textContent = value == null ? '–' : (typeof value === 'number' ? fmt(value) : value);
+      card.append(l, v); return card;
+    }));
+  };
+
+  // ---------- tooltips
+  window.drTip = (host) => {
+    let tip = host.querySelector(':scope > .dr-tip');
+    if (!tip) { tip = document.createElement('div'); tip.className = 'dr-tip'; tip.hidden = true; host.appendChild(tip); }
+    return {
+      show(event, lines) {
+        tip.replaceChildren(...lines.filter(Boolean).map((l, i) => { const e = document.createElement(i ? 'div' : 'b'); e.textContent = l; return e; }));
+        tip.hidden = false;
+        const r = host.getBoundingClientRect();
+        const x = event.clientX - r.left + host.scrollLeft, y = event.clientY - r.top;
+        const w = tip.offsetWidth;
+        tip.style.left = Math.max(0, Math.min(x + 12, host.scrollLeft + host.clientWidth - w - 4)) + 'px';
+        tip.style.top = (y + 14) + 'px';
+      },
+      hide() { tip.hidden = true; },
+    };
+  };
+
+  // ---------- placements: fills, ink and labels shared by every track-record view
+  window.drPlacement = {
+    order: ['win', 'high', 'safe', 'low', 'bottom', 'eliminated'],
+    label: { win: 'Won the challenge', high: 'High', safe: 'Safe', low: 'Low', bottom: 'Bottom', eliminated: 'Eliminated',
+             winner: 'Winner', runner_up: 'Runner-up', quit: 'Quit', withdrew: 'Withdrew', disqualified: 'Disqualified',
+             returned: 'Returned', returned_lost: 'Lost the return', other: 'Other' },
+    letter: { win: 'W', high: 'H', safe: 'S', low: 'L', bottom: 'B', eliminated: 'E', winner: '★', runner_up: 'R' },
+    fill(p) {
+      const blue = dash.colors[0], red = 'var(--cds-chart-status-critical)', bg = 'var(--color-bg)';
+      return ({
+        win: blue, winner: blue,
+        high: `color-mix(in oklab, ${blue} 40%, ${bg})`,
+        runner_up: `color-mix(in oklab, ${blue} 70%, ${bg})`,
+        safe: 'var(--cds-chart-muted)',
+        low: `color-mix(in oklab, ${red} 35%, ${bg})`,
+        bottom: `color-mix(in oklab, ${red} 70%, ${bg})`,
+        eliminated: red,
+      })[p] || 'var(--color-border-line)';
+    },
+    ink(p) { return ['win', 'winner', 'eliminated', 'bottom', 'runner_up'].includes(p) ? '#ffffff' : 'var(--color-fg)'; },
+  };
+  dash.draw('placement-legend', (el) => {
+    const items = ['win', 'high', 'safe', 'low', 'bottom', 'eliminated', 'winner', 'runner_up'];
+    el.replaceChildren(...items.map((p) => {
+      const s = document.createElement('span'); const sw = document.createElement('i');
+      sw.className = 'dr-swatch'; sw.style.background = drPlacement.fill(p); sw.style.color = drPlacement.ink(p); sw.textContent = drPlacement.letter[p];
+      s.append(sw, document.createTextNode(drPlacement.label[p])); return s;
+    }));
+  });
+
+  // ---------- track-record grid: one row per group (a queen, or one of a queen's seasons)
+  // groups: [{label, side, rs: [{episode, placement, letter}]}]
+  window.drGrid = (el, groups, aria) => {
+    el.querySelectorAll('svg').forEach((n) => n.remove());
+    if (!groups.length) return;
+    const eps = [...new Set(groups.flatMap((g) => g.rs.map((r) => +r.episode)))].sort((a, b) => a - b);
+    const probe = d3.select(el).append('svg').attr('width', 0).attr('height', 0);
+    const nameW = d3.max(groups, (g) => probe.append('text').attr('class', 'dr-axis-label').text(g.label).node().getComputedTextLength()) || 80;
+    const sideW = d3.max(groups, (g) => probe.append('text').attr('class', 'dr-axis-label').text(g.side || '').node().getComputedTextLength()) || 0;
+    probe.remove();
+    const cell = Math.max(el.clientWidth < 560 ? 17 : 20, Math.min(30, (el.clientWidth - nameW - sideW - 24) / Math.max(1, eps.length)));
+    const m = { t: 22, l: nameW + sideW + 20 };
+    const W = m.l + eps.length * cell + 4, H = m.t + groups.length * cell + 4;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H)
+      .style('width', W + 'px').attr('role', 'img').attr('aria-label', aria);
+    svg.append('g').selectAll('text').data(eps).join('text').attr('class', 'dr-axis-label')
+      .attr('x', (e, i) => m.l + i * cell + cell / 2).attr('y', 14).attr('text-anchor', 'middle')
+      .style('font-size', cell < 20 ? '10px' : null).text((e) => e);
+    svg.append('g').selectAll('text').data(groups).join('text').attr('class', 'dr-axis-label')
+      .attr('x', 0).attr('y', (g, i) => m.t + i * cell + cell / 2 + 4).text((g) => g.label);
+    svg.append('g').selectAll('text').data(groups).join('text').attr('class', 'dr-axis-label')
+      .attr('x', m.l - 8).attr('text-anchor', 'end').attr('y', (g, i) => m.t + i * cell + cell / 2 + 4).text((g) => g.side || '');
+    const tip = drTip(el);
+    groups.forEach((g, i) => {
+      const row = svg.append('g');
+      row.selectAll('rect').data(g.rs).join('rect')
+        .attr('x', (r) => m.l + eps.indexOf(+r.episode) * cell + 1).attr('y', m.t + i * cell + 1)
+        .attr('width', cell - 2).attr('height', cell - 2).attr('rx', 3)
+        .style('fill', (r) => drPlacement.fill(r.placement))
+        .on('pointermove', (event, r) => tip.show(event, [g.label, `Episode ${r.episode}: ${drPlacement.label[r.placement] || r.placement}`]))
+        .on('pointerleave', () => tip.hide());
+      row.selectAll('text').data(g.rs).join('text')
+        .attr('x', (r) => m.l + eps.indexOf(+r.episode) * cell + cell / 2).attr('y', m.t + i * cell + cell / 2 + 4)
+        .attr('text-anchor', 'middle').attr('pointer-events', 'none')
+        .style('font-size', '10px').style('font-weight', 600).style('fill', (r) => drPlacement.ink(r.placement)).text((r) => r.letter);
+    });
+  };
+
+  // ---------- lip sync results in words
+  window.drLipsyncResult = (q) => ({
+    won: 'won', lost: q.eliminated ? 'eliminated' : 'lost', tie_won: 'tie, both stay',
+    tie_lost: q.eliminated ? 'tie, both out' : 'tie', no_result: 'performed',
+  })[q.result] || q.result || '';
+
+  // ---------- footer: when the data were built
+  dash.draw('built-at', (el) => {
+    const d = dash.data('summary');
+    const at = d.status === 'ok' && d.meta && d.meta.data_built;
+    el.textContent = at ? String(at).slice(0, 10) : '';
+  });
+})();
