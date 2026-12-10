@@ -1,0 +1,10 @@
+[Unit]
+Description=Drag Race data: daily refresh, rebuild and pull request (scripts/refresh.sh)
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/code/drag-race-scraper/scripts/refresh.sh
+Nice=10
+TimeoutStartSec=4h

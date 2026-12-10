@@ -1,0 +1,10 @@
+[Unit]
+Description=Drag Race data refresh, daily
+
+[Timer]
+OnCalendar=*-*-* 08:00
+RandomizedDelaySec=20min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

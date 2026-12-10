@@ -73,7 +73,24 @@ python3 -m http.server -d web 8000 # preview the dashboard at http://localhost:8
 - `web/data/` is committed: the site is published from the repo, and the scraper's
   `output/` is not. The data are derived from Wikipedia and published under CC BY-SA 4.0
   with attribution (page footer, and `meta.license` in each file); keep both.
+- **Spoilers** (`spoilers.js`, loaded before `common.js`): seasons airing or with a finale
+  in the last 14 days are hidden by default through `dash.setFilter`, which filters every
+  dataset by `season_id` (or a `seasons` list). So: any new dataset with season rows needs a
+  `season_id` column, and anything summed across seasons must be summed in the page from
+  per-season rows (as `careers` and `summary` are, from `career_seasons` and `seasons`), not
+  exported pre-summed. `tests/test_spoilers.py` checks the sums equal the export and that
+  nothing hidden leaks. Use `dash.raw(id)` only for things that must see hidden seasons
+  (the season picker, the gates).
+- Exports must be deterministic (tie-breakers in every `ORDER BY`): the scheduled refresh
+  opens a PR only when rows change.
 - Publishing happens when `web/` changes on `main` (once GitHub Pages is set to "GitHub Actions" in the repo settings).
+
+## Scheduled refresh
+
+`scripts/refresh.sh`, daily at 08:00 (systemd user timer `drag-race-refresh`, units in
+`scripts/systemd/`), works in its own worktree `~/scratch/drag-race-refresh` and opens or
+updates the PR from `auto/refresh`. Never merge that PR without asking: it publishes the
+site. A failure opens a GitHub issue "Scheduled refresh failed".
 
 ## herdr: memory and disk
 

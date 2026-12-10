@@ -12,6 +12,9 @@
 //
 // Elements inside a [hidden] panel are not drawn; they are drawn when their tab is shown.
 //   dash.colors              the categorical series colours, resolved for the current scheme
+//   dash.setFilter(fn)       fn(id, rows) -> rows (or null: not ready) for every loaded dataset;
+//                            call again (same or new fn) to re-filter and redraw (spoilers.js)
+//   dash.raw(id)             a loaded dataset, unfiltered
 
 (function () {
   const loaded = new Map();   // id -> {status, data}
@@ -19,6 +22,7 @@
   const draws = [];           // [name, fn]
   let params = Object.fromEntries(new URLSearchParams(location.search));
   let queued = false;
+  let filter = null, filterVersion = 0;
 
   function readColors() {
     const s = getComputedStyle(document.documentElement);
@@ -66,13 +70,30 @@
       }
       return c.value;
     }
-    return loaded.get(id) || load(id);
+    return view(id, raw(id));
+  }
+
+  function raw(id) { return loaded.get(id) || load(id); }
+
+  // the filtered rows, cached until the raw rows or the filter change (so caches keyed on
+  // the rows array, such as drBy and dash.calc, stay valid in between)
+  function view(id, entry) {
+    if (!filter || entry.status !== 'ok') return entry;
+    if (entry.viewOf !== entry.data || entry.viewVersion !== filterVersion) {
+      const rows = filter(id, entry.data);
+      if (rows == null) return { status: 'loading', data: [] };
+      entry.view = rows === entry.data ? entry : { status: 'ok', data: rows, meta: entry.meta };
+      entry.viewOf = entry.data; entry.viewVersion = filterVersion;
+    }
+    return entry.view;
   }
 
   window.dash = {
     colors: readColors(),
     draw(name, fn) { draws.push([name, fn]); schedule(); },
     data,
+    raw,
+    setFilter(fn) { filter = fn; filterVersion += 1; schedule(); },
     calc(id, { inputs, fn }) { calcs.set(id, { inputs, fn, key: [], value: null }); },
     params: () => ({ ...params }),
     setParams(next) { navigate({ ...params, ...next }, false); },
