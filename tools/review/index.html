@@ -33,6 +33,11 @@
   .ctx { margin: 0 0 10px; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
   .ctx li { margin: 2px 0; }
   .links a, .opt a { color: var(--accent); font-size: 14px; }
+  .sumbox { margin: 0 0 12px; }
+  .sumbox summary { color: var(--muted); font-size: 14px; cursor: pointer; }
+  .sumbox .summary { white-space: pre-line; font-size: 14px; line-height: 1.5; margin-top: 6px; padding: 10px 12px;
+                     background: var(--panel); border: 1px solid var(--line); border-radius: 8px; max-height: 45vh; overflow-y: auto; }
+  .sumbox mark { background: #ffe58a; color: #17181a; border-radius: 2px; }
   .links { margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
   .opts { display: grid; gap: 10px; }
   .opt { display: block; width: 100%; text-align: left; font: inherit; color: var(--fg); background: var(--panel);
@@ -143,8 +148,17 @@ function render(item) {
     it._skipped ? el('p', { className: 'muted', textContent: 'You skipped this before' + (it._note ? '; your note is below.' : '.') }) : null,
     el('p', { className: 'q', textContent: it.question }),
     it.context.length ? el('ul', { className: 'ctx' }, ...it.context.map((c) => el('li', { textContent: c }))) : null,
+    it.summary ? summaryBox(it) : null,
     it.links.length ? el('p', { className: 'links' }, ...it.links.map((l) => el('a', { href: l.url, target: '_blank', rel: 'noopener', textContent: `${l.label} ↗` }))) : null,
     el('div', { className: 'opts' }, ...opts), row, notebox, navRow());
+}
+
+// the episode's summary from Wikipedia, with the queen's name marked
+function summaryBox(it) {
+  const body = el('div', { className: 'summary' });
+  const parts = it.highlight ? it.summary.split(it.highlight) : [it.summary];
+  parts.forEach((t, i) => { if (i) body.append(el('mark', { textContent: it.highlight })); body.append(t); });
+  return el('details', { className: 'sumbox', open: true }, el('summary', { textContent: 'The episode, as Wikipedia summarises it' }), body);
 }
 
 function navRow() {
