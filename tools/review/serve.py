@@ -48,6 +48,8 @@ def queue() -> dict:
     done = latest()
     todo = [i for i in items if i["id"] not in done or done[i["id"]]["value"] == "skip"]
     todo.sort(key=lambda i: i["id"] in done)          # skipped ones last (stable otherwise)
+    # a skipped item comes back with the note left when skipping it
+    todo = [{**i, "_skipped": True, "_note": done[i["id"]].get("note") or ""} if i["id"] in done else i for i in todo]
     kinds = {}
     for i in items:
         k = kinds.setdefault(i["kind"], {"total": 0, "answered": 0})
