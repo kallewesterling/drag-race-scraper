@@ -1,0 +1,2770 @@
+{
+ "meta": {
+  "method": "The casting model (placement_model.py, D) sees only how a queen did on her season. Fans'\nattention is the obvious thing it misses. A measure of it that exists for every season\nsince mid-2015 and was recorded at the time: her English Wikipedia article's pageviews\n(Wikimedia's pageviews API, monthly, all agents but bots: \"user\").\n\nI. For main-season queens in D (seasons at least three years old) whose finale was in\n   August 2015 or later: views of her article in the 12 full months after her finale month\n   (0 if there was no article then, or none at all). Queens cast in a returning season\n   premiering within 15 months of their finale are left out, because their views in that\n   window would already include the casting news. Then D's logistic regression with and\n   without log10(1 + views), compared leave-one-season-out on the same queens.",
+  "fitted_at": "2026-12-10T16:24:35+00:00",
+  "pageviews_fetched": "2026-12-10",
+  "n": 434,
+  "n_cast": 126,
+  "n_seasons": 39,
+  "left_out_cast_within_window": 15,
+  "with_article": 312,
+  "source": "Wikimedia pageviews API (https://wikimedia.org/api/rest_v1/), agent=user, monthly"
+ },
+ "coefficients": [
+  {
+   "name": "rank_pct",
+   "estimate": -1.6222,
+   "lo": -2.6286,
+   "hi": -0.6158,
+   "meaning": "relative final placement (0 = winner, 1 = first out); log-odds (odds ratio 0.20)"
+  },
+  {
+   "name": "won_season",
+   "estimate": -3.2377,
+   "lo": -4.6908,
+   "hi": -1.7846,
+   "meaning": "won her season; log-odds (odds ratio 0.04)"
+  },
+  {
+   "name": "win_rate",
+   "estimate": -0.6724,
+   "lo": -4.0093,
+   "hi": 2.6644,
+   "meaning": "share of competitive episodes won (smoothed); log-odds (odds ratio 0.51)"
+  },
+  {
+   "name": "bottom_rate",
+   "estimate": -0.0024,
+   "lo": -2.6311,
+   "hi": 2.6264,
+   "meaning": "share of competitive episodes in the bottom (smoothed); log-odds (odds ratio 1.00)"
+  },
+  {
+   "name": "miss_congeniality",
+   "estimate": 0.693,
+   "lo": -0.2236,
+   "hi": 1.6096,
+   "meaning": "named Miss Congeniality; log-odds (odds ratio 2.00)"
+  },
+  {
+   "name": "age_z",
+   "estimate": -0.2013,
+   "lo": -0.4732,
+   "hi": 0.0705,
+   "meaning": "age at filming, standardised; log-odds (odds ratio 0.82)"
+  },
+  {
+   "name": "franchise_uk",
+   "estimate": -0.6833,
+   "lo": -2.0457,
+   "hi": 0.6791,
+   "meaning": "UK franchise (vs. US); log-odds (odds ratio 0.50)"
+  },
+  {
+   "name": "franchise_ca",
+   "estimate": -0.5244,
+   "lo": -1.2356,
+   "hi": 0.1867,
+   "meaning": "Canada franchise (vs. US); log-odds (odds ratio 0.59)"
+  },
+  {
+   "name": "franchise_other",
+   "estimate": -0.2495,
+   "lo": -1.1008,
+   "hi": 0.6017,
+   "meaning": "any other franchise (vs. US); log-odds (odds ratio 0.78)"
+  },
+  {
+   "name": "log_years",
+   "estimate": 0.7744,
+   "lo": -0.1387,
+   "hi": 1.6875,
+   "meaning": "log of years from premiere to the data date (exposure); log-odds (odds ratio 2.17)"
+  },
+  {
+   "name": "log_views",
+   "estimate": 0.4308,
+   "lo": 0.2515,
+   "hi": 0.61,
+   "meaning": "log10(1 + English Wikipedia views in the 12 months after her finale); log-odds (odds ratio 1.54)"
+  }
+ ],
+ "article_and_views": {
+  "had_article": {
+   "estimate": 2.9072,
+   "lo": 1.8053,
+   "hi": 4.0091,
+   "odds_ratio": 18.305
+  },
+  "log_views_if_article": {
+   "estimate": -0.2319,
+   "lo": -0.5501,
+   "hi": 0.0862,
+   "odds_ratio": 0.793
+  }
+ },
+ "cv": {
+  "record": {
+   "auc": 0.7053,
+   "log_loss": 0.5554
+  },
+  "record_and_fame": {
+   "auc": 0.7514,
+   "log_loss": 0.5279
+  },
+  "fame_only": {
+   "auc": 0.6917,
+   "log_loss": 0.5524
+  },
+  "record_and_article": {
+   "auc": 0.7902,
+   "log_loss": 0.4893
+  },
+  "record_article_and_views": {
+   "auc": 0.7889,
+   "log_loss": 0.4899
+  }
+ },
+ "by_views": [
+  {
+   "group": "no article then",
+   "n": 122,
+   "share_cast": 0.0328,
+   "median_views": 0
+  },
+  {
+   "group": "least viewed third",
+   "n": 104,
+   "share_cast": 0.3942,
+   "median_views": 162
+  },
+  {
+   "group": "middle third",
+   "n": 104,
+   "share_cast": 0.4038,
+   "median_views": 6741
+  },
+  {
+   "group": "most viewed third",
+   "n": 104,
+   "share_cast": 0.375,
+   "median_views": 50492
+  }
+ ],
+ "findings": [
+  {
+   "title": "A Wikipedia article, not its readers, marks who comes back",
+   "text": "Of 434 main-season queens with a finale since August 2015 (seasons at least three years old), 122 had no English Wikipedia article in the year after their finale; 3% of them were cast again in All Stars or a versus season, against 38%–40% of those with one, whether their article was little read (median 162 views that year) or much (50,492). With the record held equal, having an article multiplies the odds by 18 (95% interval 6 to 55); among queens with one, each tenfold rise in views by 0.79 (0.58 to 1.09)."
+  },
+  {
+   "title": "What the article stands for",
+   "text": "Held out, adding the article to the record lifts the casting model's AUC from 0.71 to 0.79 (with views as well: 0.79). An article in that first year means someone thought her notable: press, a career outside the show, a following. That is what casting seems to reward; how many people read about her adds nothing measurable."
+  }
+ ],
+ "queens": [
+  {
+   "season_id": "be-01",
+   "queen_id": "drag-couenne",
+   "views_12m": 7104,
+   "cast_later": false
+  },
+  {
+   "season_id": "be-01",
+   "queen_id": "athena-sorgelikis",
+   "views_12m": 17,
+   "cast_later": true
+  },
+  {
+   "season_id": "be-01",
+   "queen_id": "susan",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "be-01",
+   "queen_id": "mademoiselle-boop",
+   "views_12m": 936,
+   "cast_later": false
+  },
+  {
+   "season_id": "be-01",
+   "queen_id": "peach",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "be-01",
+   "queen_id": "valenciaga",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "be-01",
+   "queen_id": "mocca-bone",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "be-01",
+   "queen_id": "edna-sorgelsen",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "be-01",
+   "queen_id": "amanda-tears",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "be-01",
+   "queen_id": "brittany-von-bottoks",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "br-01",
+   "queen_id": "organzza",
+   "views_12m": 3492,
+   "cast_later": false
+  },
+  {
+   "season_id": "br-01",
+   "queen_id": "betina-polaroid",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "br-01",
+   "queen_id": "hellena-malditta",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "br-01",
+   "queen_id": "shannon-skarllet",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "br-01",
+   "queen_id": "naza",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "br-01",
+   "queen_id": "dallas-de-vil",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "br-01",
+   "queen_id": "rubi-ocean",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "br-01",
+   "queen_id": "aquarela",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "br-01",
+   "queen_id": "melusine-sparkle",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "br-01",
+   "queen_id": "tristan-soledade",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "br-01",
+   "queen_id": "diva-more",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-01",
+   "queen_id": "priyanka",
+   "views_12m": 120393,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-01",
+   "queen_id": "rita-baga",
+   "views_12m": 37521,
+   "cast_later": true
+  },
+  {
+   "season_id": "ca-01",
+   "queen_id": "scarlett-bobo",
+   "views_12m": 9518,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-01",
+   "queen_id": "jimbo",
+   "views_12m": 25956,
+   "cast_later": true
+  },
+  {
+   "season_id": "ca-01",
+   "queen_id": "lemon",
+   "views_12m": 3096,
+   "cast_later": true
+  },
+  {
+   "season_id": "ca-01",
+   "queen_id": "ilona-verley",
+   "views_12m": 26537,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-01",
+   "queen_id": "boa",
+   "views_12m": 87,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-01",
+   "queen_id": "kiara",
+   "views_12m": 9853,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-01",
+   "queen_id": "tynomi-banks",
+   "views_12m": 15861,
+   "cast_later": true
+  },
+  {
+   "season_id": "ca-01",
+   "queen_id": "anastarzia-anaquway",
+   "views_12m": 261,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-01",
+   "queen_id": "kyne",
+   "views_12m": 8195,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-01",
+   "queen_id": "juice-boxx",
+   "views_12m": 69,
+   "cast_later": true
+  },
+  {
+   "season_id": "ca-02",
+   "queen_id": "pythia",
+   "views_12m": 15209,
+   "cast_later": true
+  },
+  {
+   "season_id": "ca-02",
+   "queen_id": "gia-metric",
+   "views_12m": 5274,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-02",
+   "queen_id": "adriana",
+   "views_12m": 109,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-02",
+   "queen_id": "kimora-amour",
+   "views_12m": 143,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-02",
+   "queen_id": "synthia-kiss",
+   "views_12m": 58,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-02",
+   "queen_id": "eve-6000",
+   "views_12m": 54,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-02",
+   "queen_id": "suki-doll",
+   "views_12m": 60,
+   "cast_later": true
+  },
+  {
+   "season_id": "ca-02",
+   "queen_id": "oceane-aqua-black",
+   "views_12m": 91,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-02",
+   "queen_id": "beth",
+   "views_12m": 48,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-03",
+   "queen_id": "gisele-lullaby",
+   "views_12m": 27080,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-03",
+   "queen_id": "jada-shada-hudson",
+   "views_12m": 437,
+   "cast_later": true
+  },
+  {
+   "season_id": "ca-03",
+   "queen_id": "kimmy-couture",
+   "views_12m": 3432,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-03",
+   "queen_id": "miss-fiercalicious",
+   "views_12m": 563,
+   "cast_later": true
+  },
+  {
+   "season_id": "ca-03",
+   "queen_id": "vivian-vanderpuss",
+   "views_12m": 9170,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-03",
+   "queen_id": "irma-gerd",
+   "views_12m": 7968,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-03",
+   "queen_id": "bombae",
+   "views_12m": 142,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-03",
+   "queen_id": "lady-boom-boom",
+   "views_12m": 125,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-03",
+   "queen_id": "kaos",
+   "views_12m": 70,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-03",
+   "queen_id": "chelazon-leroux",
+   "views_12m": 188,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-03",
+   "queen_id": "miss-moco",
+   "views_12m": 34,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-03",
+   "queen_id": "halal-bae",
+   "views_12m": 298,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-04",
+   "queen_id": "venus",
+   "views_12m": 29302,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-04",
+   "queen_id": "aurora-matrix",
+   "views_12m": 15040,
+   "cast_later": true
+  },
+  {
+   "season_id": "ca-04",
+   "queen_id": "denim",
+   "views_12m": 14085,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-04",
+   "queen_id": "nearah-nuff",
+   "views_12m": 6555,
+   "cast_later": true
+  },
+  {
+   "season_id": "ca-04",
+   "queen_id": "melinda-verga",
+   "views_12m": 14234,
+   "cast_later": true
+  },
+  {
+   "season_id": "ca-04",
+   "queen_id": "kiki-coe",
+   "views_12m": 6493,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-04",
+   "queen_id": "aimee-yonce-shennel",
+   "views_12m": 3334,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-04",
+   "queen_id": "kitten-kaboodle",
+   "views_12m": 4,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-04",
+   "queen_id": "luna-dubois",
+   "views_12m": 3028,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-04",
+   "queen_id": "the-girlfriend-experience",
+   "views_12m": 13793,
+   "cast_later": false
+  },
+  {
+   "season_id": "ca-04",
+   "queen_id": "sisi-superstar",
+   "views_12m": 3147,
+   "cast_later": false
+  },
+  {
+   "season_id": "de-01",
+   "queen_id": "pandora-nox",
+   "views_12m": 23945,
+   "cast_later": false
+  },
+  {
+   "season_id": "de-01",
+   "queen_id": "metamorkid",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "de-01",
+   "queen_id": "yvonne-nightstand",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "de-01",
+   "queen_id": "kelly-heelton",
+   "views_12m": 2846,
+   "cast_later": false
+  },
+  {
+   "season_id": "de-01",
+   "queen_id": "loreley-rivers",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "de-01",
+   "queen_id": "victoria-shakespears",
+   "views_12m": 3242,
+   "cast_later": false
+  },
+  {
+   "season_id": "de-01",
+   "queen_id": "nikita-vegaz",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "de-01",
+   "queen_id": "lele-cocoon",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "de-01",
+   "queen_id": "the-only-naomy",
+   "views_12m": 10,
+   "cast_later": true
+  },
+  {
+   "season_id": "de-01",
+   "queen_id": "barbie-q",
+   "views_12m": 12,
+   "cast_later": true
+  },
+  {
+   "season_id": "du-01",
+   "queen_id": "kita-mean",
+   "views_12m": 23873,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-01",
+   "queen_id": "art-simone",
+   "views_12m": 13876,
+   "cast_later": true
+  },
+  {
+   "season_id": "du-01",
+   "queen_id": "karen-from-finance",
+   "views_12m": 12771,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-01",
+   "queen_id": "scarlet-adams",
+   "views_12m": 8758,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-01",
+   "queen_id": "elektra-shock",
+   "views_12m": 16639,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-01",
+   "queen_id": "maxi-shield",
+   "views_12m": 43,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-01",
+   "queen_id": "etcetera-etcetera",
+   "views_12m": 567,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-01",
+   "queen_id": "anita-wigl-it",
+   "views_12m": 12588,
+   "cast_later": true
+  },
+  {
+   "season_id": "du-01",
+   "queen_id": "coco-jumbo",
+   "views_12m": 282,
+   "cast_later": true
+  },
+  {
+   "season_id": "du-01",
+   "queen_id": "jojo-zaho",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-02",
+   "queen_id": "spankie-jackzon",
+   "views_12m": 26313,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-02",
+   "queen_id": "hannah-conda",
+   "views_12m": 9172,
+   "cast_later": true
+  },
+  {
+   "season_id": "du-02",
+   "queen_id": "kween-kong",
+   "views_12m": 13908,
+   "cast_later": true
+  },
+  {
+   "season_id": "du-02",
+   "queen_id": "molly-poppinz",
+   "views_12m": 1976,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-02",
+   "queen_id": "beverly-kills",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-02",
+   "queen_id": "yuri-guaii",
+   "views_12m": 240,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-02",
+   "queen_id": "minnie-cooper",
+   "views_12m": 6235,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-02",
+   "queen_id": "pomara-fifth",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-02",
+   "queen_id": "aubrey-haive",
+   "views_12m": 59,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-02",
+   "queen_id": "faux-fur",
+   "views_12m": 25,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-03",
+   "queen_id": "isis-avis-loren",
+   "views_12m": 17839,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-03",
+   "queen_id": "gabriella-labucci",
+   "views_12m": 7950,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-03",
+   "queen_id": "flor",
+   "views_12m": 4218,
+   "cast_later": true
+  },
+  {
+   "season_id": "du-03",
+   "queen_id": "hollywould-star",
+   "views_12m": 4998,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-03",
+   "queen_id": "bumpa-love",
+   "views_12m": 3034,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-03",
+   "queen_id": "ashley-madison",
+   "views_12m": 10059,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-03",
+   "queen_id": "rita-menu",
+   "views_12m": 1597,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-03",
+   "queen_id": "ivanna-drink",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "du-03",
+   "queen_id": "ivory-glaze",
+   "views_12m": 1949,
+   "cast_later": true
+  },
+  {
+   "season_id": "du-03",
+   "queen_id": "amyl",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-01",
+   "queen_id": "carmen-farala",
+   "views_12m": 19608,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-01",
+   "queen_id": "killer-queen",
+   "views_12m": 330,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-01",
+   "queen_id": "sagittaria",
+   "views_12m": 15,
+   "cast_later": true
+  },
+  {
+   "season_id": "es-01",
+   "queen_id": "pupi-poisson",
+   "views_12m": 7281,
+   "cast_later": true
+  },
+  {
+   "season_id": "es-01",
+   "queen_id": "dovima-nurmi",
+   "views_12m": 33,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-01",
+   "queen_id": "hugaceo-crujiente",
+   "views_12m": 28,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-01",
+   "queen_id": "arantxa-castilla-la-mancha",
+   "views_12m": 229,
+   "cast_later": true
+  },
+  {
+   "season_id": "es-01",
+   "queen_id": "inti",
+   "views_12m": 15,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-01",
+   "queen_id": "drag-vulcano",
+   "views_12m": 19,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-01",
+   "queen_id": "the-macarena",
+   "views_12m": 19,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-02",
+   "queen_id": "sharonne",
+   "views_12m": 12589,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-02",
+   "queen_id": "estrella-xtravaganza",
+   "views_12m": 203,
+   "cast_later": true
+  },
+  {
+   "season_id": "es-02",
+   "queen_id": "venedita-von-dash",
+   "views_12m": 88,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-02",
+   "queen_id": "marina",
+   "views_12m": 57,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-02",
+   "queen_id": "juriji-der-klee",
+   "views_12m": 93,
+   "cast_later": true
+  },
+  {
+   "season_id": "es-02",
+   "queen_id": "drag-sethlas",
+   "views_12m": 4114,
+   "cast_later": true
+  },
+  {
+   "season_id": "es-02",
+   "queen_id": "diamante-merybrown",
+   "views_12m": 56,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-02",
+   "queen_id": "onyx",
+   "views_12m": 46,
+   "cast_later": true
+  },
+  {
+   "season_id": "es-02",
+   "queen_id": "jota-carajota",
+   "views_12m": 729,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-02",
+   "queen_id": "samantha-ballentines",
+   "views_12m": 62,
+   "cast_later": true
+  },
+  {
+   "season_id": "es-02",
+   "queen_id": "ariel-rec",
+   "views_12m": 212,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-02",
+   "queen_id": "marisa-prisa",
+   "views_12m": 50,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-03",
+   "queen_id": "pitita",
+   "views_12m": 7992,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-03",
+   "queen_id": "vania-vainilla",
+   "views_12m": 2544,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-03",
+   "queen_id": "kelly-roller",
+   "views_12m": 1655,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-03",
+   "queen_id": "clover-bish",
+   "views_12m": 9175,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-03",
+   "queen_id": "bestiah",
+   "views_12m": 1183,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-03",
+   "queen_id": "visa",
+   "views_12m": 1840,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-03",
+   "queen_id": "the-macarena",
+   "views_12m": 3022,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-03",
+   "queen_id": "chanel-anorex",
+   "views_12m": 1216,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-03",
+   "queen_id": "drag-chuchi",
+   "views_12m": 1531,
+   "cast_later": false
+  },
+  {
+   "season_id": "es-03",
+   "queen_id": "maria-edilia",
+   "views_12m": 1515,
+   "cast_later": false
+  },
+  {
+   "season_id": "fr-01",
+   "queen_id": "paloma",
+   "views_12m": 17694,
+   "cast_later": false
+  },
+  {
+   "season_id": "fr-01",
+   "queen_id": "la-grande-dame",
+   "views_12m": 1030,
+   "cast_later": true
+  },
+  {
+   "season_id": "fr-01",
+   "queen_id": "soa-de-muse",
+   "views_12m": 6778,
+   "cast_later": true
+  },
+  {
+   "season_id": "fr-01",
+   "queen_id": "lolita-banana",
+   "views_12m": 24856,
+   "cast_later": false
+  },
+  {
+   "season_id": "fr-01",
+   "queen_id": "la-big-bertha",
+   "views_12m": 15,
+   "cast_later": true
+  },
+  {
+   "season_id": "fr-01",
+   "queen_id": "elips",
+   "views_12m": 459,
+   "cast_later": true
+  },
+  {
+   "season_id": "fr-01",
+   "queen_id": "kam-hugh",
+   "views_12m": 23,
+   "cast_later": true
+  },
+  {
+   "season_id": "fr-01",
+   "queen_id": "la-briochee",
+   "views_12m": 189,
+   "cast_later": false
+  },
+  {
+   "season_id": "fr-01",
+   "queen_id": "lova-ladiva",
+   "views_12m": 89,
+   "cast_later": false
+  },
+  {
+   "season_id": "fr-01",
+   "queen_id": "la-kahena",
+   "views_12m": 205,
+   "cast_later": true
+  },
+  {
+   "season_id": "fr-02",
+   "queen_id": "keiona-revlon",
+   "views_12m": 23435,
+   "cast_later": false
+  },
+  {
+   "season_id": "fr-02",
+   "queen_id": "sara-forever",
+   "views_12m": 4056,
+   "cast_later": false
+  },
+  {
+   "season_id": "fr-02",
+   "queen_id": "mami-watta",
+   "views_12m": 2634,
+   "cast_later": true
+  },
+  {
+   "season_id": "fr-02",
+   "queen_id": "punani",
+   "views_12m": 4635,
+   "cast_later": true
+  },
+  {
+   "season_id": "fr-02",
+   "queen_id": "piche",
+   "views_12m": 9605,
+   "cast_later": true
+  },
+  {
+   "season_id": "fr-02",
+   "queen_id": "cookie-kunty",
+   "views_12m": 3012,
+   "cast_later": false
+  },
+  {
+   "season_id": "fr-02",
+   "queen_id": "moon",
+   "views_12m": 5186,
+   "cast_later": true
+  },
+  {
+   "season_id": "fr-02",
+   "queen_id": "ginger-bitch",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "fr-02",
+   "queen_id": "kitty-space",
+   "views_12m": 9,
+   "cast_later": true
+  },
+  {
+   "season_id": "fr-02",
+   "queen_id": "vespi",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "fr-02",
+   "queen_id": "rose--fr",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-01",
+   "queen_id": "elecktra-bionic",
+   "views_12m": 12506,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-01",
+   "queen_id": "farida-kant",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-01",
+   "queen_id": "le-riche",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-01",
+   "queen_id": "luquisha-lubamba",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-01",
+   "queen_id": "ava-hangar",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-01",
+   "queen_id": "divinity",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-01",
+   "queen_id": "ivana-vamp",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-02",
+   "queen_id": "la-diamond",
+   "views_12m": 5574,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-02",
+   "queen_id": "aura-eternal",
+   "views_12m": 10259,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-02",
+   "queen_id": "nehellenia",
+   "views_12m": 12,
+   "cast_later": true
+  },
+  {
+   "season_id": "it-02",
+   "queen_id": "la-petite-noire",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-02",
+   "queen_id": "skandalove",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-02",
+   "queen_id": "gioffre",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-02",
+   "queen_id": "panthera-virus",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-02",
+   "queen_id": "obama",
+   "views_12m": 601,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-02",
+   "queen_id": "tanissa-yonce",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-02",
+   "queen_id": "narciso",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-03",
+   "queen_id": "lina-galore",
+   "views_12m": 6299,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-03",
+   "queen_id": "melissa-bianchini",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-03",
+   "queen_id": "la-sheeva",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-03",
+   "queen_id": "silvana-della-magliana",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-03",
+   "queen_id": "sypario",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-03",
+   "queen_id": "leila-yarn",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-03",
+   "queen_id": "la-prada",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-03",
+   "queen_id": "sissy-lea",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-03",
+   "queen_id": "morgana-cosmica",
+   "views_12m": 143,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-03",
+   "queen_id": "lightning-aurora",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-03",
+   "queen_id": "vezirja",
+   "views_12m": 13,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-03",
+   "queen_id": "amy-krania",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "it-03",
+   "queen_id": "adriana-picasso",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "mx-01",
+   "queen_id": "cristian-peralta",
+   "views_12m": 10500,
+   "cast_later": false
+  },
+  {
+   "season_id": "mx-01",
+   "queen_id": "matraka",
+   "views_12m": 4547,
+   "cast_later": true
+  },
+  {
+   "season_id": "mx-01",
+   "queen_id": "regina-voce",
+   "views_12m": 6078,
+   "cast_later": true
+  },
+  {
+   "season_id": "mx-01",
+   "queen_id": "lady-kero",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "mx-01",
+   "queen_id": "margaret-y-ya",
+   "views_12m": 2775,
+   "cast_later": false
+  },
+  {
+   "season_id": "mx-01",
+   "queen_id": "argennis",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "mx-01",
+   "queen_id": "serena-morena",
+   "views_12m": 69,
+   "cast_later": true
+  },
+  {
+   "season_id": "mx-01",
+   "queen_id": "pixie-pixie",
+   "views_12m": 2592,
+   "cast_later": false
+  },
+  {
+   "season_id": "mx-01",
+   "queen_id": "vermelha-noir",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "mx-01",
+   "queen_id": "miss-vallarta",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "nl-01",
+   "queen_id": "envy-peru",
+   "views_12m": 27694,
+   "cast_later": false
+  },
+  {
+   "season_id": "nl-01",
+   "queen_id": "janey-jacke",
+   "views_12m": 2421,
+   "cast_later": true
+  },
+  {
+   "season_id": "nl-01",
+   "queen_id": "ma-ma-queen",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "nl-01",
+   "queen_id": "miss-abby-omg",
+   "views_12m": 36,
+   "cast_later": true
+  },
+  {
+   "season_id": "nl-01",
+   "queen_id": "chelseaboy",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "nl-01",
+   "queen_id": "sederginne",
+   "views_12m": 1492,
+   "cast_later": false
+  },
+  {
+   "season_id": "nl-01",
+   "queen_id": "madame-madness",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "nl-01",
+   "queen_id": "megan-schoonbrood",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "nl-01",
+   "queen_id": "patty-pam-pam",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "nl-01",
+   "queen_id": "roem",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "nl-02",
+   "queen_id": "vanessa-van-cartier",
+   "views_12m": 31148,
+   "cast_later": false
+  },
+  {
+   "season_id": "nl-02",
+   "queen_id": "my-little-puny",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "nl-02",
+   "queen_id": "vivaldi",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "nl-02",
+   "queen_id": "keta-minaj",
+   "views_12m": 26,
+   "cast_later": true
+  },
+  {
+   "season_id": "nl-02",
+   "queen_id": "tabitha",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "nl-02",
+   "queen_id": "the-countess",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "nl-02",
+   "queen_id": "ivy-elyse",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "nl-02",
+   "queen_id": "love-masisi",
+   "views_12m": 12,
+   "cast_later": false
+  },
+  {
+   "season_id": "nl-02",
+   "queen_id": "reggy-b",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "nl-02",
+   "queen_id": "juicy-kutoure",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "ph-01",
+   "queen_id": "precious-paula-nicole",
+   "views_12m": 17516,
+   "cast_later": false
+  },
+  {
+   "season_id": "ph-01",
+   "queen_id": "marina-summers",
+   "views_12m": 6705,
+   "cast_later": true
+  },
+  {
+   "season_id": "ph-01",
+   "queen_id": "eva-le-queen",
+   "views_12m": 1394,
+   "cast_later": true
+  },
+  {
+   "season_id": "ph-01",
+   "queen_id": "xilhouete",
+   "views_12m": 5763,
+   "cast_later": false
+  },
+  {
+   "season_id": "ph-01",
+   "queen_id": "minty-fresh",
+   "views_12m": 854,
+   "cast_later": true
+  },
+  {
+   "season_id": "ph-01",
+   "queen_id": "brigiding",
+   "views_12m": 749,
+   "cast_later": true
+  },
+  {
+   "season_id": "ph-01",
+   "queen_id": "vinas-deluxe",
+   "views_12m": 409,
+   "cast_later": true
+  },
+  {
+   "season_id": "ph-01",
+   "queen_id": "lady-morgana",
+   "views_12m": 526,
+   "cast_later": false
+  },
+  {
+   "season_id": "ph-01",
+   "queen_id": "turing",
+   "views_12m": 240,
+   "cast_later": false
+  },
+  {
+   "season_id": "ph-01",
+   "queen_id": "gigi-era",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "ph-01",
+   "queen_id": "corazon",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "ph-01",
+   "queen_id": "prince",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "ph-02",
+   "queen_id": "captivating-katkat",
+   "views_12m": 18805,
+   "cast_later": false
+  },
+  {
+   "season_id": "ph-02",
+   "queen_id": "arizona-brandy",
+   "views_12m": 7667,
+   "cast_later": true
+  },
+  {
+   "season_id": "ph-02",
+   "queen_id": "bernie",
+   "views_12m": 4945,
+   "cast_later": true
+  },
+  {
+   "season_id": "ph-02",
+   "queen_id": "m1ss-jade-so",
+   "views_12m": 14746,
+   "cast_later": true
+  },
+  {
+   "season_id": "ph-02",
+   "queen_id": "hana-beshie",
+   "views_12m": 3126,
+   "cast_later": false
+  },
+  {
+   "season_id": "ph-02",
+   "queen_id": "ov-cunt",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "ph-02",
+   "queen_id": "deedee-marie-holliday",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "ph-02",
+   "queen_id": "matilduh",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "ph-02",
+   "queen_id": "veruschka-levels",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "ph-02",
+   "queen_id": "tiny-deluxe",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "ph-02",
+   "queen_id": "astrid-mercury",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "ph-02",
+   "queen_id": "nicole-pardaux",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "se-01",
+   "queen_id": "admira-thunderpussy",
+   "views_12m": 9748,
+   "cast_later": false
+  },
+  {
+   "season_id": "se-01",
+   "queen_id": "fontana",
+   "views_12m": 2858,
+   "cast_later": true
+  },
+  {
+   "season_id": "se-01",
+   "queen_id": "vanity-vain",
+   "views_12m": 91,
+   "cast_later": true
+  },
+  {
+   "season_id": "se-01",
+   "queen_id": "elecktra",
+   "views_12m": 8363,
+   "cast_later": false
+  },
+  {
+   "season_id": "se-01",
+   "queen_id": "antonina-nutshell",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "se-01",
+   "queen_id": "santana-sexmachine",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "se-01",
+   "queen_id": "imaa-queen",
+   "views_12m": 2405,
+   "cast_later": false
+  },
+  {
+   "season_id": "se-01",
+   "queen_id": "endigo",
+   "views_12m": 16495,
+   "cast_later": false
+  },
+  {
+   "season_id": "se-01",
+   "queen_id": "almighty-aphroditey",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-01",
+   "queen_id": "natalia-pliacam",
+   "views_12m": 17755,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-01",
+   "queen_id": "annee-maywong",
+   "views_12m": 21,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-01",
+   "queen_id": "dearis-doll",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-01",
+   "queen_id": "b-ella",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-01",
+   "queen_id": "amadiva",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-01",
+   "queen_id": "jaja",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-01",
+   "queen_id": "petchra",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-01",
+   "queen_id": "morrigan",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-01",
+   "queen_id": "bunny-be-fly",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-01",
+   "queen_id": "meannie-minaj",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-02",
+   "queen_id": "angele-anang",
+   "views_12m": 11078,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-02",
+   "queen_id": "kana-warrior",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-02",
+   "queen_id": "kandy-zyanide",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-02",
+   "queen_id": "bandit",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-02",
+   "queen_id": "vanda-miss-joaquim",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-02",
+   "queen_id": "srimala",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-02",
+   "queen_id": "tormai",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-02",
+   "queen_id": "genie",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-02",
+   "queen_id": "mocha-diva",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-02",
+   "queen_id": "maya-b-haro",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-02",
+   "queen_id": "katy-killer",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-02",
+   "queen_id": "silver-sonic",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "th-02",
+   "queen_id": "m-stranger-fox",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-01",
+   "queen_id": "the-vivienne",
+   "views_12m": 121028,
+   "cast_later": true
+  },
+  {
+   "season_id": "uk-01",
+   "queen_id": "divina-de-campo",
+   "views_12m": 80337,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-01",
+   "queen_id": "baga-chipz",
+   "views_12m": 214756,
+   "cast_later": true
+  },
+  {
+   "season_id": "uk-01",
+   "queen_id": "cheryl",
+   "views_12m": 0,
+   "cast_later": true
+  },
+  {
+   "season_id": "uk-01",
+   "queen_id": "blu-hydrangea",
+   "views_12m": 1845,
+   "cast_later": true
+  },
+  {
+   "season_id": "uk-01",
+   "queen_id": "crystal",
+   "views_12m": 14889,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-01",
+   "queen_id": "sum-ting-wong",
+   "views_12m": 1938,
+   "cast_later": true
+  },
+  {
+   "season_id": "uk-01",
+   "queen_id": "vinegar-strokes",
+   "views_12m": 1680,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-01",
+   "queen_id": "scaredy-kat",
+   "views_12m": 893,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-01",
+   "queen_id": "gothy-kendoll",
+   "views_12m": 659,
+   "cast_later": true
+  },
+  {
+   "season_id": "uk-02",
+   "queen_id": "lawrence-chaney",
+   "views_12m": 108765,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-02",
+   "queen_id": "bimini-bon-boulash",
+   "views_12m": 123054,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-02",
+   "queen_id": "tayce",
+   "views_12m": 75245,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-02",
+   "queen_id": "ellie-diamond",
+   "views_12m": 19983,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-02",
+   "queen_id": "a-whora",
+   "views_12m": 47547,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-02",
+   "queen_id": "sister-sister",
+   "views_12m": 23471,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-02",
+   "queen_id": "tia-kofi",
+   "views_12m": 33724,
+   "cast_later": true
+  },
+  {
+   "season_id": "uk-02",
+   "queen_id": "joe-black",
+   "views_12m": 30445,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-02",
+   "queen_id": "veronica-green",
+   "views_12m": 49812,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-02",
+   "queen_id": "ginny-lemon",
+   "views_12m": 48106,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-02",
+   "queen_id": "asttina-mandella",
+   "views_12m": 10768,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-02",
+   "queen_id": "cherry-valentine",
+   "views_12m": 17560,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-03",
+   "queen_id": "krystal-versace",
+   "views_12m": 90851,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-03",
+   "queen_id": "ella-vaday",
+   "views_12m": 50383,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-03",
+   "queen_id": "kitty-scott-claus",
+   "views_12m": 180080,
+   "cast_later": true
+  },
+  {
+   "season_id": "uk-03",
+   "queen_id": "scarlett-harlett",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-03",
+   "queen_id": "choriza-may",
+   "views_12m": 12137,
+   "cast_later": true
+  },
+  {
+   "season_id": "uk-03",
+   "queen_id": "river-medway",
+   "views_12m": 2100,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-03",
+   "queen_id": "charity-kase",
+   "views_12m": 15943,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-03",
+   "queen_id": "veronica-green",
+   "views_12m": 22138,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-03",
+   "queen_id": "elektra-fence",
+   "views_12m": 1851,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-03",
+   "queen_id": "anubis-finch",
+   "views_12m": 3749,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-04",
+   "queen_id": "danny-beard",
+   "views_12m": 32982,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-04",
+   "queen_id": "cheddar-gorgeous",
+   "views_12m": 40704,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-04",
+   "queen_id": "black-peppa",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-04",
+   "queen_id": "jonbers-blonde",
+   "views_12m": 10969,
+   "cast_later": true
+  },
+  {
+   "season_id": "uk-04",
+   "queen_id": "pixie-polite",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-04",
+   "queen_id": "dakota-schiffer",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-04",
+   "queen_id": "le-fil",
+   "views_12m": 1355,
+   "cast_later": true
+  },
+  {
+   "season_id": "uk-04",
+   "queen_id": "baby",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-04",
+   "queen_id": "sminty-drop",
+   "views_12m": 2047,
+   "cast_later": true
+  },
+  {
+   "season_id": "uk-04",
+   "queen_id": "copper-topp",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-04",
+   "queen_id": "starlet",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-04",
+   "queen_id": "just-may",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-05",
+   "queen_id": "ginger-johnson",
+   "views_12m": 60772,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-05",
+   "queen_id": "michael-marouli",
+   "views_12m": 28405,
+   "cast_later": true
+  },
+  {
+   "season_id": "uk-05",
+   "queen_id": "tomara-thomas",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-05",
+   "queen_id": "dedelicious",
+   "views_12m": 10897,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-05",
+   "queen_id": "kate-butch",
+   "views_12m": 12442,
+   "cast_later": true
+  },
+  {
+   "season_id": "uk-05",
+   "queen_id": "cara-melle",
+   "views_12m": 20158,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-05",
+   "queen_id": "vicki-vivacious",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-05",
+   "queen_id": "banksie",
+   "views_12m": 11715,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-05",
+   "queen_id": "miss-naomi-carter",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "uk-05",
+   "queen_id": "alexis-saint-pete",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-08",
+   "queen_id": "bob-the-drag-queen",
+   "views_12m": 212538,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-08",
+   "queen_id": "kim-chi",
+   "views_12m": 8198,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-08",
+   "queen_id": "naomi-smalls",
+   "views_12m": 9300,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-08",
+   "queen_id": "chi-chi-devayne",
+   "views_12m": 835,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-08",
+   "queen_id": "derrick-barry",
+   "views_12m": 11428,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-08",
+   "queen_id": "thorgy-thor",
+   "views_12m": 3037,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-08",
+   "queen_id": "robbie-turner",
+   "views_12m": 116,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-08",
+   "queen_id": "acid-betty",
+   "views_12m": 5388,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-08",
+   "queen_id": "naysha-lopez",
+   "views_12m": 174,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-08",
+   "queen_id": "cynthia-lee-fontaine",
+   "views_12m": 2117,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-08",
+   "queen_id": "dax-exclamationpoint",
+   "views_12m": 87,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-08",
+   "queen_id": "laila-mcqueen",
+   "views_12m": 154,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-09",
+   "queen_id": "sasha-velour",
+   "views_12m": 323453,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-09",
+   "queen_id": "peppermint",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-09",
+   "queen_id": "shea-coulee",
+   "views_12m": 30358,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-09",
+   "queen_id": "trinity-the-tuck",
+   "views_12m": 0,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-09",
+   "queen_id": "alexis-michelle",
+   "views_12m": 2629,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-09",
+   "queen_id": "nina-bo-nina-brown",
+   "views_12m": 1496,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-09",
+   "queen_id": "valentina",
+   "views_12m": 20765,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-09",
+   "queen_id": "farrah-moan",
+   "views_12m": 98766,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-09",
+   "queen_id": "cynthia-lee-fontaine",
+   "views_12m": 96251,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-09",
+   "queen_id": "eureka-o-hara",
+   "views_12m": 24656,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-09",
+   "queen_id": "charlie-hides",
+   "views_12m": 64205,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-09",
+   "queen_id": "kimora-blac",
+   "views_12m": 171,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-09",
+   "queen_id": "jaymes-mansfield",
+   "views_12m": 127,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-10",
+   "queen_id": "aquaria",
+   "views_12m": 329211,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-10",
+   "queen_id": "eureka-o-hara",
+   "views_12m": 118971,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-10",
+   "queen_id": "kameron-michaels",
+   "views_12m": 123964,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-10",
+   "queen_id": "asia-o-hara",
+   "views_12m": 86083,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-10",
+   "queen_id": "miz-cracker",
+   "views_12m": 132798,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-10",
+   "queen_id": "the-vixen",
+   "views_12m": 52205,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-10",
+   "queen_id": "blair-st-clair",
+   "views_12m": 117678,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-10",
+   "queen_id": "mayhem-miller",
+   "views_12m": 50601,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-10",
+   "queen_id": "dusty-ray-bottoms",
+   "views_12m": 221,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-10",
+   "queen_id": "yuhua-hamasaki",
+   "views_12m": 13316,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-10",
+   "queen_id": "kalorie-karbdashian-williams",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-10",
+   "queen_id": "vanessa-vanjie-mateo",
+   "views_12m": 287233,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-11",
+   "queen_id": "yvie-oddly",
+   "views_12m": 261751,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-11",
+   "queen_id": "brooke-lynn-hytes",
+   "views_12m": 186821,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-11",
+   "queen_id": "a-keria-c-davenport",
+   "views_12m": 33012,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-11",
+   "queen_id": "silky-nutmeg-ganache",
+   "views_12m": 50323,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-11",
+   "queen_id": "vanessa-vanjie-mateo",
+   "views_12m": 224544,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-11",
+   "queen_id": "nina-west",
+   "views_12m": 111678,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-11",
+   "queen_id": "shuga-cain",
+   "views_12m": 38400,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-11",
+   "queen_id": "plastique-tiara",
+   "views_12m": 21945,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-11",
+   "queen_id": "ra-jah-o-hara",
+   "views_12m": 0,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-11",
+   "queen_id": "scarlet-envy",
+   "views_12m": 3813,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-11",
+   "queen_id": "ariel-versace",
+   "views_12m": 476,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-11",
+   "queen_id": "mercedes-iman-diamond",
+   "views_12m": 1960,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-11",
+   "queen_id": "honey-davenport",
+   "views_12m": 88627,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-11",
+   "queen_id": "kahanna-montrese",
+   "views_12m": 2893,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-11",
+   "queen_id": "soju",
+   "views_12m": 18657,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-12",
+   "queen_id": "jaida-essence-hall",
+   "views_12m": 239903,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-12",
+   "queen_id": "crystal-methyd",
+   "views_12m": 137718,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-12",
+   "queen_id": "gigi-goode",
+   "views_12m": 174951,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-12",
+   "queen_id": "jackie-cox",
+   "views_12m": 85993,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-12",
+   "queen_id": "heidi-n-closet",
+   "views_12m": 93554,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-12",
+   "queen_id": "widow-von-du",
+   "views_12m": 4064,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-12",
+   "queen_id": "brita-filter",
+   "views_12m": 49275,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-12",
+   "queen_id": "aiden-zhane",
+   "views_12m": 6892,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-12",
+   "queen_id": "nicky-doll",
+   "views_12m": 56557,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-12",
+   "queen_id": "rock-m-sakura",
+   "views_12m": 4665,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-12",
+   "queen_id": "dahlia-sin",
+   "views_12m": 14421,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-13",
+   "queen_id": "symone",
+   "views_12m": 167435,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-13",
+   "queen_id": "kandy-muse",
+   "views_12m": 82142,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-13",
+   "queen_id": "gottmik",
+   "views_12m": 264858,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-13",
+   "queen_id": "rose",
+   "views_12m": 78393,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-13",
+   "queen_id": "olivia-lux",
+   "views_12m": 3336,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-13",
+   "queen_id": "utica-queen",
+   "views_12m": 9381,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-13",
+   "queen_id": "tina-burner",
+   "views_12m": 131931,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-13",
+   "queen_id": "denali",
+   "views_12m": 54771,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-13",
+   "queen_id": "elliott-with-2-ts",
+   "views_12m": 5394,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-13",
+   "queen_id": "lala-ri",
+   "views_12m": 19079,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-13",
+   "queen_id": "tamisha-iman",
+   "views_12m": 74663,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-13",
+   "queen_id": "joey-jay",
+   "views_12m": 4051,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-13",
+   "queen_id": "kahmora-hall",
+   "views_12m": 12829,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-14",
+   "queen_id": "willow-pill",
+   "views_12m": 253007,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-14",
+   "queen_id": "lady-camden",
+   "views_12m": 62502,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-14",
+   "queen_id": "angeria-paris-vanmicheals",
+   "views_12m": 502,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-14",
+   "queen_id": "bosco",
+   "views_12m": 73292,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-14",
+   "queen_id": "daya-betty",
+   "views_12m": 1164,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-14",
+   "queen_id": "deja-skye",
+   "views_12m": 47,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-14",
+   "queen_id": "jorgeous",
+   "views_12m": 4659,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-14",
+   "queen_id": "jasmine-kennedie",
+   "views_12m": 54590,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-14",
+   "queen_id": "kerri-colby",
+   "views_12m": 160654,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-14",
+   "queen_id": "maddy-morphosis",
+   "views_12m": 76740,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-14",
+   "queen_id": "orion-story",
+   "views_12m": 154,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-14",
+   "queen_id": "kornbread-jete",
+   "views_12m": 107612,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-14",
+   "queen_id": "alyssa-hunter",
+   "views_12m": 760,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-14",
+   "queen_id": "june-jambalaya",
+   "views_12m": 592,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-15",
+   "queen_id": "sasha-colby",
+   "views_12m": 333601,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-15",
+   "queen_id": "anetra",
+   "views_12m": 110645,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-15",
+   "queen_id": "luxx-noir-london",
+   "views_12m": 46596,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-15",
+   "queen_id": "mistress-isabelle-brooks",
+   "views_12m": 53574,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-15",
+   "queen_id": "loosey-laduca",
+   "views_12m": 34472,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-15",
+   "queen_id": "salina-estitties",
+   "views_12m": 25073,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-15",
+   "queen_id": "marcia-marcia-marcia",
+   "views_12m": 22776,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-15",
+   "queen_id": "malaysia-babydoll-foxx",
+   "views_12m": 21123,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-15",
+   "queen_id": "spice",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-15",
+   "queen_id": "jax",
+   "views_12m": 22570,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-15",
+   "queen_id": "aura-mayari",
+   "views_12m": 21361,
+   "cast_later": true
+  },
+  {
+   "season_id": "us-15",
+   "queen_id": "robin-fierce",
+   "views_12m": 10788,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-15",
+   "queen_id": "amethyst",
+   "views_12m": 12507,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-15",
+   "queen_id": "sugar",
+   "views_12m": 0,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-15",
+   "queen_id": "princess-poppy",
+   "views_12m": 40170,
+   "cast_later": false
+  },
+  {
+   "season_id": "us-15",
+   "queen_id": "irene-the-alien",
+   "views_12m": 0,
+   "cast_later": true
+  }
+ ]
+}

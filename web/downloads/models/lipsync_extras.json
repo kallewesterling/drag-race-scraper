@@ -1,0 +1,176 @@
+{
+ "meta": {
+  "method": "J. The record. The lip sync model (lipsync_model.py) gives each queen a strength and\n   finds they barely differ. Here its Bradley-Terry fit gets one more covariate: the\n   difference between the two queens' track-record scores *before that episode*, the win\n   model's score (placement_model.py B, the shared fit: wins, highs, lows and bottoms\n   so far, weighted). If judges keep the queen they rate higher, the better record should\n   win more often than lip sync strength alone says. Tested on the lip sync model's own\n   time split (fit on seasons premiering before 2023, tested on the rest).\nK. The song. For songs used in at least MIN_USES decided two-queen lip syncs, does the\n   share won by the queen with the better record differ between songs more than chance?\n   A permutation test (song labels shuffled among those lip syncs, 5,000 times, fixed seed)\n   on the spread of those shares (a chi-square statistic).\n\nWrites output/analysis/lipsync_extras.json. Deterministic.",
+  "fitted_at": "2026-12-10T16:25:57+00:00",
+  "n_pairs": 1087,
+  "pairs_without_record": 27,
+  "prior_sd": 0.05,
+  "win_model_coefficients": [
+   1.0043,
+   0.1551,
+   -0.942,
+   -0.8174
+  ]
+ },
+ "raw": {
+  "elimination": {
+   "n": 506,
+   "better_record_won": 0.6542
+  },
+  "win": {
+   "n": 93,
+   "better_record_won": 0.5222
+  },
+  "final": {
+   "n": 149,
+   "better_record_won": 0.7003
+  },
+  "all": {
+   "n": 814,
+   "better_record_won": 0.6367
+  }
+ },
+ "effects": [
+  {
+   "name": "prev_lipsyncs_elimination",
+   "estimate": -0.1466,
+   "lo": -0.3348,
+   "hi": 0.0416
+  },
+  {
+   "name": "prev_lipsyncs_other",
+   "estimate": -0.0018,
+   "lo": -0.1787,
+   "hi": 0.175
+  },
+  {
+   "name": "record_gap_elimination",
+   "estimate": 0.3674,
+   "lo": 0.2478,
+   "hi": 0.4869
+  },
+  {
+   "name": "record_gap_other",
+   "estimate": 0.2548,
+   "lo": 0.1323,
+   "hi": 0.3772
+  }
+ ],
+ "heldout": {
+  "strength_only": {
+   "log_loss": 0.6916,
+   "accuracy": 0.5428
+  },
+  "strength_and_record": {
+   "log_loss": 0.6582,
+   "accuracy": 0.5998
+  },
+  "coin_flip": {
+   "log_loss": 0.6931,
+   "accuracy": 0.5
+  },
+  "n_pairs": 592
+ },
+ "songs": {
+  "min_uses": 3,
+  "n_songs": 13,
+  "n_lipsyncs": 41,
+  "chi_square": 12.84,
+  "p_value": 0.3703,
+  "permutations": 5000,
+  "by_song": [
+   {
+    "song": "Call Me Mother",
+    "artist": "RuPaul",
+    "n": 5,
+    "better_record_won": 0.6
+   },
+   {
+    "song": " Nobody's Supposed to Be Here (Hex Hector Dance Mix)",
+    "artist": "Deborah Cox",
+    "n": 3,
+    "better_record_won": 0.6667
+   },
+   {
+    "song": "Believe",
+    "artist": "Cher",
+    "n": 3,
+    "better_record_won": 0.6667
+   },
+   {
+    "song": "Born Naked",
+    "artist": "RuPaul ft. Clairy Browne",
+    "n": 3,
+    "better_record_won": 0.3333
+   },
+   {
+    "song": "Born This Way",
+    "artist": "Lady Gaga",
+    "n": 3,
+    "better_record_won": 1.0
+   },
+   {
+    "song": "Cha Cha Bitch",
+    "artist": "RuPaul ft. AB Soto",
+    "n": 3,
+    "better_record_won": 0.0
+   },
+   {
+    "song": "Don't Leave Me This Way",
+    "artist": "Thelma Houston",
+    "n": 3,
+    "better_record_won": 0.3333
+   },
+   {
+    "song": "Holding Out for a Hero",
+    "artist": "Bonnie Tyler",
+    "n": 3,
+    "better_record_won": 0.6667
+   },
+   {
+    "song": "Just What They Want",
+    "artist": "RuPaul",
+    "n": 3,
+    "better_record_won": 0.6667
+   },
+   {
+    "song": "Kitty Girl",
+    "artist": "RuPaul",
+    "n": 3,
+    "better_record_won": 0.6667
+   },
+   {
+    "song": "Knock on Wood",
+    "artist": "Amii Stewart",
+    "n": 3,
+    "better_record_won": 1.0
+   },
+   {
+    "song": "Sissy That Walk",
+    "artist": "RuPaul",
+    "n": 3,
+    "better_record_won": 0.6667
+   },
+   {
+    "song": "The Beginning",
+    "artist": "RuPaul",
+    "n": 3,
+    "better_record_won": 1.0
+   }
+  ]
+ },
+ "findings": [
+  {
+   "title": "In the bottom, the better record usually survives",
+   "text": "In 506 elimination lip syncs between queens with different records, the one with the better record so far won 65% of the time (lip syncs for the win: 52% of 93). In the lip sync model, with each queen's lip sync strength allowed for, the record gap counts +0.37 per point of the win model's score (95% interval +0.25 to +0.49): one more challenge win than her opponent makes a queen about 59% likely to survive, one bottom fewer about 57%. With the record in the model, the lip sync model's \"more lip syncs, more losses\" effect shrinks from -0.43 to -0.15: it was mostly the record."
+  },
+  {
+   "title": "So does the record predict the lip sync?",
+   "text": "On lip syncs since 2023 that the model did not see, adding the record improves the prediction: log loss 0.692 → 0.658, right 54% → 60% of the time (a coin: 0.693, 50%; 592 pairs)."
+  },
+  {
+   "title": "No sign that the song matters, but few songs repeat",
+   "text": "Only 13 songs were used in at least 3 decided two-queen lip syncs between queens with different records (41 lip syncs). Across them, the share won by the better record varies no more than chance would make it (permutation test, p = 0.37); with so few repeats, a song effect would have to be large to show."
+  }
+ ]
+}

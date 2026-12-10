@@ -149,8 +149,8 @@ class GroupedLogit:
     (sandwich) by season, because one season contributes many related choice sets.
     """
 
-    def __init__(self, l2: float = 1e-4):
-        self.l2 = l2
+    def __init__(self, l2=1e-4):
+        self.l2 = l2   # a number, or one penalty per coefficient (partial pooling)
 
     @staticmethod
     def _prep(group):
@@ -184,7 +184,7 @@ class GroupedLogit:
             s, p, lse = self._probs(X, b, starts, gid)
             ll = (y * s).sum() - (nch * lse).sum()
             grad = X.T @ (y - nch[gid] * p)
-            return -ll + self.l2 * b @ b, -grad + 2 * self.l2 * b
+            return -ll + (self.l2 * b * b).sum(), -grad + 2 * self.l2 * b
 
         r = optimize.minimize(f, np.zeros(X.shape[1]), jac=True, method="L-BFGS-B",
                               options={"maxiter": 1000, "gtol": 1e-8})
@@ -195,7 +195,7 @@ class GroupedLogit:
         w = nch[gid] * p
         Xbar = np.add.reduceat(X * p[:, None], starts)
         H = (X * w[:, None]).T @ X - (Xbar * nch[:, None]).T @ Xbar
-        H += 2 * self.l2 * np.eye(len(r.x))
+        H += np.diag(2 * np.broadcast_to(self.l2, r.x.shape))
         score = X * (y - w)[:, None]
         codes, inv = np.unique(cl, return_inverse=True)
         S = np.zeros((len(codes), X.shape[1]))
@@ -443,21 +443,21 @@ def run_unfolding(t, seasons, pred_eps):
     t = t.copy()
     t["n_left"] = t.groupby("group").queen_id.transform("size")
     t["s"] = np.nan
-    fits, models = {}, {}
-    for fam in ("main", "returning"):
-        tf = t[(t.family == fam)]
-        done = tf[tf.completed]
-        full = GroupedLogit().fit(done[B_FEATS], done.group, done.chosen, done.season_id)
-        fits[fam] = full
-        for sid in sorted(tf.season_id.unique()):
-            te = tf[tf.season_id == sid]
-            if te.completed.iloc[0]:
-                tr = done[done.season_id != sid]
-                m = GroupedLogit().fit(tr[B_FEATS], tr.group, tr.chosen, tr.season_id)
-            else:
-                m = full
-            models[sid] = m
-            t.loc[te.index, "s"] = m.score(te[B_FEATS])
+    models = {}
+    # one set of weights for main and returning seasons alike (docs/decisions.md, 2026-12-10:
+    # pooled beat separate fits held out, most for the few returning seasons)
+    done = t[t.completed]
+    full = GroupedLogit().fit(done[B_FEATS], done.group, done.chosen, done.season_id)
+    fits = {"all": full}
+    for sid in sorted(t.season_id.unique()):
+        te = t[t.season_id == sid]
+        if te.completed.iloc[0]:
+            tr = done[done.season_id != sid]
+            m = GroupedLogit().fit(tr[B_FEATS], tr.group, tr.chosen, tr.season_id)
+        else:
+            m = full
+        models[sid] = m
+        t.loc[te.index, "s"] = m.score(te[B_FEATS])
     # temperature: per season, fitted on the other completed seasons' held-out scores
     temps = {}
     for fam in ("main", "returning"):

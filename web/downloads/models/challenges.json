@@ -1,0 +1,2611 @@
+{
+ "meta": {
+  "method": "G. Each episode's placement (win > high > safe > low > bottom, as in season_sim.py's model\n   E) is a rank-ordered logit whose score for a queen is her general strength plus her\n   strength at that episode's kind of challenge:",
+  "fitted_at": "2026-12-10T16:24:31+00:00",
+  "n_placements": 6212,
+  "n_queens": 757,
+  "n_choice_sets": 2332,
+  "kinds": {
+   "snatch_game": "Snatch Game",
+   "design": "Design (sewing)",
+   "ball": "Balls",
+   "makeover": "Makeovers",
+   "acting": "Acting",
+   "comedy": "Comedy and stand-up",
+   "roast": "Roasts",
+   "music": "Music (girl groups, verses)",
+   "rusical": "Rusicals",
+   "talent_show": "Talent shows",
+   "dance": "Dance",
+   "other": "Everything else"
+  },
+  "intervals": "90%, from the diagonal of the penalised information (approximate)",
+  "note": "challenge_type is a keyword heuristic (dragrace/challenges.py); 'other' includes episodes it could not classify. Strength is on the log-odds scale of the episode ranking: +1 multiplies the odds of placing above an average queen by e (2.7)."
+ },
+ "selection": {
+  "grid": [
+   {
+    "sd_general": 0.25,
+    "sd_specific": 0.0,
+    "heldout_loglik": -1536.64
+   },
+   {
+    "sd_general": 0.25,
+    "sd_specific": 0.1,
+    "heldout_loglik": -1536.55
+   },
+   {
+    "sd_general": 0.25,
+    "sd_specific": 0.25,
+    "heldout_loglik": -1536.29
+   },
+   {
+    "sd_general": 0.25,
+    "sd_specific": 0.5,
+    "heldout_loglik": -1537.36
+   },
+   {
+    "sd_general": 0.35,
+    "sd_specific": 0.0,
+    "heldout_loglik": -1533.3
+   },
+   {
+    "sd_general": 0.35,
+    "sd_specific": 0.1,
+    "heldout_loglik": -1533.25
+   },
+   {
+    "sd_general": 0.35,
+    "sd_specific": 0.25,
+    "heldout_loglik": -1533.18
+   },
+   {
+    "sd_general": 0.35,
+    "sd_specific": 0.5,
+    "heldout_loglik": -1534.77
+   },
+   {
+    "sd_general": 0.5,
+    "sd_specific": 0.0,
+    "heldout_loglik": -1532.82
+   },
+   {
+    "sd_general": 0.5,
+    "sd_specific": 0.1,
+    "heldout_loglik": -1532.78
+   },
+   {
+    "sd_general": 0.5,
+    "sd_specific": 0.25,
+    "heldout_loglik": -1532.73
+   },
+   {
+    "sd_general": 0.5,
+    "sd_specific": 0.5,
+    "heldout_loglik": -1534.46
+   },
+   {
+    "sd_general": 0.7,
+    "sd_specific": 0.0,
+    "heldout_loglik": -1538.02
+   },
+   {
+    "sd_general": 0.7,
+    "sd_specific": 0.1,
+    "heldout_loglik": -1537.96
+   },
+   {
+    "sd_general": 0.7,
+    "sd_specific": 0.25,
+    "heldout_loglik": -1537.86
+   },
+   {
+    "sd_general": 0.7,
+    "sd_specific": 0.5,
+    "heldout_loglik": -1539.45
+   },
+   {
+    "sd_general": 1.0,
+    "sd_specific": 0.0,
+    "heldout_loglik": -1550.52
+   },
+   {
+    "sd_general": 1.0,
+    "sd_specific": 0.1,
+    "heldout_loglik": -1550.47
+   },
+   {
+    "sd_general": 1.0,
+    "sd_specific": 0.25,
+    "heldout_loglik": -1550.37
+   },
+   {
+    "sd_general": 1.0,
+    "sd_specific": 0.5,
+    "heldout_loglik": -1552.07
+   }
+  ],
+  "chosen": {
+   "sd_general": 0.5,
+   "sd_specific": 0.25,
+   "heldout_loglik": -1532.73
+  },
+  "best_without_specific": {
+   "sd_general": 0.5,
+   "sd_specific": 0.0,
+   "heldout_loglik": -1532.82
+  },
+  "heldout_loglik_no_differences": -1546.69,
+  "heldout_choices": 825
+ },
+ "specific_spread": {
+  "snatch_game": 0.043,
+  "design": 0.0419,
+  "ball": 0.0426,
+  "makeover": 0.0386,
+  "acting": 0.0425,
+  "comedy": 0.0424,
+  "roast": 0.0372,
+  "music": 0.042,
+  "rusical": 0.0378,
+  "talent_show": 0.0366,
+  "dance": 0.0367,
+  "other": 0.0449
+ },
+ "general_top": [
+  {
+   "queen_id": "sharonne",
+   "name": "Sharonne",
+   "general": 0.834,
+   "lo": 0.252,
+   "hi": 1.416,
+   "episodes": 9,
+   "seasons": [
+    "es-02"
+   ]
+  },
+  {
+   "queen_id": "cristian-peralta",
+   "name": "Cristian Peralta",
+   "general": 0.787,
+   "lo": 0.208,
+   "hi": 1.365,
+   "episodes": 10,
+   "seasons": [
+    "mx-01"
+   ]
+  },
+  {
+   "queen_id": "drag-couenne",
+   "name": "Drag Couenne",
+   "general": 0.718,
+   "lo": 0.09,
+   "hi": 1.346,
+   "episodes": 7,
+   "seasons": [
+    "be-01"
+   ]
+  },
+  {
+   "queen_id": "kyran-thrax",
+   "name": "Kyran Thrax",
+   "general": 0.666,
+   "lo": 0.109,
+   "hi": 1.224,
+   "episodes": 9,
+   "seasons": [
+    "uk-06"
+   ]
+  },
+  {
+   "queen_id": "jane-don-t",
+   "name": "Jane Don't",
+   "general": 0.665,
+   "lo": 0.153,
+   "hi": 1.177,
+   "episodes": 12,
+   "seasons": [
+    "us-18"
+   ]
+  },
+  {
+   "queen_id": "keiona-revlon",
+   "name": "Keiona",
+   "general": 0.635,
+   "lo": 0.053,
+   "hi": 1.216,
+   "episodes": 8,
+   "seasons": [
+    "fr-02"
+   ]
+  },
+  {
+   "queen_id": "marina-summers",
+   "name": "Marina Summers",
+   "general": 0.632,
+   "lo": 0.186,
+   "hi": 1.077,
+   "episodes": 16,
+   "seasons": [
+    "ph-01",
+    "uk-vtw-02"
+   ]
+  },
+  {
+   "queen_id": "bianca-del-rio",
+   "name": "Bianca Del Rio",
+   "general": 0.626,
+   "lo": 0.118,
+   "hi": 1.134,
+   "episodes": 11,
+   "seasons": [
+    "us-06"
+   ]
+  },
+  {
+   "queen_id": "sapphira-cristal",
+   "name": "Sapphira Cristál",
+   "general": 0.617,
+   "lo": 0.13,
+   "hi": 1.104,
+   "episodes": 13,
+   "seasons": [
+    "us-16"
+   ]
+  },
+  {
+   "queen_id": "alaska-thunderfuck",
+   "name": "Alaska",
+   "general": 0.601,
+   "lo": 0.179,
+   "hi": 1.023,
+   "episodes": 19,
+   "seasons": [
+    "us-05",
+    "us-as-02"
+   ]
+  },
+  {
+   "queen_id": "melissa-bianchini",
+   "name": "Melissa Bianchini",
+   "general": 0.598,
+   "lo": 0.074,
+   "hi": 1.122,
+   "episodes": 10,
+   "seasons": [
+    "it-03"
+   ]
+  },
+  {
+   "queen_id": "envy-peru",
+   "name": "Envy Peru",
+   "general": 0.594,
+   "lo": -0.014,
+   "hi": 1.202,
+   "episodes": 7,
+   "seasons": [
+    "nl-01"
+   ]
+  },
+  {
+   "queen_id": "miz-cracker",
+   "name": "Miz Cracker",
+   "general": 0.568,
+   "lo": 0.139,
+   "hi": 0.997,
+   "episodes": 18,
+   "seasons": [
+    "us-10",
+    "us-as-05"
+   ]
+  },
+  {
+   "queen_id": "alvilda",
+   "name": "Alvilda",
+   "general": 0.564,
+   "lo": -0.077,
+   "hi": 1.206,
+   "episodes": 7,
+   "seasons": [
+    "be-02"
+   ]
+  },
+  {
+   "queen_id": "jinkx-monsoon",
+   "name": "Jinkx Monsoon",
+   "general": 0.558,
+   "lo": 0.126,
+   "hi": 0.99,
+   "episodes": 23,
+   "seasons": [
+    "us-05",
+    "us-as-07"
+   ]
+  },
+  {
+   "queen_id": "gawdland",
+   "name": "Gawdland",
+   "general": 0.553,
+   "lo": 0.115,
+   "hi": 0.992,
+   "episodes": 16,
+   "seasons": [
+    "th-03",
+    "uk-vtw-03"
+   ]
+  },
+  {
+   "queen_id": "bosco",
+   "name": "Bosco",
+   "general": 0.552,
+   "lo": 0.112,
+   "hi": 0.992,
+   "episodes": 17,
+   "seasons": [
+    "us-14",
+    "us-as-10"
+   ]
+  },
+  {
+   "queen_id": "bendelacreme",
+   "name": "BenDeLaCreme",
+   "general": 0.546,
+   "lo": 0.075,
+   "hi": 1.016,
+   "episodes": 15,
+   "seasons": [
+    "us-06",
+    "us-as-03"
+   ]
+  },
+  {
+   "queen_id": "sasha-colby",
+   "name": "Sasha Colby",
+   "general": 0.535,
+   "lo": 0.073,
+   "hi": 0.997,
+   "episodes": 13,
+   "seasons": [
+    "us-15"
+   ]
+  },
+  {
+   "queen_id": "michael-marouli",
+   "name": "Michael Marouli",
+   "general": 0.528,
+   "lo": 0.076,
+   "hi": 0.98,
+   "episodes": 16,
+   "seasons": [
+    "du-vtw-01",
+    "uk-05"
+   ]
+  },
+  {
+   "queen_id": "frankie-wonga",
+   "name": "Frankie Wonga",
+   "general": 0.527,
+   "lo": -0.011,
+   "hi": 1.066,
+   "episodes": 9,
+   "seasons": [
+    "th-03"
+   ]
+  },
+  {
+   "queen_id": "nehellenia",
+   "name": "Nehellenia",
+   "general": 0.509,
+   "lo": 0.072,
+   "hi": 0.947,
+   "episodes": 16,
+   "seasons": [
+    "global-as-01",
+    "it-02"
+   ]
+  },
+  {
+   "queen_id": "sharon-needles",
+   "name": "Sharon Needles",
+   "general": 0.508,
+   "lo": -0.015,
+   "hi": 1.031,
+   "episodes": 12,
+   "seasons": [
+    "us-04"
+   ]
+  },
+  {
+   "queen_id": "ginger-johnson",
+   "name": "Ginger Johnson",
+   "general": 0.506,
+   "lo": -0.056,
+   "hi": 1.068,
+   "episodes": 9,
+   "seasons": [
+    "uk-05"
+   ]
+  },
+  {
+   "queen_id": "la-diamond",
+   "name": "La Diamond",
+   "general": 0.506,
+   "lo": -0.116,
+   "hi": 1.128,
+   "episodes": 7,
+   "seasons": [
+    "it-02"
+   ]
+  }
+ ],
+ "top_by_kind": {
+  "snatch_game": [
+   {
+    "queen_id": "sharonne",
+    "name": "Sharonne",
+    "strength": 0.882,
+    "lo": 0.17,
+    "hi": 1.593,
+    "specific": 0.048,
+    "general": 0.834,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "cristian-peralta",
+    "name": "Cristian Peralta",
+    "strength": 0.833,
+    "lo": 0.125,
+    "hi": 1.542,
+    "specific": 0.047,
+    "general": 0.787,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "drag-couenne",
+    "name": "Drag Couenne",
+    "strength": 0.74,
+    "lo": -0.008,
+    "hi": 1.487,
+    "specific": 0.022,
+    "general": 0.718,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "kyran-thrax",
+    "name": "Kyran Thrax",
+    "strength": 0.703,
+    "lo": 0.012,
+    "hi": 1.393,
+    "specific": 0.037,
+    "general": 0.666,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "jane-don-t",
+    "name": "Jane Don't",
+    "strength": 0.689,
+    "lo": 0.036,
+    "hi": 1.343,
+    "specific": 0.024,
+    "general": 0.665,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "alaska-thunderfuck",
+    "name": "Alaska",
+    "strength": 0.668,
+    "lo": 0.086,
+    "hi": 1.251,
+    "specific": 0.068,
+    "general": 0.601,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "keiona-revlon",
+    "name": "Keiona",
+    "strength": 0.656,
+    "lo": -0.053,
+    "hi": 1.364,
+    "specific": 0.021,
+    "general": 0.635,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "sapphira-cristal",
+    "name": "Sapphira Cristál",
+    "strength": 0.656,
+    "lo": 0.021,
+    "hi": 1.291,
+    "specific": 0.039,
+    "general": 0.617,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "jinkx-monsoon",
+    "name": "Jinkx Monsoon",
+    "strength": 0.654,
+    "lo": 0.061,
+    "hi": 1.247,
+    "specific": 0.095,
+    "general": 0.558,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "bianca-del-rio",
+    "name": "Bianca Del Rio",
+    "strength": 0.653,
+    "lo": 0.003,
+    "hi": 1.304,
+    "specific": 0.028,
+    "general": 0.626,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   }
+  ],
+  "design": [
+   {
+    "queen_id": "cristian-peralta",
+    "name": "Cristian Peralta",
+    "strength": 0.792,
+    "lo": 0.087,
+    "hi": 1.497,
+    "specific": 0.006,
+    "general": 0.787,
+    "challenges": 2,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "kyran-thrax",
+    "name": "Kyran Thrax",
+    "strength": 0.707,
+    "lo": 0.017,
+    "hi": 1.398,
+    "specific": 0.041,
+    "general": 0.666,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "drag-couenne",
+    "name": "Drag Couenne",
+    "strength": 0.691,
+    "lo": -0.053,
+    "hi": 1.435,
+    "specific": -0.026,
+    "general": 0.718,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "jane-don-t",
+    "name": "Jane Don't",
+    "strength": 0.689,
+    "lo": 0.048,
+    "hi": 1.331,
+    "specific": 0.024,
+    "general": 0.665,
+    "challenges": 3,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "bianca-del-rio",
+    "name": "Bianca Del Rio",
+    "strength": 0.672,
+    "lo": 0.02,
+    "hi": 1.325,
+    "specific": 0.047,
+    "general": 0.626,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "miz-cracker",
+    "name": "Miz Cracker",
+    "strength": 0.644,
+    "lo": 0.061,
+    "hi": 1.226,
+    "specific": 0.076,
+    "general": 0.568,
+    "challenges": 3,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "alaska-thunderfuck",
+    "name": "Alaska",
+    "strength": 0.631,
+    "lo": 0.045,
+    "hi": 1.216,
+    "specific": 0.03,
+    "general": 0.601,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "sapphira-cristal",
+    "name": "Sapphira Cristál",
+    "strength": 0.628,
+    "lo": 0.007,
+    "hi": 1.249,
+    "specific": 0.011,
+    "general": 0.617,
+    "challenges": 3,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "melissa-bianchini",
+    "name": "Melissa Bianchini",
+    "strength": 0.627,
+    "lo": -0.036,
+    "hi": 1.289,
+    "specific": 0.029,
+    "general": 0.598,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "marina-summers",
+    "name": "Marina Summers",
+    "strength": 0.598,
+    "lo": 0.001,
+    "hi": 1.194,
+    "specific": -0.034,
+    "general": 0.632,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   }
+  ],
+  "ball": [
+   {
+    "queen_id": "sharonne",
+    "name": "Sharonne",
+    "strength": 0.821,
+    "lo": 0.114,
+    "hi": 1.528,
+    "specific": -0.013,
+    "general": 0.834,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "jane-don-t",
+    "name": "Jane Don't",
+    "strength": 0.714,
+    "lo": 0.058,
+    "hi": 1.37,
+    "specific": 0.049,
+    "general": 0.665,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "marina-summers",
+    "name": "Marina Summers",
+    "strength": 0.678,
+    "lo": 0.079,
+    "hi": 1.276,
+    "specific": 0.046,
+    "general": 0.632,
+    "challenges": 2,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "keiona-revlon",
+    "name": "Keiona",
+    "strength": 0.66,
+    "lo": -0.05,
+    "hi": 1.369,
+    "specific": 0.025,
+    "general": 0.635,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "bianca-del-rio",
+    "name": "Bianca Del Rio",
+    "strength": 0.65,
+    "lo": -0.0,
+    "hi": 1.301,
+    "specific": 0.024,
+    "general": 0.626,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "alaska-thunderfuck",
+    "name": "Alaska",
+    "strength": 0.644,
+    "lo": 0.057,
+    "hi": 1.231,
+    "specific": 0.043,
+    "general": 0.601,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "miz-cracker",
+    "name": "Miz Cracker",
+    "strength": 0.602,
+    "lo": 0.011,
+    "hi": 1.193,
+    "specific": 0.034,
+    "general": 0.568,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "sasha-colby",
+    "name": "Sasha Colby",
+    "strength": 0.587,
+    "lo": -0.031,
+    "hi": 1.204,
+    "specific": 0.052,
+    "general": 0.535,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "shea-coulee",
+    "name": "Shea Couleé",
+    "strength": 0.559,
+    "lo": 0.004,
+    "hi": 1.114,
+    "specific": 0.067,
+    "general": 0.492,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "gigi-goode",
+    "name": "Gigi Goode",
+    "strength": 0.557,
+    "lo": -0.09,
+    "hi": 1.205,
+    "specific": 0.054,
+    "general": 0.503,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   }
+  ],
+  "makeover": [
+   {
+    "queen_id": "sharonne",
+    "name": "Sharonne",
+    "strength": 0.841,
+    "lo": 0.132,
+    "hi": 1.551,
+    "specific": 0.008,
+    "general": 0.834,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "cristian-peralta",
+    "name": "Cristian Peralta",
+    "strength": 0.826,
+    "lo": 0.118,
+    "hi": 1.534,
+    "specific": 0.039,
+    "general": 0.787,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "drag-couenne",
+    "name": "Drag Couenne",
+    "strength": 0.735,
+    "lo": -0.012,
+    "hi": 1.482,
+    "specific": 0.017,
+    "general": 0.718,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "bianca-del-rio",
+    "name": "Bianca Del Rio",
+    "strength": 0.673,
+    "lo": 0.021,
+    "hi": 1.325,
+    "specific": 0.047,
+    "general": 0.626,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "kyran-thrax",
+    "name": "Kyran Thrax",
+    "strength": 0.658,
+    "lo": -0.029,
+    "hi": 1.345,
+    "specific": -0.008,
+    "general": 0.666,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "keiona-revlon",
+    "name": "Keiona",
+    "strength": 0.656,
+    "lo": -0.053,
+    "hi": 1.365,
+    "specific": 0.021,
+    "general": 0.635,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "jane-don-t",
+    "name": "Jane Don't",
+    "strength": 0.642,
+    "lo": -0.008,
+    "hi": 1.292,
+    "specific": -0.023,
+    "general": 0.665,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "envy-peru",
+    "name": "Envy Peru",
+    "strength": 0.638,
+    "lo": -0.095,
+    "hi": 1.37,
+    "specific": 0.043,
+    "general": 0.594,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "melissa-bianchini",
+    "name": "Melissa Bianchini",
+    "strength": 0.623,
+    "lo": -0.04,
+    "hi": 1.286,
+    "specific": 0.025,
+    "general": 0.598,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "miz-cracker",
+    "name": "Miz Cracker",
+    "strength": 0.617,
+    "lo": 0.024,
+    "hi": 1.209,
+    "specific": 0.049,
+    "general": 0.568,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   }
+  ],
+  "acting": [
+   {
+    "queen_id": "cristian-peralta",
+    "name": "Cristian Peralta",
+    "strength": 0.78,
+    "lo": 0.079,
+    "hi": 1.48,
+    "specific": -0.007,
+    "general": 0.787,
+    "challenges": 2,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "drag-couenne",
+    "name": "Drag Couenne",
+    "strength": 0.766,
+    "lo": 0.017,
+    "hi": 1.515,
+    "specific": 0.048,
+    "general": 0.718,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "kyran-thrax",
+    "name": "Kyran Thrax",
+    "strength": 0.718,
+    "lo": 0.026,
+    "hi": 1.41,
+    "specific": 0.052,
+    "general": 0.666,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "alaska-thunderfuck",
+    "name": "Alaska",
+    "strength": 0.63,
+    "lo": 0.057,
+    "hi": 1.203,
+    "specific": 0.029,
+    "general": 0.601,
+    "challenges": 3,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "marina-summers",
+    "name": "Marina Summers",
+    "strength": 0.615,
+    "lo": 0.017,
+    "hi": 1.213,
+    "specific": -0.017,
+    "general": 0.632,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "bianca-del-rio",
+    "name": "Bianca Del Rio",
+    "strength": 0.612,
+    "lo": -0.028,
+    "hi": 1.253,
+    "specific": -0.013,
+    "general": 0.626,
+    "challenges": 2,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "bosco",
+    "name": "Bosco",
+    "strength": 0.6,
+    "lo": 0.006,
+    "hi": 1.194,
+    "specific": 0.048,
+    "general": 0.552,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "jimbo",
+    "name": "Jimbo",
+    "strength": 0.594,
+    "lo": 0.03,
+    "hi": 1.159,
+    "specific": 0.095,
+    "general": 0.499,
+    "challenges": 3,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "envy-peru",
+    "name": "Envy Peru",
+    "strength": 0.575,
+    "lo": -0.153,
+    "hi": 1.302,
+    "specific": -0.02,
+    "general": 0.594,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "melissa-bianchini",
+    "name": "Melissa Bianchini",
+    "strength": 0.572,
+    "lo": -0.085,
+    "hi": 1.23,
+    "specific": -0.026,
+    "general": 0.598,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   }
+  ],
+  "comedy": [
+   {
+    "queen_id": "sharonne",
+    "name": "Sharonne",
+    "strength": 0.856,
+    "lo": 0.147,
+    "hi": 1.566,
+    "specific": 0.023,
+    "general": 0.834,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "cristian-peralta",
+    "name": "Cristian Peralta",
+    "strength": 0.829,
+    "lo": 0.121,
+    "hi": 1.538,
+    "specific": 0.043,
+    "general": 0.787,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "drag-couenne",
+    "name": "Drag Couenne",
+    "strength": 0.763,
+    "lo": 0.014,
+    "hi": 1.512,
+    "specific": 0.045,
+    "general": 0.718,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "miz-cracker",
+    "name": "Miz Cracker",
+    "strength": 0.686,
+    "lo": 0.099,
+    "hi": 1.273,
+    "specific": 0.118,
+    "general": 0.568,
+    "challenges": 3,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "bianca-del-rio",
+    "name": "Bianca Del Rio",
+    "strength": 0.676,
+    "lo": 0.024,
+    "hi": 1.328,
+    "specific": 0.05,
+    "general": 0.626,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "jane-don-t",
+    "name": "Jane Don't",
+    "strength": 0.665,
+    "lo": 0.019,
+    "hi": 1.311,
+    "specific": 0.0,
+    "general": 0.665,
+    "challenges": 3,
+    "wins": 0,
+    "bottoms": 1
+   },
+   {
+    "queen_id": "alaska-thunderfuck",
+    "name": "Alaska",
+    "strength": 0.663,
+    "lo": 0.08,
+    "hi": 1.246,
+    "specific": 0.062,
+    "general": 0.601,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "kyran-thrax",
+    "name": "Kyran Thrax",
+    "strength": 0.634,
+    "lo": -0.051,
+    "hi": 1.319,
+    "specific": -0.032,
+    "general": 0.666,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "jinkx-monsoon",
+    "name": "Jinkx Monsoon",
+    "strength": 0.602,
+    "lo": 0.007,
+    "hi": 1.196,
+    "specific": 0.043,
+    "general": 0.558,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "sapphira-cristal",
+    "name": "Sapphira Cristál",
+    "strength": 0.587,
+    "lo": -0.041,
+    "hi": 1.214,
+    "specific": -0.03,
+    "general": 0.617,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   }
+  ],
+  "roast": [
+   {
+    "queen_id": "sharonne",
+    "name": "Sharonne",
+    "strength": 0.851,
+    "lo": 0.142,
+    "hi": 1.561,
+    "specific": 0.018,
+    "general": 0.834,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "jane-don-t",
+    "name": "Jane Don't",
+    "strength": 0.678,
+    "lo": 0.026,
+    "hi": 1.331,
+    "specific": 0.013,
+    "general": 0.665,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "kyran-thrax",
+    "name": "Kyran Thrax",
+    "strength": 0.666,
+    "lo": -0.022,
+    "hi": 1.354,
+    "specific": 0.0,
+    "general": 0.666,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "alaska-thunderfuck",
+    "name": "Alaska",
+    "strength": 0.625,
+    "lo": 0.04,
+    "hi": 1.21,
+    "specific": 0.024,
+    "general": 0.601,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "jinkx-monsoon",
+    "name": "Jinkx Monsoon",
+    "strength": 0.625,
+    "lo": 0.035,
+    "hi": 1.215,
+    "specific": 0.067,
+    "general": 0.558,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "melissa-bianchini",
+    "name": "Melissa Bianchini",
+    "strength": 0.61,
+    "lo": -0.051,
+    "hi": 1.272,
+    "specific": 0.012,
+    "general": 0.598,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "michael-marouli",
+    "name": "Michael Marouli",
+    "strength": 0.606,
+    "lo": -0.001,
+    "hi": 1.212,
+    "specific": 0.078,
+    "general": 0.528,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "bosco",
+    "name": "Bosco",
+    "strength": 0.601,
+    "lo": 0.001,
+    "hi": 1.202,
+    "specific": 0.049,
+    "general": 0.552,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "marina-summers",
+    "name": "Marina Summers",
+    "strength": 0.599,
+    "lo": -0.004,
+    "hi": 1.202,
+    "specific": -0.033,
+    "general": 0.632,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 1
+   },
+   {
+    "queen_id": "la-diamond",
+    "name": "La Diamond",
+    "strength": 0.553,
+    "lo": -0.191,
+    "hi": 1.297,
+    "specific": 0.047,
+    "general": 0.506,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   }
+  ],
+  "music": [
+   {
+    "queen_id": "cristian-peralta",
+    "name": "Cristian Peralta",
+    "strength": 0.756,
+    "lo": 0.054,
+    "hi": 1.459,
+    "specific": -0.03,
+    "general": 0.787,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "jane-don-t",
+    "name": "Jane Don't",
+    "strength": 0.719,
+    "lo": 0.063,
+    "hi": 1.375,
+    "specific": 0.054,
+    "general": 0.665,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "kyran-thrax",
+    "name": "Kyran Thrax",
+    "strength": 0.693,
+    "lo": 0.003,
+    "hi": 1.382,
+    "specific": 0.026,
+    "general": 0.666,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "marina-summers",
+    "name": "Marina Summers",
+    "strength": 0.66,
+    "lo": 0.063,
+    "hi": 1.256,
+    "specific": 0.028,
+    "general": 0.632,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "bianca-del-rio",
+    "name": "Bianca Del Rio",
+    "strength": 0.648,
+    "lo": 0.003,
+    "hi": 1.293,
+    "specific": 0.022,
+    "general": 0.626,
+    "challenges": 2,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "envy-peru",
+    "name": "Envy Peru",
+    "strength": 0.645,
+    "lo": -0.088,
+    "hi": 1.377,
+    "specific": 0.05,
+    "general": 0.594,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "keiona-revlon",
+    "name": "Keiona",
+    "strength": 0.639,
+    "lo": -0.065,
+    "hi": 1.342,
+    "specific": 0.004,
+    "general": 0.635,
+    "challenges": 2,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "sapphira-cristal",
+    "name": "Sapphira Cristál",
+    "strength": 0.622,
+    "lo": -0.003,
+    "hi": 1.247,
+    "specific": 0.005,
+    "general": 0.617,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "melissa-bianchini",
+    "name": "Melissa Bianchini",
+    "strength": 0.614,
+    "lo": -0.048,
+    "hi": 1.277,
+    "specific": 0.016,
+    "general": 0.598,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "alvilda",
+    "name": "Alvilda",
+    "strength": 0.613,
+    "lo": -0.148,
+    "hi": 1.374,
+    "specific": 0.049,
+    "general": 0.564,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   }
+  ],
+  "rusical": [
+   {
+    "queen_id": "cristian-peralta",
+    "name": "Cristian Peralta",
+    "strength": 0.835,
+    "lo": 0.127,
+    "hi": 1.544,
+    "specific": 0.049,
+    "general": 0.787,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "keiona-revlon",
+    "name": "Keiona",
+    "strength": 0.682,
+    "lo": -0.029,
+    "hi": 1.394,
+    "specific": 0.048,
+    "general": 0.635,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "marina-summers",
+    "name": "Marina Summers",
+    "strength": 0.677,
+    "lo": 0.079,
+    "hi": 1.275,
+    "specific": 0.045,
+    "general": 0.632,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "kyran-thrax",
+    "name": "Kyran Thrax",
+    "strength": 0.664,
+    "lo": -0.023,
+    "hi": 1.351,
+    "specific": -0.002,
+    "general": 0.666,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "melissa-bianchini",
+    "name": "Melissa Bianchini",
+    "strength": 0.629,
+    "lo": -0.034,
+    "hi": 1.292,
+    "specific": 0.031,
+    "general": 0.598,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "envy-peru",
+    "name": "Envy Peru",
+    "strength": 0.603,
+    "lo": -0.127,
+    "hi": 1.334,
+    "specific": 0.009,
+    "general": 0.594,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "gawdland",
+    "name": "Gawdland",
+    "strength": 0.603,
+    "lo": 0.004,
+    "hi": 1.203,
+    "specific": 0.05,
+    "general": 0.553,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "bianca-del-rio",
+    "name": "Bianca Del Rio",
+    "strength": 0.586,
+    "lo": -0.058,
+    "hi": 1.23,
+    "specific": -0.04,
+    "general": 0.626,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "bendelacreme",
+    "name": "BenDeLaCreme",
+    "strength": 0.578,
+    "lo": -0.043,
+    "hi": 1.2,
+    "specific": 0.033,
+    "general": 0.546,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "ginger-johnson",
+    "name": "Ginger Johnson",
+    "strength": 0.557,
+    "lo": -0.138,
+    "hi": 1.253,
+    "specific": 0.051,
+    "general": 0.506,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   }
+  ],
+  "talent_show": [
+   {
+    "queen_id": "sharonne",
+    "name": "Sharonne",
+    "strength": 0.885,
+    "lo": 0.173,
+    "hi": 1.596,
+    "specific": 0.051,
+    "general": 0.834,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "drag-couenne",
+    "name": "Drag Couenne",
+    "strength": 0.753,
+    "lo": 0.004,
+    "hi": 1.501,
+    "specific": 0.035,
+    "general": 0.718,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "kyran-thrax",
+    "name": "Kyran Thrax",
+    "strength": 0.719,
+    "lo": 0.027,
+    "hi": 1.41,
+    "specific": 0.052,
+    "general": 0.666,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "jane-don-t",
+    "name": "Jane Don't",
+    "strength": 0.689,
+    "lo": 0.035,
+    "hi": 1.343,
+    "specific": 0.024,
+    "general": 0.665,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "marina-summers",
+    "name": "Marina Summers",
+    "strength": 0.687,
+    "lo": 0.088,
+    "hi": 1.285,
+    "specific": 0.055,
+    "general": 0.632,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "sapphira-cristal",
+    "name": "Sapphira Cristál",
+    "strength": 0.664,
+    "lo": 0.029,
+    "hi": 1.3,
+    "specific": 0.047,
+    "general": 0.617,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "melissa-bianchini",
+    "name": "Melissa Bianchini",
+    "strength": 0.652,
+    "lo": -0.013,
+    "hi": 1.317,
+    "specific": 0.054,
+    "general": 0.598,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "keiona-revlon",
+    "name": "Keiona",
+    "strength": 0.651,
+    "lo": -0.058,
+    "hi": 1.359,
+    "specific": 0.016,
+    "general": 0.635,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "alaska-thunderfuck",
+    "name": "Alaska",
+    "strength": 0.623,
+    "lo": 0.038,
+    "hi": 1.207,
+    "specific": 0.022,
+    "general": 0.601,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "alvilda",
+    "name": "Alvilda",
+    "strength": 0.6,
+    "lo": -0.16,
+    "hi": 1.36,
+    "specific": 0.036,
+    "general": 0.564,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   }
+  ],
+  "dance": [
+   {
+    "queen_id": "marina-summers",
+    "name": "Marina Summers",
+    "strength": 0.664,
+    "lo": 0.061,
+    "hi": 1.267,
+    "specific": 0.032,
+    "general": 0.632,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "melissa-bianchini",
+    "name": "Melissa Bianchini",
+    "strength": 0.647,
+    "lo": -0.018,
+    "hi": 1.312,
+    "specific": 0.049,
+    "general": 0.598,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "envy-peru",
+    "name": "Envy Peru",
+    "strength": 0.643,
+    "lo": -0.09,
+    "hi": 1.375,
+    "specific": 0.048,
+    "general": 0.594,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "jinkx-monsoon",
+    "name": "Jinkx Monsoon",
+    "strength": 0.602,
+    "lo": 0.008,
+    "hi": 1.196,
+    "specific": 0.044,
+    "general": 0.558,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "alaska-thunderfuck",
+    "name": "Alaska",
+    "strength": 0.592,
+    "lo": 0.01,
+    "hi": 1.174,
+    "specific": -0.009,
+    "general": 0.601,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "bendelacreme",
+    "name": "BenDeLaCreme",
+    "strength": 0.586,
+    "lo": -0.036,
+    "hi": 1.209,
+    "specific": 0.04,
+    "general": 0.546,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "shea-coulee",
+    "name": "Shea Couleé",
+    "strength": 0.551,
+    "lo": -0.003,
+    "hi": 1.105,
+    "specific": 0.059,
+    "general": 0.492,
+    "challenges": 2,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "hannah-conda",
+    "name": "Hannah Conda",
+    "strength": 0.502,
+    "lo": -0.116,
+    "hi": 1.12,
+    "specific": 0.037,
+    "general": 0.465,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "suzie-toot",
+    "name": "Suzie Toot",
+    "strength": 0.485,
+    "lo": -0.136,
+    "hi": 1.107,
+    "specific": -0.005,
+    "general": 0.49,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "rose",
+    "name": "Rosé",
+    "strength": 0.474,
+    "lo": -0.16,
+    "hi": 1.109,
+    "specific": -0.019,
+    "general": 0.493,
+    "challenges": 1,
+    "wins": 0,
+    "bottoms": 0
+   }
+  ]
+ },
+ "most_specialised": {
+  "snatch_game": [
+   {
+    "queen_id": "ginger-minj",
+    "name": "Ginger Minj",
+    "strength": 0.492,
+    "lo": -0.034,
+    "hi": 1.018,
+    "specific": 0.141,
+    "general": 0.351,
+    "challenges": 4,
+    "wins": 3,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "punani",
+    "name": "Punani",
+    "strength": 0.155,
+    "lo": -0.482,
+    "hi": 0.791,
+    "specific": 0.101,
+    "general": 0.053,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "jimbo",
+    "name": "Jimbo",
+    "strength": 0.598,
+    "lo": 0.026,
+    "hi": 1.171,
+    "specific": 0.099,
+    "general": 0.499,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "gottmik",
+    "name": "Gottmik",
+    "strength": 0.399,
+    "lo": -0.184,
+    "hi": 0.983,
+    "specific": 0.098,
+    "general": 0.302,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "jinkx-monsoon",
+    "name": "Jinkx Monsoon",
+    "strength": 0.654,
+    "lo": 0.061,
+    "hi": 1.247,
+    "specific": 0.095,
+    "general": 0.558,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   }
+  ],
+  "design": [
+   {
+    "queen_id": "plastique-tiara",
+    "name": "Plastique Tiara",
+    "strength": 0.515,
+    "lo": -0.086,
+    "hi": 1.117,
+    "specific": 0.135,
+    "general": 0.38,
+    "challenges": 3,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "q",
+    "name": "Q",
+    "strength": 0.408,
+    "lo": -0.211,
+    "hi": 1.028,
+    "specific": 0.13,
+    "general": 0.278,
+    "challenges": 3,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "m1ss-jade-so",
+    "name": "M1ss Jade So",
+    "strength": 0.316,
+    "lo": -0.302,
+    "hi": 0.933,
+    "specific": 0.112,
+    "general": 0.204,
+    "challenges": 3,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "vita-vontesse-starr",
+    "name": "Vita VonTesse Starr",
+    "strength": 0.167,
+    "lo": -0.546,
+    "hi": 0.879,
+    "specific": 0.109,
+    "general": 0.058,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "rita-baga",
+    "name": "Rita Baga",
+    "strength": 0.516,
+    "lo": -0.124,
+    "hi": 1.156,
+    "specific": 0.107,
+    "general": 0.408,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   }
+  ],
+  "ball": [
+   {
+    "queen_id": "kam-hugh",
+    "name": "Kam Hugh",
+    "strength": -0.028,
+    "lo": -0.7,
+    "hi": 0.643,
+    "specific": 0.106,
+    "general": -0.134,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "gottmik",
+    "name": "Gottmik",
+    "strength": 0.401,
+    "lo": -0.182,
+    "hi": 0.985,
+    "specific": 0.1,
+    "general": 0.302,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "miss-fiercalicious",
+    "name": "Miss Fiercalicious",
+    "strength": 0.189,
+    "lo": -0.44,
+    "hi": 0.817,
+    "specific": 0.091,
+    "general": 0.097,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "drag-sethlas",
+    "name": "Drag Sethlas",
+    "strength": 0.514,
+    "lo": -0.122,
+    "hi": 1.15,
+    "specific": 0.089,
+    "general": 0.425,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "jaida-essence-hall",
+    "name": "Jaida Essence Hall",
+    "strength": 0.32,
+    "lo": -0.275,
+    "hi": 0.915,
+    "specific": 0.088,
+    "general": 0.231,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   }
+  ],
+  "makeover": [
+   {
+    "queen_id": "nehellenia",
+    "name": "Nehellenia",
+    "strength": 0.605,
+    "lo": 0.008,
+    "hi": 1.202,
+    "specific": 0.095,
+    "general": 0.509,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "naomi-smalls",
+    "name": "Naomi Smalls",
+    "strength": 0.235,
+    "lo": -0.363,
+    "hi": 0.834,
+    "specific": 0.094,
+    "general": 0.141,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "vanessa-vanjie-mateo",
+    "name": "Vanessa Vanjie",
+    "strength": -0.008,
+    "lo": -0.59,
+    "hi": 0.574,
+    "specific": 0.092,
+    "general": -0.1,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "fontana",
+    "name": "Fontana",
+    "strength": 0.174,
+    "lo": -0.446,
+    "hi": 0.795,
+    "specific": 0.081,
+    "general": 0.094,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "roxxxy-andrews",
+    "name": "Roxxxy Andrews",
+    "strength": 0.345,
+    "lo": -0.217,
+    "hi": 0.906,
+    "specific": 0.065,
+    "general": 0.28,
+    "challenges": 3,
+    "wins": 2,
+    "bottoms": 1
+   }
+  ],
+  "acting": [
+   {
+    "queen_id": "scarlet-envy",
+    "name": "Scarlet Envy",
+    "strength": 0.127,
+    "lo": -0.453,
+    "hi": 0.707,
+    "specific": 0.121,
+    "general": 0.006,
+    "challenges": 3,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "trinity-k-bonet",
+    "name": "Trinity K. Bonet",
+    "strength": 0.012,
+    "lo": -0.577,
+    "hi": 0.601,
+    "specific": 0.111,
+    "general": -0.099,
+    "challenges": 4,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "asia-o-hara",
+    "name": "Asia O'Hara",
+    "strength": 0.358,
+    "lo": -0.277,
+    "hi": 0.994,
+    "specific": 0.108,
+    "general": 0.25,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "onya-nurve",
+    "name": "Onya Nurve",
+    "strength": 0.455,
+    "lo": -0.163,
+    "hi": 1.072,
+    "specific": 0.107,
+    "general": 0.348,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "alexis-mateo",
+    "name": "Alexis Mateo",
+    "strength": 0.4,
+    "lo": -0.125,
+    "hi": 0.924,
+    "specific": 0.098,
+    "general": 0.301,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   }
+  ],
+  "comedy": [
+   {
+    "queen_id": "miz-cracker",
+    "name": "Miz Cracker",
+    "strength": 0.686,
+    "lo": 0.099,
+    "hi": 1.273,
+    "specific": 0.118,
+    "general": 0.568,
+    "challenges": 3,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "sherry-pie",
+    "name": "Sherry Pie",
+    "strength": 0.528,
+    "lo": -0.112,
+    "hi": 1.168,
+    "specific": 0.108,
+    "general": 0.42,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "darlene-mitchell",
+    "name": "Darlene Mitchell",
+    "strength": 0.368,
+    "lo": -0.239,
+    "hi": 0.976,
+    "specific": 0.095,
+    "general": 0.274,
+    "challenges": 3,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "shangela",
+    "name": "Shangela",
+    "strength": 0.237,
+    "lo": -0.362,
+    "hi": 0.837,
+    "specific": 0.09,
+    "general": 0.147,
+    "challenges": 3,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "silky-nutmeg-ganache",
+    "name": "Silky Nutmeg Ganache",
+    "strength": 0.246,
+    "lo": -0.294,
+    "hi": 0.786,
+    "specific": 0.09,
+    "general": 0.156,
+    "challenges": 3,
+    "wins": 1,
+    "bottoms": 0
+   }
+  ],
+  "roast": [
+   {
+    "queen_id": "michael-marouli",
+    "name": "Michael Marouli",
+    "strength": 0.606,
+    "lo": -0.001,
+    "hi": 1.212,
+    "specific": 0.078,
+    "general": 0.528,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "vybe",
+    "name": "Vybe",
+    "strength": 0.389,
+    "lo": -0.24,
+    "hi": 1.018,
+    "specific": 0.072,
+    "general": 0.317,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "monet-x-change",
+    "name": "Monét X Change",
+    "strength": 0.344,
+    "lo": -0.202,
+    "hi": 0.891,
+    "specific": 0.068,
+    "general": 0.277,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "jinkx-monsoon",
+    "name": "Jinkx Monsoon",
+    "strength": 0.625,
+    "lo": 0.035,
+    "hi": 1.215,
+    "specific": 0.067,
+    "general": 0.558,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "coco-montrese",
+    "name": "Coco Montrese",
+    "strength": -0.143,
+    "lo": -0.805,
+    "hi": 0.52,
+    "specific": 0.057,
+    "general": -0.2,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   }
+  ],
+  "music": [
+   {
+    "queen_id": "monet-x-change",
+    "name": "Monét X Change",
+    "strength": 0.396,
+    "lo": -0.149,
+    "hi": 0.941,
+    "specific": 0.119,
+    "general": 0.277,
+    "challenges": 3,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "yvie-oddly",
+    "name": "Yvie Oddly",
+    "strength": 0.45,
+    "lo": -0.121,
+    "hi": 1.022,
+    "specific": 0.117,
+    "general": 0.334,
+    "challenges": 3,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "shea-coulee",
+    "name": "Shea Couleé",
+    "strength": 0.606,
+    "lo": 0.053,
+    "hi": 1.16,
+    "specific": 0.114,
+    "general": 0.492,
+    "challenges": 4,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "flor",
+    "name": "Flor",
+    "strength": 0.016,
+    "lo": -0.621,
+    "hi": 0.652,
+    "specific": 0.112,
+    "general": -0.096,
+    "challenges": 3,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "aurora-matrix",
+    "name": "Aurora Matrix",
+    "strength": 0.408,
+    "lo": -0.225,
+    "hi": 1.04,
+    "specific": 0.105,
+    "general": 0.303,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   }
+  ],
+  "rusical": [
+   {
+    "queen_id": "janey-jacke",
+    "name": "Janey Jacké",
+    "strength": 0.311,
+    "lo": -0.356,
+    "hi": 0.977,
+    "specific": 0.089,
+    "general": 0.221,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "kameron-michaels",
+    "name": "Kameron Michaels",
+    "strength": 0.192,
+    "lo": -0.456,
+    "hi": 0.841,
+    "specific": 0.063,
+    "general": 0.13,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "silky-nutmeg-ganache",
+    "name": "Silky Nutmeg Ganache",
+    "strength": 0.213,
+    "lo": -0.338,
+    "hi": 0.764,
+    "specific": 0.057,
+    "general": 0.156,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "sypario",
+    "name": "Sypario",
+    "strength": 0.098,
+    "lo": -0.571,
+    "hi": 0.767,
+    "specific": 0.057,
+    "general": 0.041,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "tia-kofi",
+    "name": "Tia Kofi",
+    "strength": 0.129,
+    "lo": -0.491,
+    "hi": 0.749,
+    "specific": 0.057,
+    "general": 0.072,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   }
+  ],
+  "talent_show": [
+   {
+    "queen_id": "roxxxy-andrews",
+    "name": "Roxxxy Andrews",
+    "strength": 0.373,
+    "lo": -0.191,
+    "hi": 0.937,
+    "specific": 0.093,
+    "general": 0.28,
+    "challenges": 2,
+    "wins": 2,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "hornella-gongora",
+    "name": "Hornella Góngora",
+    "strength": 0.294,
+    "lo": -0.317,
+    "hi": 0.905,
+    "specific": 0.087,
+    "general": 0.207,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "drag-sethlas",
+    "name": "Drag Sethlas",
+    "strength": 0.502,
+    "lo": -0.132,
+    "hi": 1.137,
+    "specific": 0.077,
+    "general": 0.425,
+    "challenges": 2,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "india-ferrah",
+    "name": "India Ferrah",
+    "strength": -0.319,
+    "lo": -1.029,
+    "hi": 0.392,
+    "specific": 0.058,
+    "general": -0.377,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "minty-fresh",
+    "name": "Minty Fresh",
+    "strength": -0.039,
+    "lo": -0.698,
+    "hi": 0.62,
+    "specific": 0.058,
+    "general": -0.097,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   }
+  ],
+  "dance": [
+   {
+    "queen_id": "shea-coulee",
+    "name": "Shea Couleé",
+    "strength": 0.551,
+    "lo": -0.003,
+    "hi": 1.105,
+    "specific": 0.059,
+    "general": 0.492,
+    "challenges": 2,
+    "wins": 0,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "olivia-lux",
+    "name": "Olivia Lux",
+    "strength": 0.119,
+    "lo": -0.506,
+    "hi": 0.744,
+    "specific": 0.057,
+    "general": 0.062,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "pink-chadora",
+    "name": "Pink Chadora",
+    "strength": 0.117,
+    "lo": -0.571,
+    "hi": 0.805,
+    "specific": 0.057,
+    "general": 0.06,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "valentina",
+    "name": "Valentina",
+    "strength": 0.159,
+    "lo": -0.468,
+    "hi": 0.786,
+    "specific": 0.057,
+    "general": 0.101,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   },
+   {
+    "queen_id": "horacio-potasio",
+    "name": "Horacio Potasio",
+    "strength": 0.26,
+    "lo": -0.34,
+    "hi": 0.859,
+    "specific": 0.056,
+    "general": 0.203,
+    "challenges": 1,
+    "wins": 1,
+    "bottoms": 0
+   }
+  ]
+ },
+ "crown_by_kind": [
+  {
+   "kind": "ball",
+   "label": "Balls",
+   "queens_who_won_one": 37,
+   "seasons": 34,
+   "went_on_to_win": 12,
+   "share_crowned": 0.3243,
+   "estimate": 0.6241,
+   "lo": -0.4797,
+   "hi": 1.7279,
+   "loglik_gain": 0.914,
+   "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
+  },
+  {
+   "kind": "snatch_game",
+   "label": "Snatch Game",
+   "queens_who_won_one": 67,
+   "seasons": 62,
+   "went_on_to_win": 18,
+   "share_crowned": 0.2687,
+   "estimate": 0.4917,
+   "lo": -0.2771,
+   "hi": 1.2604,
+   "loglik_gain": 0.764,
+   "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
+  },
+  {
+   "kind": "makeover",
+   "label": "Makeovers",
+   "queens_who_won_one": 56,
+   "seasons": 53,
+   "went_on_to_win": 16,
+   "share_crowned": 0.2857,
+   "estimate": 0.4721,
+   "lo": -0.3389,
+   "hi": 1.2832,
+   "loglik_gain": 0.689,
+   "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
+  },
+  {
+   "kind": "roast",
+   "label": "Roasts",
+   "queens_who_won_one": 23,
+   "seasons": 23,
+   "went_on_to_win": 7,
+   "share_crowned": 0.3043,
+   "estimate": 0.2612,
+   "lo": -0.8787,
+   "hi": 1.401,
+   "loglik_gain": 0.089,
+   "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
+  },
+  {
+   "kind": "acting",
+   "label": "Acting",
+   "queens_who_won_one": 61,
+   "seasons": 41,
+   "went_on_to_win": 16,
+   "share_crowned": 0.2623,
+   "estimate": 0.152,
+   "lo": -0.8166,
+   "hi": 1.1205,
+   "loglik_gain": 0.054,
+   "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
+  },
+  {
+   "kind": "comedy",
+   "label": "Comedy and stand-up",
+   "queens_who_won_one": 39,
+   "seasons": 32,
+   "went_on_to_win": 12,
+   "share_crowned": 0.3077,
+   "estimate": 0.0655,
+   "lo": -0.7106,
+   "hi": 0.8415,
+   "loglik_gain": 0.008,
+   "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
+  },
+  {
+   "kind": "music",
+   "label": "Music (girl groups, verses)",
+   "queens_who_won_one": 82,
+   "seasons": 49,
+   "went_on_to_win": 20,
+   "share_crowned": 0.2439,
+   "estimate": 0.0226,
+   "lo": -0.8528,
+   "hi": 0.8981,
+   "loglik_gain": 0.002,
+   "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
+  },
+  {
+   "kind": "design",
+   "label": "Design (sewing)",
+   "queens_who_won_one": 63,
+   "seasons": 48,
+   "went_on_to_win": 12,
+   "share_crowned": 0.1905,
+   "estimate": -0.3283,
+   "lo": -1.2332,
+   "hi": 0.5766,
+   "loglik_gain": 0.274,
+   "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
+  },
+  {
+   "kind": "rusical",
+   "label": "Rusicals",
+   "queens_who_won_one": 40,
+   "seasons": 37,
+   "went_on_to_win": 6,
+   "share_crowned": 0.15,
+   "estimate": -0.7268,
+   "lo": -1.7209,
+   "hi": 0.2674,
+   "loglik_gain": 0.938,
+   "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
+  },
+  {
+   "kind": "talent_show",
+   "label": "Talent shows",
+   "queens_who_won_one": 27,
+   "seasons": 23,
+   "went_on_to_win": 4,
+   "share_crowned": 0.1481,
+   "estimate": -1.4775,
+   "lo": -2.687,
+   "hi": -0.268,
+   "loglik_gain": 2.422,
+   "meaning": "extra log-odds of winning the season for having won one, beyond the track-record rates"
+  }
+ ],
+ "findings": [
+  {
+   "title": "No queen is a specialist, as far as the data can tell",
+   "text": "Give every queen one strength for her whole career, and the episodes the model did not see are predicted better than if all queens were equal (held-out log likelihood -1546.7 → -1532.8, over 825 choices). Add a separate strength for each kind of challenge (Snatch Game, sewing, acting, …) and it barely moves (-1532.7): who does well in one kind of challenge does about as well in the others. The Snatch Game queen and the seamstress are, mostly, just the strong queen."
+  },
+  {
+   "title": "Does a Snatch Game win predict the crown?",
+   "text": "18 of 67 main-season Snatch Game winners won their season (27%). Beyond what the rest of the record says, a Snatch Game win adds +0.49 to the log-odds of winning (95% interval -0.28 to +1.26): not distinguishable from any other win. Of the 10 kinds tested, only talent shows (-1.48, -2.69 to -0.27) stands out; with 10 tests, one such result is about as likely as not by chance alone."
+  }
+ ]
+}

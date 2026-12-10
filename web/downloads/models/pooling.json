@@ -1,0 +1,52 @@
+{
+ "shared": {
+  "main": 1.4715,
+  "returning": 1.5916
+ },
+ "separate": {
+  "main": 1.4776,
+  "returning": 1.664
+ },
+ "family_sd": {
+  "0.1": {
+   "main": 1.4724,
+   "returning": 1.5991
+  },
+  "0.25": {
+   "main": 1.4749,
+   "returning": 1.6133
+  },
+  "0.5": {
+   "main": 1.4766,
+   "returning": 1.6249
+  },
+  "1.0": {
+   "main": 1.4773,
+   "returning": 1.6383
+  }
+ },
+ "franchise_sd": {
+  "0.1": {
+   "main": 1.4742,
+   "returning": 1.6609
+  },
+  "0.25": {
+   "main": 1.4892,
+   "returning": 1.6611
+  },
+  "0.5": {
+   "main": 1.5514,
+   "returning": 1.6944
+  },
+  "1.0": {
+   "main": 1.6496,
+   "returning": 1.791
+  }
+ },
+ "conclusion": "Held out, one shared fit predicts the winner better than separate fits: main 1.478 \u2192 1.472, returning 1.664 \u2192 1.592. Letting returning formats deviate only makes them worse (best of [0.1, 0.25, 0.5, 1.0]: 1.599). Franchise deviations within a family don't help either (best: main 1.474 against 1.478 pooled within main; returning 1.661 against 1.664).",
+ "meta": {
+  "fitted_at": "2026-12-10T16:20:36+00:00",
+  "metric": "held-out winner log loss per prediction point (lower is better), uncalibrated",
+  "n_seasons": 88
+ }
+}

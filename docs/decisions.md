@@ -546,8 +546,66 @@ no-elimination episode, everyone's chance of going home is 0, which tells the re
 format. The page says so in that case.
 
 **Why keep the win model for winning.** The simulation is no better at it held out (log
-loss 0.303 against 0.300), and the win model is exact in the browser and has a range.
+loss 0.303 against 0.298 with the shared win model), and the win model is exact in the browser and has a range.
 
 **Worth a paragraph.** In All Stars and versus seasons, the win rate so far barely predicts
 the next episode's placement (+0.06, interval across zero), against +0.89 in main seasons:
 returning formats are closer to a fresh contest every week.
+
+## 2026-12-10 · One win model for every format; no franchise-specific weights
+
+**Decision.** The win model (placement B) is fitted once on all finished seasons, main and
+returning alike. Until now it was fitted per family, like the other placement models.
+
+**Why.** `analysis/pooling_check.py`, held out: shared beats separate for both families
+(main 1.478 → 1.472, returning 1.664 → 1.592 winner log loss per point). Returning formats
+are 23 seasons and borrow strength from 65 main ones. Options tried and rejected: a
+returning-format deviation from the shared weights, shrunk with spreads 0.1 to 1 (always
+worse, best 1.599), and franchise deviations within each family (no gain: best main 1.474,
+returning 1.661). The temperature was re-tested on the shared model: still main seasons
+only.
+
+**Consequences.** One set of weights in `unfolding.coefficients.all`; the What if? engine
+is unchanged (it uses per-season weights). Comebacks and favourites shift a little. Model
+A, D and the episode model are still per family.
+
+**Worth a paragraph.** Franchises and formats judge alike, as far as a record of wins,
+highs, lows and bottoms can show: a win in Thailand is worth what a win in the US is.
+
+## 2026-12-10 · No specialists: strength by kind of challenge
+
+**Decision.** Publish the test, not a ranking per kind: one career strength per queen
+across all her seasons, plus a strength per kind of challenge, spreads chosen on held-out
+episodes. The per-kind part adds 0.1 log-likelihood units held out (career strength: 14).
+The site shows the finding, which kinds of win predict the crown (with a multiple-testing
+warning), and the strongest careers.
+
+**Why not a "best at Snatch Game" list.** With per-kind strengths that small, the list is
+the career ranking in disguise; presenting it as specialist talent would be false.
+
+**Spoilers.** Fitted on finished seasons only, and each row of the strongest-queens table
+lists its seasons, so the spoiler filter can hide it.
+
+## 2026-12-10 · Fame for casting: a Wikipedia article in the year after the finale
+
+**Decision.** Measure fame as English Wikipedia pageviews in the 12 months after a queen's
+finale; leave out queens cast back within 15 months; don't use follower counts or
+sitelinks (recorded now, after any casting).
+
+**Result.** The signal is having an article at all (odds × 18, held-out AUC 0.71 → 0.79),
+not how much it was read (× 0.79 per tenfold). Not added to the published casting model
+(D), which covers seasons back to 2009: pageviews start in 2015. Reported beside it.
+
+**Caveat accepted.** Articles deleted since are invisible and probably belonged to queens
+who weren't cast, which may overstate the contrast.
+
+## 2026-12-10 · The record decides lip syncs; the song can't be tested well
+
+**Decision.** Add the track-record gap to the lip sync model as an analysis
+(`lipsync_extras.py`), not to the published strength ratings: the ratings answer "who is a
+better lip syncer", and mixing in the record would change that question.
+
+**Result.** Held out since 2023, the record lifts the prediction from a coin (54% right) to
+60%; the old "repeat lip syncers go home" effect was mostly the record. Song: only 13 songs
+repeat at least three times between queens with different records, so the test (p = 0.37)
+can only rule out a large effect.

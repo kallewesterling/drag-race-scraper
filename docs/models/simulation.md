@@ -85,9 +85,9 @@ true 24% of the time, 40–50% 42%, 60–70% 68%, 70–80% 75%; above 80% they a
 cautious (84% → 92%). Going-home chances are right up to 30%; above it (173 predictions)
 they are a little low (34% → 41%).
 
-**Against the win model.** For the winner, the simulation (0.303) is about as good as the
-win model (0.300) in main seasons, and slightly better in returning ones (0.318 against
-0.327). The site keeps the win model's chance, which is simpler, exact in the browser and
+**Against the win model.** For the winner, the simulation (0.303) is a little worse than the
+win model (0.298) in main seasons, and level with it in returning ones (0.308 both; the win
+model shared across formats since 2026-12-10). The site keeps the win model's chance, which is simpler, exact in the browser and
 has a range, and uses the simulation for the two new questions.
 
 ## In the browser
