@@ -29,7 +29,7 @@
     const cur = nav.querySelector('[aria-selected="true"]');
     if (cur && cur.scrollIntoView && nav.scrollWidth > nav.clientWidth) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     const label = TABS.find(([k]) => k === tab)[1];
-    document.title = tab === 'overview' ? 'Drag Race, across every franchise' : `${label} · Drag Race, across every franchise`;
+    document.title = tab === 'overview' ? 'The Werkroom: Drag Race in data' : `${label} · The Werkroom`;
   });
 
   // ---------- links between tabs

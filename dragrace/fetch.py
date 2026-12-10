@@ -13,7 +13,7 @@ from slugify import slugify
 
 CACHE_DIR = Path("cache")
 MAX_AGE = timedelta(days=7)
-DEFAULT_USER_AGENT = "drag-race-scraper/0.2 (https://github.com/kallewesterling/drag-race-scraper)"
+DEFAULT_USER_AGENT = "the-werkroom/0.2 (https://github.com/kallewesterling/the-werkroom)"
 
 
 def load_settings(path: Path = Path("settings.yml")) -> dict:

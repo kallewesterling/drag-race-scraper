@@ -166,51 +166,6 @@ wheels = [
 ]
 
 [[package]]
-name = "drag-race-scraper"
-version = "0.2.0"
-source = { editable = "." }
-dependencies = [
-    { name = "beautifulsoup4" },
-    { name = "duckdb" },
-    { name = "lxml" },
-    { name = "pandas" },
-    { name = "pyarrow" },
-    { name = "python-slugify" },
-    { name = "pyyaml" },
-    { name = "requests" },
-]
-
-[package.dev-dependencies]
-analysis = [
-    { name = "scikit-learn" },
-    { name = "scipy" },
-    { name = "statsmodels" },
-]
-dev = [
-    { name = "pytest" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "beautifulsoup4", specifier = ">=4.15.0" },
-    { name = "duckdb", specifier = ">=2.0.1" },
-    { name = "lxml", specifier = ">=6.2.1" },
-    { name = "pandas", specifier = ">=3.1.2" },
-    { name = "pyarrow", specifier = ">=26.0.1" },
-    { name = "python-slugify", specifier = ">=9.2.1" },
-    { name = "pyyaml", specifier = ">=6.0.4" },
-    { name = "requests", specifier = ">=2.34.2" },
-]
-
-[package.metadata.requires-dev]
-analysis = [
-    { name = "scikit-learn", specifier = ">=1.10.0" },
-    { name = "scipy", specifier = ">=1.18.1" },
-    { name = "statsmodels", specifier = ">=0.15.0" },
-]
-dev = [{ name = "pytest", specifier = ">=9.2.0" }]
-
-[[package]]
 name = "duckdb"
 version = "2.0.1"
 source = { registry = "https://pypi.org/simple" }
@@ -865,6 +820,51 @@ sdist = { url = "https://files.pythonhosted.org/packages/ab/e2/e9a00f0ccb7171841
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a6/a5/c0b6468d3824fe3fde30dbb5e1f687b291608f9473681bbf7dabbf5a87d7/text_unidecode-1.3-py2.py3-none-any.whl", hash = "sha256:1311f10e8b895935241623731c2ba64f4c455287888b18189350b67134a822e8", size = 78154, upload-time = "2019-08-30T21:37:03.543Z" },
 ]
+
+[[package]]
+name = "the-werkroom"
+version = "0.2.0"
+source = { editable = "." }
+dependencies = [
+    { name = "beautifulsoup4" },
+    { name = "duckdb" },
+    { name = "lxml" },
+    { name = "pandas" },
+    { name = "pyarrow" },
+    { name = "python-slugify" },
+    { name = "pyyaml" },
+    { name = "requests" },
+]
+
+[package.dev-dependencies]
+analysis = [
+    { name = "scikit-learn" },
+    { name = "scipy" },
+    { name = "statsmodels" },
+]
+dev = [
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "beautifulsoup4", specifier = ">=4.15.0" },
+    { name = "duckdb", specifier = ">=2.0.1" },
+    { name = "lxml", specifier = ">=6.2.1" },
+    { name = "pandas", specifier = ">=3.1.2" },
+    { name = "pyarrow", specifier = ">=26.0.1" },
+    { name = "python-slugify", specifier = ">=9.2.1" },
+    { name = "pyyaml", specifier = ">=6.0.4" },
+    { name = "requests", specifier = ">=2.34.2" },
+]
+
+[package.metadata.requires-dev]
+analysis = [
+    { name = "scikit-learn", specifier = ">=1.10.0" },
+    { name = "scipy", specifier = ">=1.18.1" },
+    { name = "statsmodels", specifier = ">=0.15.0" },
+]
+dev = [{ name = "pytest", specifier = ">=9.2.0" }]
 
 [[package]]
 name = "threadpoolctl"

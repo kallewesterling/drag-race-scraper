@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: >-
+  Researchers are welcome to use these datasets: no need to ask. If you do, please cite
+  this project as below and say which build date you used (the data follow Wikipedia,
+  so they change).
+title: "The Werkroom: Drag Race in data"
+type: dataset
+authors:
+  - family-names: Westerling
+    given-names: Kalle
+abstract: >-
+  Every season of every Drag Race franchise, scraped from English Wikipedia into linked
+  tables (seasons, episodes, queens, placements, lip syncs, judges, challenges), with
+  models of placement, All Stars casting and lip sync strength, and a web dashboard.
+repository-code: "https://github.com/kallewesterling/the-werkroom"
+url: "https://westerling.nu/the-werkroom/"
+license: CC-BY-SA-4.0
+keywords:
+  - Drag Race
+  - reality television
+  - drag
+  - Wikipedia
+  - open data
+  - dataset

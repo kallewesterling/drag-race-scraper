@@ -1,4 +1,8 @@
-# Drag Race scraper and analysis
+# The Werkroom: Drag Race in data
+
+The repo is github.com/kallewesterling/the-werkroom (renamed from drag-race-scraper on
+2026-12-10); the site is https://westerling.nu/the-werkroom/. The local checkout and the
+Python package (`dragrace`, CLI `drag-race-scrape`) keep their old names.
 
 Scrapes every *Drag Race* season from English Wikipedia into linked tables (`dragrace/`),
 models them (`analysis/`), and publishes a static web dashboard (`web/`). The research is
