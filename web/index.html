@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Drag Race, across every franchise</title>
+  <title>The Werkroom: Drag Race in data</title>
   <meta name="description" content="Every season of every Drag Race franchise, from Wikipedia: track records, who was the favourite episode by episode, what predicts the final placement and All Stars casting, and whether anyone is a better lip syncer.">
-  <meta property="og:title" content="Drag Race, across every franchise">
+  <meta property="og:title" content="The Werkroom: Drag Race in data">
   <meta property="og:description" content="Track records, frontrunners, placement and casting models, and lip sync strength across every Drag Race franchise.">
   <meta property="og:type" content="website">
   <meta name="color-scheme" content="light dark">
@@ -17,7 +17,7 @@
 <a class="dr-skip" href="#content">Skip to content</a>
 <header class="dr-top">
   <div class="dr-top-inner">
-    <a class="dr-brand" href="?" data-nav>Drag Race, across every franchise</a>
+    <a class="dr-brand" href="?" data-nav>The Werkroom</a>
     <nav class="dr-tabs" role="tablist" aria-label="Sections" data-draw="tabs"></nav>
   </div>
 </header>
@@ -26,7 +26,7 @@
 
 <div data-panel="overview" class="dr-panel">
   <header>
-    <h1>Drag Race, across every franchise</h1>
+    <h1>Drag Race in data</h1>
     <p class="dr-lede"><b data-draw="n-seasons" data-source="summary" data-field="seasons" data-row="0" class="dash-skeleton"></b> seasons in <b data-draw="n-franchises" data-source="summary" data-field="franchises" data-row="0" class="dash-skeleton"></b> franchises from <span data-draw="first-year" data-source="summary" data-field="first_year" data-row="0" class="dash-skeleton"></span> to <span data-draw="last-year" data-source="summary" data-field="last_year" data-row="0" class="dash-skeleton"></span>: <b data-draw="n-queens" data-source="summary" data-field="queens" data-row="0" class="dash-skeleton"></b> queens, <span data-draw="n-lipsyncs2" data-source="summary" data-field="lipsyncs" data-row="0" class="dash-skeleton"></span> lip syncs, and <b data-draw="n-multi" data-source="summary" data-field="multi_franchise_queens" data-row="0" class="dash-skeleton"></b> queens who competed in more than one franchise.</p>
   </header>
   <div class="dr-tiles" id="headline">
@@ -202,7 +202,7 @@
 
   <details class="dr-section">
     <summary>How the chances are worked out</summary>
-    <p class="dr-muted">After each episode, every queen still in gets a score from her record so far: +1.1 for each challenge win, +0.2 for each high, −0.9 for each low and −0.8 for each time in the bottom (weights for main seasons; All Stars and versus seasons have their own). Her chance is her share of e<sup>score</sup> among the queens still in. The weights were fitted on the other seasons only, never the one being played. The model knows nothing but these four counts: not the edit, the fan votes or the runways. In a branch, everyone but the chosen queen counts as safe. Tested on unseen seasons, its favourite going into the finale won about half the time. Method and limits: <a href="https://github.com/kallewesterling/drag-race-scraper/blob/main/docs/models/placement.md">docs/models/placement.md</a>.</p>
+    <p class="dr-muted">After each episode, every queen still in gets a score from her record so far: +1.1 for each challenge win, +0.2 for each high, −0.9 for each low and −0.8 for each time in the bottom (weights for main seasons; All Stars and versus seasons have their own). Her chance is her share of e<sup>score</sup> among the queens still in. The weights were fitted on the other seasons only, never the one being played. The model knows nothing but these four counts: not the edit, the fan votes or the runways. In a branch, everyone but the chosen queen counts as safe. Tested on unseen seasons, its favourite going into the finale won about half the time. Method and limits: <a href="https://github.com/kallewesterling/the-werkroom/blob/main/docs/models/placement.md">docs/models/placement.md</a>.</p>
   </details>
 </div>
 
@@ -245,10 +245,15 @@
     <p class="dr-muted">Spoiler warning: the downloads hold every season, including those still airing, whatever the spoiler setting on the other tabs.</p>
   </header>
 
+  <section class="dr-section dr-research">
+    <h2>Use it in your research</h2>
+    <p>Researchers, students, journalists and fans are welcome to use these datasets, for papers, theses, teaching, articles or their own projects. No need to ask first. Please cite this project (below) and link back to it, so others can find the data and check how it was made. If you publish something that uses it, I'd love to hear about it: <a href="https://github.com/kallewesterling/the-werkroom/issues">open an issue</a> or a discussion on GitHub. Found an error? Report it there too, or fix it on Wikipedia, where it will be picked up in the next rebuild.</p>
+  </section>
+
   <section class="dr-section">
     <h2>Everything at once</h2>
     <div class="dr-downloads" data-draw="downloads-bundles"></div>
-    <p class="dr-muted">Tables join on <code>season_id</code>, <code>queen_id</code>, <code>lipsync_id</code> and <code>franchise_id</code>. A queen keeps one <code>queen_id</code> across all her seasons and franchises. What every column means, and the known gaps, are in <a href="https://github.com/kallewesterling/drag-race-scraper/blob/main/SCHEMA.md">SCHEMA.md</a>.</p>
+    <p class="dr-muted">Tables join on <code>season_id</code>, <code>queen_id</code>, <code>lipsync_id</code> and <code>franchise_id</code>. A queen keeps one <code>queen_id</code> across all her seasons and franchises. What every column means, and the known gaps, are in <a href="https://github.com/kallewesterling/the-werkroom/blob/main/SCHEMA.md">SCHEMA.md</a>.</p>
   </section>
 
   <section class="dr-section">
@@ -258,7 +263,7 @@
 
   <section class="dr-section">
     <h2>Model results</h2>
-    <p class="dr-muted">The full output of each model and of the completeness audit. Methods and limits: <a href="https://github.com/kallewesterling/drag-race-scraper/blob/main/docs/models.md">docs/models.md</a>.</p>
+    <p class="dr-muted">The full output of each model and of the completeness audit. Methods and limits: <a href="https://github.com/kallewesterling/the-werkroom/blob/main/docs/models.md">docs/models.md</a>.</p>
     <div class="dr-table-wrap"><table class="dr-table dr-table-wrapcells" data-draw="downloads-models"></table></div>
   </section>
 
@@ -271,13 +276,14 @@
   <section class="dr-section">
     <h2>Licence and citation</h2>
     <p>The data are derived from English Wikipedia's <i>Drag Race</i> season pages, by their contributors, and are licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>: you may share and adapt them, including commercially, if you give credit and share what you make under the same licence. Each season's Wikipedia revision is recorded in <code>seasons.wiki_revision</code>.</p>
-    <p class="dr-muted">Suggested credit: “Drag Race, across every franchise” (<span data-draw="cite-year"></span>), data from English Wikipedia, CC BY-SA 4.0. https://westerling.nu/drag-race-scraper/</p>
+    <p>Cite as: Westerling, Kalle (<span data-draw="cite-year"></span>). <i>The Werkroom: Drag Race in data</i>. Dataset, data built <span data-draw="downloads-built"></span>. Derived from English Wikipedia, CC BY-SA 4.0. https://westerling.nu/the-werkroom/</p>
+    <p class="dr-muted">A <a href="https://github.com/kallewesterling/the-werkroom/blob/main/CITATION.cff">CITATION.cff</a> file in the repository gives the same in machine-readable form (GitHub shows it under “Cite this repository”). Please say which build date you used: the data change as Wikipedia does.</p>
   </section>
 </div>
 
 <div data-panel="models" class="dr-panel" hidden>
   <header><h1>Models</h1>
-    <p class="dr-lede">What a track record predicts, who gets cast again, and whether anyone is a better lip syncer. Each model is tested on seasons it did not see; methods and limits are in the repository's <a href="https://github.com/kallewesterling/drag-race-scraper/blob/main/docs/models.md">docs/models.md</a>.</p>
+    <p class="dr-lede">What a track record predicts, who gets cast again, and whether anyone is a better lip syncer. Each model is tested on seasons it did not see; methods and limits are in the repository's <a href="https://github.com/kallewesterling/the-werkroom/blob/main/docs/models.md">docs/models.md</a>.</p>
   </header>
   <section class="dr-section" id="placement">
     <h2>What a track record says about the final placement</h2>
@@ -340,8 +346,8 @@
   <footer class="dr-footer">
     <p>Data: English Wikipedia's <i>Drag Race</i> season pages, by their contributors, licensed
       <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The tables and model results here
-      are derived from them and shared under the same licence; <a href="?tab=data" data-nav>download the data</a>.</p>
-    <p>Scraper, models and this page: <a href="https://github.com/kallewesterling/drag-race-scraper">github.com/kallewesterling/drag-race-scraper</a>.
+      are derived from them and shared under the same licence; <a href="?tab=data" data-nav>download the data</a> and use it in your research, with a citation.</p>
+    <p>Scraper, models and this page: <a href="https://github.com/kallewesterling/the-werkroom">github.com/kallewesterling/the-werkroom</a>.
       Charts drawn with <a href="https://d3js.org">d3</a> (ISC licence). Data built <span data-draw="built-at"></span>.</p>
   </footer>
 </main>

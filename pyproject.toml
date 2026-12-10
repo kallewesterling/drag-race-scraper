@@ -1,5 +1,5 @@
 [project]
-name = "drag-race-scraper"
+name = "the-werkroom"
 version = "0.2.0"
 description = "Scrape the Drag Race franchise from Wikipedia into tidy tables"
 requires-python = ">=3.13"

@@ -21,7 +21,7 @@ import duckdb
 DB = Path("output/dragrace.duckdb")
 ANALYSIS = Path("output/analysis")
 OUT = Path("web/data")
-REPO = "https://github.com/kallewesterling/drag-race-scraper"
+REPO = "https://github.com/kallewesterling/the-werkroom"
 DOWNLOADS = Path("web/downloads")
 
 # What one row of each table is: shown on the Data tab. Column meanings are in SCHEMA.md.
@@ -43,7 +43,7 @@ MODELS = {
     "lipsync.json": "Lip sync model: strength per queen, effects, validation, findings",
     "audit.json": "Completeness audit of every season against its Wikipedia infobox",
 }
-NOTICE = """Drag Race, across every franchise: data
+NOTICE = """The Werkroom: Drag Race in data
 
 Derived from English Wikipedia's Drag Race season pages, by their contributors.
 Licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/): you may share
@@ -51,6 +51,11 @@ and adapt it, with attribution, under the same licence.
 
 Built {built_at}. Column meanings: {repo}/blob/main/SCHEMA.md
 Code that made it: {repo}
+
+Use in research: welcome, no need to ask. Please cite
+  Westerling, Kalle ({year}). The Werkroom: Drag Race in data. Dataset, built {built_date}.
+  https://westerling.nu/the-werkroom/
+(also in {repo}/blob/main/CITATION.cff)
 """
 
 PLACEMENT_LETTER = {"win": "W", "high": "H", "safe": "S", "low": "L", "bottom": "B", "eliminated": "E",
@@ -298,7 +303,7 @@ def export_downloads(con, built_at: str) -> None:
     (DOWNLOADS / "csv").mkdir(parents=True)
     (DOWNLOADS / "parquet").mkdir()
     (DOWNLOADS / "models").mkdir()
-    notice = NOTICE.format(built_at=built_at, repo=REPO)
+    notice = NOTICE.format(built_at=built_at, repo=REPO, year=str(built_at)[:4], built_date=str(built_at)[:10])
     (DOWNLOADS / "README.txt").write_text(notice)
     rows = []
     for name, what in TABLES.items():

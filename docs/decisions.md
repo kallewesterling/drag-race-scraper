@@ -421,3 +421,20 @@ to week; a PR shows the diff before it goes public.
 **Consequences.** Exports must be deterministic, or every run would open a PR: tie-breakers
 added to every `ORDER BY` (rows with the same premiere date and episode, and a
 Miss Congeniality list, came out in varying order).
+
+## 2026-12-10 · Renamed to "The Werkroom: Drag Race in data"; an open invitation to use the data
+
+**Decision.** The repository is now `the-werkroom` (was `drag-race-scraper`), the site
+https://westerling.nu/the-werkroom/. The Data tab opens with an invitation: researchers,
+students and journalists may use the datasets without asking, and are asked to cite the
+project with its build date. `CITATION.cff` gives the citation to GitHub's "Cite this
+repository"; the downloads' README carries it too.
+
+**Why.** The project outgrew "scraper": it is a dataset, models and a site. A clear
+invitation and a ready citation make reuse more likely and keep the provenance visible.
+The build date matters because the data follow Wikipedia.
+
+**Consequences.** GitHub redirects the old repo URL, but the old Pages address
+(`/drag-race-scraper/`) now 404s. The local checkout, the Python package `dragrace` and the
+CLI `drag-race-scrape` keep their names (renaming them would break nothing for readers and
+gain nothing).

@@ -1,4 +1,6 @@
-# Drag Race scraper
+# The Werkroom: Drag Race in data
+
+The site: https://westerling.nu/the-werkroom/
 
 Scrapes every season of the *Drag Race* franchise from English Wikipedia into tidy,
 linked tables for analysis and visualisation. That covers 92 seasons across 26
@@ -110,6 +112,18 @@ understand. Placement codes are classified from each season's own legend
 | `web/` | the dashboard: static HTML, CSS and JS, vendored d3, data |
 | `docs/decisions.md` | decision log: what was decided and why |
 | `docs/log.md` | plain work log |
+
+## Use in research
+
+Researchers, students, journalists and fans are welcome to use the datasets (the
+[Data tab](https://westerling.nu/the-werkroom/?tab=data), or `web/downloads/`). There's no
+need to ask. Please cite the project and link back, and say which build date you used:
+
+> Westerling, Kalle (2026). *The Werkroom: Drag Race in data*. Dataset, built YYYY-MM-DD.
+> Derived from English Wikipedia, CC BY-SA 4.0. https://westerling.nu/the-werkroom/
+
+[CITATION.cff](CITATION.cff) has the same in machine-readable form. If you publish
+something with it, or find an error, open an issue.
 
 ## License
 

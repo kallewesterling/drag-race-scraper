@@ -187,3 +187,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   .dr-tabs a { padding: 13px 8px 11px; font-size: 14px; }
   .dr-table-sticky th:first-child, .dr-table-sticky td:first-child { white-space: normal; min-width: 8em; max-width: 42vw; }
 }
+
+/* data tab: the research invitation */
+.dr-research { padding: 12px 16px; border-left: 4px solid var(--series-1); background: var(--color-panel); border-radius: var(--cds-radius); }
+.dr-research h2 { margin-top: 0; }
