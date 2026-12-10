@@ -157,6 +157,23 @@ Trixie Mattel's All Stars 3 is a returning-format case: after episode 4 she had 
 and no win (`results`); she then won twice, and the finalists were picked by a jury of
 eliminated queens, something no track record can see.
 
+### Played in the browser: the What if? tab
+
+Model B is small enough to run in a web page. For each season `placement.json` keeps, in
+`unfolding.seasons[]`, the coefficients its probabilities came from (`coef`: fitted
+without that season, or on all finished seasons for an airing one) and every episode's
+results coded one character per row (`events`: W/H/S/L/B placements, E out, R returned,
+1/2 finale), in the order `season_records` reads them. `web/js/whatif-engine.js` replays
+them; `tests/test_whatif_engine.py` checks that, replayed as it happened, it gives the
+model's own probabilities for every queen after every episode (6,055 numbers, largest
+difference 0.00005, which is rounding).
+
+A changed result is the same replay with that row replaced. A queen sent home by a change
+stops counting from then on; a queen saved by one stays in, with no further record unless
+the reader gives her one. In a branch ("if she goes home next"), everyone else still in
+counts as safe. These are statements about the model, not about the show: it knows the
+four counts and nothing else.
+
 ## C. Does the recovered HIGH/LOW matter?
 
 Both A and B were refitted with `outcome` (the progress-table codes, where HIGH and LOW

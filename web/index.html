@@ -160,6 +160,49 @@
   </section>
 </div>
 
+<div data-panel="whatif" class="dr-panel" hidden>
+  <header class="dr-section">
+    <h1>What if?</h1>
+    <p class="dr-lede">Play a season one episode at a time and watch each queen's chance of winning rise and fall. Then change history: send the favourite home, hand someone a win, and follow the new branches.</p>
+    <div class="dr-controls">
+      <select class="dash-select" aria-label="Season" data-draw="season-select"></select>
+    </div>
+    <p class="dr-muted" data-draw="season-caption"></p>
+    <div data-draw="whatif-intro"></div>
+  </header>
+
+  <section class="dr-section">
+    <div data-draw="whatif-controls"></div>
+    <div class="dr-whatif">
+      <div class="dr-section">
+        <h2>Chances of winning</h2>
+        <div class="dr-chances" data-draw="whatif-bars"></div>
+      </div>
+      <div class="dr-section">
+        <h2>The path so far, and what could happen next</h2>
+        <p class="dr-muted">Tap a branch to take it, or an episode on the path to go back to it.</p>
+        <div class="dr-tree" data-draw="whatif-tree"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dr-section">
+    <h2>Rise and fall</h2>
+    <div class="dr-chart" data-draw="whatif-chart" style="min-height:40px"></div>
+  </section>
+
+  <section class="dr-section">
+    <h2>Change any result</h2>
+    <p class="dr-muted">Every episode called so far. Pick a different result for any queen; changed cells are outlined. W won, H high, S safe, L low, B bottom (and survived), Out went home.</p>
+    <div class="dr-table-wrap"><table class="dr-table dr-table-sticky dr-picktable" data-draw="whatif-grid"></table></div>
+  </section>
+
+  <details class="dr-section">
+    <summary>How the chances are worked out</summary>
+    <p class="dr-muted">After each episode, every queen still in gets a score from her record so far: +1.1 for each challenge win, +0.2 for each high, −0.9 for each low and −0.8 for each time in the bottom (weights for main seasons; All Stars and versus seasons have their own). Her chance is her share of e<sup>score</sup> among the queens still in. The weights were fitted on the other seasons only, never the one being played. The model knows nothing but these four counts: not the edit, the fan votes or the runways. In a branch, everyone but the chosen queen counts as safe. Tested on unseen seasons, its favourite going into the finale won about half the time. Method and limits: <a href="https://github.com/kallewesterling/drag-race-scraper/blob/main/docs/models/placement.md">docs/models/placement.md</a>.</p>
+  </details>
+</div>
+
 <div data-panel="queens" class="dr-panel" hidden>
   <header class="dr-section">
     <div class="dr-controls">
@@ -305,6 +348,8 @@
 <script src="js/franchise.js"></script>
 <script src="js/season.js"></script>
 <script src="js/queen.js"></script>
+<script src="js/whatif-engine.js"></script>
+<script src="js/whatif.js"></script>
 <script src="js/models.js"></script>
 <script src="js/data.js"></script>
 </body>

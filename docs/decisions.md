@@ -306,7 +306,7 @@ server and nothing to keep patched; any host can serve it. The data are small (2
 - The type is the system sans; the chart colours are the validated categorical palette,
   with a dark scheme that follows the reader's system setting.
 - The chosen season lives in the URL (`?season=us-16`), so a season can be linked.
-- The claude.ai artifact stays as it was and is no longer updated.
+- The claude.ai artifact stayed as it was, no longer updated, and was deleted on 2026-12-10.
 
 ## 2026-12-10 · Dashboard tabs: whole show, franchise, season, queen, models
 
@@ -348,3 +348,33 @@ can't drift apart, and anyone can get the data in one click.
 That's acceptable at this size; if it grows, move the bundles to Releases. Every zip has a
 README with the CC BY-SA 4.0 notice and a link to SCHEMA.md. The tables include what
 Wikipedia publishes about each queen (age at filming, hometown), nothing more.
+
+## 2026-12-10 · What if? tab: play any season, change any result
+
+**Decision.** A tab where each season can be played one episode at a time, every result
+can be changed, and each next step branches ("if she goes home", "if she wins"), with
+every queen's chance of winning updated. It runs the placement model's win-probability
+model (model B) in the browser, from each season's own coefficients and coded results
+saved by `analysis/placement_model.py`.
+
+**Options.** Replay only (show the real curves step by step); simulate the rest of the
+season (needs an episode-by-episode model we don't have: who wins a challenge, who lands
+in the bottom); evaluate model B on the changed record.
+
+**Why.** Model B answers "chance of winning, given the record so far" directly, so a
+changed record needs no simulation: just new counts. Using the season's own
+leave-one-season-out coefficients means that, played as it happened, the page shows
+exactly the probabilities in the frontrunner chart (tested: 6,055 of 6,055 match).
+
+**Consequences.**
+- In a branch, everyone but the chosen queen counts as safe: the simplest assumption, and
+  it is stated on the page.
+- Airing seasons can be played past the last aired episode, until three queens are left.
+- Changes live in the URL (`alt=3-0-E` = episode 3, queen 0, out), so a scenario can be
+  shared.
+- Chile is not playable (not modelled).
+
+**For the write-up.** The model's weights make for good stories: a win is worth about
+three times the odds (e^1.11), a bottom divides them by about 2.3. Sending a favourite
+home early often leaves no clear successor, which says something about how flat the
+field is after episode 3 or 4.

@@ -226,6 +226,25 @@ def main() -> None:
                                          for c in m["final_placement"]["coefficients"]], src, built_at)
         write("casting_coefficients", [{k: clean(v) for k, v in c.items()}
                                        for c in m["all_stars_casting"]["coefficients"]], src, built_at)
+        # every queen with a result in the season: the model's snapshots leave out queens who
+        # never got past a prediction point (out in episode 1), but the page shows them
+        names = dict(con.execute("SELECT season_id || '|' || queen_id, name_as_billed FROM appearances").fetchall())
+        ranks = dict(con.execute("SELECT season_id || '|' || queen_id, final_rank FROM appearances").fetchall())
+        whatif = []
+        for s in m["unfolding"]["seasons"]:
+            roster = [{"queen_id": q["queen_id"], "name": q["name"], "final_rank": q["final_rank"]} for q in s["queens"]]
+            seen = {q["queen_id"] for q in roster}
+            for ev in s["events"]:
+                for qid in ev["codes"]:
+                    if qid not in seen:
+                        seen.add(qid)
+                        k = f"{s['season_id']}|{qid}"
+                        roster.append({"queen_id": qid, "name": names.get(k, qid),
+                                       "final_rank": int(ranks[k]) if ranks.get(k) is not None else None})
+            roster.sort(key=lambda q: (q["final_rank"] is None, q["final_rank"] or 0, q["name"]))
+            whatif.append({"season_id": s["season_id"], "family": s["family"], "airing": s["airing"],
+                           "coef": s["coef"], "pred": s["episodes"], "events": s["events"], "queens": roster})
+        write("whatif", whatif, src, built_at)
         write("winner_favourite_from", [{k: clean(v) for k, v in r.items()}
                                         for r in m["unfolding"]["winner_favourite_from"]], src, built_at)
         write("upsets", [{k: clean(v) for k, v in r.items()} for r in m["unfolding"]["upsets"]], src, built_at)
