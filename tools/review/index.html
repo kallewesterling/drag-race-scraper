@@ -48,7 +48,7 @@
   .row button { flex: 1; font: inherit; padding: 12px; border-radius: var(--radius); border: 2px solid var(--line); background: transparent; color: var(--fg); }
   .row .none { border-style: dashed; }
   .notebox { margin-top: 12px; }
-  .notebox summary { color: var(--muted); font-size: 14px; cursor: pointer; }
+  .notebox label { color: var(--muted); font-size: 14px; }
   textarea { width: 100%; min-height: 70px; margin-top: 6px; font: inherit; font-size: 16px; padding: 8px; border-radius: 8px;
              border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
   .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--fg); color: var(--bg);
@@ -79,13 +79,14 @@ const KINDS = {
 let data = null, filter = localStorage.getItem('wr-filter') || 'all', history = [], showing = null;
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k != null)); return n; };
+const put = (node, ...kids) => node.replaceChildren(...kids.filter((k) => k != null));
 const toast = (t) => { const n = $('toast'); n.textContent = t; n.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => n.classList.remove('on'), 1400); };
 
 async function load() {
   try {
     const r = await fetch('/api/queue', { cache: 'no-store' });
     data = await r.json();
-  } catch (e) { $('main').replaceChildren(el('p', { className: 'err', textContent: 'Can’t reach the review server on herdr. Is it running?' })); return; }
+  } catch (e) { put($('main'), el('p', { className: 'err', textContent: 'Can’t reach the review server on herdr. Is it running?' })); return; }
   render();
 }
 
@@ -107,7 +108,7 @@ function render(item) {
   showing = it || null;
   window.scrollTo(0, 0);
   if (!it) {
-    $('main').replaceChildren(el('div', { className: 'done' },
+    put($('main'), el('div', { className: 'done' },
       el('h1', { textContent: filter === 'all' ? 'All done ✨' : 'Nothing left here' }),
       el('p', { className: 'muted', textContent: 'Your answers are saved on herdr. Links to Wikidata go into the next build; the other answers are applied in the next working session with Claude.' }),
       filter !== 'all' ? el('button', { className: 'opt', textContent: 'Show everything', onclick: () => { filter = 'all'; render(); } }) : null,
@@ -127,14 +128,19 @@ function render(item) {
     b.onclick = () => answer(it, o.value);
     return b;
   });
-  const note = el('textarea', { id: 'note', placeholder: 'Anything I should know (optional)', value: it._note || '' });
-  const notebox = el('details', { className: 'notebox', open: !!it._note }, el('summary', { textContent: 'Add a note' }), note);
+  // the note goes with any answer, Skip included; a skipped item comes back with its note
+  const note = el('textarea', { id: 'note', placeholder: 'Anything I should know (optional). Saved with your answer, or with Skip.', value: it._note || '' });
+  const notebox = el('div', { className: 'notebox' }, el('label', { htmlFor: 'note', textContent: 'Note' }), note);
+  const skip = el('button', { type: 'button', onclick: () => answer(it, 'skip') });
+  const skipLabel = () => { skip.textContent = note.value.trim() ? 'Skip, save note' : 'Skip'; };
+  note.addEventListener('input', skipLabel); skipLabel();
   const row = el('div', { className: 'row' },
     it.none ? el('button', { type: 'button', className: 'none' + (was === 'none' ? ' was' : ''), textContent: it.none, onclick: () => answer(it, 'none') }) : null,
-    el('button', { type: 'button', textContent: 'Skip', onclick: () => answer(it, 'skip') }));
-  $('main').replaceChildren(
+    skip);
+  put($('main'), 
     el('div', { className: 'kind', textContent: KINDS[it.kind] || it.kind }),
     el('h1', { textContent: it.title }),
+    it._skipped ? el('p', { className: 'muted', textContent: 'You skipped this before' + (it._note ? '; your note is below.' : '.') }) : null,
     el('p', { className: 'q', textContent: it.question }),
     it.context.length ? el('ul', { className: 'ctx' }, ...it.context.map((c) => el('li', { textContent: c }))) : null,
     it.links.length ? el('p', { className: 'links' }, ...it.links.map((l) => el('a', { href: l.url, target: '_blank', rel: 'noopener', textContent: `${l.label} ↗` }))) : null,
@@ -158,7 +164,8 @@ async function answer(it, value) {
   history.push({ ...it, _was: value, _note: note });
   data.items = data.items.filter((i) => i.id !== it.id);
   if (value === 'skip') data.items.push(it);
-  toast(value === 'skip' ? 'Skipped' : 'Saved');
+  if (value === 'skip') Object.assign(it, { _skipped: true, _note: note });
+  toast(value === 'skip' ? (note.trim() ? 'Skipped, note saved' : 'Skipped') : 'Saved');
   render();
 }
 
