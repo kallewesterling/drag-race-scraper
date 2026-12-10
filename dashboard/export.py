@@ -56,7 +56,8 @@ Code that made it: {repo}
 
 Use in research: welcome, no need to ask. Please cite
   Westerling, Kalle ({year}). The Werkroom: Drag Race in data. Dataset, built {built_date}.
-  https://westerling.nu/the-werkroom/
+  https://doi.org/10.5281/zenodo.25055050
+  (site: https://westerling.nu/the-werkroom/)
 (also in {repo}/blob/main/CITATION.cff)
 """
 

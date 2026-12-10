@@ -22,6 +22,7 @@ TITLE = "The Werkroom: Drag Race in data"
 AUTHOR = {"@type": "Person", "name": "Kalle Westerling", "url": "https://github.com/kallewesterling"}
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 WIKIDATA = "http://www.wikidata.org/entity/{%s}"
+DOI = "10.5281/zenodo.25055050"  # Zenodo concept DOI: all versions, resolves to the latest
 
 # the page that stands for each kind of thing (its URI)
 ENTITY = {
@@ -128,6 +129,7 @@ def csv_metadata(con, tables: dict[str, str], built_at: str, warn=print) -> dict
         "@context": ["http://www.w3.org/ns/csvw", {"@language": "en"}],
         "dc:title": TITLE,
         "dc:creator": AUTHOR["name"],
+        "dc:identifier": f"https://doi.org/{DOI}",
         "dc:license": {"@id": LICENSE},
         "dc:source": "English Wikipedia's Drag Race season pages, by their contributors",
         "dc:modified": {"@value": str(built_at)[:10], "@type": "xsd:date"},
@@ -158,7 +160,8 @@ def dataset_jsonld(summary: dict, downloads: list[dict], built_at: str, countrie
                         "and episode summaries; plus models of final placement, All Stars casting and lip sync strength. "
                         "Queens, seasons and franchises are linked to Wikidata."),
         "url": SITE,
-        "sameAs": REPO,
+        "identifier": f"https://doi.org/{DOI}",
+        "sameAs": [REPO, f"https://doi.org/{DOI}"],
         "license": LICENSE,
         "isAccessibleForFree": True,
         "creator": AUTHOR,
@@ -169,7 +172,7 @@ def dataset_jsonld(summary: dict, downloads: list[dict], built_at: str, countrie
         "spatialCoverage": [{"@type": "Country", "name": c} for c in countries],
         "dateModified": str(built_at)[:10],
         "version": str(built_at)[:10],
-        "citation": f"Westerling, Kalle ({str(built_at)[:4]}). {TITLE}. Dataset, built {str(built_at)[:10]}. {SITE}",
+        "citation": f"Westerling, Kalle ({str(built_at)[:4]}). {TITLE}. Dataset, built {str(built_at)[:10]}. https://doi.org/{DOI}",
         "distribution": dist,
     }
 

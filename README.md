@@ -1,6 +1,6 @@
 # The Werkroom: Drag Race in data
 
-The site: https://westerling.nu/the-werkroom/
+The site: https://westerling.nu/the-werkroom/ · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25055050.svg)](https://doi.org/10.5281/zenodo.25055050)
 
 Scrapes every season of the *Drag Race* franchise from English Wikipedia into tidy,
 linked tables for analysis and visualisation. That covers 92 seasons across 26
@@ -124,7 +124,9 @@ understand. Placement codes are classified from each season's own legend
   (such as `csvw2rdf`) turns the tables into RDF.
 - **Dataset description.** The site's `<head>` carries a schema.org `Dataset` (JSON-LD), for
   Google Dataset Search and other catalogues.
-- **DOI.** Each GitHub release is archived on Zenodo with a DOI (`.zenodo.json`).
+- **DOI.** Each GitHub release is archived on Zenodo (`.zenodo.json`). [10.5281/zenodo.25055050](https://doi.org/10.5281/zenodo.25055050)
+  always resolves to the latest; each release has its own DOI too, for citing an exact
+  version. To archive a new build, publish a GitHub release (tag `vYYYY.MM.DD`).
 
 ## Use in research
 
@@ -133,7 +135,7 @@ Researchers, students, journalists and fans are welcome to use the datasets (the
 need to ask. Please cite the project and link back, and say which build date you used:
 
 > Westerling, Kalle (2026). *The Werkroom: Drag Race in data*. Dataset, built YYYY-MM-DD.
-> Derived from English Wikipedia, CC BY-SA 4.0. https://westerling.nu/the-werkroom/
+> Derived from English Wikipedia, CC BY-SA 4.0. https://doi.org/10.5281/zenodo.25055050
 
 [CITATION.cff](CITATION.cff) has the same in machine-readable form. If you publish
 something with it, or find an error, open an issue.
