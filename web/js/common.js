@@ -7,7 +7,7 @@
   window.drPct = d3.format('.0%');
 
   // ---------- tabs
-  const TABS = [['overview', 'Overview'], ['franchises', 'Franchises'], ['seasons', 'Seasons'], ['queens', 'Queens'], ['models', 'Models'], ['data', 'Data']];
+  const TABS = [['overview', 'Overview'], ['franchises', 'Franchises'], ['seasons', 'Seasons'], ['whatif', 'What if?'], ['queens', 'Queens'], ['models', 'Models'], ['data', 'Data']];
   window.drTab = () => {
     const p = dash.params();
     if (TABS.some(([k]) => k === p.tab)) return p.tab;

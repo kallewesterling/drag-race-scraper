@@ -368,9 +368,13 @@ def predict_sets(t, m):
 
 
 def run_unfolding(t, seasons, pred_eps):
-    """LOSO probabilities for completed seasons; airing seasons use all completed ones."""
+    """LOSO probabilities for completed seasons; airing seasons use all completed ones.
+
+    Returns the table with `p_win`, the full fit per family, and each season's own
+    coefficients (the ones its probabilities came from), for the what-if page.
+    """
     p = pd.Series(np.nan, index=t.index)
-    fits = {}
+    fits, coefs = {}, {}
     for fam in ("main", "returning"):
         tf = t[(t.family == fam)]
         done = tf[tf.completed]
@@ -383,9 +387,39 @@ def run_unfolding(t, seasons, pred_eps):
                 m = GroupedLogit().fit(tr[B_FEATS], tr.group, tr.chosen, tr.season_id)
             else:
                 m = full
+            coefs[sid] = [round(float(c), 6) for c in m.coef_]
             p.loc[te.index] = predict_sets(te, m)
     t = t.assign(p_win=p.values)
-    return t, fits
+    return t, fits, coefs
+
+
+EVENT_CODE = {"win": "W", "high": "H", "low": "L", "bottom": "B"}
+
+
+def season_events(rows: pd.DataFrame, col: str = "placement") -> list[dict]:
+    """Every episode's events, coded for the what-if page (which replays season_records).
+
+    One string per queen per episode, a character per row in the order season_records
+    reads them: W/H/S/L/B competitive placements, E out (eliminated, quit, withdrew,
+    disqualified), R returned, 1/2 finale. Other rows (guest, lost the return) are left out.
+    """
+    out = []
+    for e, g in rows.sort_values(["episode", "queen_id"]).groupby("episode", sort=True):
+        codes: dict[str, str] = {}
+        for q, o, v in zip(g.queen_id, g.outcome, g[col]):
+            if o in COMPETITIVE:
+                c = EVENT_CODE.get(v, "S")
+            elif o in OUT_EVENTS:
+                c = "E"
+            elif o == "returned":
+                c = "R"
+            elif o in FINALE:
+                c = "1" if o == "winner" else "2"
+            else:
+                continue
+            codes[q] = codes.get(q, "") + c
+        out.append({"episode": int(e), "codes": codes})
+    return out
 
 
 def summarise_unfolding(t, seasons, pred_eps):
@@ -622,10 +656,14 @@ def main():
     unf = {}
     for col in ("placement", "outcome"):
         t, pred_eps = unfolding_table(seasons, apps, res, col)
-        t, fits = run_unfolding(t, seasons, pred_eps)
-        unf[col] = (t, pred_eps, fits, *summarise_unfolding(t, seasons, pred_eps))
-    t_b, pred_eps, fits_b, useasons, fav_from, upsets, cv_b = unf["placement"]
-    cv_b_codes = unf["outcome"][-1]
+        t, fits, season_coefs = run_unfolding(t, seasons, pred_eps)
+        unf[col] = (t, pred_eps, fits, *summarise_unfolding(t, seasons, pred_eps), season_coefs)
+    t_b, pred_eps, fits_b, useasons, fav_from, upsets, cv_b, coefs_b = unf["placement"]
+    cv_b_codes = unf["outcome"][-2]
+    # what-if page: each season's coefficients and coded events, to replay any scenario
+    for us in useasons:
+        us["coef"] = coefs_b[us["season_id"]]
+        us["events"] = season_events(res[res.season_id == us["season_id"]], "placement")
 
     def fav_summary(fav, fam):
         f = [x for x in fav if x["family"] == fam]

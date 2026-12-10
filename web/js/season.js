@@ -22,8 +22,10 @@
   dash.draw('season-caption', (el) => {
     const r = season();
     if (!r) { el.textContent = ''; return; }
-    el.replaceChildren(drFranchiseLink(r.franchise_id, `All ${r.franchise} seasons`),
-      ` · ${r.year} · ${r.n_queens} queens · ${r.n_episodes} episodes` + (r.airing ? ' · still airing' : ''));
+    const parts = [drFranchiseLink(r.franchise_id, `All ${r.franchise} seasons`),
+      ` · ${r.year} · ${r.n_queens} queens · ${r.n_episodes} episodes` + (r.airing ? ' · still airing' : '')];
+    if (dash.params().tab !== 'whatif' && r.franchise_id !== 'cl') parts.push(' · ', drLink('Play this season ▶', { tab: 'whatif', season: r.season_id }));
+    el.replaceChildren(...parts);
   });
 
   dash.draw('season-tiles', (el) => {
