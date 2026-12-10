@@ -71,8 +71,10 @@ python3 -m http.server -d web 8000 # preview the dashboard at http://localhost:8
   `whatif.js` (with `whatif-engine.js`), `queen.js`, `models.js`, `data.js`; shared
   helpers (tabs, links, tables, the track-record grid) in `common.js`.
 - `whatif-engine.js` re-implements the placement model's win-probability model (model B:
-  `season_records` + the grouped logit). Change one, change the other:
-  `tests/test_whatif_engine.py` fails if they disagree. The tab and the chosen franchise, season, queen and measure live in the URL
+  `season_records` + the grouped logit, its calibration temperature and its 80% ranges
+  from seeded coefficient draws) and the season simulation (`analysis/season_sim.py`).
+  Change one, change the other: `tests/test_whatif_engine.py` fails if they disagree
+  (exactly for model B, within simulation noise for the simulation). The tab and the chosen franchise, season, queen and measure live in the URL
   (`?tab=queens&queen=alyssa-edwards`), so every view can be linked.
 - Check changes with a phone-width screenshot as well as a desktop one.
 - A dataset a chart reads must be exported by `dashboard/export.py`; a field renamed there

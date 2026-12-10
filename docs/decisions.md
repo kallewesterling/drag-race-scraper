@@ -509,3 +509,45 @@ contradictions; 3 unexplained "MC" codes; 34 seasons with no Miss Congeniality i
 **Also.** Before queueing, the build reuses a link made for the same judge, song or artist
 elsewhere (Wikipedia links a name only at its first mention on a page): 106 more judge
 rows and 15 songs linked without asking anyone.
+
+## 2026-12-10 · Calibrating the chance of winning, and showing its range
+
+**Decision.** The win model's score is multiplied by a temperature that depends on the
+number of queens left, τ = exp(a + b · log(left / 8)), fitted on other seasons' held-out
+predictions; main seasons only. Every chance gets an 80% range from 200 seeded draws of the
+coefficients.
+
+**Why.** A check of the held-out chances showed the model was overconfident at the top
+(85% came true 70% of the time), all of it late in a season: counts grow, so gaps look
+bigger than they are. A temperature keeps the order and the What if? engine simple (one
+multiplication) and fixes the top (above 70%: 79% predicted, 79% happened). Options
+compared, held out: one factor per stage (≤4, 5–7, 8+ left), a smooth factor (chosen: as
+good, two parameters), none. For All Stars and versus seasons every option made held-out
+log loss worse, so they stay as they were. Interactions of the features with the stage were
+not tried: more parameters for the same effect.
+
+**Ranges.** From the weights' uncertainty only: honest about what the model doesn't know
+about its own weights, silent about what it can't see. The draws use a tiny seeded
+generator (mulberry32) so that Python and the browser produce the same ranges, and the
+test checks they do.
+
+## 2026-12-10 · A model of each episode, and the season played out
+
+**Decision.** A second model ranks each episode's queens (win > high > safe > low >
+bottom) and picks who goes home from the bottom, both from the record as rates; the rest of
+a season is simulated 4,000 times from any point, following the season's real number of
+queens left after each episode, with the win model for the finale. New on the site: the
+chance to reach the finale and to go home next (season chart, What if?); the chance of
+winning stays the win model's.
+
+**Why the real schedule.** Without it, every season with a double elimination, a
+no-elimination week or a return would get wrong finale chances. The cost: before a
+no-elimination episode, everyone's chance of going home is 0, which tells the reader the
+format. The page says so in that case.
+
+**Why keep the win model for winning.** The simulation is no better at it held out (log
+loss 0.303 against 0.300), and the win model is exact in the browser and has a range.
+
+**Worth a paragraph.** In All Stars and versus seasons, the win rate so far barely predicts
+the next episode's placement (+0.06, interval across zero), against +0.89 in main seasons:
+returning formats are closer to a fresh contest every week.

@@ -84,32 +84,60 @@
     el.replaceChildren(status, row);
   });
 
-  // ---------- current chances
+  // ---------- current chances: of winning (with its 80% range), of reaching the finale, of
+  // going home next (the last two simulated from here, in the engine)
+  dash.draw('whatif-measure', (el) => { el.replaceChildren(drChanceSwitch('Chance to')); });
   dash.draw('whatif-bars', (el) => {
     const st = state();
     if (st.status !== 'ok') { el.replaceChildren(); return; }
+    const [measure] = drChance();
     const snap = st.run.snaps[st.upto];
     const real = st.upto <= st.S.pred.length ? st.real.snaps[st.upto] : null;
     const changed = Object.keys(st.alt).length > 0;
-    const max = Math.max(...snap.p.values());
-    const rows = ranked(snap.p).map(([q, p]) => {
+    let val, rng = new Map(), realVal = null, note = '';
+    if (measure === 'win') {
+      val = snap.p; rng = W.ranges(st.S, snap);
+      if (real) realVal = real.p;
+    } else {
+      const key = measure === 'finale' ? 'finale' : 'outNext';
+      const sim = W.simulate(st.S, snap, st.upto);
+      if (measure === 'out' && [...sim.values()].every((v) => v.outNext == null)) note = 'The next episode is the finale: nobody else goes home before it.';
+      else if (measure === 'out' && [...sim.values()].every((v) => !v.outNext)) note = `Nobody went home in the next episode${st.pred[st.upto] != null ? ` (${st.pred[st.upto]})` : ''}: it had no elimination, and the simulation follows the season’s real schedule.`;
+      val = new Map([...sim].map(([q, v]) => [q, v[key] ?? 0]));
+      if (real && changed) { const rs = W.simulate(st.S, real, st.upto); realVal = new Map([...rs].map(([q, v]) => [q, v[key] ?? 0])); }
+    }
+    const max = Math.max(...val.values(), ...[...rng.values()].map((v) => v[1]));
+    const scale = (v) => `${Math.min(100, (v / Math.max(max, 0.2)) * 100)}%`;
+    const rows = note ? [] : ranked(val).map(([q, p]) => {
       const row = document.createElement('div'); row.className = 'dr-chance';
       const nm = document.createElement('span'); nm.className = 'dr-chance-name'; nm.append(drQueenLink(q, st.name.get(q)));
       const track = document.createElement('span'); track.className = 'dr-chance-track';
-      const bar = document.createElement('span'); bar.className = 'dr-chance-bar'; bar.style.width = `${Math.max(1, (p / Math.max(max, 0.2)) * 100)}%`;
+      if (rng.has(q)) {
+        const [lo, hi] = rng.get(q);
+        const band = document.createElement('span'); band.className = 'dr-chance-range';
+        band.style.left = scale(lo); band.style.width = `calc(${scale(hi)} - ${scale(lo)})`; band.style.background = dash.colors[0];
+        band.title = `Likely range (80%): ${pct(lo)}–${pct(hi)}`; track.append(band);
+      }
+      const bar = document.createElement('span'); bar.className = 'dr-chance-bar'; bar.style.width = `max(1%, ${scale(p)})`;
       bar.style.background = dash.colors[0]; track.append(bar);
       const v = document.createElement('span'); v.className = 'dr-chance-value'; v.textContent = pct(p);
+      if (rng.has(q)) v.title = `Likely range (80%): ${pct(rng.get(q)[0])}–${pct(rng.get(q)[1])}`;
       const dlt = document.createElement('span'); dlt.className = 'dr-chance-delta';
-      if (changed && real) {
-        const rp = real.p.get(q) || 0, d = p - rp;
+      if (changed && realVal) {
+        const rp = realVal.get(q) || 0, d = p - rp;
         if (Math.abs(d) >= 0.005) { dlt.textContent = pts(d); dlt.classList.add(d > 0 ? 'up' : 'down'); dlt.title = `In reality: ${pct(rp)}`; }
       }
       row.append(nm, track, v, dlt); return row;
     });
     const out = [...snap.active].filter(([, on]) => !on).map(([q]) => st.name.get(q));
     const foot = document.createElement('p'); foot.className = 'dr-muted';
-    foot.textContent = out.length ? `Out: ${out.join(', ')}.` : '';
-    if (changed && real) foot.append(document.createTextNode(`${out.length ? ' ' : ''}▲▼ points compared with what really happened at this point.`));
+    const bits = [];
+    if (note) bits.push(note);
+    if (out.length) bits.push(`Out: ${out.join(', ')}.`);
+    if (measure === 'win' && rng.size) bits.push('The pale band is the likely range (80%), from the model’s own uncertainty.');
+    if (measure !== 'win') bits.push('Simulated: the rest of the season played out 2,000 times from here, with as many going home each episode as really did.');
+    if (changed && realVal) bits.push('▲▼ points compared with what really happened at this point.');
+    foot.textContent = bits.join(' ');
     el.replaceChildren(...rows, foot);
   });
 

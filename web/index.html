@@ -289,8 +289,9 @@
 
   <section class="dr-section">
     <h2>Who was the favourite, episode by episode</h2>
-    <p class="dr-muted">Each line is a queen's modelled chance of winning the season, given her track record so far, from a model fitted on all the other seasons.</p>
+    <p class="dr-muted">Each line is a queen's modelled chance after each episode, given her track record so far, from models fitted on all the other seasons: of winning the season, of reaching the finale, or of going home in the next episode (the last two from playing the rest of the season out 4,000 times, with as many going home each episode as really did: zero for everyone before an episode with no elimination). Shaded: the likely range (80%) of the chance of winning for the top three, from the model's own uncertainty.</p>
     <p data-draw="favourite-from" data-source="winner_favourite_from"></p>
+    <div data-draw="frontrunners-measure"></div>
     <div class="dr-legend" data-draw="frontrunners-legend" data-source="frontrunners"></div>
     <div class="dr-chart" data-draw="frontrunners" data-source="frontrunners" style="min-height:260px"></div>
   </section>
@@ -323,7 +324,8 @@
     <div data-draw="whatif-controls"></div>
     <div class="dr-whatif">
       <div class="dr-section">
-        <h2>Chances of winning</h2>
+        <h2>Chances</h2>
+        <div data-draw="whatif-measure"></div>
         <div class="dr-chances" data-draw="whatif-bars"></div>
       </div>
       <div class="dr-section">
@@ -445,6 +447,19 @@
       <table class="dr-table" data-source="high_low_value" data-row-key="metric">
         <thead><tr><th data-field="label">Measure</th><th data-field="codes_only" class="num">Codes only</th><th data-field="with_critiques" class="num">With critiques</th></tr></thead>
         <tbody data-draw="highlow-body"></tbody>
+      </table>
+    </div>
+    <h3 class="dr-h3" id="calibration">How far to trust the chances</h3>
+    <p class="dr-muted">Every chance of winning the model gave, in seasons it did not see, grouped by size: when it said 80%, how often did that queen win? On the diagonal, the chances mean what they say. The model alone was too sure of itself late in a season; the published chances shrink its scores by an amount fitted on the other seasons. Main seasons; All Stars and versus seasons, where no correction helped, are left as they were.</p>
+    <div class="dr-legend" data-draw="calibration-legend" data-source="calibration"></div>
+    <div class="dr-chart" data-draw="calibration" data-source="calibration" style="min-height:280px"></div>
+    <h3 class="dr-h3" id="simulation">Playing the rest of the season out</h3>
+    <p class="dr-muted">A second model scores each episode (who wins, who lands in the bottom, who goes home from it), and the rest of the season is played out 4,000 times from any point. That gives each queen a chance of reaching the finale and of going home next, shown on each season's page and in What if?. Tested on seasons it did not see, against giving every queen the same chance (log loss: lower is better).</p>
+    <div class="dr-findings" data-draw="sim-findings" data-source="season_sim_findings"></div>
+    <div class="dr-table-wrap">
+      <table class="dr-table" data-source="season_sim_cv" data-row-key="measure">
+        <thead><tr><th data-field="label">Chance of…</th><th data-field="family">Seasons</th><th data-field="model" class="num">Model</th><th data-field="baseline" class="num">Equal chances</th><th data-field="n" class="num">Predictions</th></tr></thead>
+        <tbody data-draw="sim-cv-body"></tbody>
       </table>
     </div>
     <h3 class="dr-h3" id="upsets">The biggest comebacks</h3>

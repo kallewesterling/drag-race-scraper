@@ -306,3 +306,21 @@
     el.textContent = at ? String(at).slice(0, 10) : '';
   });
 })();
+
+// which chance the frontrunners chart (models.js) and the what-if bars (whatif.js) show: ?chance=
+(function () {
+  // [param, field, in a sentence, on the switch]
+  const CHANCES = [['win', 'p_win', 'winning', 'win'], ['finale', 'p_finale', 'reaching the finale', 'reach the finale'], ['out', 'p_out_next', 'going home next', 'go home next']];
+  window.drChance = () => CHANCES.find(([k]) => k === dash.params().chance) || CHANCES[0];
+  window.drChanceSwitch = (label) => {
+    const wrap = document.createElement('div'); wrap.className = 'dr-controls';
+    const l = document.createElement('span'); l.className = 'dr-muted'; l.textContent = label;
+    const seg = document.createElement('span'); seg.className = 'dr-seg'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', label);
+    const [cur] = drChance();
+    CHANCES.forEach(([k, , , text]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.setAttribute('aria-pressed', String(k === cur));
+      b.onclick = () => dash.setParams({ chance: k === 'win' ? null : k }); seg.append(b);
+    });
+    wrap.append(l, seg); return wrap;
+  };
+})();

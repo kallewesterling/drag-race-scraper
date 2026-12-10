@@ -43,6 +43,7 @@ TABLES = {
 MODELS = {
     "placement.json": "Placement and casting models: coefficients, cross-validation, win probabilities per episode",
     "lipsync.json": "Lip sync model: strength per queen, effects, validation, findings",
+    "season_sim.json": "Episode model and season simulation: chance to reach the finale and to go home next, per episode",
     "audit.json": "Completeness audit of every season against its Wikipedia infobox",
 }
 NOTICE = """The Werkroom: Drag Race in data
@@ -248,13 +249,19 @@ def main() -> None:
     if pl.exists():
         m = json.loads(pl.read_text())
         src = f"{pl} (fitted {m['meta'].get('fitted_at')}), from {db}"
+        sim_path = ANALYSIS / "season_sim.json"
+        sim = {s["season_id"]: s for s in json.loads(sim_path.read_text())["seasons"]} if sim_path.exists() else {}
+        sim_at = {(sid, r["episode"], r["queen_id"]): r for sid, x in sim.items() for r in x["snapshots"]}
         unfold = []
         for s in m["unfolding"]["seasons"]:
             for qn in s["queens"]:
-                for ep, p in zip(s["episodes"], qn["p_win"]):
+                for ep, p, lo, hi in zip(s["episodes"], qn["p_win"], qn["p_lo"], qn["p_hi"]):
                     if p is not None:
                         unfold.append({"season_id": s["season_id"], "queen_id": qn["queen_id"], "queen": qn["name"],
-                                       "final_rank": qn.get("final_rank"), "episode": ep, "p_win": round(p, 4)})
+                                       "final_rank": qn.get("final_rank"), "episode": ep, "p_win": round(p, 4),
+                                       "p_lo": round(lo, 4), "p_hi": round(hi, 4),
+                                       "p_finale": sim_at.get((s["season_id"], ep, qn["queen_id"]), {}).get("p_finale"),
+                                       "p_out_next": sim_at.get((s["season_id"], ep, qn["queen_id"]), {}).get("p_out_next")})
         write("frontrunners", unfold, src, built_at)
         write("placement_coefficients", [{k: clean(v) for k, v in c.items()}
                                          for c in m["final_placement"]["coefficients"]], src, built_at)
@@ -277,7 +284,9 @@ def main() -> None:
                                        "final_rank": int(ranks[k]) if ranks.get(k) is not None else None})
             roster.sort(key=lambda q: (q["final_rank"] is None, q["final_rank"] or 0, q["name"]))
             whatif.append({"season_id": s["season_id"], "family": s["family"], "airing": s["airing"],
-                           "coef": s["coef"], "pred": s["episodes"], "events": s["events"], "queens": roster})
+                           "coef": s["coef"], "temp": s["temp"], "chol": s["chol"],
+                           **({k: sim[s["season_id"]][k] for k in ("ep", "el", "targets")} if s["season_id"] in sim else {}),
+                           "pred": s["episodes"], "events": s["events"], "queens": roster})
         write("whatif", whatif, src, built_at)
         write("winner_favourite_from", [{k: clean(v) for k, v in r.items()}
                                         for r in m["unfolding"]["winner_favourite_from"]], src, built_at)
@@ -294,6 +303,29 @@ def main() -> None:
               src, built_at)
         write("placement_findings", [{"title": f["title"], "text": f["text"]} for f in m.get("findings", [])],
               src, built_at)
+        # held-out calibration of the chance of winning, before and after the temperature
+        cal = m["unfolding"]["calibration"]
+        write("calibration", [{"family": fam, "version": ver, "from": b["from"], "to": b["to"], "n": b["n"],
+                               "predicted": b["predicted"], "actual": b["actual"], "brier": c[fam]["brier"],
+                               "winner_log_loss": c[fam]["winner_log_loss"]}
+                              for ver, c in cal.items() for fam in ("main", "returning") for b in c[fam]["bins"]],
+              src, built_at)
+        if sim:
+            sm = json.loads(sim_path.read_text())
+            ssrc = f"{sim_path} (fitted {sm['meta'].get('fitted_at')}), from {db}"
+            names = {"out_next": "Goes home in the next episode", "finale": "Reaches the finale"}
+            rows = []
+            for fam, c in sm["cv"].items():
+                for k, label in names.items():
+                    rows.append({"family": fam, "measure": k, "label": label, "model": c[k]["log_loss"],
+                                 "baseline": c[k]["log_loss_baseline"], "brier": c[k]["brier"],
+                                 "brier_baseline": c[k]["brier_baseline"], "n": c[k]["n"]})
+                rows.append({"family": fam, "measure": "win", "label": "Wins the season (simulated)",
+                             "model": c["win"]["simulated"]["log_loss"], "baseline": c["win"]["simulated"]["log_loss_baseline"],
+                             "brier": c["win"]["simulated"]["brier"], "brier_baseline": c["win"]["simulated"]["brier_baseline"],
+                             "n": c["win"]["simulated"]["n"], "win_model": c["win"]["win_model"]["log_loss"]})
+            write("season_sim_cv", rows, ssrc, built_at)
+            write("season_sim_findings", [{"title": f["title"], "text": f["text"]} for f in sm["findings"]], ssrc, built_at)
 
     export_downloads(con, built_at)
     print(f"exported at {datetime.now(timezone.utc).isoformat(timespec='seconds')} -> {OUT}, {DOWNLOADS}")

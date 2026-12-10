@@ -120,9 +120,39 @@ if she returns).
 | lows | −0.88 (−1.44 to −0.33) | −1.34 (−2.99 to +0.31) |
 | bottoms | −0.84 (−1.27 to −0.41) | −0.84 (−1.41 to −0.27) |
 
-**How good is it?** Held out, the winner's log loss per prediction point is 1.478 in main
-seasons against 1.927 for a uniform guess over the remaining queens (returning: 1.664 vs
-2.006). How often the favourite is the eventual winner, by quarter of the season
+**Calibration (added 2026-12-10).** Held out, the raw model was well calibrated up to
+about 70% and overconfident above it: in main seasons, chances of 80–90% (mean 85%) came
+true 70% of the time, and 90%+ (mean 94%) 86% of the time (`unfolding.calibration.raw`).
+Split by queens left, all of the overconfidence is late in a season (seven or fewer left):
+counts grow over a season, so the gaps between queens look bigger than they are.
+
+The published chance multiplies the score by a temperature
+τ = exp(*a* + *b* · log(queens left / 8)), the same for every queen at a point, so the
+order never changes, only how sure it is. (*a*, *b*) are fitted per season on the *other*
+seasons' held-out scores, maximising the winners' likelihood. On all main seasons
+*a* = 0.06, *b* = 0.66: τ is 1.54 with 14 queens left (sharper: early chances were slightly
+too flat), 1.06 with 8, 0.67 with 4 and 0.56 with 3. Held out, main seasons' log loss falls
+from 1.478 to 1.471 (Brier 0.0923 either way), and the top is now right: chances above 70%
+average 79% and came true 79% of the time; 70–80% → 78%, 80–90% → 83%
+(`unfolding.calibration.calibrated`). For returning seasons no form helped held out (one
+factor per stage, a smooth one, a single factor, or main's), each made log loss worse
+(1.801 → 1.83–1.85), so they are left uncalibrated (τ = 1). The Models tab shows the
+calibration chart.
+
+**Uncertainty (added 2026-12-10).** Each chance comes with an 80% range from the
+coefficients' own uncertainty: 200 draws of the four weights from a normal with the
+season-clustered covariance of the model the season's chances came from, pushed through the
+same softmax (and temperature); the range is the 10th to 90th percentile
+(`p_lo`, `p_hi` in `unfolding.seasons[].queens[]`). The draws come from a small seeded
+generator (mulberry32, seed 20261210, Box–Muller), which the browser repeats exactly. Median
+width: 4 points over all chances, 12 points where the chance is above 20%
+(`unfolding.ranges`). This is the uncertainty of the model's weights, not of the show: a
+queen at 30% (22–38%) still loses seven times in ten. It leaves out the temperature's own
+uncertainty.
+
+**How good is it?** Held out, the winner's log loss per prediction point is 1.471 in main
+seasons (calibrated) against 1.927 for a uniform guess over the remaining queens (returning:
+1.664 vs 2.006). How often the favourite is the eventual winner, by quarter of the season
 (`unfolding.cv`):
 
 | quarter of the season | 1st | 2nd | 3rd | 4th |
@@ -144,14 +174,17 @@ season (`unfolding.upsets`):
 
 | winner | season | lowest P(win) | after episode | queens left |
 |---|---|---|---|---|
-| Nymphia Wind | us-16 | 0.8 % | 12 | 5 |
 | Trixie Mattel | us-as-03 | 1.0 % | 4 | 6 |
-| Vanessa Van Cartier | nl-02 | 1.1 % | 6 | 4 |
-| Lana Cotta | fr-04 | 1.3 % | 6 | 5 |
-| Priyanka | ca-01 | 1.5 % | 7 | 5 |
-| Myki Meeks | us-18 | 1.5 % | 10 | 7 |
-| Leexa Fox | mx-02 | 1.8 % | 10 | 4 |
-| Krystal Versace | uk-03 | 1.9 % | 9 | 3 |
+| Myki Meeks | us-18 | 1.4 % | 10 | 7 |
+| Nymphia Wind | us-16 | 1.8 % | 12 | 5 |
+| Monét X Change | us-as-04 | 2.1 % | 9 | 4 |
+| Lana Cotta | fr-04 | 2.4 % | 6 | 5 |
+| Vanessa Van Cartier | nl-02 | 2.5 % | 4 | 6 |
+| Trinity the Tuck | us-as-04 | 2.7 % | 6 | 7 |
+| Priyanka | ca-01 | 2.9 % | 7 | 5 |
+
+(Calibrated chances: the late-season ones are less extreme than before 2026-12-10, so
+these comebacks look a little less unlikely.)
 
 Trixie Mattel's All Stars 3 is a returning-format case: after episode 4 she had two bottoms
 and no win (`results`); she then won twice, and the finalists were picked by a jury of
@@ -161,12 +194,17 @@ eliminated queens, something no track record can see.
 
 Model B is small enough to run in a web page. For each season `placement.json` keeps, in
 `unfolding.seasons[]`, the coefficients its probabilities came from (`coef`: fitted
-without that season, or on all finished seasons for an airing one) and every episode's
+without that season, or on all finished seasons for an airing one), its temperature
+(`temp`: *a*, *b*), the Cholesky factor of the coefficients' covariance (`chol`, for the
+ranges) and every episode's
 results coded one character per row (`events`: W/H/S/L/B placements, E out, R returned,
 1/2 finale), in the order `season_records` reads them. `web/js/whatif-engine.js` replays
 them; `tests/test_whatif_engine.py` checks that, replayed as it happened, it gives the
 model's own probabilities for every queen after every episode (6,055 numbers, largest
-difference 0.00005, which is rounding).
+difference 0.00005, which is rounding), and the same 80% ranges (2,357 compared, every
+third point). The tab can also show each queen's chance of reaching the finale or going
+home next, from the season simulation ([simulation.md](simulation.md)), played in the
+browser for any scenario.
 
 A changed result is the same replay with that row replaced. A queen sent home by a change
 stops counting from then on; a queen saved by one stays in, with no further record unless
