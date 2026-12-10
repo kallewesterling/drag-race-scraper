@@ -65,6 +65,20 @@ of every page by default (counts, records, careers, charts, models' curves). A b
 which; readers can show them all, or one season at a time, and the choice is kept in their
 browser. The downloads always hold everything.
 
+## Review app
+
+Questions only a person can answer (which Wikidata item a guest judge or song is, a
+placement code that contradicts the episode summary, who was Miss Congeniality) go into a
+review queue, answered one at a time on a phone: http://herdr:8795/ on the tailnet.
+
+```sh
+uv run python tools/review/make_queue.py   # after a build: questions → review/queue.json
+python3 tools/review/serve.py              # the app (installed as the user service werkroom-review)
+```
+
+Answers are appended to `review/answers.jsonl` (committed). The build reads the Wikidata
+answers directly; the others are applied by hand in the next working session.
+
 ## Scheduled refresh
 
 `scripts/refresh.sh` re-downloads the pages of seasons airing or just ended, rebuilds,

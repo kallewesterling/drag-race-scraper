@@ -19,7 +19,7 @@ from pathlib import Path
 SITE = "https://westerling.nu/the-werkroom/"
 REPO = "https://github.com/kallewesterling/the-werkroom"
 TITLE = "The Werkroom: Drag Race in data"
-AUTHOR = {"@type": "Person", "name": "Kalle Westerling", "url": "https://github.com/kallewesterling"}
+AUTHOR = {"@type": "Person", "name": "Kalle Westerling", "url": "https://westerling.nu/", "sameAs": "https://github.com/kallewesterling"}
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 WIKIDATA = "http://www.wikidata.org/entity/{%s}"
 DOI = "10.5281/zenodo.25055050"  # Zenodo concept DOI: all versions, resolves to the latest

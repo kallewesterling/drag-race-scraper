@@ -36,6 +36,18 @@ def load_aliases(path: Path = Path("aliases.yml")) -> dict[str, str]:
     return yaml.safe_load(path.read_text()) or {}
 
 
+def load_review_answers(path: Path = Path("review/answers.jsonl")) -> dict[str, dict]:
+    """The latest answer per item from the review app (tools/review/): {id: {"value", ...}}."""
+    if not path.exists():
+        return {}
+    out = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            a = json.loads(line)
+            out[a["id"]] = a
+    return out
+
+
 def load_wikidata_overrides(path: Path = Path("wikidata.yml")) -> dict:
     """Links checked by hand (wikidata.yml): {"queens": {queen_id: QID}}."""
     if not path.exists():
@@ -280,6 +292,41 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
     for a in appearances:
         a["hometown_qid"] = typed(a.get("hometown_wiki"), "place")
 
+    # Wikipedia links a name only at its first mention on a page: reuse a link made for the
+    # exact same judge, song (with its artist) or artist elsewhere, if there is just one
+    def one_each(pairs):
+        seen: dict[str, set[str]] = {}
+        for k, v in pairs:
+            if k and v:
+                seen.setdefault(k, set()).add(v)
+        return {k: next(iter(v)) for k, v in seen.items() if len(v) == 1}
+    judge_item = one_each((norm_name(j["name"]), j["wikidata_qid"]) for j in judges)
+    for j in judges:
+        if not j["wikidata_qid"]:
+            j["wikidata_qid"] = judge_item.get(norm_name(j["name"]))
+    song_key = lambda l: f"{norm_name(l.get('song') or '')}|{norm_name(l.get('artist') or '')}"
+    song_item = one_each((song_key(l), l["song_qid"]) for l in lipsyncs)
+    artist_item = one_each((norm_name(l.get("artist") or ""), (l["artist_qids"] or [None])[0])
+                           for l in lipsyncs if l.get("artist_qids") and len(l["artist_qids"]) == 1)
+    for l in lipsyncs:
+        if not l["song_qid"] and l.get("song"):
+            l["song_qid"] = song_item.get(song_key(l))
+        if not any(l["artist_qids"] or []) and l.get("artist"):
+            hit = artist_item.get(norm_name(l["artist"]))
+            l["artist_qids"] = [hit] if hit else l["artist_qids"]
+
+    # answers from the review app: an item chosen for a judge, song or artist with none
+    answered = load_review_answers()
+    picked = lambda key: (lambda a: a["value"] if a and wikidata.QID.match(a["value"]) else None)(answered.get(key))
+    for j in judges:
+        if not j["wikidata_qid"]:
+            j["wikidata_qid"] = picked(f"judge:{norm_name(j['name'])}")
+    for l in lipsyncs:
+        if not l["song_qid"] and l.get("song"):
+            l["song_qid"] = picked(f"song:{song_key(l)}")
+        if not any(l["artist_qids"] or []) and l.get("artist") and (hit := picked(f"artist:{norm_name(l['artist'])}")):
+            l["artist_qids"] = [hit]
+
     # queens: from her article; else the one participant item of her season with her name
     for q in queens:
         q["wikidata_source"] = "wikipedia" if q.get("wikidata_qid") else None
@@ -308,8 +355,14 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
         else:
             wikidata_unmatched.append(f"{qid_}: {sorted(hits)}")
     for qid_, item_ in reviewed.items():
+        if answered.get(f"queen_link:{qid_}", {}).get("value") == "none":
+            continue   # rejected in the review app
         if qid_ in by_id and not by_id[qid_].get("wikidata_qid"):
             by_id[qid_]["wikidata_qid"], by_id[qid_]["wikidata_source"] = item_, "reviewed"
+    # two items for one queen: the one chosen in the review app
+    for key, a in answered.items():
+        if key.startswith("duplicate:") and wikidata.QID.match(a["value"]) and key[10:] in by_id:
+            by_id[key[10:]]["wikidata_qid"], by_id[key[10:]]["wikidata_source"] = a["value"], "reviewed"
 
     tables = {
         "franchises": franchise_rows,

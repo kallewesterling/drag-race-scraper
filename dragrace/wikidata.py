@@ -14,6 +14,7 @@ use the cache only.
 from __future__ import annotations
 
 import json
+import re
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -23,6 +24,7 @@ import requests
 from .fetch import DEFAULT_USER_AGENT, load_settings
 
 SPARQL = "https://query.wikidata.org/sparql"
+QID = re.compile(r"^Q\d+$")
 KINDS_CACHE = Path("cache/wikidata_kinds.json")
 PARTICIPANTS_CACHE = Path("cache/wikidata_participants.json")
 MAX_AGE = timedelta(days=7)

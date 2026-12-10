@@ -92,6 +92,17 @@ python3 -m http.server -d web 8000 # preview the dashboard at http://localhost:8
   opens a PR only when rows change.
 - Publishing happens when `web/` changes on `main` (once GitHub Pages is set to "GitHub Actions" in the repo settings).
 
+## Review app
+
+`tools/review/` (service `werkroom-review`, http://herdr:8795/): `make_queue.py` writes
+`review/queue.json` (git-ignored; re-run after a build in this checkout, ~10 s with the
+search cache) and `serve.py` appends answers to `review/answers.jsonl` (commit it). The
+build reads answers for kinds judge, song, artist, queen_link and duplicate
+(`load_review_answers` in `dragrace/build.py`). Kinds conflict, mc_code and
+miss_congeniality are for you to apply (errata, a code mapping, an award) at the start of a
+session: read the new answers, apply them, log what you did. Anything needing Kalle's
+judgment goes in the queue rather than in chat.
+
 ## Releases and the DOI
 
 Zenodo archives every GitHub release (metadata from `.zenodo.json`). The concept DOI

@@ -490,3 +490,22 @@ matches were checked by hand (right country, described as a drag performer) and 
 - Things without any Wikipedia link (some guest judges, songs, artists) are not matched by
   name: too risky without a review.
 - The build now asks Wikidata (cached; re-asked weekly), so the scheduled refresh does too.
+
+## 2026-12-10 · A review app for what only a person can decide
+
+**Decision.** A small app on herdr (`tools/review/`, port 8795, tailnet only), made for a
+phone: one question at a time, candidates as large buttons with links to Wikidata and
+Wikipedia, skip, back and a note. Answers go to `review/answers.jsonl` in the repo.
+
+**Why.** Kalle reviews on the phone, like the swedish-theatre-history review apps. A file
+of answers in the repo keeps every decision with its date, and lets the build use Wikidata
+answers directly.
+
+**What's in the queue first (130).** Guest judges (49), songs (15) and artists (4) with
+no Wikipedia link but an exact-name Wikidata candidate of the right kind (songs: by the
+same artist); the 10 hand-linked queens and 2 Wikidata duplicates; 13 code-vs-critique
+contradictions; 3 unexplained "MC" codes; 34 seasons with no Miss Congeniality in the data.
+
+**Also.** Before queueing, the build reuses a link made for the same judge, song or artist
+elsewhere (Wikipedia links a name only at its first mention on a page): 106 more judge
+rows and 15 songs linked without asking anyone.

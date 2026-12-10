@@ -5,3 +5,4 @@ output/
 __pycache__/
 .venv/
 .pytest_cache/
+review/queue.json
