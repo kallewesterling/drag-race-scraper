@@ -195,6 +195,31 @@ Stars and versus seasons). On those pairs the pre-2023 record picks the winner 6
 the time (log-loss 0.663) and the pre-2023 model 64.8%. Among veterans there is a lasting
 strength signal; it is too small and too rare to move the overall σ.
 
+### 6. The record decides the lip sync (added 2026-12-10)
+
+`analysis/lipsync_extras.py` (output `output/analysis/lipsync_extras.json`) adds one
+covariate to this model: the gap between the two queens' track-record scores before that
+episode (the win model's score: wins, highs, lows and bottoms so far, weighted; separately
+for elimination and other lip syncs). 1,087 pairs have a record for both queens (27, mostly
+assassins, don't).
+
+- Raw: in 506 elimination lip syncs between queens with different records, the better
+  record won 65% of the time (lip syncs for the win: 52% of 93; finals: 70% of 149).
+- In the model, with lip sync strengths allowed for: +0.37 per point of score in
+  elimination lip syncs (95% interval +0.25 to +0.49), +0.25 (+0.13 to +0.38) in others.
+  One more challenge win than her opponent: about 59% to survive; one bottom fewer: 57%.
+- "Repeat lip syncers go home" (section 2) shrinks from −0.43 to −0.15 (−0.33 to +0.04):
+  it was mostly the record.
+- Held out, on the time split (since 2023, 592 pairs): log loss 0.692 → 0.658, right
+  54% → 60% of the time; strength alone is about a coin (0.693).
+- The song: only 13 songs were used in at least three decided two-queen lip syncs between
+  queens with different records (41 lip syncs). The share won by the better record varies
+  between them no more than chance would make it (permutation test, 5,000 shuffles,
+  p = 0.37); with so few repeats a song effect would have to be large to show.
+
+So the lip sync is less a test of a lasting lip sync skill than the last step of the
+judges' assessment: the queen they have rated higher usually stays.
+
 ## For the write-up
 
 - **Lip syncs are close to coin flips, given what the data can see.** The best-supported

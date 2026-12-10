@@ -44,6 +44,10 @@ MODELS = {
     "placement.json": "Placement and casting models: coefficients, cross-validation, win probabilities per episode",
     "lipsync.json": "Lip sync model: strength per queen, effects, validation, findings",
     "season_sim.json": "Episode model and season simulation: chance to reach the finale and to go home next, per episode",
+    "challenges.json": "Strength by kind of challenge: career strengths, the specialist test, which kinds of win predict the crown",
+    "fame.json": "Fame and casting: Wikipedia pageviews in the year after each finale, and the casting model with and without them",
+    "lipsync_extras.json": "Lip syncs: does the record decide them, does the song matter",
+    "pooling.json": "Should the win model share its weights across formats and franchises: held-out comparison",
     "audit.json": "Completeness audit of every season against its Wikipedia infobox",
 }
 NOTICE = """The Werkroom: Drag Race in data
@@ -301,7 +305,10 @@ def main() -> None:
         write("high_low_value", [{"metric": k, "label": lab, "codes_only": hl["codes_only"][k],
                                   "with_critiques": hl["with_critiques"][k]} for k, lab in labels.items()],
               src, built_at)
-        write("placement_findings", [{"title": f["title"], "text": f["text"]} for f in m.get("findings", [])],
+        pool = ANALYSIS / "pooling.json"
+        pool_card = ([{"title": "One model for every format", "text": json.loads(pool.read_text())["conclusion"]}]
+                     if pool.exists() else [])
+        write("placement_findings", [{"title": f["title"], "text": f["text"]} for f in m.get("findings", [])] + pool_card,
               src, built_at)
         # held-out calibration of the chance of winning, before and after the temperature
         cal = m["unfolding"]["calibration"]
@@ -326,6 +333,26 @@ def main() -> None:
                              "n": c["win"]["simulated"]["n"], "win_model": c["win"]["win_model"]["log_loss"]})
             write("season_sim_cv", rows, ssrc, built_at)
             write("season_sim_findings", [{"title": f["title"], "text": f["text"]} for f in sm["findings"]], ssrc, built_at)
+
+    ch = ANALYSIS / "challenges.json"
+    if ch.exists():
+        m = json.loads(ch.read_text())
+        src = f"{ch} (fitted {m['meta'].get('fitted_at')}), from {db}"
+        write("challenge_findings", [{"title": f["title"], "text": f["text"]} for f in m["findings"]], src, built_at)
+        write("challenge_crown", m["crown_by_kind"], src, built_at)
+        # career strengths: every row lists its seasons, so the spoiler filter can hide it
+        write("strongest_queens", m["general_top"], src, built_at)
+    fm = ANALYSIS / "fame.json"
+    if fm.exists():
+        m = json.loads(fm.read_text())
+        src = f"{fm} (fitted {m['meta'].get('fitted_at')}, pageviews fetched {m['meta'].get('pageviews_fetched')}), from {db}"
+        write("fame_findings", [{"title": f["title"], "text": f["text"]} for f in m["findings"]], src, built_at)
+        write("fame_by_views", m["by_views"], src, built_at)
+    lx = ANALYSIS / "lipsync_extras.json"
+    if lx.exists():
+        m = json.loads(lx.read_text())
+        src = f"{lx} (fitted {m['meta'].get('fitted_at')}), from {db}"
+        write("lipsync_extras_findings", [{"title": f["title"], "text": f["text"]} for f in m["findings"]], src, built_at)
 
     export_downloads(con, built_at)
     print(f"exported at {datetime.now(timezone.utc).isoformat(timespec='seconds')} -> {OUT}, {DOWNLOADS}")

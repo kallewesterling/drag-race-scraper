@@ -53,7 +53,10 @@ step=build;  uv run drag-race-scrape build
 step=audit;  uv run python analysis/audit.py
 step=models; uv run --group analysis python analysis/placement_model.py >/dev/null
              uv run --group analysis python analysis/season_sim.py >/dev/null   # after placement_model
+             uv run --group analysis python analysis/challenge_model.py >/dev/null
+             uv run --group analysis python analysis/fame_model.py >/dev/null   # network: pageviews, cached 30 days
              uv run --group analysis python analysis/lipsync_model.py >/dev/null
+             uv run --group analysis python analysis/lipsync_extras.py >/dev/null   # after lipsync_model
 step=export; uv run python dashboard/export.py >/dev/null
 step=tests;  uv run pytest -q
 

@@ -112,6 +112,28 @@
   };
   dash.draw('placement-findings', findings('placement_findings'));
   dash.draw('sim-findings', findings('season_sim_findings'));
+  dash.draw('challenge-findings', findings('challenge_findings'));
+  dash.draw('fame-findings', findings('fame_findings'));
+  dash.draw('lipsync-extras-findings', findings('lipsync_extras_findings'));
+
+  // a table body from rows: cells(r) gives [text or node, ...]; columns from index `num` on are numeric
+  const body = (id, cells, num) => (tb) => {
+    const d = dash.data(id);
+    if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    tb.replaceChildren(...d.data.map((r, i) => {
+      const tr = document.createElement('tr'); tr.dataset.source = id; tr.dataset.row = String(i);
+      cells(r).forEach((v, k) => { const td = document.createElement('td'); td.append(v); if (k >= num) td.className = 'num'; tr.append(td); });
+      return tr;
+    }));
+  };
+  const signed = d3.format('+.2f');
+  dash.draw('challenge-crown-body', body('challenge_crown', (r) => [r.label, String(r.queens_who_won_one), pct(r.share_crowned),
+    `${signed(r.estimate)} (${signed(r.lo)} to ${signed(r.hi)})`], 1));
+  dash.draw('strongest-body', body('strongest_queens', (r) => [drQueenLink(r.queen_id, r.name),
+    (() => { const f = document.createDocumentFragment(); (r.seasons || []).forEach((sid, k) => { if (k) f.append(', '); f.append(drSeasonLink(sid)); }); return f; })(),
+    String(r.episodes), `${f2(r.general)} (${f2(r.lo)} to ${f2(r.hi)})`], 2));
+  dash.draw('fame-body', body('fame_by_views', (r) => [r.group[0].toUpperCase() + r.group.slice(1), String(r.n),
+    d3.format(',')(r.median_views), pct(r.share_cast)], 1));
 
   dash.draw('sim-cv-body', (tb) => {
     const d = dash.data('season_sim_cv');

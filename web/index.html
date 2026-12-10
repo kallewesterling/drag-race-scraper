@@ -462,6 +462,23 @@
         <tbody data-draw="sim-cv-body"></tbody>
       </table>
     </div>
+    <h3 class="dr-h3" id="challenges">Specialists? Strength by kind of challenge</h3>
+    <p class="dr-muted">Every queen gets one strength for her whole career (every season, every franchise), and, on top of it, one for each kind of challenge: Snatch Game, sewing, acting, and so on. Tested on episodes the model did not see. Finished seasons only.</p>
+    <div class="dr-findings" data-draw="challenge-findings" data-source="challenge_findings"></div>
+    <p class="dr-muted">Does winning a particular kind of challenge predict the crown, beyond the rest of the record? Main seasons; extra log-odds of winning the season, with 95% intervals. Ten tests, so one interval missing zero is about as likely as not by chance.</p>
+    <div class="dr-table-wrap">
+      <table class="dr-table" data-source="challenge_crown" data-row-key="kind">
+        <thead><tr><th data-field="label">Won a…</th><th data-field="queens_who_won_one" class="num">Queens</th><th data-field="share_crowned" class="num">Won the season</th><th data-field="estimate" class="num">Beyond the record</th></tr></thead>
+        <tbody data-draw="challenge-crown-body"></tbody>
+      </table>
+    </div>
+    <p class="dr-muted">The strongest competitors across every franchise, by career strength (log-odds of placing above an average queen in an episode, with a 90% interval). Strength is relative to the queens she competed against, so it is fairest between queens who met, or met the same queens.</p>
+    <div class="dr-table-wrap">
+      <table class="dr-table" data-source="strongest_queens" data-row-key="queen_id">
+        <thead><tr><th data-field="name">Queen</th><th data-field="seasons">Seasons</th><th data-field="episodes" class="num">Episodes</th><th data-field="general" class="num">Strength</th></tr></thead>
+        <tbody data-draw="strongest-body"></tbody>
+      </table>
+    </div>
     <h3 class="dr-h3" id="upsets">The biggest comebacks</h3>
     <p class="dr-muted">Winners with the lowest modelled chance at some point in their season.</p>
     <div class="dr-table-wrap">
@@ -475,12 +492,24 @@
     <div class="dr-chart" data-draw="casting-bars" data-source="casting_by_placement" style="min-height:200px"></div>
     <p class="dr-muted">All factors together, as log-odds of being cast, with 95% intervals:</p>
     <div class="dr-chart" data-draw="casting-coefs" data-source="casting_coefficients" style="min-height:260px"></div>
+    <h3 class="dr-h3" id="fame">Fame and a second chance</h3>
+    <p class="dr-muted">Does fame get a queen invited back? Measured before any casting: her English Wikipedia article's views in the 12 months after her season's finale (Wikimedia pageviews, from mid-2015). Queens cast back within 15 months are left out.</p>
+    <div class="dr-findings" data-draw="fame-findings" data-source="fame_findings"></div>
+    <div class="dr-table-wrap">
+      <table class="dr-table" data-source="fame_by_views" data-row-key="group">
+        <thead><tr><th data-field="group">Her article in the year after her finale</th><th data-field="n" class="num">Queens</th><th data-field="median_views" class="num">Median views</th><th data-field="share_cast" class="num">Cast again</th></tr></thead>
+        <tbody data-draw="fame-body"></tbody>
+      </table>
+    </div>
   </section>
 
   <section class="dr-section" id="lipsync">
     <h2>Is anyone a better lip syncer?</h2>
     <p class="dr-muted">A Bradley–Terry model of every head-to-head lip sync across the franchises gives each queen a strength, with its uncertainty, so that a win over a strong queen counts for more. How far apart queens are allowed to be is estimated from the data, not assumed.</p>
     <div class="dr-findings" data-draw="lipsync-findings" data-source="lipsync_findings"></div>
+    <h3 class="dr-h3" id="lipsync-record">What decides a lip sync, then?</h3>
+    <p class="dr-muted">The same model with one more piece of information: the gap between the two queens' track records before that episode.</p>
+    <div class="dr-findings" data-draw="lipsync-extras-findings" data-source="lipsync_extras_findings"></div>
     <h3 class="dr-h3" id="lipsync-top">The 25 highest estimates, with their uncertainty</h3>
     <p class="dr-muted">Every interval crosses zero, the average queen: on what Wikipedia records, no queen is a clearly better lip syncer than the rest. Queens with at least four decided lip syncs.</p>
     <div class="dr-chart" data-draw="lipsync-chart" data-source="lipsync_ratings" style="min-height:420px"></div>

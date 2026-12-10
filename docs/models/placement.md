@@ -102,42 +102,55 @@ se-01 (0.10), th-02 (0.11) — short seasons or seasons with few recovered criti
 competition: P(queen *i* wins the season) = exp(score*ᵢ*) / Σ exp(score*ⱼ*), with the score
 built from her counts so far of wins, highs, lows and bottoms. Here counts are right: every
 remaining queen has had about the same number of episodes. All (season, episode) choice
-sets of a family are pooled; standard errors are clustered by season. Each completed
-season's curve comes from a model fitted *without* that season; the two airing seasons use a
-model fitted on all completed seasons of their family.
+sets are pooled; standard errors are clustered by season. Each completed season's curve
+comes from a model fitted *without* that season; airing seasons use a model fitted on all
+completed seasons.
+
+**One model for every format (since 2026-12-10).** Until then B was fitted separately for
+main seasons and returning formats, like A and D. `analysis/pooling_check.py` compared,
+held out (`output/analysis/pooling.json`): one shared fit beats separate ones for both
+(winner log loss per prediction point, uncalibrated: main 1.478 → 1.472, returning
+1.664 → 1.592). Returning formats are few (23) and borrow strength from the 65 main
+seasons; letting them deviate from the shared weights, however strongly shrunk, only made
+them worse (best 1.599). Franchise-specific deviations within a family, shrunk by a normal
+prior of spread 0.1 to 1, don't help either (best: main 1.474, returning 1.661). As far as a
+track record can show, the franchises and formats judge alike. A and D are still fitted
+per family: their features (end-of-run rates, casting) mean different things in returning
+formats.
 
 Prediction points are episodes in which a queen still in the competition got a competitive
 result and no finale result was given — so reunions and lip-sync smackdowns among
 eliminated queens are skipped. A queen who has left gets `null` (and a non-null value again
 if she returns).
 
-**Coefficients** (log-odds of winning per extra one; `unfolding.coefficients`):
+**Coefficients** (log-odds of winning per extra one, the shared fit;
+`unfolding.coefficients.all`):
 
-| | main | returning |
-|---|---|---|
-| wins | +1.11 (+0.77 to +1.46) | +0.74 (+0.34 to +1.15) |
-| highs | +0.20 (−0.13 to +0.53) | −0.08 (−0.67 to +0.52) |
-| lows | −0.88 (−1.44 to −0.33) | −1.34 (−2.99 to +0.31) |
-| bottoms | −0.84 (−1.27 to −0.41) | −0.84 (−1.41 to −0.27) |
+| | estimate (95% interval) |
+|---|---|
+| wins | +1.00 (+0.73 to +1.27) |
+| highs | +0.16 (−0.13 to +0.44) |
+| lows | −0.94 (−1.46 to −0.42) |
+| bottoms | −0.82 (−1.16 to −0.47) |
 
 **Calibration (added 2026-12-10).** Held out, the raw model was well calibrated up to
 about 70% and overconfident above it: in main seasons, chances of 80–90% (mean 85%) came
-true 70% of the time, and 90%+ (mean 94%) 86% of the time (`unfolding.calibration.raw`).
+true 71% of the time, and 90%+ (mean 94%) 88% of the time (`unfolding.calibration.raw`).
 Split by queens left, all of the overconfidence is late in a season (seven or fewer left):
 counts grow over a season, so the gaps between queens look bigger than they are.
 
 The published chance multiplies the score by a temperature
 τ = exp(*a* + *b* · log(queens left / 8)), the same for every queen at a point, so the
 order never changes, only how sure it is. (*a*, *b*) are fitted per season on the *other*
-seasons' held-out scores, maximising the winners' likelihood. On all main seasons
-*a* = 0.06, *b* = 0.66: τ is 1.54 with 14 queens left (sharper: early chances were slightly
-too flat), 1.06 with 8, 0.67 with 4 and 0.56 with 3. Held out, main seasons' log loss falls
-from 1.478 to 1.471 (Brier 0.0923 either way), and the top is now right: chances above 70%
-average 79% and came true 79% of the time; 70–80% → 78%, 80–90% → 83%
-(`unfolding.calibration.calibrated`). For returning seasons no form helped held out (one
-factor per stage, a smooth one, a single factor, or main's), each made log loss worse
-(1.801 → 1.83–1.85), so they are left uncalibrated (τ = 1). The Models tab shows the
-calibration chart.
+seasons' held-out scores (main seasons), maximising the winners' likelihood. On all main
+seasons *a* = 0.14, *b* = 0.70: τ is 1.70 with 14 queens left (sharper: early chances were
+slightly too flat), 1.15 with 8, 0.71 with 4 and 0.58 with 3. Held out, main seasons' log
+loss falls from 1.472 to 1.464 (per winner row; Brier 0.0919 either way), and the top is
+now right: chances of 70–80% came true 83% of the time, 80–90% 80% (`unfolding.calibration`).
+For returning seasons no form helped held out, with separate fits (one factor per stage, a
+smooth one, a single factor, or main's) or with the shared one (its own temperature, or one
+fitted on all seasons: 1.652 → 1.669 and 1.695), so they are left uncalibrated (τ = 1).
+The Models tab shows the calibration chart.
 
 **Uncertainty (added 2026-12-10).** Each chance comes with an 80% range from the
 coefficients' own uncertainty: 200 draws of the four weights from a normal with the
@@ -145,46 +158,46 @@ season-clustered covariance of the model the season's chances came from, pushed 
 same softmax (and temperature); the range is the 10th to 90th percentile
 (`p_lo`, `p_hi` in `unfolding.seasons[].queens[]`). The draws come from a small seeded
 generator (mulberry32, seed 20261210, Box–Muller), which the browser repeats exactly. Median
-width: 4 points over all chances, 12 points where the chance is above 20%
+width: 3 points over all chances, 10 points where the chance is above 20%
 (`unfolding.ranges`). This is the uncertainty of the model's weights, not of the show: a
 queen at 30% (22–38%) still loses seven times in ten. It leaves out the temperature's own
 uncertainty.
 
-**How good is it?** Held out, the winner's log loss per prediction point is 1.471 in main
+**How good is it?** Held out, the winner's log loss per prediction point is 1.464 in main
 seasons (calibrated) against 1.927 for a uniform guess over the remaining queens (returning:
-1.664 vs 2.006). How often the favourite is the eventual winner, by quarter of the season
+1.592 vs 2.006). How often the favourite is the eventual winner, by quarter of the season
 (`unfolding.cv`):
 
 | quarter of the season | 1st | 2nd | 3rd | 4th |
 |---|---|---|---|---|
-| main | 30 % | 47 % | 52 % | 56 % |
-| returning | 25 % | 40 % | 47 % | 48 % |
+| main | 30 % | 48 % | 52 % | 58 % |
+| returning | 34 % | 42 % | 49 % | 64 % |
 
 **When was the winner already the favourite?** `winner_favourite_from` gives, per season,
 the first episode from which the eventual winner was the favourite at every later prediction
 point up to the finale (`null` if she was not the favourite going into the finale), and
 `share_of_season` = that point's position among the season's prediction episodes. In main
-seasons the winner was the favourite going into the finale in 38 of 65; for those, she
-became the lasting favourite at a median 65 % of the way through, and in 13 seasons by
-halfway. Early lockdowns: th-02 (from episode 1), uk-06, ca-04, du-04, it-02 (all from
-episode 1). Returning: 11 of 23, median 57 %.
+seasons the winner was the favourite going into the finale in 40 of 65; for those, she
+became the lasting favourite at a median 65 % of the way through, and in 14 seasons by
+halfway. Early lockdowns, the favourite from episode 1 on: ca-04, du-04, it-02, th-02,
+uk-06. Returning: 15 of 23, median 71 %.
 
 **Biggest comebacks.** Winners with the lowest win probability in the second half of their
 season (`unfolding.upsets`):
 
 | winner | season | lowest P(win) | after episode | queens left |
 |---|---|---|---|---|
-| Trixie Mattel | us-as-03 | 1.0 % | 4 | 6 |
-| Myki Meeks | us-18 | 1.4 % | 10 | 7 |
-| Nymphia Wind | us-16 | 1.8 % | 12 | 5 |
-| Monét X Change | us-as-04 | 2.1 % | 9 | 4 |
-| Lana Cotta | fr-04 | 2.4 % | 6 | 5 |
-| Vanessa Van Cartier | nl-02 | 2.5 % | 4 | 6 |
-| Trinity the Tuck | us-as-04 | 2.7 % | 6 | 7 |
-| Priyanka | ca-01 | 2.9 % | 7 | 5 |
+| Trixie Mattel | us-as-03 | 0.7 % | 4 | 6 |
+| Nymphia Wind | us-16 | 1.7 % | 12 | 5 |
+| Myki Meeks | us-18 | 1.7 % | 10 | 7 |
+| Lana Cotta | fr-04 | 2.2 % | 6 | 5 |
+| Ginger Minj | us-as-10 | 2.4 % | 6 | 18 |
+| Vanessa Van Cartier | nl-02 | 2.4 % | 4 | 6 |
+| Violet Chachki | us-07 | 2.7 % | 9 | 6 |
+| Priyanka | ca-01 | 3.1 % | 7 | 5 |
 
-(Calibrated chances: the late-season ones are less extreme than before 2026-12-10, so
-these comebacks look a little less unlikely.)
+(Since 2026-12-10: calibrated, and from the shared fit. Late-season chances are less
+extreme than before, so most comebacks look a little less unlikely.)
 
 Trixie Mattel's All Stars 3 is a returning-format case: after episode 4 she had two bottoms
 and no win (`results`); she then won twice, and the finalists were picked by a jury of
@@ -289,7 +302,9 @@ helps about as much as finishing a quarter of the field higher.
 - B pools all episodes of a season, so the episode-level fits are a pseudo-likelihood; the
   clustered intervals account for that, the point estimates assume one set of weights fits
   episode 2 and episode 12 alike.
-- Returning formats are few (23) and varied; their numbers are rough.
+- Returning formats are few (23) and varied; their numbers are rough. B shares its weights
+  with main seasons, which helps them held out, but means B can't see what is special about
+  a format (points, jury votes, brackets).
 - D is right-censored, ignores that queens can turn invitations down, and its franchise
   effects mix "how many returning seasons this franchise has" with casting preference.
 - Ties in the final order (shared places, co-winners in All Stars 4) are handled the
