@@ -87,6 +87,15 @@ main.dr { padding-top: var(--cds-gap-md); }
 .dr-badge { font-size: 11px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--color-border-line); color: var(--color-fg-muted); white-space: nowrap; }
 .dr-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); align-items: start; }
 
+/* downloads */
+.dr-downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--cds-gap-md); }
+.dr-nowrap { white-space: nowrap; }
+.dr-download { display: grid; gap: var(--cds-gap-xs); }
+.dr-download-link { font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); }
+.dr-table details summary { cursor: pointer; color: var(--color-fg-muted); }
+.dr-table details p { white-space: normal; max-width: 50ch; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+
 /* records */
 .dr-records { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--cds-gap-md); }
 .dr-record { display: grid; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); align-content: start; }

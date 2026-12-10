@@ -26,3 +26,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 ## 2026-12-10
 
 - Dashboard: five tabs (Overview, Franchises, Seasons, Queens, Models) for cross-season views and phones. New datasets `season_records` and `lipsyncs`; `seasons` gets runner-up, Miss Congeniality, ties. Checked in jsdom (no errors on any tab) and in headless Chromium at phone and desktop widths (system libraries unpacked into ~/scratch/chromelibs, no install). Fixed on the way: redraws waited on requestAnimationFrame, which paused browsers skip; tied runners-up shared a colour in the frontrunner chart.
+- Data tab: every table as CSV/Parquet (and zipped), the DuckDB file, model outputs and dashboard JSON, made by export.py into web/downloads/ (9 MB, committed). Checked: no local paths in any file; served with the right types.
