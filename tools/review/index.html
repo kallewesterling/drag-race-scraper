@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b64be">
+<title>Review · The Werkroom</title>
+<style>
+  :root {
+    --bg: #f7f7f8; --panel: #fff; --fg: #17181a; --muted: #5d6169; --line: #dcdee3;
+    --accent: #1b64be; --accent-ink: #fff; --good: #1f7a3d; --warn: #b4560b; --radius: 12px;
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141518; --panel: #1d1f23; --fg: #eceef1; --muted: #a2a7b0; --line: #33363d; --accent: #5c9ded; --accent-ink: #0d1117; --good: #5fc27f; --warn: #f0a05a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  header { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 10px 16px 8px; border-bottom: 1px solid var(--line); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .brand { font-weight: 700; }
+  .count { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .bar { height: 4px; background: var(--line); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; margin-top: 8px; padding-bottom: 2px; scrollbar-width: none; }
+  .chips button { flex: none; font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line);
+                  background: var(--panel); color: var(--muted); }
+  .chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; }
+  .kind { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  h1 { font-size: 24px; line-height: 1.25; margin: 4px 0 8px; overflow-wrap: anywhere; }
+  .q { margin: 0 0 10px; }
+  .ctx { margin: 0 0 10px; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+  .ctx li { margin: 2px 0; }
+  .links a, .opt a { color: var(--accent); font-size: 14px; }
+  .links { margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .opts { display: grid; gap: 10px; }
+  .opt { display: block; width: 100%; text-align: left; font: inherit; color: var(--fg); background: var(--panel);
+         border: 2px solid var(--line); border-radius: var(--radius); padding: 12px 14px; cursor: pointer; }
+  .opt:active { transform: scale(.99); }
+  .opt.match { border-color: var(--good); }
+  .opt.was { border-color: var(--accent); }
+  .opt b { display: block; font-size: 17px; }
+  .opt .d { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .opt .l { display: flex; gap: 14px; margin-top: 6px; }
+  .opt .k { float: right; color: var(--muted); font-size: 12px; margin-left: 8px; }
+  .row { display: flex; gap: 10px; margin-top: 12px; }
+  .row button { flex: 1; font: inherit; padding: 12px; border-radius: var(--radius); border: 2px solid var(--line); background: transparent; color: var(--fg); }
+  .row .none { border-style: dashed; }
+  .notebox { margin-top: 12px; }
+  .notebox summary { color: var(--muted); font-size: 14px; cursor: pointer; }
+  textarea { width: 100%; min-height: 70px; margin-top: 6px; font: inherit; font-size: 16px; padding: 8px; border-radius: 8px;
+             border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+  .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--fg); color: var(--bg);
+           padding: 8px 14px; border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.on { opacity: .92; }
+  .err { color: var(--warn); }
+  .done { text-align: center; padding: 40px 10px; }
+  .done h1 { font-size: 28px; }
+  .muted { color: var(--muted); }
+  .nav { display: flex; justify-content: space-between; margin-top: 18px; font-size: 14px; }
+  .nav button { font: inherit; background: none; border: 0; color: var(--accent); padding: 6px 0; }
+  .nav button:disabled { color: var(--muted); opacity: .5; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><span class="brand">The Werkroom · review</span><span class="count" id="count"></span></div>
+  <div class="bar"><i id="bar" style="width:0"></i></div>
+  <div class="chips" id="chips" role="group" aria-label="Show"></div>
+</header>
+<main id="main"><p class="muted">Loading…</p></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const KINDS = {
+  judge: 'Guest judges', song: 'Songs', artist: 'Artists', queen_link: 'Queens linked by hand', duplicate: 'Duplicates on Wikidata',
+  conflict: 'Code vs. critique', mc_code: '“MC” codes', miss_congeniality: 'Miss Congeniality',
+};
+let data = null, filter = localStorage.getItem('wr-filter') || 'all', history = [], showing = null;
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k != null)); return n; };
+const toast = (t) => { const n = $('toast'); n.textContent = t; n.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => n.classList.remove('on'), 1400); };
+
+async function load() {
+  try {
+    const r = await fetch('/api/queue', { cache: 'no-store' });
+    data = await r.json();
+  } catch (e) { $('main').replaceChildren(el('p', { className: 'err', textContent: 'Can’t reach the review server on herdr. Is it running?' })); return; }
+  render();
+}
+
+function visible() { return data.items.filter((i) => filter === 'all' || i.kind === filter); }
+
+function header() {
+  $('count').textContent = `${data.answered} of ${data.total} answered`;
+  $('bar').style.width = `${data.total ? (100 * data.answered) / data.total : 0}%`;
+  const left = (k) => data.items.filter((i) => k === 'all' || i.kind === k).length;
+  const chip = (k, label) => el('button', { type: 'button', textContent: `${label} ${left(k)}`, onclick: () => { filter = k; localStorage.setItem('wr-filter', k); render(); } });
+  const chips = [chip('all', 'All'), ...Object.keys(data.kinds).map((k) => chip(k, KINDS[k] || k))];
+  chips.forEach((c, i) => c.setAttribute('aria-pressed', String((i === 0 ? 'all' : Object.keys(data.kinds)[i - 1]) === filter)));
+  $('chips').replaceChildren(...chips);
+}
+
+function render(item) {
+  header();
+  const it = item || visible()[0];
+  showing = it || null;
+  window.scrollTo(0, 0);
+  if (!it) {
+    $('main').replaceChildren(el('div', { className: 'done' },
+      el('h1', { textContent: filter === 'all' ? 'All done ✨' : 'Nothing left here' }),
+      el('p', { className: 'muted', textContent: 'Your answers are saved on herdr. Links to Wikidata go into the next build; the other answers are applied in the next working session with Claude.' }),
+      filter !== 'all' ? el('button', { className: 'opt', textContent: 'Show everything', onclick: () => { filter = 'all'; render(); } }) : null,
+      navRow()));
+    return;
+  }
+  const was = it._was;
+  const opts = it.options.map((o, i) => {
+    const b = el('button', { type: 'button', className: 'opt' + (o.match ? ' match' : '') + (was === o.value ? ' was' : '') },
+      i < 9 ? el('span', { className: 'k', textContent: String(i + 1) }) : null,
+      el('b', { textContent: o.label }),
+      o.detail ? el('span', { className: 'd', textContent: o.detail }) : null);
+    const links = [];
+    if (o.url) links.push(el('a', { href: o.url, target: '_blank', rel: 'noopener', textContent: 'Wikidata ↗' }));
+    if (o.wiki) links.push(el('a', { href: o.wiki, target: '_blank', rel: 'noopener', textContent: 'Wikipedia ↗' }));
+    if (links.length) { const l = el('span', { className: 'l' }, ...links); l.addEventListener('click', (e) => e.stopPropagation()); b.append(l); }
+    b.onclick = () => answer(it, o.value);
+    return b;
+  });
+  const note = el('textarea', { id: 'note', placeholder: 'Anything I should know (optional)', value: it._note || '' });
+  const notebox = el('details', { className: 'notebox', open: !!it._note }, el('summary', { textContent: 'Add a note' }), note);
+  const row = el('div', { className: 'row' },
+    it.none ? el('button', { type: 'button', className: 'none' + (was === 'none' ? ' was' : ''), textContent: it.none, onclick: () => answer(it, 'none') }) : null,
+    el('button', { type: 'button', textContent: 'Skip', onclick: () => answer(it, 'skip') }));
+  $('main').replaceChildren(
+    el('div', { className: 'kind', textContent: KINDS[it.kind] || it.kind }),
+    el('h1', { textContent: it.title }),
+    el('p', { className: 'q', textContent: it.question }),
+    it.context.length ? el('ul', { className: 'ctx' }, ...it.context.map((c) => el('li', { textContent: c }))) : null,
+    it.links.length ? el('p', { className: 'links' }, ...it.links.map((l) => el('a', { href: l.url, target: '_blank', rel: 'noopener', textContent: `${l.label} ↗` }))) : null,
+    el('div', { className: 'opts' }, ...opts), row, notebox, navRow());
+}
+
+function navRow() {
+  return el('div', { className: 'nav' },
+    el('button', { type: 'button', textContent: '← Back', disabled: !history.length, onclick: back }),
+    el('span', { className: 'muted', textContent: showing && showing._was ? 'answered before: tap to change' : '' }));
+}
+
+async function answer(it, value) {
+  const note = ($('note') || {}).value || '';
+  try {
+    const r = await fetch('/api/answer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: it.id, value, note }) });
+    if (!r.ok) throw new Error((await r.json()).error || r.status);
+  } catch (e) { toast(`Not saved: ${e.message}`); return; }
+  const before = it._was && it._was !== 'skip', after = value !== 'skip';
+  data.answered += (after ? 1 : 0) - (before ? 1 : 0);
+  history.push({ ...it, _was: value, _note: note });
+  data.items = data.items.filter((i) => i.id !== it.id);
+  if (value === 'skip') data.items.push(it);
+  toast(value === 'skip' ? 'Skipped' : 'Saved');
+  render();
+}
+
+function back() {
+  const it = history.pop();
+  if (!it) return;
+  data.items = [it, ...data.items.filter((i) => i.id !== it.id)];
+  render(it);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (!showing || e.target.tagName === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= showing.options.length) answer(showing, showing.options[n - 1].value);
+  else if (e.key === 'n' && showing.none) answer(showing, 'none');
+  else if (e.key === 's') answer(showing, 'skip');
+  else if (e.key === 'b' || e.key === 'Backspace') back();
+});
+load();
+</script>
+</body>
+</html>

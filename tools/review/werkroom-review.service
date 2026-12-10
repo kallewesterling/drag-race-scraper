@@ -1,0 +1,10 @@
+[Unit]
+Description=The Werkroom review queue, for a phone (tools/review/serve.py); answers to review/answers.jsonl
+
+[Service]
+WorkingDirectory=%h/code/drag-race-scraper
+ExecStart=/usr/bin/python3 %h/code/drag-race-scraper/tools/review/serve.py --port 8795
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
