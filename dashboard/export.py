@@ -18,6 +18,8 @@ from pathlib import Path
 
 import duckdb
 
+from linked import csv_metadata, dataset_jsonld, inject_jsonld
+
 DB = Path("output/dragrace.duckdb")
 ANALYSIS = Path("output/analysis")
 OUT = Path("web/data")
@@ -316,6 +318,9 @@ def export_downloads(con, built_at: str) -> None:
                      "rows": con.execute(f"SELECT count(*) FROM {name}").fetchone()[0], "columns": ", ".join(cols),
                      "csv": f"downloads/csv/{csv.name}", "csv_bytes": csv.stat().st_size,
                      "parquet": f"downloads/parquet/{pq.name}", "parquet_bytes": pq.stat().st_size})
+    # linked data: CSVW metadata beside the CSVs (so it is in the zip too)
+    (DOWNLOADS / "csv" / "csv-metadata.json").write_text(
+        json.dumps(csv_metadata(con, TABLES, built_at), indent=1, ensure_ascii=False))
     for fmt in ("csv", "parquet"):
         z = DOWNLOADS / f"drag-race-{fmt}.zip"
         with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
@@ -339,6 +344,15 @@ def export_downloads(con, built_at: str) -> None:
         rows.append({"kind": "dashboard", "name": f.stem, "file": f"data/{f.name}", "bytes": f.stat().st_size,
                      "rows": len(json.loads(f.read_text())["rows"])})
     write("downloads", rows, f"output/csv, output/parquet, {DB}, {ANALYSIS}", built_at)
+
+    # linked data: a schema.org Dataset description in the page's <head>
+    cols = ["seasons", "franchises", "queens", "lipsyncs", "first_year", "last_year"]
+    summary = dict(zip(cols, con.execute("""
+        SELECT (SELECT count(*) FROM seasons), (SELECT count(*) FROM franchises), (SELECT count(*) FROM queens),
+               (SELECT count(*) FROM lipsyncs), (SELECT min(year(premiere_date::DATE)) FROM seasons),
+               (SELECT max(year(premiere_date::DATE)) FROM seasons)""").fetchone()))
+    countries = [c for (c,) in con.execute("SELECT DISTINCT country FROM franchises WHERE country IS NOT NULL ORDER BY 1").fetchall()]
+    inject_jsonld(Path("web/index.html"), dataset_jsonld(summary, rows, built_at, countries))
 
 
 if __name__ == "__main__":

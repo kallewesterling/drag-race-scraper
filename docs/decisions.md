@@ -438,3 +438,28 @@ The build date matters because the data follow Wikipedia.
 (`/drag-race-scraper/`) now 404s. The local checkout, the Python package `dragrace` and the
 CLI `drag-race-scrape` keep their names (renaming them would break nothing for readers and
 gain nothing).
+
+## 2026-12-10 · Linked data, the light way: Wikidata IDs, CSVW, schema.org, Zenodo
+
+**Decision.** Four steps, no RDF store: (1) Zenodo archives each GitHub release with a
+DOI; (2) franchises and seasons get Wikidata IDs like queens (from the same Wikipedia
+`pageprops` lookup); (3) a schema.org `Dataset` description in the site's `<head>`;
+(4) W3C CSVW metadata beside the CSVs, with types, keys and URIs: each queen, season and
+franchise is identified by her page on the site and `owl:sameAs` her Wikidata item.
+
+**Options.** A Turtle/RDF export and a SPARQL endpoint (Wikidata already is the endpoint;
+a parallel graph would need upkeep few would use); contributing results to Wikidata
+(community rules, later and by hand).
+
+**Why.** These are what people who reuse data actually use: a citable DOI, IDs that join to
+Wikidata, discoverability, and a machine-readable schema. CSVW makes the RDF view derivable
+by standard tools without us maintaining one.
+
+**Consequences.**
+- A single-season franchise has one Wikipedia article, so its season and franchise share a
+  Wikidata item (9 seasons).
+- Queens without a Wikipedia article (275 of 802) have no Wikidata ID. Matching them by name
+  on Wikidata would risk wrong links; left for a reviewed pass.
+- Found on the way: list cells in the CSVs were Python reprs (`['us-04']`); now JSON arrays.
+- Keys and references are checked before they are declared, and `tests/test_csvw.py`
+  checks every value against its declared type.

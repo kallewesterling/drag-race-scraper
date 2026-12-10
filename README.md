@@ -113,6 +113,19 @@ understand. Placement codes are classified from each season's own legend
 | `docs/decisions.md` | decision log: what was decided and why |
 | `docs/log.md` | plain work log |
 
+## Linked data
+
+- **Wikidata.** Every franchise and season, and every queen with a Wikipedia article, carries
+  its Wikidata ID (`wikidata_qid`), so the tables join to anything in Wikidata.
+- **CSV on the Web.** `web/downloads/csv/csv-metadata.json` (also in the CSV zip) describes
+  every table in the W3C [CSVW](https://www.w3.org/TR/tabular-data-primer/) format: column
+  types, primary and foreign keys, and URIs. Each queen, season and franchise is identified
+  by her page on the site and declared `owl:sameAs` her Wikidata item, so a CSVW tool
+  (such as `csvw2rdf`) turns the tables into RDF.
+- **Dataset description.** The site's `<head>` carries a schema.org `Dataset` (JSON-LD), for
+  Google Dataset Search and other catalogues.
+- **DOI.** Each GitHub release is archived on Zenodo with a DOI (`.zenodo.json`).
+
 ## Use in research
 
 Researchers, students, journalists and fans are welcome to use the datasets (the

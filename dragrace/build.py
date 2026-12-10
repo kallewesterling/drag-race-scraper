@@ -218,8 +218,21 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
                 "eliminated": p["eliminated"],
             })
 
+    # ---- Wikidata items: a franchise's article is titled as the franchise (or `page` in the
+    # registry); a season's is its own page. A season without an article of its own
+    # redirects to the franchise's, so it gets no item (rather than the franchise's).
+    fr_page = {k: v.get("page", v["name"]) for k, v in franchises.items()}
+    page_meta = resolve_titles(set(fr_page.values()) | {r["wiki_page"] for r in season_rows.values()}, offline=offline)
+    meta = lambda t: page_meta.get(t) or {}
+    fr_canonical = {k: meta(t).get("canonical") for k, t in fr_page.items()}
+    for r in season_rows.values():
+        m = meta(r["wiki_page"])
+        own = m.get("canonical") and m.get("canonical") != fr_canonical.get(r["franchise_id"])
+        r["wikidata_qid"] = m.get("qid") if own or len([x for x in season_rows.values() if x["franchise_id"] == r["franchise_id"]]) == 1 else None
+
     tables = {
-        "franchises": [{"franchise_id": k, **v} for k, v in franchises.items()],
+        "franchises": [{"franchise_id": k, **{a: b for a, b in v.items() if a != "page"}, "wiki_page": fr_page[k],
+                        "wikidata_qid": meta(fr_page[k]).get("qid")} for k, v in franchises.items()],
         "seasons": [{k: v for k, v in r.items() if k not in ("order", "sort_key")} for r in season_rows.values()],
         "queens": queens,
         "appearances": appearances,
@@ -316,7 +329,11 @@ def write(tables: dict[str, list[dict]], report: dict, out_dir: Path) -> None:
     for name in TABLES:
         df = pd.DataFrame(tables[name])
         df.to_parquet(out_dir / "parquet" / f"{name}.parquet", index=False)
-        df.to_csv(out_dir / "csv" / f"{name}.csv", index=False)
+        # CSV has no lists: write list cells as JSON arrays (not Python's repr), so any tool can read them
+        lists = [c for c in df.columns if df[c].map(lambda v: isinstance(v, list)).any()]
+        flat = df.assign(**{c: df[c].map(lambda v: json.dumps(v, ensure_ascii=False) if isinstance(v, list) else v)
+                           for c in lists})
+        flat.to_csv(out_dir / "csv" / f"{name}.csv", index=False)
         con.register("_df", df)
         con.execute(f"CREATE TABLE {name} AS SELECT * FROM _df")
         con.unregister("_df")

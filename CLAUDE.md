@@ -17,6 +17,8 @@ meant to become blog posts, so **decisions and their reasons matter as much as c
 | `dragrace/views.sql` | DuckDB views over the tables |
 | `analysis/` | completeness audit and statistical models; each writes to `output/analysis/` |
 | `dashboard/export.py` | exports the dashboard's datasets from `output/` into `web/data/`, and the full tables and model outputs into `web/downloads/` (the Data tab) |
+| `dashboard/linked.py` | linked-data descriptions: CSVW `csv-metadata.json` (types, keys, URIs, Wikidata links) and the schema.org Dataset JSON-LD put into `web/index.html` |
+| `CITATION.cff`, `.zenodo.json` | how to cite; Zenodo's metadata for the DOI minted on each GitHub release |
 | `web/` | the dashboard: a static site (HTML, CSS, JS, vendored d3, `data/*.json`), published to GitHub Pages by `.github/workflows/pages.yml` |
 | `tests/` | `uv run pytest` (cached-page tests skip when nothing is cached) |
 | `README.md` | usage and layout, for people |
@@ -29,7 +31,7 @@ meant to become blog posts, so **decisions and their reasons matter as much as c
 
 When you change… | also update…
 ---|---
-a table, column or view | `SCHEMA.md`, `dragrace/views.sql`, a test, and anything in `analysis/`, `dashboard/export.py` or `web/js/` that reads it; a new or renamed table also goes in `TABLES` in `dashboard/export.py` (the Data tab)
+a table, column or view | `PRIMARY_KEYS`/`FOREIGN_KEYS` in `dashboard/linked.py` (checked by `tests/test_csvw.py`), `SCHEMA.md`, `dragrace/views.sql`, a test, and anything in `analysis/`, `dashboard/export.py` or `web/js/` that reads it; a new or renamed table also goes in `TABLES` in `dashboard/export.py` (the Data tab)
 `seasons.yml` (add/remove seasons) | counts in `README.md` and `SCHEMA.md` (franchises, seasons, references), the "left out" comment at the top of `seasons.yml`
 a code mapping or parsing rule | `SCHEMA.md` if it changes meaning; a unit or cached-page test
 a model | its page in `docs/models/`, then re-run it, re-export the dashboard data (`uv run python dashboard/export.py`) and commit `web/data/` and `web/downloads/`

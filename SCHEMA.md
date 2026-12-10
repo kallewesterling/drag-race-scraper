@@ -9,6 +9,11 @@
 It also writes `report.json`, a build report: row counts, codes with no mapping,
 unresolved names and consistency checks. Read it after every build.
 
+In the CSV files, list columns (such as `queens.names`) are JSON arrays, and
+`csv-metadata.json` beside them describes every table in the W3C CSV on the Web format:
+column types, primary and foreign keys, and links (each queen, season and franchise has a
+URI, her page on the site, and is `owl:sameAs` her Wikidata item where there is one).
+
 All data comes from English Wikipedia. `seasons.wiki_revision` records the page
 revision each season was parsed from.
 
@@ -41,7 +46,8 @@ the same `queen_id`.
 ## Tables
 
 ### `franchises`
-`franchise_id`, `name`, `country`, `format`
+`franchise_id`, `name`, `country`, `format`, `wiki_page` (the franchise's article),
+`wikidata_qid` (its Wikidata item; all 26 have one)
 
 `format` is one of:
 - `main`: new queens
@@ -53,7 +59,11 @@ the same `queen_id`.
 `season_id`, `franchise_id`, `number`, `format`, `country`, `wiki_page`, `wiki_revision`,
 `premiere_date`, `finale_date`, `n_episodes`, `n_queens`, `network`, `winner_queen_id`,
 and what the page's infobox claims, for the audit: `infobox_n_episodes`,
-`infobox_n_contestants`, `infobox_winner`, `infobox_release`
+`infobox_n_contestants`, `infobox_winner`, `infobox_release`, and `wikidata_qid`: the
+Wikidata item of the season's article. A franchise with only one season has one article
+for both, so its season and franchise share an item (9 seasons, such as `de-01`); a
+season whose page redirects to the franchise's article in a franchise with several
+seasons gets none (none do, as of 2026-12).
 
 ### `queens`
 `queen_id`, `name` (most recent billed name), `names` (every billed name), `wiki_title`,
