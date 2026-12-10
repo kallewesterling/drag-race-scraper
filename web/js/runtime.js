@@ -6,7 +6,11 @@
 //   dash.data(id)            {status: 'loading' | 'ok' | 'error', data: rows}; loads data/<id>.json
 //   dash.calc(id, {inputs, fn})  a dataset computed from others: fn(...inputRows)
 //   dash.params()            the page's parameters, kept in the URL (?season=us-16)
-//   dash.setParams(obj)      change parameters and redraw
+//   dash.setParams(obj)      change parameters and redraw (replaces the history entry)
+//   dash.go(obj)             navigate: set exactly these parameters, as a new history entry
+//   <a data-nav href="?tab=queens&queen=x">  a link handled by dash.go (no page load)
+//
+// Elements inside a [hidden] panel are not drawn; they are drawn when their tab is shown.
 //   dash.colors              the categorical series colours, resolved for the current scheme
 
 (function () {
@@ -24,12 +28,16 @@
   function schedule() {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(() => { queued = false; run(); });
+    // next frame, or a timer if frames are paused (background tabs, some headless browsers)
+    const go = () => { if (!queued) return; queued = false; run(); };
+    requestAnimationFrame(go);
+    setTimeout(go, 100);
   }
 
   function run() {
     for (const [name, fn] of draws) {
       document.querySelectorAll(`[data-draw="${CSS.escape(name)}"]`).forEach((el) => {
+        if (el.closest('[hidden]')) return;
         try { fn(el); } catch (e) { console.error(`draw "${name}" failed`, e); }
       });
     }
@@ -67,14 +75,26 @@
     data,
     calc(id, { inputs, fn }) { calcs.set(id, { inputs, fn, key: [], value: null }); },
     params: () => ({ ...params }),
-    setParams(next) {
-      params = { ...params, ...next };
-      for (const k of Object.keys(params)) if (params[k] == null || params[k] === '') delete params[k];
-      const q = new URLSearchParams(params).toString();
-      history.replaceState(null, '', `${location.pathname}${q ? `?${q}` : ''}${location.hash}`);
-      schedule();
-    },
+    setParams(next) { navigate({ ...params, ...next }, false); },
+    go(next) { navigate({ ...next }, true); },
   };
+
+  function navigate(next, push) {
+    params = next;
+    for (const k of Object.keys(params)) if (params[k] == null || params[k] === '') delete params[k];
+    const q = new URLSearchParams(params).toString();
+    const url = `${location.pathname}${q ? `?${q}` : ''}`;
+    if (push) { history.pushState(null, '', url); window.scrollTo(0, 0); } else history.replaceState(null, '', url + location.hash);
+    schedule();
+  }
+
+  window.addEventListener('popstate', () => { params = Object.fromEntries(new URLSearchParams(location.search)); schedule(); });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[data-nav]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    window.dash.go(Object.fromEntries(new URL(a.href, location.href).searchParams));
+  });
 
   // redraw on width changes (charts size themselves to their container) and scheme changes
   let lastWidth = document.documentElement.clientWidth;

@@ -63,8 +63,15 @@ def main() -> None:
     seasons = rows_of(con, """
         SELECT s.season_id, f.name AS franchise, s.franchise_id, s.country, s.format,
                s.number, year(s.premiere_date::DATE) AS year, s.premiere_date, s.finale_date,
-               s.n_queens, s.n_episodes, q.name AS winner,
+               s.n_queens, s.n_episodes, q.name AS winner, s.winner_queen_id AS winner_id,
+               (SELECT string_agg(q2.name, ', ' ORDER BY q2.name) FROM appearances a JOIN queens q2 USING (queen_id)
+                  WHERE a.season_id = s.season_id AND a.final_rank = 2) AS runner_up,
+               -- "Miss C" only: some seasons also use an unexplained "MC" code (see docs/decisions.md)
+               (SELECT string_agg(DISTINCT q3.name, ', ') FROM results r JOIN queens q3 USING (queen_id)
+                  WHERE r.season_id = s.season_id AND r.award = 'Miss C') AS miss_congeniality,
                (SELECT count(*) FROM lipsyncs l WHERE l.season_id = s.season_id) AS n_lipsyncs,
+               (SELECT count(DISTINCT p.lipsync_id) FROM lipsync_participants p JOIN lipsyncs l USING (lipsync_id)
+                  WHERE l.season_id = s.season_id AND p.result IN ('tie_won', 'tie_lost')) AS n_ties,
                s.winner_queen_id IS NULL AS airing
         FROM seasons s JOIN franchises f USING (franchise_id)
         LEFT JOIN queens q ON q.queen_id = s.winner_queen_id
@@ -99,6 +106,50 @@ def main() -> None:
     for r in grid:
         r["letter"] = PLACEMENT_LETTER.get(r["placement"], "?")
     write("track_records", grid, db, built_at)
+
+    # -- one row per queen per season: her record in that season
+    records = rows_of(con, """
+        WITH r AS (
+          SELECT * FROM results
+          QUALIFY row_number() OVER (PARTITION BY season_id, episode, queen_id ORDER BY stage DESC) = 1),
+        counts AS (
+          SELECT season_id, queen_id,
+                 count(*) FILTER (WHERE placement NOT IN ('guest', 'absent')) AS episodes,
+                 count(*) FILTER (WHERE won_challenge) AS wins,
+                 count(*) FILTER (WHERE placement = 'high') AS highs,
+                 count(*) FILTER (WHERE placement = 'safe') AS safes,
+                 count(*) FILTER (WHERE placement = 'low') AS lows,
+                 count(*) FILTER (WHERE in_bottom) AS bottoms
+          FROM r GROUP BY 1, 2),
+        awards AS (
+          SELECT season_id, queen_id, bool_or(award = 'Miss C') AS miss_congeniality FROM results GROUP BY 1, 2),
+        ls AS (
+          SELECT l.season_id, p.queen_id,
+                 count(*) FILTER (WHERE p.result IN ('won', 'tie_won')) AS ls_won,
+                 count(*) FILTER (WHERE p.result IN ('lost', 'tie_lost')) AS ls_lost
+          FROM lipsync_participants p JOIN lipsyncs l USING (lipsync_id)
+          WHERE p.queen_id IS NOT NULL GROUP BY 1, 2)
+        SELECT a.season_id, a.queen_id, q.name, a.final_rank, a.is_winner, a.age,
+               coalesce(c.episodes, 0) AS episodes, coalesce(c.wins, 0) AS wins, coalesce(c.highs, 0) AS highs,
+               coalesce(c.safes, 0) AS safes, coalesce(c.lows, 0) AS lows, coalesce(c.bottoms, 0) AS bottoms,
+               coalesce(ls.ls_won, 0) AS ls_won, coalesce(ls.ls_lost, 0) AS ls_lost,
+               coalesce(aw.miss_congeniality, false) AS miss_congeniality
+        FROM appearances a JOIN queens q USING (queen_id) JOIN seasons s USING (season_id)
+        LEFT JOIN counts c USING (season_id, queen_id) LEFT JOIN awards aw USING (season_id, queen_id)
+        LEFT JOIN ls USING (season_id, queen_id)
+        ORDER BY s.premiere_date, a.final_rank NULLS LAST, q.name""")
+    write("season_records", records, db, built_at)
+
+    # -- every lip sync, with its queens and their results
+    lipsyncs = rows_of(con, """
+        SELECT l.lipsync_id, l.season_id, l.episode, l.seq, l.song, l.artist,
+               list({'queen_id': p.queen_id, 'name': p.name, 'result': p.result, 'eliminated': p.eliminated}
+                    ORDER BY p.result DESC, p.name) AS queens
+        FROM lipsyncs l JOIN seasons s USING (season_id)
+        LEFT JOIN lipsync_participants p USING (lipsync_id)
+        GROUP BY l.lipsync_id, l.season_id, l.episode, l.seq, l.song, l.artist, s.premiere_date
+        ORDER BY s.premiere_date, l.episode, l.seq""")
+    write("lipsyncs", lipsyncs, db, built_at)
 
     # -- careers across franchises
     careers = rows_of(con, """

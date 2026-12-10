@@ -8,6 +8,13 @@
   const clear = (el) => el.querySelectorAll('svg, .dr-error, .dr-note').forEach((n) => n.remove());
 
   // ---------- frontrunners: P(win) by episode for the chosen season
+  // The top three finishers get the first three colours, in final order; tied places
+  // (two runners-up) get different colours, so every coloured line can be told apart.
+  const topSlots = (rows) => {
+    const top = d3.groups(rows.filter((r) => r.final_rank >= 1 && r.final_rank <= 3), (r) => r.queen_id).map(([, rs]) => rs[0])
+      .sort((a, b) => a.final_rank - b.final_rank || a.queen.localeCompare(b.queen)).slice(0, 3);
+    return new Map(top.map((r, i) => [r.queen_id, i]));
+  };
   dash.draw('frontrunners', (el) => {
     const d = dash.data('frontrunners');
     clear(el);
@@ -22,7 +29,7 @@
     const queens = d3.groups(rows, (r) => r.queen_id).map(([id, rs]) => ({ id, name: rs[0].queen, rank: rs[0].final_rank, rs: rs.sort((a, b) => a.episode - b.episode) }))
       .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99));
     const eps = [...new Set(rows.map((r) => +r.episode))].sort((a, b) => a - b);
-    const W = el.clientWidth, H = 260, m = { t: 10, r: 12, b: 28, l: 40 };
+    const W = el.clientWidth, H = 272, m = { t: 10, r: 12, b: 40, l: 40 };
     const x = d3.scaleLinear().domain(d3.extent(eps)).range([m.l, W - m.r]);
     const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
@@ -32,12 +39,13 @@
     svg.append('g').attr('transform', `translate(0,${H - m.b})`)
       .call(d3.axisBottom(x).tickValues(eps.filter((_, i) => i % Math.ceil(eps.length / Math.max(2, Math.floor(W / 40))) === 0)).tickFormat(d3.format('d')).tickSizeOuter(0));
     svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(pct).tickSizeOuter(0)).call((g) => g.select('.domain').remove());
-    svg.append('text').attr('class', 'dr-axis-label').attr('x', W - m.r).attr('y', H - 2).attr('text-anchor', 'end').text('after episode');
-    const color = (q) => (q.rank >= 1 && q.rank <= 3 ? dash.colors[q.rank - 1] : 'var(--cds-chart-muted)');
+    svg.append('text').attr('class', 'dr-axis-label').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('after episode');
+    const slots = topSlots(rows);
+    const color = (q) => (slots.has(q.id) ? dash.colors[slots.get(q.id)] : 'var(--cds-chart-muted)');
     const line = d3.line().x((r) => x(+r.episode)).y((r) => y(+r.p_win));
     const ordered = [...queens].reverse(); // top finishers drawn last, on top
     svg.append('g').selectAll('path').data(ordered).join('path').attr('d', (q) => line(q.rs)).attr('fill', 'none')
-      .style('stroke', color).attr('stroke-width', (q) => (q.rank >= 1 && q.rank <= 3 ? 2 : 1)).attr('stroke-linejoin', 'round');
+      .style('stroke', color).attr('stroke-width', (q) => (slots.has(q.id) ? 2 : 1)).attr('stroke-linejoin', 'round');
     // hover: crosshair and the leaders at that episode
     const tip = drTip(el);
     const cross = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').attr('visibility', 'hidden');
@@ -56,12 +64,13 @@
     const d = dash.data('frontrunners');
     const sid = drSeason();
     if (d.status !== 'ok' || !sid) { el.replaceChildren(); return; }
-    const rows = d.data.filter((r) => r.season_id === sid && r.final_rank >= 1 && r.final_rank <= 3);
-    const top = d3.groups(rows, (r) => r.queen_id).map(([, rs]) => rs[0]).sort((a, b) => a.final_rank - b.final_rank);
+    const rows = d.data.filter((r) => r.season_id === sid);
+    const slots = topSlots(rows);
+    const top = [...slots.keys()].map((id) => rows.find((r) => r.queen_id === id));
     const place = ['Winner', 'Second', 'Third'];
     el.replaceChildren(...top.map((r) => {
       const s = document.createElement('span'); const sw = document.createElement('i');
-      sw.className = 'dr-swatch'; sw.style.background = dash.colors[r.final_rank - 1];
+      sw.className = 'dr-swatch'; sw.style.background = dash.colors[slots.get(r.queen_id)];
       s.append(sw, document.createTextNode(`${r.queen} (${place[r.final_rank - 1] || r.final_rank})`)); return s;
     }), ...(top.length ? [(() => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'dr-swatch'; sw.style.background = 'var(--cds-chart-muted)'; s.append(sw, document.createTextNode('Everyone else')); return s; })()] : []));
   });
@@ -166,11 +175,10 @@
     const d = dash.data('upsets');
     const s = dash.data('seasons');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
-    const label = (sid) => ((s.status === 'ok' && s.data.find((r) => r.season_id === sid)) || {}).label || sid;
     tb.replaceChildren(...d.data.slice(0, 10).map((r) => {
       const tr = document.createElement('tr'); tr.dataset.key = r.queen_id;
-      [[r.name], [label(r.season_id)], [pct(r.min_p_win), 1], [r.episode, 1]].forEach(([v, num]) => {
-        const td = document.createElement('td'); if (num) td.className = 'num'; td.textContent = v; tr.append(td);
+      [[drQueenLink(r.queen_id, r.name)], [s.status === 'ok' ? drSeasonLink(r.season_id) : r.season_id], [pct(r.min_p_win), 1], [r.episode, 1]].forEach(([v, num]) => {
+        const td = document.createElement('td'); if (num) td.className = 'num'; td.append(v); tr.append(td);
       });
       return tr;
     }));

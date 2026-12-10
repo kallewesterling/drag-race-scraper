@@ -22,3 +22,7 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - Open: us-16 has an unexplained `MC` code (Sapphira Cristál) next to "Miss C"; lip sync smackdowns give eliminated queens competitive codes (the model skips them).
 - Dashboard: added the frontrunner chart (per season), the placement and casting section, and the lip sync section (reframed: "is anyone a better lip syncer?", since no interval excludes 0). 15 datasets uploaded; export keeps each queen's last finale round (`results.stage`).
 - Dashboard rebuilt as a static site in `web/` for publishing (GitHub Pages workflow added, not yet enabled). Export writes `web/data/`. Smoke-tested in jsdom (no errors, every element drawn, season parameter works); not yet seen in a real browser here (headless Chromium lacks system libraries on herdr).
+
+## 2026-12-10
+
+- Dashboard: five tabs (Overview, Franchises, Seasons, Queens, Models) for cross-season views and phones. New datasets `season_records` and `lipsyncs`; `seasons` gets runner-up, Miss Congeniality, ties. Checked in jsdom (no errors on any tab) and in headless Chromium at phone and desktop widths (system libraries unpacked into ~/scratch/chromelibs, no install). Fixed on the way: redraws waited on requestAnimationFrame, which paused browsers skip; tied runners-up shared a colour in the frontrunner chart.

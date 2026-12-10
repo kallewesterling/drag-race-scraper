@@ -38,9 +38,11 @@ Pages are fetched from the Wikimedia REST API. A `settings.yml` (see
 
 ## Dashboard
 
-`web/` is a static website: track records for every season, who was the favourite
-episode by episode, what predicts placement and All Stars casting, and lip sync
-strength. It needs no build step and can be hosted anywhere that serves files.
+`web/` is a static website with five tabs: **Overview** (the whole show over time,
+franchises compared, who gets invited back, records, songs), **Franchises** (one
+franchise across its seasons), **Seasons** (track records, the favourite episode by
+episode, every lip sync), **Queens** (a profile for every queen) and **Models**. It needs
+no build step and can be hosted anywhere that serves files.
 
 ```sh
 uv run --group analysis python analysis/placement_model.py   # models → output/analysis/
