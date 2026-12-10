@@ -12,6 +12,11 @@ abstract: >-
   Every season of every Drag Race franchise, scraped from English Wikipedia into linked
   tables (seasons, episodes, queens, placements, lip syncs, judges, challenges), with
   models of placement, All Stars casting and lip sync strength, and a web dashboard.
+doi: 10.5281/zenodo.25055050
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25055050
+    description: All versions; resolves to the latest. Each release also has its own DOI on Zenodo.
 repository-code: "https://github.com/kallewesterling/the-werkroom"
 url: "https://westerling.nu/the-werkroom/"
 license: CC-BY-SA-4.0

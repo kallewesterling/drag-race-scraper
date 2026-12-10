@@ -91,6 +91,14 @@ python3 -m http.server -d web 8000 # preview the dashboard at http://localhost:8
   opens a PR only when rows change.
 - Publishing happens when `web/` changes on `main` (once GitHub Pages is set to "GitHub Actions" in the repo settings).
 
+## Releases and the DOI
+
+Zenodo archives every GitHub release (metadata from `.zenodo.json`). The concept DOI
+10.5281/zenodo.25055050 (all versions, resolves to the latest) is in `CITATION.cff`, README,
+the Data tab and `dashboard/linked.py`; don't put a version DOI there. Tag releases
+`vYYYY.MM.DD` after the data build they contain, and only when asked: a release is public
+and permanent on Zenodo.
+
 ## Scheduled refresh
 
 `scripts/refresh.sh`, daily at 08:00 (systemd user timer `drag-race-refresh`, units in

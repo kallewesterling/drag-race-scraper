@@ -7,6 +7,7 @@
  ],
  "dc:title": "The Werkroom: Drag Race in data",
  "dc:creator": "Kalle Westerling",
+ "dc:identifier": "https://doi.org/10.5281/zenodo.25055050",
  "dc:license": {
   "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
  },

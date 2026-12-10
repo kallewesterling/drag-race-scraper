@@ -9,5 +9,6 @@ Code that made it: https://github.com/kallewesterling/the-werkroom
 
 Use in research: welcome, no need to ask. Please cite
   Westerling, Kalle (2026). The Werkroom: Drag Race in data. Dataset, built 2026-12-10.
-  https://westerling.nu/the-werkroom/
+  https://doi.org/10.5281/zenodo.25055050
+  (site: https://westerling.nu/the-werkroom/)
 (also in https://github.com/kallewesterling/the-werkroom/blob/main/CITATION.cff)
