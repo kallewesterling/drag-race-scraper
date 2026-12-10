@@ -231,6 +231,8 @@ def main():
                       "question": f"The track record says {code}" + (f" ({desc[0][0]})" if desc else "")
                                   + f", but the episode summary's critique of her is {crit}. Which is right?",
                       "context": [f"{k}: {v}" for k, v in facts],
+                      "summary": (q("SELECT summary FROM episodes WHERE season_id = ? AND episode = ?", sid, int(ep)) or [[None]])[0][0],
+                      "highlight": who,
                       "links": [{"label": f"{seasons[sid]} on Wikipedia", "url": wp(sid)}],
                       "options": [{"value": "code", "label": f"The track record ({code})"},
                                   {"value": "critique", "label": f"The critique ({crit})"},
