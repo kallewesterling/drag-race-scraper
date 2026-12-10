@@ -1,0 +1,1353 @@
+{
+ "be-01": {
+  "franchise_id": "be",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 10,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 8,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.3,
+  "share_challenge_untyped": 0.12,
+  "issues": []
+ },
+ "be-02": {
+  "franchise_id": "be",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 9,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 8,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.36,
+  "share_challenge_untyped": 0.12,
+  "issues": [
+   {
+    "kind": "note",
+    "msg": "1 lip sync participants with no result (showcase or finale performances)"
+   }
+  ]
+ },
+ "br-01": {
+  "franchise_id": "br",
+  "airing": false,
+  "n_episodes": 12,
+  "n_queens": 12,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 10,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.33,
+  "share_challenge_untyped": 0.17,
+  "issues": []
+ },
+ "br-02": {
+  "franchise_id": "br",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 10,
+  "n_lipsyncs": 13,
+  "episodes_with_judges": 8,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.59,
+  "share_challenge_untyped": 0.3,
+  "issues": []
+ },
+ "ca-01": {
+  "franchise_id": "ca",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 12,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 10,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.31,
+  "share_challenge_untyped": 0.1,
+  "issues": []
+ },
+ "ca-02": {
+  "franchise_id": "ca",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 12,
+  "n_lipsyncs": 12,
+  "episodes_with_judges": 10,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.33,
+  "share_challenge_untyped": 0.1,
+  "issues": []
+ },
+ "ca-03": {
+  "franchise_id": "ca",
+  "airing": false,
+  "n_episodes": 9,
+  "n_queens": 12,
+  "n_lipsyncs": 9,
+  "episodes_with_judges": 9,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.29,
+  "share_challenge_untyped": 0.11,
+  "issues": []
+ },
+ "ca-04": {
+  "franchise_id": "ca",
+  "airing": false,
+  "n_episodes": 9,
+  "n_queens": 11,
+  "n_lipsyncs": 16,
+  "episodes_with_judges": 9,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.32,
+  "share_challenge_untyped": 0.11,
+  "issues": []
+ },
+ "ca-05": {
+  "franchise_id": "ca",
+  "airing": false,
+  "n_episodes": 9,
+  "n_queens": 11,
+  "n_lipsyncs": 14,
+  "episodes_with_judges": 9,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.38,
+  "share_challenge_untyped": 0.11,
+  "issues": []
+ },
+ "ca-06": {
+  "franchise_id": "ca",
+  "airing": false,
+  "n_episodes": 9,
+  "n_queens": 12,
+  "n_lipsyncs": 16,
+  "episodes_with_judges": 9,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.47,
+  "share_challenge_untyped": 0.33,
+  "issues": [
+   {
+    "kind": "note",
+    "msg": "2 lip sync participants with no result (showcase or finale performances)"
+   }
+  ]
+ },
+ "ca-07": {
+  "franchise_id": "ca",
+  "airing": true,
+  "n_episodes": 4,
+  "n_queens": 12,
+  "n_lipsyncs": 4,
+  "episodes_with_judges": 4,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.71,
+  "share_challenge_untyped": 0.25,
+  "issues": [
+   {
+    "kind": "mismatch",
+    "msg": "episodes: 4 parsed, infobox says 3"
+   },
+   {
+    "kind": "missing",
+    "msg": "1 lip syncs without participants"
+   }
+  ]
+ },
+ "ca-as-01": {
+  "franchise_id": "ca-as",
+  "airing": false,
+  "n_episodes": 6,
+  "n_queens": 9,
+  "n_lipsyncs": 9,
+  "episodes_with_judges": 5,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.22,
+  "share_challenge_untyped": 0.5,
+  "issues": []
+ },
+ "ca-vtw-01": {
+  "franchise_id": "ca-vtw",
+  "airing": false,
+  "n_episodes": 6,
+  "n_queens": 9,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 6,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.25,
+  "share_challenge_untyped": 0.33,
+  "issues": []
+ },
+ "ca-vtw-02": {
+  "franchise_id": "ca-vtw",
+  "airing": false,
+  "n_episodes": 6,
+  "n_queens": 9,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 6,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.24,
+  "share_challenge_untyped": 0.33,
+  "issues": []
+ },
+ "cl-01": {
+  "franchise_id": "cl",
+  "airing": false,
+  "n_episodes": 24,
+  "n_queens": 17,
+  "n_lipsyncs": 0,
+  "episodes_with_judges": 0,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.71,
+  "share_challenge_untyped": 1.0,
+  "issues": [
+   {
+    "kind": "confirmed",
+    "msg": "no lip syncs"
+   },
+   {
+    "kind": "confirmed",
+    "msg": "no episode facts (summary bullets)"
+   },
+   {
+    "kind": "note",
+    "msg": "guest judges for only 0 of 24 episodes"
+   }
+  ]
+ },
+ "cl-02": {
+  "franchise_id": "cl",
+  "airing": false,
+  "n_episodes": 31,
+  "n_queens": 15,
+  "n_lipsyncs": 0,
+  "episodes_with_judges": 0,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.56,
+  "share_challenge_untyped": 1.0,
+  "issues": [
+   {
+    "kind": "confirmed",
+    "msg": "no lip syncs"
+   },
+   {
+    "kind": "confirmed",
+    "msg": "no episode facts (summary bullets)"
+   },
+   {
+    "kind": "note",
+    "msg": "guest judges for only 0 of 31 episodes"
+   }
+  ]
+ },
+ "de-01": {
+  "franchise_id": "de",
+  "airing": false,
+  "n_episodes": 12,
+  "n_queens": 11,
+  "n_lipsyncs": 11,
+  "episodes_with_judges": 9,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.31,
+  "share_challenge_untyped": 0.25,
+  "issues": []
+ },
+ "du-01": {
+  "franchise_id": "du",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 10,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 2,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.28,
+  "share_challenge_untyped": 0,
+  "issues": [
+   {
+    "kind": "note",
+    "msg": "guest judges for only 2 of 8 episodes"
+   }
+  ]
+ },
+ "du-02": {
+  "franchise_id": "du",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 10,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 2,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.18,
+  "share_challenge_untyped": 0.12,
+  "issues": [
+   {
+    "kind": "note",
+    "msg": "guest judges for only 2 of 8 episodes"
+   }
+  ]
+ },
+ "du-03": {
+  "franchise_id": "du",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 10,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 7,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.3,
+  "share_challenge_untyped": 0,
+  "issues": []
+ },
+ "du-04": {
+  "franchise_id": "du",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 10,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 8,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.27,
+  "share_challenge_untyped": 0,
+  "issues": []
+ },
+ "du-vtw-01": {
+  "franchise_id": "du-vtw",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 11,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 4,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.29,
+  "share_challenge_untyped": 0.38,
+  "issues": [
+   {
+    "kind": "note",
+    "msg": "1 queen(s) unranked by Wikipedia: ['— N/a']"
+   }
+  ]
+ },
+ "es-01": {
+  "franchise_id": "es",
+  "airing": false,
+  "n_episodes": 9,
+  "n_queens": 10,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 7,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.31,
+  "share_challenge_untyped": 0.22,
+  "issues": [
+   {
+    "kind": "note",
+    "msg": "1 lip sync participants with no result (showcase or finale performances)"
+   }
+  ]
+ },
+ "es-02": {
+  "franchise_id": "es",
+  "airing": false,
+  "n_episodes": 11,
+  "n_queens": 12,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 9,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.3,
+  "share_challenge_untyped": 0.36,
+  "issues": []
+ },
+ "es-03": {
+  "franchise_id": "es",
+  "airing": false,
+  "n_episodes": 11,
+  "n_queens": 13,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 9,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.36,
+  "share_challenge_untyped": 0.09,
+  "issues": []
+ },
+ "es-04": {
+  "franchise_id": "es",
+  "airing": false,
+  "n_episodes": 12,
+  "n_queens": 12,
+  "n_lipsyncs": 15,
+  "episodes_with_judges": 8,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.45,
+  "share_challenge_untyped": 0.42,
+  "issues": [
+   {
+    "kind": "note",
+    "msg": "4 lip sync participants with no result (showcase or finale performances)"
+   }
+  ]
+ },
+ "es-05": {
+  "franchise_id": "es",
+  "airing": false,
+  "n_episodes": 11,
+  "n_queens": 12,
+  "n_lipsyncs": 12,
+  "episodes_with_judges": 6,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.6,
+  "share_challenge_untyped": 0.55,
+  "issues": []
+ },
+ "es-06": {
+  "franchise_id": "es",
+  "airing": true,
+  "n_episodes": 11,
+  "n_queens": 12,
+  "n_lipsyncs": 9,
+  "episodes_with_judges": 0,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.62,
+  "share_challenge_untyped": 1.0,
+  "issues": [
+   {
+    "kind": "mismatch",
+    "msg": "episodes: 11 parsed, infobox says 10"
+   },
+   {
+    "kind": "confirmed",
+    "msg": "no episode facts (summary bullets)"
+   },
+   {
+    "kind": "note",
+    "msg": "guest judges for only 0 of 11 episodes"
+   }
+  ]
+ },
+ "es-as-01": {
+  "franchise_id": "es-as",
+  "airing": false,
+  "n_episodes": 7,
+  "n_queens": 9,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 5,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.24,
+  "share_challenge_untyped": 0.29,
+  "issues": []
+ },
+ "fr-01": {
+  "franchise_id": "fr",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 10,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 8,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.27,
+  "share_challenge_untyped": 0,
+  "issues": []
+ },
+ "fr-02": {
+  "franchise_id": "fr",
+  "airing": false,
+  "n_episodes": 9,
+  "n_queens": 11,
+  "n_lipsyncs": 9,
+  "episodes_with_judges": 8,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.26,
+  "share_challenge_untyped": 0.22,
+  "issues": [
+   {
+    "kind": "note",
+    "msg": "1 lip sync participants with no result (showcase or finale performances)"
+   }
+  ]
+ },
+ "fr-03": {
+  "franchise_id": "fr",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 10,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 7,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.48,
+  "share_challenge_untyped": 0.12,
+  "issues": []
+ },
+ "fr-04": {
+  "franchise_id": "fr",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 10,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 6,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.25,
+  "share_challenge_untyped": 0.25,
+  "issues": []
+ },
+ "fr-as-01": {
+  "franchise_id": "fr-as",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 10,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 6,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.47,
+  "share_challenge_untyped": 0.12,
+  "issues": []
+ },
+ "global-as-01": {
+  "franchise_id": "global-as",
+  "airing": false,
+  "n_episodes": 12,
+  "n_queens": 12,
+  "n_lipsyncs": 18,
+  "episodes_with_judges": 11,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.28,
+  "share_challenge_untyped": 0.25,
+  "issues": []
+ },
+ "it-01": {
+  "franchise_id": "it",
+  "airing": false,
+  "n_episodes": 6,
+  "n_queens": 8,
+  "n_lipsyncs": 7,
+  "episodes_with_judges": 6,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.37,
+  "share_challenge_untyped": 0,
+  "issues": [
+   {
+    "kind": "note",
+    "msg": "1 queen(s) unranked by Wikipedia: ['Disqualified']"
+   }
+  ]
+ },
+ "it-02": {
+  "franchise_id": "it",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 10,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 8,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.4,
+  "share_challenge_untyped": 0,
+  "issues": []
+ },
+ "it-03": {
+  "franchise_id": "it",
+  "airing": false,
+  "n_episodes": 12,
+  "n_queens": 13,
+  "n_lipsyncs": 11,
+  "episodes_with_judges": 11,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.41,
+  "share_challenge_untyped": 0.17,
+  "issues": []
+ },
+ "mx-01": {
+  "franchise_id": "mx",
+  "airing": false,
+  "n_episodes": 12,
+  "n_queens": 11,
+  "n_lipsyncs": 11,
+  "episodes_with_judges": 10,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.26,
+  "share_challenge_untyped": 0.25,
+  "issues": []
+ },
+ "mx-02": {
+  "franchise_id": "mx",
+  "airing": false,
+  "n_episodes": 12,
+  "n_queens": 13,
+  "n_lipsyncs": 11,
+  "episodes_with_judges": 10,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.36,
+  "share_challenge_untyped": 0.25,
+  "issues": []
+ },
+ "mx-lr-01": {
+  "franchise_id": "mx-lr",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 11,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 5,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.38,
+  "share_challenge_untyped": 0.5,
+  "issues": []
+ },
+ "nl-01": {
+  "franchise_id": "nl",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 10,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 8,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.24,
+  "share_challenge_untyped": 0.12,
+  "issues": []
+ },
+ "nl-02": {
+  "franchise_id": "nl",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 10,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 8,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.2,
+  "share_challenge_untyped": 0,
+  "issues": []
+ },
+ "ph-01": {
+  "franchise_id": "ph",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 12,
+  "n_lipsyncs": 12,
+  "episodes_with_judges": 10,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.29,
+  "share_challenge_untyped": 0.2,
+  "issues": []
+ },
+ "ph-02": {
+  "franchise_id": "ph",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 12,
+  "n_lipsyncs": 12,
+  "episodes_with_judges": 10,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.12,
+  "share_challenge_untyped": 0.1,
+  "issues": []
+ },
+ "ph-03": {
+  "franchise_id": "ph",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 11,
+  "n_lipsyncs": 13,
+  "episodes_with_judges": 10,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.39,
+  "share_challenge_untyped": 0.1,
+  "issues": []
+ },
+ "ph-04": {
+  "franchise_id": "ph",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 12,
+  "n_lipsyncs": 12,
+  "episodes_with_judges": 0,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.64,
+  "share_challenge_untyped": 1.0,
+  "issues": [
+   {
+    "kind": "note",
+    "msg": "1 queen(s) unranked by Wikipedia: ['—']"
+   },
+   {
+    "kind": "confirmed",
+    "msg": "no episode facts (summary bullets)"
+   },
+   {
+    "kind": "note",
+    "msg": "guest judges for only 0 of 10 episodes"
+   }
+  ]
+ },
+ "ph-sr-01": {
+  "franchise_id": "ph-sr",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 12,
+  "n_lipsyncs": 14,
+  "episodes_with_judges": 10,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.46,
+  "share_challenge_untyped": 0.1,
+  "issues": []
+ },
+ "se-01": {
+  "franchise_id": "se",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 9,
+  "n_lipsyncs": 7,
+  "episodes_with_judges": 7,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.23,
+  "share_challenge_untyped": 0.12,
+  "issues": [
+   {
+    "kind": "confirmed",
+    "msg": "elimination episodes without a lip sync: [8]"
+   }
+  ]
+ },
+ "th-01": {
+  "franchise_id": "th",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 10,
+  "n_lipsyncs": 7,
+  "episodes_with_judges": 7,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.24,
+  "share_challenge_untyped": 0.38,
+  "issues": []
+ },
+ "th-02": {
+  "franchise_id": "th",
+  "airing": false,
+  "n_episodes": 13,
+  "n_queens": 14,
+  "n_lipsyncs": 11,
+  "episodes_with_judges": 11,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.2,
+  "share_challenge_untyped": 0.23,
+  "issues": [
+   {
+    "kind": "note",
+    "msg": "1 queen(s) unranked by Wikipedia: ['Disqualified']"
+   }
+  ]
+ },
+ "th-03": {
+  "franchise_id": "th",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 11,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 10,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.34,
+  "share_challenge_untyped": 0,
+  "issues": []
+ },
+ "uk-01": {
+  "franchise_id": "uk",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 10,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 8,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.34,
+  "share_challenge_untyped": 0.12,
+  "issues": []
+ },
+ "uk-02": {
+  "franchise_id": "uk",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 12,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 10,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.39,
+  "share_challenge_untyped": 0.2,
+  "issues": []
+ },
+ "uk-03": {
+  "franchise_id": "uk",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 12,
+  "n_lipsyncs": 11,
+  "episodes_with_judges": 10,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.38,
+  "share_challenge_untyped": 0.4,
+  "issues": []
+ },
+ "uk-04": {
+  "franchise_id": "uk",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 12,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 10,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.24,
+  "share_challenge_untyped": 0.1,
+  "issues": []
+ },
+ "uk-05": {
+  "franchise_id": "uk",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 10,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 10,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.36,
+  "share_challenge_untyped": 0.2,
+  "issues": []
+ },
+ "uk-06": {
+  "franchise_id": "uk",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 12,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 10,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.32,
+  "share_challenge_untyped": 0,
+  "issues": []
+ },
+ "uk-07": {
+  "franchise_id": "uk",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 12,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 10,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.43,
+  "share_challenge_untyped": 0.1,
+  "issues": []
+ },
+ "uk-08": {
+  "franchise_id": "uk",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 12,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 9,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.4,
+  "share_challenge_untyped": 0.2,
+  "issues": []
+ },
+ "uk-vtw-01": {
+  "franchise_id": "uk-vtw",
+  "airing": false,
+  "n_episodes": 6,
+  "n_queens": 9,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 6,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.19,
+  "share_challenge_untyped": 0.17,
+  "issues": []
+ },
+ "uk-vtw-02": {
+  "franchise_id": "uk-vtw",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 11,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 8,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.28,
+  "share_challenge_untyped": 0.12,
+  "issues": []
+ },
+ "uk-vtw-03": {
+  "franchise_id": "uk-vtw",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 10,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 8,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.32,
+  "share_challenge_untyped": 0.38,
+  "issues": []
+ },
+ "us-01": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 9,
+  "n_queens": 9,
+  "n_lipsyncs": 7,
+  "episodes_with_judges": 6,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.25,
+  "share_challenge_untyped": 0.33,
+  "issues": [
+   {
+    "kind": "confirmed",
+    "msg": "eliminated without lip syncing: ['Rebecca Glasscock (e8)']"
+   }
+  ]
+ },
+ "us-02": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 12,
+  "n_queens": 12,
+  "n_lipsyncs": 10,
+  "episodes_with_judges": 9,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.33,
+  "share_challenge_untyped": 0.5,
+  "issues": [
+   {
+    "kind": "confirmed",
+    "msg": "eliminated without lip syncing: ['Jujubee (e11)']"
+   }
+  ]
+ },
+ "us-03": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 16,
+  "n_queens": 13,
+  "n_lipsyncs": 13,
+  "episodes_with_judges": 12,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.29,
+  "share_challenge_untyped": 0.38,
+  "issues": [
+   {
+    "kind": "confirmed",
+    "msg": "eliminated without lip syncing: ['Alexis Mateo (e15)']"
+   }
+  ]
+ },
+ "us-04": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 14,
+  "n_queens": 13,
+  "n_lipsyncs": 12,
+  "episodes_with_judges": 12,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.39,
+  "share_challenge_untyped": 0.43,
+  "issues": [
+   {
+    "kind": "note",
+    "msg": "1 queen(s) unranked by Wikipedia: ['Disqualified']"
+   }
+  ]
+ },
+ "us-05": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 14,
+  "n_queens": 14,
+  "n_lipsyncs": 12,
+  "episodes_with_judges": 12,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.37,
+  "share_challenge_untyped": 0.29,
+  "issues": []
+ },
+ "us-06": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 14,
+  "n_queens": 14,
+  "n_lipsyncs": 12,
+  "episodes_with_judges": 12,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.38,
+  "share_challenge_untyped": 0.21,
+  "issues": []
+ },
+ "us-07": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 14,
+  "n_queens": 14,
+  "n_lipsyncs": 12,
+  "episodes_with_judges": 12,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.43,
+  "share_challenge_untyped": 0.5,
+  "issues": []
+ },
+ "us-08": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 12,
+  "n_lipsyncs": 9,
+  "episodes_with_judges": 9,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.39,
+  "share_challenge_untyped": 0.1,
+  "issues": []
+ },
+ "us-09": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 14,
+  "n_queens": 14,
+  "n_lipsyncs": 14,
+  "episodes_with_judges": 12,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.44,
+  "share_challenge_untyped": 0.36,
+  "issues": []
+ },
+ "us-10": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 14,
+  "n_queens": 14,
+  "n_lipsyncs": 15,
+  "episodes_with_judges": 12,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.42,
+  "share_challenge_untyped": 0.29,
+  "issues": []
+ },
+ "us-11": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 14,
+  "n_queens": 15,
+  "n_lipsyncs": 15,
+  "episodes_with_judges": 12,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.4,
+  "share_challenge_untyped": 0.29,
+  "issues": []
+ },
+ "us-12": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 14,
+  "n_queens": 13,
+  "n_lipsyncs": 17,
+  "episodes_with_judges": 12,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.29,
+  "share_challenge_untyped": 0.36,
+  "issues": [
+   {
+    "kind": "note",
+    "msg": "1 queen(s) unranked by Wikipedia: ['Disqualified']"
+   },
+   {
+    "kind": "note",
+    "msg": "6 lip sync participants with no result (showcase or finale performances)"
+   }
+  ]
+ },
+ "us-13": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 16,
+  "n_queens": 13,
+  "n_lipsyncs": 32,
+  "episodes_with_judges": 14,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.31,
+  "share_challenge_untyped": 0.19,
+  "issues": [
+   {
+    "kind": "note",
+    "msg": "9 lip sync participants with no result (showcase or finale performances)"
+   }
+  ]
+ },
+ "us-14": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 16,
+  "n_queens": 14,
+  "n_lipsyncs": 19,
+  "episodes_with_judges": 13,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.34,
+  "share_challenge_untyped": 0.25,
+  "issues": []
+ },
+ "us-15": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 16,
+  "n_queens": 16,
+  "n_lipsyncs": 21,
+  "episodes_with_judges": 14,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.42,
+  "share_challenge_untyped": 0.31,
+  "issues": []
+ },
+ "us-16": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 16,
+  "n_queens": 14,
+  "n_lipsyncs": 24,
+  "episodes_with_judges": 15,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.43,
+  "share_challenge_untyped": 0.31,
+  "issues": []
+ },
+ "us-17": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 16,
+  "n_queens": 14,
+  "n_lipsyncs": 24,
+  "episodes_with_judges": 16,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.5,
+  "share_challenge_untyped": 0.19,
+  "issues": []
+ },
+ "us-18": {
+  "franchise_id": "us",
+  "airing": false,
+  "n_episodes": 16,
+  "n_queens": 14,
+  "n_lipsyncs": 25,
+  "episodes_with_judges": 16,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.41,
+  "share_challenge_untyped": 0.19,
+  "issues": []
+ },
+ "us-as-01": {
+  "franchise_id": "us-as",
+  "airing": false,
+  "n_episodes": 6,
+  "n_queens": 12,
+  "n_lipsyncs": 6,
+  "episodes_with_judges": 6,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.29,
+  "share_challenge_untyped": 0.33,
+  "issues": []
+ },
+ "us-as-02": {
+  "franchise_id": "us-as",
+  "airing": false,
+  "n_episodes": 9,
+  "n_queens": 10,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 7,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.24,
+  "share_challenge_untyped": 0.11,
+  "issues": []
+ },
+ "us-as-03": {
+  "franchise_id": "us-as",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 10,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 7,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.24,
+  "share_challenge_untyped": 0.12,
+  "issues": []
+ },
+ "us-as-04": {
+  "franchise_id": "us-as",
+  "airing": false,
+  "n_episodes": 10,
+  "n_queens": 10,
+  "n_lipsyncs": 13,
+  "episodes_with_judges": 9,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.24,
+  "share_challenge_untyped": 0.2,
+  "issues": []
+ },
+ "us-as-05": {
+  "franchise_id": "us-as",
+  "airing": false,
+  "n_episodes": 8,
+  "n_queens": 10,
+  "n_lipsyncs": 8,
+  "episodes_with_judges": 8,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.29,
+  "share_challenge_untyped": 0,
+  "issues": []
+ },
+ "us-as-06": {
+  "franchise_id": "us-as",
+  "airing": false,
+  "n_episodes": 12,
+  "n_queens": 13,
+  "n_lipsyncs": 19,
+  "episodes_with_judges": 9,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.47,
+  "share_challenge_untyped": 0.33,
+  "issues": [
+   {
+    "kind": "note",
+    "msg": "1 lip sync participants with no result (showcase or finale performances)"
+   }
+  ]
+ },
+ "us-as-07": {
+  "franchise_id": "us-as",
+  "airing": false,
+  "n_episodes": 12,
+  "n_queens": 8,
+  "n_lipsyncs": 17,
+  "episodes_with_judges": 11,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.49,
+  "share_challenge_untyped": 0.17,
+  "issues": []
+ },
+ "us-as-08": {
+  "franchise_id": "us-as",
+  "airing": false,
+  "n_episodes": 12,
+  "n_queens": 12,
+  "n_lipsyncs": 12,
+  "episodes_with_judges": 12,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.49,
+  "share_challenge_untyped": 0,
+  "issues": []
+ },
+ "us-as-09": {
+  "franchise_id": "us-as",
+  "airing": false,
+  "n_episodes": 12,
+  "n_queens": 8,
+  "n_lipsyncs": 17,
+  "episodes_with_judges": 11,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.54,
+  "share_challenge_untyped": 0.08,
+  "issues": []
+ },
+ "us-as-10": {
+  "franchise_id": "us-as",
+  "airing": false,
+  "n_episodes": 12,
+  "n_queens": 18,
+  "n_lipsyncs": 18,
+  "episodes_with_judges": 12,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.16,
+  "share_challenge_untyped": 0.17,
+  "issues": []
+ },
+ "us-as-11": {
+  "franchise_id": "us-as",
+  "airing": false,
+  "n_episodes": 12,
+  "n_queens": 18,
+  "n_lipsyncs": 16,
+  "episodes_with_judges": 12,
+  "share_age": 1.0,
+  "share_hometown": 1.0,
+  "share_safe_unknown": 0.19,
+  "share_challenge_untyped": 0.33,
+  "issues": []
+ }
+}

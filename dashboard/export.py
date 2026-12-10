@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import json
 import math
+import shutil
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -20,6 +22,36 @@ DB = Path("output/dragrace.duckdb")
 ANALYSIS = Path("output/analysis")
 OUT = Path("web/data")
 REPO = "https://github.com/kallewesterling/drag-race-scraper"
+DOWNLOADS = Path("web/downloads")
+
+# What one row of each table is: shown on the Data tab. Column meanings are in SCHEMA.md.
+TABLES = {
+    "seasons": "one season (dates, cast size, winner, Wikipedia revision)",
+    "franchises": "one franchise: a country's show, an All Stars series or a versus series",
+    "queens": "one queen, across all her seasons and franchises",
+    "appearances": "one queen in one season (age, hometown, final placement)",
+    "results": "one queen in one episode: the track record (per stage in multi-round finales)",
+    "lipsyncs": "one lip sync (episode, song, artist)",
+    "lipsync_participants": "one queen in one lip sync, with her result",
+    "episodes": "one episode (title, air date, viewers, challenge, runway, summary)",
+    "episode_facts": "one bullet from an episode summary on Wikipedia",
+    "judges": "one judge on one episode",
+    "placement_codes": "one code in a season's progress-table legend, as Wikipedia defines it",
+}
+MODELS = {
+    "placement.json": "Placement and casting models: coefficients, cross-validation, win probabilities per episode",
+    "lipsync.json": "Lip sync model: strength per queen, effects, validation, findings",
+    "audit.json": "Completeness audit of every season against its Wikipedia infobox",
+}
+NOTICE = """Drag Race, across every franchise: data
+
+Derived from English Wikipedia's Drag Race season pages, by their contributors.
+Licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/): you may share
+and adapt it, with attribution, under the same licence.
+
+Built {built_at}. Column meanings: {repo}/blob/main/SCHEMA.md
+Code that made it: {repo}
+"""
 
 PLACEMENT_LETTER = {"win": "W", "high": "H", "safe": "S", "low": "L", "bottom": "B", "eliminated": "E",
                     "winner": "★", "runner_up": "R", "quit": "Q", "withdrew": "Q", "disqualified": "D",
@@ -210,7 +242,53 @@ def main() -> None:
         write("placement_findings", [{"title": f["title"], "text": f["text"]} for f in m.get("findings", [])],
               src, built_at)
 
-    print(f"exported at {datetime.now(timezone.utc).isoformat(timespec='seconds')} -> {OUT}")
+    export_downloads(con, built_at)
+    print(f"exported at {datetime.now(timezone.utc).isoformat(timespec='seconds')} -> {OUT}, {DOWNLOADS}")
+
+
+def export_downloads(con, built_at: str) -> None:
+    """The full tables (CSV, Parquet, zipped, DuckDB) and model outputs, for the Data tab."""
+    if DOWNLOADS.exists():
+        shutil.rmtree(DOWNLOADS)
+    (DOWNLOADS / "csv").mkdir(parents=True)
+    (DOWNLOADS / "parquet").mkdir()
+    (DOWNLOADS / "models").mkdir()
+    notice = NOTICE.format(built_at=built_at, repo=REPO)
+    (DOWNLOADS / "README.txt").write_text(notice)
+    rows = []
+    for name, what in TABLES.items():
+        csv, pq = Path(f"output/csv/{name}.csv"), Path(f"output/parquet/{name}.parquet")
+        shutil.copy(csv, DOWNLOADS / "csv" / csv.name)
+        shutil.copy(pq, DOWNLOADS / "parquet" / pq.name)
+        cols = [r[0] for r in con.execute(
+            "SELECT column_name FROM information_schema.columns WHERE table_name = ? ORDER BY ordinal_position", [name]).fetchall()]
+        rows.append({"kind": "table", "name": name, "description": what,
+                     "rows": con.execute(f"SELECT count(*) FROM {name}").fetchone()[0], "columns": ", ".join(cols),
+                     "csv": f"downloads/csv/{csv.name}", "csv_bytes": csv.stat().st_size,
+                     "parquet": f"downloads/parquet/{pq.name}", "parquet_bytes": pq.stat().st_size})
+    for fmt in ("csv", "parquet"):
+        z = DOWNLOADS / f"drag-race-{fmt}.zip"
+        with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("README.txt", notice)
+            for f in sorted((DOWNLOADS / fmt).iterdir()):
+                zf.write(f, f"drag-race-{fmt}/{f.name}")
+        rows.append({"kind": "bundle", "name": z.name, "description": f"All {len(TABLES)} tables as {fmt.upper() if fmt == 'csv' else 'Parquet'}",
+                     "file": f"downloads/{z.name}", "bytes": z.stat().st_size})
+    shutil.copy(DB, DOWNLOADS / "drag-race.duckdb")
+    rows.append({"kind": "bundle", "name": "drag-race.duckdb", "description": "Every table and view, as one DuckDB database",
+                 "file": "downloads/drag-race.duckdb", "bytes": (DOWNLOADS / "drag-race.duckdb").stat().st_size})
+    for name, what in MODELS.items():
+        src = ANALYSIS / name
+        if src.exists():
+            shutil.copy(src, DOWNLOADS / "models" / name)
+            rows.append({"kind": "model", "name": name, "description": what,
+                         "file": f"downloads/models/{name}", "bytes": src.stat().st_size})
+    for f in sorted(OUT.glob("*.json")):
+        if f.name == "downloads.json":
+            continue
+        rows.append({"kind": "dashboard", "name": f.stem, "file": f"data/{f.name}", "bytes": f.stat().st_size,
+                     "rows": len(json.loads(f.read_text())["rows"])})
+    write("downloads", rows, f"output/csv, output/parquet, {DB}, {ANALYSIS}", built_at)
 
 
 if __name__ == "__main__":

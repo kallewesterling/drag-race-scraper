@@ -191,6 +191,42 @@
   </section>
 </div>
 
+<div data-panel="data" class="dr-panel" hidden>
+  <header>
+    <h1>Download the data</h1>
+    <p class="dr-lede">Everything behind this site: every season of every franchise as linked tables, the model results, and the dashboard's own datasets. Data built <span data-draw="downloads-built"></span>.</p>
+  </header>
+
+  <section class="dr-section">
+    <h2>Everything at once</h2>
+    <div class="dr-downloads" data-draw="downloads-bundles"></div>
+    <p class="dr-muted">Tables join on <code>season_id</code>, <code>queen_id</code>, <code>lipsync_id</code> and <code>franchise_id</code>. A queen keeps one <code>queen_id</code> across all her seasons and franchises. What every column means, and the known gaps, are in <a href="https://github.com/kallewesterling/drag-race-scraper/blob/main/SCHEMA.md">SCHEMA.md</a>.</p>
+  </section>
+
+  <section class="dr-section">
+    <h2>The tables</h2>
+    <div class="dr-table-wrap"><table class="dr-table dr-table-wrapcells" data-draw="downloads-tables"></table></div>
+  </section>
+
+  <section class="dr-section">
+    <h2>Model results</h2>
+    <p class="dr-muted">The full output of each model and of the completeness audit. Methods and limits: <a href="https://github.com/kallewesterling/drag-race-scraper/blob/main/docs/models.md">docs/models.md</a>.</p>
+    <div class="dr-table-wrap"><table class="dr-table dr-table-wrapcells" data-draw="downloads-models"></table></div>
+  </section>
+
+  <section class="dr-section">
+    <h2>This site's datasets</h2>
+    <p class="dr-muted">Exactly what the charts draw, as JSON <code>{rows, meta}</code>.</p>
+    <div class="dr-table-wrap"><table class="dr-table" data-draw="downloads-dashboard"></table></div>
+  </section>
+
+  <section class="dr-section">
+    <h2>Licence and citation</h2>
+    <p>The data are derived from English Wikipedia's <i>Drag Race</i> season pages, by their contributors, and are licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>: you may share and adapt them, including commercially, if you give credit and share what you make under the same licence. Each season's Wikipedia revision is recorded in <code>seasons.wiki_revision</code>.</p>
+    <p class="dr-muted">Suggested credit: “Drag Race, across every franchise” (<span data-draw="cite-year"></span>), data from English Wikipedia, CC BY-SA 4.0. https://westerling.nu/drag-race-scraper/</p>
+  </section>
+</div>
+
 <div data-panel="models" class="dr-panel" hidden>
   <header><h1>Models</h1>
     <p class="dr-lede">What a track record predicts, who gets cast again, and whether anyone is a better lip syncer. Each model is tested on seasons it did not see; methods and limits are in the repository's <a href="https://github.com/kallewesterling/drag-race-scraper/blob/main/docs/models.md">docs/models.md</a>.</p>
@@ -256,7 +292,7 @@
   <footer class="dr-footer">
     <p>Data: English Wikipedia's <i>Drag Race</i> season pages, by their contributors, licensed
       <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The tables and model results here
-      are derived from them and shared under the same licence; every dataset is a JSON file in <a href="https://github.com/kallewesterling/drag-race-scraper/tree/main/web/data">web/data</a>.</p>
+      are derived from them and shared under the same licence; <a href="?tab=data" data-nav>download the data</a>.</p>
     <p>Scraper, models and this page: <a href="https://github.com/kallewesterling/drag-race-scraper">github.com/kallewesterling/drag-race-scraper</a>.
       Charts drawn with <a href="https://d3js.org">d3</a> (ISC licence). Data built <span data-draw="built-at"></span>.</p>
   </footer>
@@ -270,5 +306,6 @@
 <script src="js/season.js"></script>
 <script src="js/queen.js"></script>
 <script src="js/models.js"></script>
+<script src="js/data.js"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@ meant to become blog posts, so **decisions and their reasons matter as much as c
 | `dragrace/` | scraper: fetch → parse → build tables (`output/`, git-ignored) |
 | `dragrace/views.sql` | DuckDB views over the tables |
 | `analysis/` | completeness audit and statistical models; each writes to `output/analysis/` |
-| `dashboard/export.py` | exports the dashboard's datasets from `output/` into `web/data/` |
+| `dashboard/export.py` | exports the dashboard's datasets from `output/` into `web/data/`, and the full tables and model outputs into `web/downloads/` (the Data tab) |
 | `web/` | the dashboard: a static site (HTML, CSS, JS, vendored d3, `data/*.json`), published to GitHub Pages by `.github/workflows/pages.yml` |
 | `tests/` | `uv run pytest` (cached-page tests skip when nothing is cached) |
 | `README.md` | usage and layout, for people |
@@ -25,10 +25,10 @@ meant to become blog posts, so **decisions and their reasons matter as much as c
 
 When you change… | also update…
 ---|---
-a table, column or view | `SCHEMA.md`, `dragrace/views.sql`, a test, and anything in `analysis/`, `dashboard/export.py` or `web/js/` that reads it
+a table, column or view | `SCHEMA.md`, `dragrace/views.sql`, a test, and anything in `analysis/`, `dashboard/export.py` or `web/js/` that reads it; a new or renamed table also goes in `TABLES` in `dashboard/export.py` (the Data tab)
 `seasons.yml` (add/remove seasons) | counts in `README.md` and `SCHEMA.md` (franchises, seasons, references), the "left out" comment at the top of `seasons.yml`
 a code mapping or parsing rule | `SCHEMA.md` if it changes meaning; a unit or cached-page test
-a model | its page in `docs/models/`, then re-run it, re-export the dashboard data (`uv run python dashboard/export.py`) and commit `web/data/`
+a model | its page in `docs/models/`, then re-run it, re-export the dashboard data (`uv run python dashboard/export.py`) and commit `web/data/` and `web/downloads/`
 any number quoted in a doc | take it from `output/report.json` or `output/analysis/*.json` after a fresh build, never from memory
 
 And always:
@@ -49,7 +49,7 @@ uv run drag-race-scrape            # fetch (7-day cache) + build output/
 uv run drag-race-scrape build      # rebuild from cache
 uv run python analysis/audit.py    # completeness audit → output/analysis/audit.{json,md}
 uv run pytest
-uv run python dashboard/export.py  # datasets → web/data/ (commit them)
+uv run python dashboard/export.py  # datasets → web/data/, downloads → web/downloads/ (commit both)
 python3 -m http.server -d web 8000 # preview the dashboard at http://localhost:8000
 ```
 

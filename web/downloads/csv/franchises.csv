@@ -1,0 +1,27 @@
+franchise_id,name,country,format
+us,RuPaul's Drag Race,US,main
+us-as,RuPaul's Drag Race All Stars,US,all_stars
+uk,RuPaul's Drag Race UK,GB,main
+uk-vtw,RuPaul's Drag Race: UK vs. the World,GB,versus
+ca,Canada's Drag Race,CA,main
+ca-as,Canada's Drag Race All Stars,CA,all_stars
+ca-vtw,Canada's Drag Race: Canada vs. the World,CA,versus
+du,RuPaul's Drag Race Down Under,AU/NZ,main
+du-vtw,Drag Race Down Under vs. the World,AU/NZ,versus
+th,Drag Race Thailand,TH,main
+nl,Drag Race Holland,NL,main
+es,Drag Race España,ES,main
+es-as,Drag Race España All Stars,ES,all_stars
+it,Drag Race Italia,IT,main
+fr,Drag Race France,FR,main
+fr-as,Drag Race France All Stars,FR,all_stars
+be,Drag Race Belgique,BE,main
+ph,Drag Race Philippines,PH,main
+ph-sr,Drag Race Philippines: Slaysian Royale,PH,versus
+mx,Drag Race México,MX,main
+mx-lr,Drag Race México: Latina Royale,MX,versus
+br,Drag Race Brasil,BR,main
+se,Drag Race Sverige,SE,main
+de,Drag Race Germany,DE,main
+cl,The Switch Drag Race,CL,main
+global-as,RuPaul's Drag Race Global All Stars,INT,versus

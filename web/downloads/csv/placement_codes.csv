@@ -1,0 +1,601 @@
+season_id,code,description
+us-01,WIN,the contestant won the challenge.
+us-01,SAFE,the contestant was declared safe by the judges.
+us-01,IMM,the contestant was immune for the episode.
+us-01,BTM,the contestant was up for elimination.
+us-01,ELIM,the contestant was eliminated.
+us-01,Guest,the contestant returned as a guest.
+us-02,WIN,the contestant won the challenge.
+us-02,SAFE,the contestant was declared safe by the judges.
+us-02,IMM,the contestant was immune for the episode.
+us-02,BTM,the contestant was up for elimination.
+us-02,ELIM,the contestant was eliminated.
+us-02,Guest,the contestant returned as a guest.
+us-03,WIN,the contestant won the challenge.
+us-03,SAFE,the contestant was declared safe by the judges.
+us-03,IMM,the contestant was immune for the episode.
+us-03,BTM,the contestant was up for elimination.
+us-03,ELIM,the contestant was eliminated.
+us-03,Guest,the contestant returned as a guest.
+us-04,WIN,the contestant won the challenge.
+us-04,SAFE,the contestant was declared safe by the judges.
+us-04,IMM,the contestant was immune for the episode.
+us-04,BTM,the contestant was up for elimination.
+us-04,ELIM,contestant was eliminated.
+us-04,DISQ,Willam was disqualified for breaking the rules after winning the challenge alongside Latrice Royale.
+us-04,Guest,the contestant returned as a guest.
+us-05,WIN,the contestant won the challenge.
+us-05,SAFE,the contestant was declared safe by the judges.
+us-05,IMM,the contestant was immune for the episode.
+us-05,BTM,the contestant was up for elimination.
+us-05,ELIM,the contestant was eliminated.
+us-05,Guest,the contestant returned as a guest.
+us-06,WIN,the contestant won the challenge.
+us-06,SAFE,the contestant was declared safe by the judges.
+us-06,BTM,the contestant was up for elimination.
+us-06,ELIM,the contestant was eliminated.
+us-06,Guest,the contestant returned as a guest.
+us-07,WIN,the contestant won the challenge.
+us-07,IN,the contestant won re-entry into the competition.
+us-07,SAFE,the contestant was declared safe by the judges.
+us-07,BTM,the contestant was up for elimination.
+us-07,ELIM,the contestant was eliminated.
+us-07,LOSS,"the contestant returned to win re-entry into the competition, but lost."
+us-07,Guest,the contestant returned as a guest.
+us-08,WIN,the contestant won the challenge.
+us-08,SAFE,the contestant was declared safe by the judges.
+us-08,BTM,the contestant was up for elimination.
+us-08,ELIM,the contestant was eliminated.
+us-08,Guest,the contestant returned as a guest.
+us-09,WIN,the contestant won the challenge.
+us-09,SAFE,the contestant was declared safe by the judges.
+us-09,BTM,the contestant was up for elimination.
+us-09,ELIM,the contestant was eliminated.
+us-09,WDR,Eureka was removed from the competition due to injury.
+us-09,Guest,the contestant returned as a guest.
+us-10,WIN,the contestant won the challenge.
+us-10,SAFE,the contestant was declared safe by the judges.
+us-10,BTM,the contestant was up for elimination.
+us-10,ELIM,the contestant was eliminated.
+us-10,Guest,the contestant returned as a guest.
+us-11,WIN,the contestant won the challenge.
+us-11,SAFE,the contestant was declared safe by the judges.
+us-11,BTM,the contestant was up for elimination.
+us-11,ELIM,the contestant was eliminated.
+us-11,Guest,the contestant returned as a guest.
+us-12,WIN,the contestant won the challenge.
+us-12,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+us-12,SAFE,the contestant was declared safe by the judges.
+us-12,BTM,the contestant was up for elimination.
+us-12,ELIM,the contestant was eliminated.
+us-12,DISQ,the contestant was disqualified.
+us-12,Guest,the contestant returned as a guest.
+us-13,WIN,the contestant won the challenge.
+us-13,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+us-13,SAFE,the contestant was declared safe by the judges.
+us-13,STAY,the contestant won the initial lip sync to stay in the competition.
+us-13,LOSS,the contestant lost the initial lip sync to stay in the competition.
+us-13,BTM,the contestant was up for elimination.
+us-13,ELIM,the contestant was eliminated.
+us-13,Guest,the contestant returned as a guest.
+us-14,WIN,the contestant won the challenge.
+us-14,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+us-14,STAY,the contestant won one of the LaLaPaRuZa lip syncs and remained in the competition.
+us-14,IMM,"that, having won the previous week's challenge, DeJa Skye was immune from elimination."
+us-14,SAFE,the contestant was declared safe by the judges.
+us-14,BTM,the contestant was up for elimination.
+us-14,ELIM,the contestant was eliminated.
+us-14,WDR,"Kornbread ""The Snack"" Jeté was removed from the competition due to an injury."
+us-14,Guest,the contestant returned as a guest.
+us-15,WIN,the contestant won the challenge.
+us-15,SAFE,the contestant was declared safe by the judges.
+us-15,STAY,the contestant won a LaLaPaRuZa lip sync and remained in the competition.
+us-15,SAVE,Spice was saved from participating in the final lip sync of the LaLaPaRuZa.
+us-15,BTM,the contestant was up for elimination.
+us-15,ELIM,the contestant was eliminated.
+us-15,Guest,the contestant returned as a guest.
+us-16,WIN,the contestant won the challenge.
+us-16,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+us-16,SAFE,the contestant was declared safe by the judges.
+us-16,IMM,the contestant drank the immunity potion and was immune from elimination.
+us-16,BTM,the contestant was up for elimination.
+us-16,ELIM,the contestant was eliminated.
+us-16,LOSS,"the eliminated contestant participated in the LaLaPaRuza Smackdown, but lost one of the lip syncs."
+us-16,Guest,the contestant returned as a guest.
+us-17,WIN,the contestant won the challenge.
+us-17,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+us-17,SAFE,the contestant was declared safe by the judges.
+us-17,BDT,the contestant was saved from elimination by the Badonka Dunk Tank.
+us-17,BTM,the contestant was up for elimination.
+us-17,ELIM,the contestant was eliminated.
+us-17,LOSS,"the eliminated contestant participated in the LaLaPaRuza Smackdown, but lost one of the lip syncs."
+us-17,Guest,the contestant remained or returned as a guest.
+us-18,WIN,the contestant won the challenge.
+us-18,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+us-18,SAFE,the contestant was declared safe by the judges.
+us-18,BTM,the contestant was up for elimination.
+us-18,ELIM,the contestant was eliminated.
+us-18,Guest,the contestant remained or returned as a guest.
+us-18,LOSS,"the eliminated contestant participated in the RuPaul-A-Paruza Smackdown, but lost one of the lip syncs."
+us-as-01,WIN,the contestant won the challenge.
+us-as-01,SAFE,the contestant was declared safe by the judges.
+us-as-01,BTM,the contestant was up for elimination.
+us-as-01,ELIM,the contestant was eliminated.
+us-as-02,WIN,the contestant won the challenge and the Lip Sync for Your Legacy.
+us-as-02,TOP,"the contestant won the challenge, but did not participate in the lip sync."
+us-as-02,IN,"the contestant won the challenge and the Lip Sync for Your Life, earning re-entry into the competition."
+us-as-02,TOP2,"the contestant won the challenge, but lost the Lip Sync for Your Legacy."
+us-as-02,SAFE,the contestant was declared safe by the judges.
+us-as-02,BTM,the contestant was up for elimination.
+us-as-02,ELIM,the contestant was eliminated.
+us-as-02,QUIT,Adore Delano quit the competition.
+us-as-02,LOSS,"the contestant returned to win re-entry into the competition, but lost."
+us-as-02,Guest,the contestant returned as a guest.
+us-as-03,WIN,the contestant won the challenge and the Lip Sync for Your Legacy.
+us-as-03,TOP,"the contestant won the challenge, but lost the Lip Sync for Your Legacy."
+us-as-03,SAFE,the contestant was declared safe by the judges.
+us-as-03,BTM,the contestant was up for elimination.
+us-as-03,ELIM,the contestant was eliminated.
+us-as-03,QUIT,BenDeLaCreme quit the competition after winning both the challenge and the Lip Sync for Your Legacy.
+us-as-03,IN,the contestant was chosen to re-enter the competition.
+us-as-03,OUT,the contestant was not chosen to re-enter the competition.
+us-as-03,Juror,the contestant returned to vote for the top two All Stars of the season.
+us-as-04,WIN,the contestant won the challenge and the Lip Sync for Your Legacy.
+us-as-04,IN,the eliminated contestant won the LaLaPaRuza lip sync and re-entered the competition.
+us-as-04,TOP2,"the contestant won the challenge, but lost the Lip Sync for Your Legacy."
+us-as-04,STAY,the contestant won the LaLaPaRuza lip sync and remained in the competition.
+us-as-04,SAFE,the contestant was declared safe by the judges.
+us-as-04,IMM,"that, having won the previous week's challenge, the contestant was immune from elimination."
+us-as-04,BTM,the contestant was up for elimination.
+us-as-04,ELIM,the contestant was eliminated.
+us-as-04,LOSS,the contestant lost the LaLaPaRuza lip sync and did not return to the competition.
+us-as-05,WIN,the contestant won the challenge and the Lip Sync for Your Legacy.
+us-as-05,TOP,"the contestant won the challenge, but lost the Lip Sync for Your Legacy."
+us-as-05,SAFE,the contestant was declared safe by the judges.
+us-as-05,BTM,the contestant was up for elimination.
+us-as-05,ELIM,the contestant was eliminated.
+us-as-05,Guest,the contestant returned as a guest.
+us-as-06,WIN,the contestant won the challenge and the Lip Sync for Your Legacy.
+us-as-06,TOP,"the contestant won the challenge, but lost the Lip Sync for Your Legacy."
+us-as-06,IN,the contestant won the final RuDemption lip sync and re-entered the competition.
+us-as-06,SAFE,the contestant was declared safe by the judges.
+us-as-06,BTM,the contestant was up for elimination.
+us-as-06,ELIM,the contestant was eliminated.
+us-as-06,LOSS,the contestant lost one of the RuDemption lip syncs and did not return to the competition.
+us-as-06,QUIT,the contestant did not participate in the RuDemption lip sync and did not return to the competition.
+us-as-06,Guest,the contestant returned as a guest.
+us-as-07,WIN,"the contestant won the challenge, a Legendary Legend Star and the Lip Sync for Your Legacy."
+us-as-07,BWIN,"the contestant won the challenge and the Lip Sync for Your Legacy, but did not earn a Legendary Legend Star due to being blocked the previous week."
+us-as-07,TOP2,"the contestant won the challenge and a Legendary Legend Star, but lost the Lip Sync for Your Legacy."
+us-as-07,BTOP,"the contestant won the challenge, lost the Lip Sync for Your Legacy and did not earn a Legendary Legend Star due to being blocked the previous week."
+us-as-07,SAFE,the contestant was declared safe by the judges.
+us-as-07,BLK,the contestant was blocked by the lip sync winner from earning a Legendary Legend Star the following week.
+us-as-07,LOSS,"the eliminated contestant participated in the She Done Already Done Had Herses Lip Sync Smackdown, but lost one of the lip syncs."
+us-as-08,WIN,the contestant won the challenge and the Lip Sync for Your Legacy.
+us-as-08,TOP,"the contestant won the challenge, but lost the Lip Sync for Your Legacy."
+us-as-08,TSW,"the eliminated contestant won the Fame Games Variety Extravaganza and earned the chance of multiplying their Fame Games votes by 2, 3 or 5."
+us-as-08,SAFE,the contestant was declared safe by the judges.
+us-as-08,BTM,the contestant was up for elimination.
+us-as-08,ELIM,the contestant was eliminated.
+us-as-08,QUIT,Heidi N Closet quit the competition.
+us-as-08,FAME,"the eliminated contestant performed in the Fame Games Variety Extravaganza, but did not win the challenge."
+us-as-08,Guest,the contestant appeared as a guest.
+us-as-09,WIN,"the contestant won the challenge, a Beautiful Benefactress Badge and the Lip Sync for Your Charity."
+us-as-09,TSW,the contestant won the Slay It Forward Variety Extravaganza and earned three Beautiful Benefactress Badges.
+us-as-09,TOP2,"the contestant won the challenge and a Beautiful Benefactress Badge, but lost the Lip Sync for Your Charity."
+us-as-09,SAFE,the contestant was declared safe by the judges.
+us-as-09,CUT,the contestant was cut off by the lip sync winner(s) from earning a Beautiful Benefactress Badge the following week.
+us-as-09,ELIM,the contestant was eliminated.
+us-as-10,WIN,"the contestant won both the challenge and the Lip Sync for Your Legacy, receiving three points."
+us-as-10,TOP2,"the contestant won the challenge, but lost the Lip Sync for Your Legacy, receiving two points."
+us-as-10,ADV,the contestant won one of the Lip Sync Smackdown for the Crown lip syncs and advanced to the next one.
+us-as-10,SAFE,the contestant was declared safe by the judges.
+us-as-10,MVQ,the contestant was in the bottom and participated in the “Most Valuable Queen” points distribution.
+us-as-10,BTM,the contestant was up for elimination.
+us-as-10,LOSS,"the contestant was eligible for the Wildcard Lottery, but was not selected to return."
+us-as-11,WIN,"the contestant won both the challenge and the Lip Sync for Your Legacy, receiving three points."
+us-as-11,TOP2,"the contestant won the challenge, but lost the Lip Sync for Your Legacy, receiving two points."
+us-as-11,ADV,the contestant won one of the Lip Sync Smackdown for the Crown lip syncs and advanced to the next round.
+us-as-11,BYE,the contestant received a bye in the first round of the Lip Sync Smackdown for the Crown and advanced directly to the second round.
+us-as-11,SAFE,the contestant was declared safe by the judges.
+us-as-11,MVQ,the contestant was in the bottom and participated in the “Most Valuable Queen” points distribution.
+us-as-11,BTM,the contestant was up for elimination.
+us-as-11,LOSS,"the contestant was eligible for the Comeback Queen draw, but was not selected to return."
+uk-01,WIN,the contestant won the challenge.
+uk-01,SAFE,the contestant was declared safe by the judges.
+uk-01,BTM,the contestant was up for elimination.
+uk-01,ELIM,the contestant was eliminated.
+uk-01,Guest,the contestant returned as a guest.
+uk-02,WIN,the contestant won the challenge.
+uk-02,SAFE,the contestant was declared safe by the judges.
+uk-02,BTM,the contestant was up for elimination.
+uk-02,ELIM,the contestant was eliminated.
+uk-02,WDR,Veronica Green was removed from the competition due to contracting COVID-19.
+uk-02,QUIT,Ginny Lemon quit the competition.
+uk-02,OUT,the contestant was not voted to return to the competition.
+uk-02,Guest,the contestant returned as a guest.
+uk-03,WIN,the contestant won the challenge.
+uk-03,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+uk-03,SAFE,the contestant was declared safe by the judges.
+uk-03,BTM,the contestant was up for elimination.
+uk-03,ELIM,the contestant was eliminated.
+uk-03,WDR,Victoria Scone was removed from the competition due to injury.
+uk-03,Guest,the contestant returned as a guest.
+uk-04,WIN,the contestant won the challenge.
+uk-04,SAFE,the contestant was declared safe by the judges.
+uk-04,BTM,the contestant was up for elimination.
+uk-04,ELIM,the contestant was eliminated.
+uk-04,QUIT,Baby quit the competition.
+uk-04,Guest,the contestant returned as a guest.
+uk-05,WIN,the contestant won the challenge.
+uk-05,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+uk-05,SAFE,the contestant was declared safe by the judges.
+uk-05,BTM,the contestant was up for elimination.
+uk-05,ELIM,the contestant was eliminated.
+uk-05,Guest,the contestant returned as a guest.
+uk-06,WIN,the contestant won the challenge.
+uk-06,TOP2 and TOP3,"the contestant was one of the best performing in the challenge, but lost the lip sync to win it."
+uk-06,SAFE,the contestant was declared safe by the judges.
+uk-06,IMM,Kyran Thrax won the first challenge and was immune from elimination the following week.
+uk-06,BTM,the contestant was up for elimination.
+uk-06,ELIM,the contestant was eliminated.
+uk-06,WDR,Saki Yew was removed from the competition due to injury.
+uk-06,Guest,the contestant returned as a guest.
+uk-07,WIN,the contestant won the challenge.
+uk-07,SAFE,the contestant was declared safe by the judges.
+uk-07,BTM,the contestant was up for elimination.
+uk-07,ELIM,the contestant was eliminated.
+uk-07,Guest,the contestant returned as a guest.
+uk-08,WIN,the contestant won the challenge.
+uk-08,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+uk-08,SAFE,the contestant was declared safe by the judges.
+uk-08,BTM,the contestant was up for elimination.
+uk-08,ELIM,the contestant was eliminated.
+uk-08,WDR,Lucky Roy Singh was forced to withdraw from the competition due to illness.
+uk-08,Guest,the contestant returned as a guest.
+uk-vtw-01,WIN,the contestant won the challenge and the Lip Sync for the World.
+uk-vtw-01,TOP2,"the contestant won the challenge, but lost the Lip Sync for the World."
+uk-vtw-01,SAFE,the contestant was declared safe by the judges.
+uk-vtw-01,BTM,the contestant was up for elimination.
+uk-vtw-01,ELIM,the contestant was eliminated.
+uk-vtw-01,Guest,the contestant returned as a guest.
+uk-vtw-02,WIN,the contestant won the challenge and the Lip Sync for the World.
+uk-vtw-02,TOP2,"the contestant won the challenge, but lost the Lip Sync for the World."
+uk-vtw-02,SAFE,the contestant was declared safe by the judges.
+uk-vtw-02,BTM,the contestant was up for elimination.
+uk-vtw-02,ELIM,the contestant was eliminated.
+uk-vtw-02,Guest,the contestant returned as a guest.
+uk-vtw-03,WIN,the contestant won the challenge.
+uk-vtw-03,TOP2,"the contestant was one of the best performing in the challenge, but lost the Lip Sync for the Win."
+uk-vtw-03,SAFE,the contestant was declared safe by the judges.
+uk-vtw-03,CT,the contestant received the Chippy Tea and was saved from the bottom two.
+uk-vtw-03,BTM,the contestant was up for elimination.
+uk-vtw-03,ELIM,the contestant was eliminated.
+uk-vtw-03,Guest,the contestant returned as a guest.
+ca-01,WIN,the contestant won the challenge.
+ca-01,SAFE,the contestant was declared safe by the judges.
+ca-01,BTM,the contestant was up for elimination.
+ca-01,ELIM,the contestant was eliminated.
+ca-01,Guest,the contestant returned as a guest.
+ca-02,WIN,the contestant won the challenge.
+ca-02,STAY,the contestant won a lip sync to advance to the finale.
+ca-02,SAFE,the contestant was declared safe by the judges.
+ca-02,BTM,the contestant was up for elimination.
+ca-02,ELIM,the contestant was eliminated.
+ca-02,Guest,the contestant returned as a guest.
+ca-03,WIN,the contestant won the challenge.
+ca-03,SAFE,the contestant was declared safe by the judges.
+ca-03,BTM,the contestant was up for elimination.
+ca-03,ELIM,the contestant was eliminated.
+ca-03,Guest,the contestant returned as a guest.
+ca-04,WIN,the contestant won the challenge.
+ca-04,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+ca-04,SAFE,the contestant was declared safe by the judges.
+ca-04,BVR,the contestant received the Golden Beaver and was saved from the bottom two.
+ca-04,BTM,the contestant was up for elimination.
+ca-04,ELIM,the contestant was eliminated.
+ca-04,Guest,the contestant returned as a guest.
+ca-05,WIN,the contestant won the challenge.
+ca-05,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+ca-05,SAFE,the contestant was declared safe by the judges.
+ca-05,BVR,the contestant received the Golden Beaver and was saved from the bottom two.
+ca-05,WDN,the contestant received the Wooden Beaver through a chain created by the challenge winner and was saved from the bottom.
+ca-05,BTM,the contestant was up for elimination.
+ca-05,ELIM,the contestant was eliminated.
+ca-05,Guest,the contestant returned as a guest.
+ca-06,WIN,the contestant won the challenge.
+ca-06,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+ca-06,SAFE,the contestant was declared safe by the judges.
+ca-06,BVR,the contestant received the Golden Beaver and was saved from the bottom two.
+ca-06,BTM,the contestant was up for elimination.
+ca-06,ELIM,the contestant was eliminated.
+ca-06,Guest,the contestant returned as a guest.
+ca-07,WIN,"Bliss won the challenge, had the opportunity to choose another queen from the top to lip-sync against for an advantage, and won the lip-sync."
+ca-07,TOP,"Paolo Perfección was in the top and was chosen by the challenge winner, to lip-sync for an advantage in the next episode, but lost the lip-sync."
+ca-07,SAFE,the contestant was declared safe by the judges.
+ca-07,BVR,the contestant received the Golden Beaver and was saved from the bottom two.
+ca-07,BTM,the contestant was up for elimination.
+ca-07,ELIM,the contestant was eliminated.
+ca-vtw-01,WIN,the contestant won the challenge and the Lip Sync for the World.
+ca-vtw-01,TOP2,"the contestant won the challenge, but lost the Lip Sync for the World."
+ca-vtw-01,SAFE,the contestant was declared safe by the judges.
+ca-vtw-01,BTM,the contestant was up for elimination.
+ca-vtw-01,ELIM,the contestant was eliminated.
+ca-vtw-01,QUIT,Icesis Couture quit the competition.
+ca-vtw-01,Guest,the contestant returned as a guest.
+ca-vtw-02,WIN,the contestant won the challenge.
+ca-vtw-02,SAFE,the contestant was declared safe by the judges.
+ca-vtw-02,BVR,the contestant received the Golden Beaver and was saved from the bottom three.
+ca-vtw-02,BTM,the contestant was up for elimination.
+ca-vtw-02,ELIM,the contestant was eliminated.
+ca-vtw-02,Guest,the contestant returned as a guest.
+ca-as-01,WIN,the contestant won the challenge.
+ca-as-01,SAFE,the contestant was declared safe by the judges.
+ca-as-01,BVR,the contestant received the Golden Beaver and was saved from the bottom three.
+ca-as-01,BTM,the contestant was up for elimination.
+ca-as-01,ELIM,the contestant was eliminated.
+ca-as-01,Guest,the contestant returned as a guest.
+du-01,WIN,the contestant won the challenge.
+du-01,SAFE,the contestant was declared safe by the judges.
+du-01,BTM,the contestant was up for elimination.
+du-01,ELIM,the contestant was eliminated.
+du-02,WIN,the contestant won the challenge.
+du-02,SAFE,the contestant was declared safe by the judges.
+du-02,BTM,the contestant was up for elimination.
+du-02,ELIM,the contestant was eliminated.
+du-03,WIN,the contestant won the challenge.
+du-03,SAFE,the contestant was declared safe by the judges.
+du-03,BTM,the contestant was up for elimination.
+du-03,ELIM,the contestant was eliminated.
+du-04,WIN,the contestant won the challenge.
+du-04,SAFE,the contestant was declared safe by the judges.
+du-04,BTM,the contestant was up for elimination.
+du-04,ELIM,the contestant was eliminated.
+du-vtw-01,WIN,the contestant won the challenge and the Lip Sync for the World.
+du-vtw-01,TOP,"the contestant won the challenge, but lost the Lip Sync for the World."
+du-vtw-01,SAFE,the contestant was declared safe by the judges.
+du-vtw-01,BTM,the contestant was up for elimination.
+du-vtw-01,ELIM,the contestant was eliminated.
+du-vtw-01,Guest,the contestant appeared as a guest.
+du-vtw-01,MOLE,"at the beginning of episode 2, Raven was revealed to be a mole sent to get to know better the other contestants by Michelle Visage rather than an actual contestant."
+th-01,WIN,the contestant won both the maxi and runway challenges.
+th-01,CW,the contestant won the maxi challenge.
+th-01,RW,the contestant won the runway challenge.
+th-01,SAFE,the contestant was declared safe by the judges.
+th-01,BTM,the contestant was up for elimination.
+th-01,CWB,"although the contestant won the maxi challenge, they were the worst in the runway challenge and were subsequently put up for elimination."
+th-01,ELIM,the contestant was eliminated.
+th-01,Guest,the contestant returned as a guest.
+th-02,WIN,the contestant won both the maxi and the runway challenges.
+th-02,CW,the contestant won the maxi challenge.
+th-02,RW,the contestant won the runway challenge.
+th-02,SAFE,the contestant was declared safe by the judges.
+th-02,IN,the contestant re-entered the competition.
+th-02,BTM,the contestant was up for elimination.
+th-02,ELIM,the contestant was eliminated.
+th-02,CWEL,"although the contestant won the maxi challenge, they were the worst in the runway challenge and were subsequently eliminated."
+th-02,DISQ,Miss Gimhuay was disqualified for breaking the rules.
+th-02,Guest,the contestant returned as a guest.
+th-03,WIN,the contestant won the challenge.
+th-03,SAFE,the contestant was declared safe by the judges.
+th-03,BTM,the contestant was up for elimination.
+th-03,ELIM,the contestant was eliminated.
+nl-01,WIN,the contestant won the challenge.
+nl-01,SAFE,the contestant was declared safe by the judges.
+nl-01,BTM,the contestant was up for elimination.
+nl-01,ELIM,the contestant was eliminated.
+nl-01,Guest,the contestant returned as a guest.
+nl-02,WIN,the contestant won the challenge.
+nl-02,SAFE,the contestant was declared safe by the judges.
+nl-02,BTM,the contestant was up for elimination.
+nl-02,ELIM,the contestant was eliminated.
+nl-02,Guest,the contestant returned as a guest.
+es-01,WIN,the contestant won the challenge.
+es-01,SAFE,the contestant was declared safe by the judges.
+es-01,BTM,the contestant was up for elimination.
+es-01,ELIM,the contestant was eliminated.
+es-01,QUIT,Inti quit the competition.
+es-01,Guest,the contestant returned as a guest.
+es-02,WIN,the contestant won the challenge.
+es-02,SAFE,the contestant was declared safe by the judges.
+es-02,BTM,the contestant was up for elimination.
+es-02,ELIM,the contestant was eliminated.
+es-02,Guest,the contestant returned as a guest.
+es-03,WIN,the contestant won the challenge.
+es-03,IN,the contestant won the challenge and earned re-entry into the competition.
+es-03,SAFE,the contestant was declared safe by the judges.
+es-03,BTM,the contestant was up for elimination.
+es-03,ELIM,the contestant was eliminated.
+es-03,LOSS,"the contestant returned to win re-entry into the competition, but lost."
+es-03,Guest,the contestant returned as a guest.
+es-04,WIN,the contestant won the challenge.
+es-04,SAFE,the contestant was declared safe by the judges.
+es-04,RSU,"La Bella Vampi was up for elimination, was revealed to possess the Reina de la Suerte and was saved from lip syncing by switching with La Niña Delantro."
+es-04,STAY,the contestant's individual performance earned enough points from the judges and the eliminated contestants to move to the final lip sync.
+es-04,BTM,the contestant was up for elimination.
+es-04,ELIM,the contestant was eliminated.
+es-04,Guest,the contestant returned as a guest.
+es-05,WIN,the contestant won the challenge.
+es-05,TOP2,"the contestant was one of the best performing in the challenge, but lost the lip sync to win it."
+es-05,SAFE,the contestant was declared safe by the judges.
+es-05,HRT,the contestant either saved themself or was saved from the bottom thanks to the power of the two-pieced Heart.
+es-05,BTM,the contestant was up for elimination.
+es-05,ELIM,the contestant was eliminated.
+es-05,Guest,the contestant returned as a guest.
+es-06,WIN,the contestant won the challenge.
+es-06,SAFE,the contestant was declared safe by the judges.
+es-06,COIN,the contestant received the Lucky Coin and was saved from the bottom three.
+es-06,BTM,the contestant was up for elimination.
+es-06,ELIM,the contestant was eliminated.
+es-06,Guest,the contestant returned as a guest.
+es-as-01,WIN,the contestant won the challenge and the Lip Sync for Your Legacy.
+es-as-01,TOP2,"the contestant won the challenge, but lost the Lip Sync for Your Legacy."
+es-as-01,SAFE,the contestant was declared safe by the judges.
+es-as-01,LOW,"Hornella Góngora was in the bottom, but was saved by the eliminated contestants from being potentially sent home."
+es-as-01,BTM,the contestant was up for elimination.
+es-as-01,ELIM,the contestant was eliminated.
+es-as-01,Guest,the contestant returned as a guest.
+it-01,WIN,the contestant won the challenge.
+it-01,SAFE,the contestant was declared safe by the judges.
+it-01,BTM,the contestant was up for elimination.
+it-01,ELIM,the contestant was eliminated.
+it-01,Guest,the contestant returned as a guest.
+it-02,WIN,the contestant won the challenge.
+it-02,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+it-02,SAFE,the contestant was declared safe by the judges.
+it-02,BTM,the contestant was up for elimination.
+it-02,ELIM,the contestant was eliminated.
+it-02,Guest,the contestant returned as a guest.
+it-03,WIN,the contestant won the challenge.
+it-03,SAFE,the contestant was declared safe by the judges.
+it-03,BTM,the contestant was up for elimination.
+it-03,ELIM,the contestant was eliminated.
+it-03,Guest,the contestant returned as a guest.
+fr-01,WIN,the contestant won the challenge.
+fr-01,SAFE,the contestant was declared safe by the judges.
+fr-01,STAY,the contestant won a lip sync to advance to the finale.
+fr-01,BTM,the contestant was up for elimination.
+fr-01,ELIM,the contestant was eliminated.
+fr-01,Guest,the contestant returned as a guest.
+fr-02,WIN,the contestant won the challenge.
+fr-02,IN,"the contestant won the eliminated queens challenge, won the lip sync for their life and re-entered the competition."
+fr-02,SAFE,the contestant was declared safe by the judges.
+fr-02,BTM,the contestant was up for elimination.
+fr-02,ELIM,the contestant was eliminated.
+fr-02,QUIT,Moon quit the competition.
+fr-02,OUT,"the contestant returned to win re-entry into the competition, but lost."
+fr-02,Guest,the contestant returned as a guest.
+fr-03,WIN,the contestant won the challenge.
+fr-03,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+fr-03,SAFE,the contestant was declared safe by the judges.
+fr-03,BTM,the contestant was up for elimination.
+fr-03,ELIM,the contestant was eliminated.
+fr-03,Guest,the contestant returned as a guest.
+fr-04,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+fr-04,WIN,the contestant won the challenge.
+fr-04,SAFE,the contestant was declared safe by the judges.
+fr-04,BGT,the contestant received the Golden Baguette and was saved from the bottom two.
+fr-04,BTM,the contestant was up for elimination.
+fr-04,ELIM,the contestant was eliminated.
+fr-04,Guest,the contestant returned as a guest.
+fr-as-01,WIN,the contestant won the challenge and the Lip Sync for Your Legacy.
+fr-as-01,TOP2,"the contestant won the challenge, but lost the Lip Sync for Your Legacy."
+fr-as-01,SAFE,the contestant was declared safe by the judges.
+fr-as-01,BTM,the contestant was up for elimination.
+fr-as-01,ELIM,the contestant was eliminated.
+fr-as-01,OUT,"the contestant returned to win re-entry into the competition, but lost."
+fr-as-01,Guest,the contestant returned as a guest.
+be-01,WIN,the contestant won the challenge.
+be-01,SAFE,the contestant was declared safe by the judges.
+be-01,BTM,the contestant was up for elimination.
+be-01,ELIM,the contestant was eliminated.
+be-01,Guest,the contestant returned as a guest.
+be-02,WIN,the contestant won the challenge.
+be-02,SAFE,the contestant was declared safe by the judges.
+be-02,BTM,the contestant was up for elimination.
+be-02,ELIM,the contestant was eliminated.
+be-02,QUIT,Morphæ quit the competition.
+be-02,Guest,the contestant returned as a guest.
+ph-01,WIN,the contestant won the challenge.
+ph-01,SAFE,the contestant was declared safe by the judges.
+ph-01,BTM,the contestant was up for elimination.
+ph-01,ELIM,the contestant was eliminated.
+ph-01,Guest,the contestant returned as a guest.
+ph-02,WIN,the contestant won the challenge.
+ph-02,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+ph-02,SAFE,the contestant was declared safe by the judges.
+ph-02,BTM,the contestant was up for elimination.
+ph-02,ELIM,the contestant was eliminated.
+ph-02,Guest,the contestant returned as a guest.
+ph-03,WIN,the contestant won the challenge.
+ph-03,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+ph-03,STAY,the contestant won their LaLaPaRuZa lip sync and remained in the competition.
+ph-03,SAFE,the contestant was declared safe by the judges.
+ph-03,BLT,Khianna was given the Golden Balut by the other contestants and was saved from participating in the final LaLaPaRuZa lip sync.
+ph-03,BTM,the contestant was up for elimination.
+ph-03,ELIM,the contestant was eliminated.
+ph-03,QUIT,Yudipota quit the competition.
+ph-03,Guest,the contestant returned as a guest.
+ph-04,WIN,the contestant won the challenge.
+ph-04,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+ph-04,SAFE,the contestant was declared safe by the judges.
+ph-04,BTM,the contestant was up for elimination.
+ph-04,ELIM,the contestant was eliminated.
+ph-04,Guest,the contestant returned as a guest.
+ph-04,†,Misua passed away during filming and received no official placement.
+ph-sr-01,WIN,the contestant won the challenge.
+ph-sr-01,TOP2,"the contestant won the challenge, but lost the Lip Sync for Your Legacy."
+ph-sr-01,TOP3,"the contestant won the challenge, but lost the Lip Sync for Your Legacy."
+ph-sr-01,SAFE,the contestant was declared safe by the judges.
+ph-sr-01,BLT,"Viñas DeLuxe was given the Golden Balut by the Lip Sync LaLaPaRuZa Slaysian Smackdown winner Brigiding, saving her from the Lip Sync for Your Life."
+ph-sr-01,BTM,the contestant was up for elimination.
+ph-sr-01,ELIM,the contestant was eliminated.
+ph-sr-01,Guest,the contestant returned as a guest.
+mx-01,WIN,the contestant won the challenge.
+mx-01,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+mx-01,SAFE,the contestant was declared safe by the judges.
+mx-01,BTM,the contestant was up for elimination.
+mx-01,ELIM,the contestant was eliminated.
+mx-01,Guest,the contestant returned as a guest.
+mx-02,WIN,the contestant won the challenge.
+mx-02,SAFE,the contestant was declared safe by the judges.
+mx-02,BTM,the contestant was up for elimination.
+mx-02,ELIM,the contestant was eliminated.
+mx-02,Guest,the contestant returned as a guest.
+mx-lr-01,WIN,the contestant won the challenge.
+mx-lr-01,TOP2,"the contestant won the challenge, but lost the Lip Sync for the Win."
+mx-lr-01,SAFE,the contestant was declared safe by the judges.
+mx-lr-01,LOT,the contestant was eliminated but saved by the judges using the Lotería Twist.
+mx-lr-01,BTM,the contestant was up for elimination.
+mx-lr-01,ELIM,the contestant was eliminated.
+mx-lr-01,Guest,the contestant returned as a guest.
+br-01,WIN,the contestant won the challenge.
+br-01,SAFE,the contestant was declared safe by the judges.
+br-01,BTM,the contestant was up for elimination.
+br-01,ELIM,the contestant was eliminated.
+br-01,Guest,the contestant returned as a guest.
+br-02,WIN,the contestant won the challenge.
+br-02,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+br-02,STAY,the contestant won a LaLaPaRuZa lip sync and remained in the competition.
+br-02,SAFE,the contestant was declared safe by the judges.
+br-02,SAVE,Bhelchi was saved from participating in the final lip sync of the LaLaPaRuZa.
+br-02,BTM,the contestant was up for elimination.
+br-02,ELIM,the contestant was eliminated.
+br-02,Guest,the contestant returned as a guest.
+se-01,WIN,the contestant won the challenge.
+se-01,SAFE,the contestant was declared safe by the judges.
+se-01,BTM,the contestant was up for elimination.
+se-01,ELIM,the contestant was eliminated.
+se-01,LOSS,the contestant did not win the Reading Challenge and did not re-enter the competition.
+se-01,Guest,the contestant returned as a guest.
+de-01,WIN,the contestant won the challenge.
+de-01,CW,"the contestant won the maxi challenge, but did not win the episode's runway challenge."
+de-01,RW,the contestant won the runway challenge.
+de-01,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+de-01,SAFE,the contestant was declared safe by the judges.
+de-01,BTM,the contestant was up for elimination.
+de-01,ELIM,the contestant was eliminated.
+cl-01,WIN,the contestant won the immunity.
+cl-01,ADV,the contestant advanced to the finale.
+cl-01,IN,the contestant was chosen to re-enter the competition.
+cl-01,SAFE,the contestant was declared safe by the judges.
+cl-01,NOM,the contestant was nominated to compete in the next elimination duel.
+cl-01,DUEL,the contestant was up for elimination.
+cl-01,ELIM,the contestant was eliminated.
+cl-01,OUT,"the contestant returned to win re-entry into the competition, but lost."
+cl-01,Guest,the contestant returned as a guest.
+cl-02,IMM,the contestant won the immunity.
+cl-02,WIN,the contestant won the Extreme Imitation Duel and saved their team.
+cl-02,ADV,the contestant won the pass to the next semifinal or finale.
+cl-02,SAFE,the contestant was safe in that week.
+cl-02,DUEL,the contestant was up for elimination.
+cl-02,ELIM,the contestant was eliminated.
+cl-02,QUIT,Luz Violeta quit the competition.
+cl-02,Guest,the contestant returned as a guest.
+global-as-01,WIN,the contestant won the challenge.
+global-as-01,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it."
+global-as-01,SAFE,the contestant was declared safe by the judges.
+global-as-01,BTM,the contestant was up for elimination.
+global-as-01,ELIM,the contestant was eliminated.
+global-as-01,LOSS,"the eliminated contestant participated in the Global LaLaPaRuza Smackdown, but lost one of the lip syncs."
+global-as-01,Guest,the contestant appeared in the episode but did not compete.

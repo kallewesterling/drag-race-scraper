@@ -1,0 +1,2152 @@
+lipsync_id,queen_id,name,team,role,result,eliminated
+us-01-e01-01,akashia,Akashia,,lipsyncer,won,False
+us-01-e01-01,victoria-porkchop-parker,"Victoria ""Porkchop"" Parker",,lipsyncer,lost,True
+us-01-e02-02,akashia,Akashia,,lipsyncer,won,False
+us-01-e02-02,tammie-brown,Tammie Brown,,lipsyncer,lost,True
+us-01-e03-03,akashia,Akashia,,lipsyncer,lost,True
+us-01-e03-03,shannel,Shannel,,lipsyncer,won,False
+us-01-e04-04,jade-sotomayor,Jade,,lipsyncer,lost,True
+us-01-e04-04,rebecca-glasscock,Rebecca Glasscock,,lipsyncer,won,False
+us-01-e05-05,bebe-zahara-benet,BeBe Zahara Benet,,lipsyncer,won,False
+us-01-e05-05,ongina,Ongina,,lipsyncer,lost,True
+us-01-e06-06,rebecca-glasscock,Rebecca Glasscock,,lipsyncer,won,False
+us-01-e06-06,shannel,Shannel,,lipsyncer,lost,True
+us-01-e08-07,bebe-zahara-benet,BeBe Zahara Benet,,lipsyncer,won,False
+us-01-e08-07,nina-flowers,Nina Flowers,,lipsyncer,lost,False
+us-02-e01-01,sahara-davenport,Sahara Davenport,,lipsyncer,won,False
+us-02-e01-01,shangela,Shangela Laquifa Wadley,,lipsyncer,lost,True
+us-02-e02-02,nicole-paige-brooks,Nicole Paige Brooks,,lipsyncer,lost,True
+us-02-e02-02,raven,Raven,,lipsyncer,won,False
+us-02-e03-03,mystique-summers-madison,Mystique Summers Madison,,lipsyncer,lost,True
+us-02-e03-03,raven,Raven,,lipsyncer,won,False
+us-02-e04-04,morgan-mcmichaels,Morgan McMichaels,,lipsyncer,won,False
+us-02-e04-04,kylie-sonique-love,Sonique,,lipsyncer,lost,True
+us-02-e05-05,morgan-mcmichaels,Morgan McMichaels,,lipsyncer,lost,True
+us-02-e05-05,sahara-davenport,Sahara Davenport,,lipsyncer,won,False
+us-02-e06-06,jujubee,Jujubee,,lipsyncer,won,False
+us-02-e06-06,sahara-davenport,Sahara Davenport,,lipsyncer,lost,True
+us-02-e07-07,jessica-wild,Jessica Wild,,lipsyncer,lost,True
+us-02-e07-07,tatianna,Tatianna,,lipsyncer,won,False
+us-02-e08-08,jujubee,Jujubee,,lipsyncer,won,False
+us-02-e08-08,pandora-boxx,Pandora Boxx,,lipsyncer,lost,True
+us-02-e09-09,jujubee,Jujubee,,lipsyncer,won,False
+us-02-e09-09,tatianna,Tatianna,,lipsyncer,lost,True
+us-02-e11-10,raven,Raven,,lipsyncer,lost,False
+us-02-e11-10,tyra-sanchez,Tyra Sanchez,,lipsyncer,won,False
+us-03-e02-01,shangela,Shangela,,lipsyncer,won,False
+us-03-e02-01,venus-d-lite,Venus D-Lite,,lipsyncer,lost,True
+us-03-e03-02,delta-work,Delta Work,,lipsyncer,won,False
+us-03-e03-02,phoenix,Phoenix,,lipsyncer,lost,True
+us-03-e04-03,india-ferrah,India Ferrah,,lipsyncer,won,False
+us-03-e04-03,mimi-imfurst,Mimi Imfurst,,lipsyncer,lost,True
+us-03-e05-04,india-ferrah,India Ferrah,,lipsyncer,lost,True
+us-03-e05-04,stacy-layne-matthews,Stacy Layne Matthews,,lipsyncer,won,False
+us-03-e06-05,delta-work,Delta Work,,lipsyncer,won,False
+us-03-e06-05,mariah-paris-balenciaga,Mariah,,lipsyncer,lost,True
+us-03-e07-06,alexis-mateo,Alexis Mateo,,lipsyncer,won,False
+us-03-e07-06,stacy-layne-matthews,Stacy Layne Matthews,,lipsyncer,lost,True
+us-03-e08-07,delta-work,Delta Work,,lipsyncer,lost,True
+us-03-e08-07,manila-luzon,Manila Luzon,,lipsyncer,won,False
+us-03-e09-08,carmen-carrera,Carmen Carrera,,lipsyncer,tie_won,False
+us-03-e09-08,yara-sofia,Yara Sofia,,lipsyncer,tie_won,False
+us-03-e10-09,carmen-carrera,Carmen Carrera,,lipsyncer,lost,True
+us-03-e10-09,shangela,Shangela,,lipsyncer,won,False
+us-03-e11-10,alexis-mateo,Alexis Mateo,,lipsyncer,won,False
+us-03-e11-10,shangela,Shangela,,lipsyncer,lost,True
+us-03-e12-11,carmen-carrera,Carmen Carrera,,lipsyncer,lost,True
+us-03-e12-11,raja-gemini,Raja,,lipsyncer,won,False
+us-03-e13-12,alexis-mateo,Alexis Mateo,,lipsyncer,won,False
+us-03-e13-12,yara-sofia,Yara Sofia,,lipsyncer,lost,True
+us-03-e15-13,manila-luzon,Manila Luzon,,lipsyncer,lost,False
+us-03-e15-13,raja-gemini,Raja,,lipsyncer,won,False
+us-04-e01-01,alisa-summers,Alisa Summers,,lipsyncer,lost,True
+us-04-e01-01,jiggly-caliente,Jiggly Caliente,,lipsyncer,won,False
+us-04-e02-02,lashauwn-beyond,Lashauwn Beyond,,lipsyncer,lost,True
+us-04-e02-02,the-princess,The Princess,,lipsyncer,won,False
+us-04-e03-03,dida-ritz,DiDa Ritz,,lipsyncer,won,False
+us-04-e03-03,the-princess,The Princess,,lipsyncer,lost,True
+us-04-e04-04,madame-laqueer,Madame LaQueer,,lipsyncer,lost,True
+us-04-e04-04,dwayne-cooper,Milan,,lipsyncer,won,False
+us-04-e05-05,kenya-michaels,Kenya Michaels,,lipsyncer,lost,True
+us-04-e05-05,dwayne-cooper,Milan,,lipsyncer,won,False
+us-04-e06-06,jiggly-caliente,Jiggly Caliente,,lipsyncer,won,False
+us-04-e06-06,dwayne-cooper,Milan,,lipsyncer,lost,True
+us-04-e07-07,jiggly-caliente,Jiggly Caliente,,lipsyncer,lost,True
+us-04-e07-07,willam-belli,Willam,,lipsyncer,won,False
+us-04-e08-08,jaremi-carey,Phi Phi O'Hara,,lipsyncer,tie_won,False
+us-04-e08-08,sharon-needles,Sharon Needles,,lipsyncer,tie_won,False
+us-04-e09-09,dida-ritz,DiDa Ritz,,lipsyncer,lost,True
+us-04-e09-09,latrice-royale,Latrice Royale,,lipsyncer,won,False
+us-04-e10-10,kenya-michaels,Kenya Michaels,,lipsyncer,lost,True
+us-04-e10-10,latrice-royale,Latrice Royale,,lipsyncer,won,False
+us-04-e11-11,chad-michaels,Chad Michaels,,lipsyncer,won,False
+us-04-e11-11,latrice-royale,Latrice Royale,,lipsyncer,lost,True
+us-04-e13-12,chad-michaels,Chad Michaels,,lipsyncer,tie_won,False
+us-04-e13-12,jaremi-carey,Phi Phi O'Hara,,lipsyncer,tie_won,False
+us-04-e13-12,sharon-needles,Sharon Needles,,lipsyncer,tie_won,False
+us-05-e01-01,penny-tration,Penny Tration,,lipsyncer,lost,True
+us-05-e01-01,serena-chacha,Serena ChaCha,,lipsyncer,won,False
+us-05-e02-02,monica-beverly-hillz,Monica Beverly Hillz,,lipsyncer,won,False
+us-05-e02-02,serena-chacha,Serena ChaCha,,lipsyncer,lost,True
+us-05-e03-03,coco-montrese,Coco Montrese,,lipsyncer,won,False
+us-05-e03-03,monica-beverly-hillz,Monica Beverly Hillz,,lipsyncer,lost,True
+us-05-e04-04,honey-mahogany,Honey Mahogany,,lipsyncer,tie_lost,True
+us-05-e04-04,vivienne-pinay,Vivienne Pinay,,lipsyncer,tie_lost,True
+us-05-e05-05,detox,Detox,,lipsyncer,won,False
+us-05-e05-05,lineysha-sparx,Lineysha Sparx,,lipsyncer,lost,True
+us-05-e06-06,coco-montrese,Coco Montrese,,lipsyncer,won,False
+us-05-e06-06,jade-jolie,Jade Jolie,,lipsyncer,lost,True
+us-05-e07-07,alyssa-edwards,Alyssa Edwards,,lipsyncer,tie_won,False
+us-05-e07-07,roxxxy-andrews,Roxxxy Andrews,,lipsyncer,tie_won,False
+us-05-e08-08,alyssa-edwards,Alyssa Edwards,,lipsyncer,won,False
+us-05-e08-08,ivy-winters,Ivy Winters,,lipsyncer,lost,True
+us-05-e09-09,alyssa-edwards,Alyssa Edwards,,lipsyncer,lost,True
+us-05-e09-09,coco-montrese,Coco Montrese,,lipsyncer,won,False
+us-05-e10-10,coco-montrese,Coco Montrese,,lipsyncer,lost,True
+us-05-e10-10,detox,Detox,,lipsyncer,won,False
+us-05-e11-11,detox,Detox,,lipsyncer,lost,True
+us-05-e11-11,jinkx-monsoon,Jinkx Monsoon,,lipsyncer,won,False
+us-05-e12-12,alaska-thunderfuck,Alaska,,lipsyncer,tie_won,False
+us-05-e12-12,jinkx-monsoon,Jinkx Monsoon,,lipsyncer,tie_won,False
+us-05-e12-12,roxxxy-andrews,Roxxxy Andrews,,lipsyncer,tie_won,False
+us-06-e01-01,kelly-mantle,Kelly Mantle,,lipsyncer,lost,True
+us-06-e01-01,vivacious,Vivacious,,lipsyncer,won,False
+us-06-e02-02,darienne-lake,Darienne Lake,,lipsyncer,won,False
+us-06-e02-02,magnolia-crawford,Magnolia Crawford,,lipsyncer,lost,True
+us-06-e03-03,april-carrion,April Carrión,,lipsyncer,won,False
+us-06-e03-03,vivacious,Vivacious,,lipsyncer,lost,True
+us-06-e04-04,april-carrion,April Carrión,,lipsyncer,lost,True
+us-06-e04-04,trinity-k-bonet,Trinity K. Bonet,,lipsyncer,won,False
+us-06-e05-05,gia-gunn,Gia Gunn,,lipsyncer,lost,True
+us-06-e05-05,laganja-estranja,Laganja Estranja,,lipsyncer,won,False
+us-06-e06-06,milk,Milk,,lipsyncer,lost,True
+us-06-e06-06,trinity-k-bonet,Trinity K. Bonet,,lipsyncer,won,False
+us-06-e07-07,bendelacreme,BenDeLaCreme,,lipsyncer,tie_won,False
+us-06-e07-07,darienne-lake,Darienne Lake,,lipsyncer,tie_won,False
+us-06-e08-08,joslyn-fox,Joslyn Fox,,lipsyncer,won,False
+us-06-e08-08,laganja-estranja,Laganja Estranja,,lipsyncer,lost,True
+us-06-e09-09,adore-delano,Adore Delano,,lipsyncer,won,False
+us-06-e09-09,trinity-k-bonet,Trinity K. Bonet,,lipsyncer,lost,True
+us-06-e10-10,adore-delano,Adore Delano,,lipsyncer,won,False
+us-06-e10-10,joslyn-fox,Joslyn Fox,,lipsyncer,lost,True
+us-06-e11-11,bendelacreme,BenDeLaCreme,,lipsyncer,lost,True
+us-06-e11-11,darienne-lake,Darienne Lake,,lipsyncer,won,False
+us-06-e12-12,adore-delano,Adore Delano,,lipsyncer,won,False
+us-06-e12-12,bianca-del-rio,Bianca Del Rio,,lipsyncer,won,False
+us-06-e12-12,courtney-act,Courtney Act,,lipsyncer,won,False
+us-06-e12-12,darienne-lake,Darienne Lake,,lipsyncer,lost,True
+us-07-e01-01,kandy-ho,Kandy Ho,,lipsyncer,won,False
+us-07-e01-01,tempest-dujour,Tempest DuJour,,lipsyncer,lost,True
+us-07-e02-02,katya-zamolodchikova,Katya,,lipsyncer,won,False
+us-07-e02-02,sasha-belle,Sasha Belle,,lipsyncer,lost,True
+us-07-e03-03,jasmine-masters,Jasmine Masters,,lipsyncer,lost,True
+us-07-e03-03,kennedy-davenport,Kennedy Davenport,,lipsyncer,won,False
+us-07-e04-04,pearl,Pearl,,lipsyncer,won,False
+us-07-e04-04,trixie-mattel,Trixie Mattel,,lipsyncer,lost,True
+us-07-e05-05,kandy-ho,Kandy Ho,,lipsyncer,won,False
+us-07-e05-05,mrs-kasha-davis,Mrs. Kasha Davis,,lipsyncer,lost,True
+us-07-e06-06,jaidynn-diore-fierce,Jaidynn Diore Fierce,,lipsyncer,won,False
+us-07-e06-06,kandy-ho,Kandy Ho,,lipsyncer,lost,True
+us-07-e07-07,jaidynn-diore-fierce,Jaidynn Diore Fierce,,lipsyncer,won,False
+us-07-e07-07,max,Max,,lipsyncer,lost,True
+us-07-e08-08,ginger-minj,Ginger Minj,,lipsyncer,won,False
+us-07-e08-08,jaidynn-diore-fierce,Jaidynn Diore Fierce,,lipsyncer,lost,True
+us-07-e09-09,miss-fame,Miss Fame,,lipsyncer,lost,True
+us-07-e09-09,pearl,Pearl,,lipsyncer,won,False
+us-07-e10-10,ginger-minj,Ginger Minj,,lipsyncer,won,False
+us-07-e10-10,trixie-mattel,Trixie Mattel,,lipsyncer,lost,True
+us-07-e11-11,katya-zamolodchikova,Katya,,lipsyncer,lost,True
+us-07-e11-11,kennedy-davenport,Kennedy Davenport,,lipsyncer,won,False
+us-07-e12-12,ginger-minj,Ginger Minj,,lipsyncer,won,False
+us-07-e12-12,kennedy-davenport,Kennedy Davenport,,lipsyncer,lost,True
+us-07-e12-12,pearl,Pearl,,lipsyncer,won,False
+us-07-e12-12,violet-chachki,Violet Chachki,,lipsyncer,won,False
+us-08-e01-01,laila-mcqueen,Laila McQueen,,lipsyncer,won,False
+us-08-e01-01,naysha-lopez,Naysha Lopez,,lipsyncer,lost,True
+us-08-e02-02,dax-exclamationpoint,Dax ExclamationPoint,,lipsyncer,tie_lost,True
+us-08-e02-02,laila-mcqueen,Laila McQueen,,lipsyncer,tie_lost,True
+us-08-e03-03,cynthia-lee-fontaine,Cynthia Lee Fontaine,,lipsyncer,lost,True
+us-08-e03-03,robbie-turner,Robbie Turner,,lipsyncer,won,False
+us-08-e04-04,chi-chi-devayne,Chi Chi DeVayne,,lipsyncer,won,False
+us-08-e04-04,naysha-lopez,Naysha Lopez,,lipsyncer,lost,True
+us-08-e05-05,acid-betty,Acid Betty,,lipsyncer,lost,True
+us-08-e05-05,naomi-smalls,Naomi Smalls,,lipsyncer,won,False
+us-08-e06-06,derrick-barry,Derrick Barry,,lipsyncer,won,False
+us-08-e06-06,robbie-turner,Robbie Turner,,lipsyncer,lost,True
+us-08-e07-07,chi-chi-devayne,Chi Chi DeVayne,,lipsyncer,won,False
+us-08-e07-07,thorgy-thor,Thorgy Thor,,lipsyncer,lost,True
+us-08-e08-08,bob-the-drag-queen,Bob the Drag Queen,,lipsyncer,won,False
+us-08-e08-08,derrick-barry,Derrick Barry,,lipsyncer,lost,True
+us-08-e09-09,bob-the-drag-queen,Bob the Drag Queen,,lipsyncer,won,False
+us-08-e09-09,chi-chi-devayne,Chi Chi DeVayne,,lipsyncer,lost,True
+us-08-e09-09,kim-chi,Kim Chi,,lipsyncer,won,False
+us-08-e09-09,naomi-smalls,Naomi Smalls,,lipsyncer,won,False
+us-09-e02-01,jaymes-mansfield,Jaymes Mansfield,,lipsyncer,lost,True
+us-09-e02-01,kimora-blac,Kimora Blac,,lipsyncer,won,False
+us-09-e03-02,aja,Aja,,lipsyncer,won,False
+us-09-e03-02,kimora-blac,Kimora Blac,,lipsyncer,lost,True
+us-09-e04-03,charlie-hides,Charlie Hides,,lipsyncer,lost,True
+us-09-e04-03,trinity-the-tuck,Trinity Taylor,,lipsyncer,won,False
+us-09-e05-04,cynthia-lee-fontaine,Cynthia Lee Fontaine,,lipsyncer,tie_won,False
+us-09-e05-04,farrah-moan,Farrah Moan,,lipsyncer,tie_won,False
+us-09-e06-05,cynthia-lee-fontaine,Cynthia Lee Fontaine,,lipsyncer,lost,True
+us-09-e06-05,peppermint,Peppermint,,lipsyncer,won,False
+us-09-e07-06,aja,Aja,,lipsyncer,lost,True
+us-09-e07-06,nina-bo-nina-brown,Nina Bo'nina Brown,,lipsyncer,won,False
+us-09-e08-07,alexis-michelle,Alexis Michelle,,lipsyncer,won,False
+us-09-e08-07,farrah-moan,Farrah Moan,,lipsyncer,lost,True
+us-09-e09-08,nina-bo-nina-brown,Nina Bo'nina Brown,,lipsyncer,won,False
+us-09-e09-08,valentina,Valentina,,lipsyncer,lost,True
+us-09-e10-09,nina-bo-nina-brown,Nina Bo'nina Brown,,lipsyncer,lost,True
+us-09-e10-09,shea-coulee,Shea Couleé,,lipsyncer,won,False
+us-09-e11-10,alexis-michelle,Alexis Michelle,,lipsyncer,lost,True
+us-09-e11-10,peppermint,Peppermint,,lipsyncer,won,False
+us-09-e12-11,peppermint,Peppermint,,lipsyncer,tie_won,False
+us-09-e12-11,sasha-velour,Sasha Velour,,lipsyncer,tie_won,False
+us-09-e12-11,shea-coulee,Shea Couleé,,lipsyncer,tie_won,False
+us-09-e12-11,trinity-the-tuck,Trinity Taylor,,lipsyncer,tie_won,False
+us-09-e14-12,peppermint,Peppermint,,lipsyncer,won,False
+us-09-e14-12,trinity-the-tuck,Trinity Taylor,,lipsyncer,lost,False
+us-09-e14-13,sasha-velour,Sasha Velour,,lipsyncer,won,False
+us-09-e14-13,shea-coulee,Shea Couleé,,lipsyncer,lost,False
+us-09-e14-14,peppermint,Peppermint,,lipsyncer,lost,False
+us-09-e14-14,sasha-velour,Sasha Velour,,lipsyncer,won,False
+us-10-e01-01,kalorie-karbdashian-williams,Kalorie Karbdashian Williams,,lipsyncer,won,False
+us-10-e01-01,vanessa-vanjie-mateo,Vanessa Vanjie Mateo,,lipsyncer,lost,True
+us-10-e02-02,eureka-o-hara,Eureka,,lipsyncer,won,False
+us-10-e02-02,kalorie-karbdashian-williams,Kalorie Karbdashian Williams,,lipsyncer,lost,True
+us-10-e03-03,mayhem-miller,Mayhem Miller,,lipsyncer,won,False
+us-10-e03-03,yuhua-hamasaki,Yuhua Hamasaki,,lipsyncer,lost,True
+us-10-e04-04,dusty-ray-bottoms,Dusty Ray Bottoms,,lipsyncer,lost,True
+us-10-e04-04,monet-x-change,Monét X Change,,lipsyncer,won,False
+us-10-e05-05,mayhem-miller,Mayhem Miller,,lipsyncer,lost,True
+us-10-e05-05,monet-x-change,Monét X Change,,lipsyncer,won,False
+us-10-e06-06,blair-st-clair,Blair St. Clair,,lipsyncer,lost,True
+us-10-e06-06,the-vixen,The Vixen,,lipsyncer,won,False
+us-10-e07-07,mo-heart,Monique Heart,,lipsyncer,lost,True
+us-10-e07-07,the-vixen,The Vixen,,lipsyncer,won,False
+us-10-e08-08,asia-o-hara,Asia O'Hara,,lipsyncer,won,False
+us-10-e08-08,the-vixen,The Vixen,,lipsyncer,lost,True
+us-10-e09-09,eureka-o-hara,Eureka,,lipsyncer,tie_won,False
+us-10-e09-09,kameron-michaels,Kameron Michaels,,lipsyncer,tie_won,False
+us-10-e10-10,kameron-michaels,Kameron Michaels,,lipsyncer,won,False
+us-10-e10-10,monet-x-change,Monét X Change,,lipsyncer,lost,True
+us-10-e11-11,kameron-michaels,Kameron Michaels,,lipsyncer,won,False
+us-10-e11-11,miz-cracker,Miz Cracker,,lipsyncer,lost,True
+us-10-e12-12,aquaria,Aquaria,,lipsyncer,tie_won,False
+us-10-e12-12,asia-o-hara,Asia O'Hara,,lipsyncer,tie_won,False
+us-10-e12-12,eureka-o-hara,Eureka,,lipsyncer,tie_won,False
+us-10-e12-12,kameron-michaels,Kameron Michaels,,lipsyncer,tie_won,False
+us-10-e14-13,asia-o-hara,Asia O'Hara,,lipsyncer,lost,False
+us-10-e14-13,kameron-michaels,Kameron Michaels,,lipsyncer,won,False
+us-10-e14-14,aquaria,Aquaria,,lipsyncer,tie_won,False
+us-10-e14-14,eureka-o-hara,Eureka,,lipsyncer,tie_won,False
+us-10-e14-15,aquaria,Aquaria,,lipsyncer,won,False
+us-10-e14-15,eureka-o-hara,Eureka,,lipsyncer,lost,False
+us-10-e14-15,kameron-michaels,Kameron Michaels,,lipsyncer,lost,False
+us-11-e01-01,kahanna-montrese,Kahanna Montrese,,lipsyncer,won,False
+us-11-e01-01,soju,Soju,,lipsyncer,lost,True
+us-11-e02-02,kahanna-montrese,Kahanna Montrese,,lipsyncer,lost,True
+us-11-e02-02,mercedes-iman-diamond,Mercedes Iman Diamond,,lipsyncer,won,False
+us-11-e03-03,a-keria-c-davenport,A'keria C. Davenport,,lipsyncer,won,False
+us-11-e03-03,honey-davenport,Honey Davenport,,lipsyncer,lost,True
+us-11-e03-03,plastique-tiara,Plastique Tiara,,lipsyncer,won,False
+us-11-e03-03,ra-jah-o-hara,Ra'Jah O'Hara,,lipsyncer,won,False
+us-11-e03-03,scarlet-envy,Scarlet Envy,,lipsyncer,won,False
+us-11-e03-03,shuga-cain,Shuga Cain,,lipsyncer,won,False
+us-11-e04-04,mercedes-iman-diamond,Mercedes Iman Diamond,,lipsyncer,lost,True
+us-11-e04-04,ra-jah-o-hara,Ra'Jah O'Hara,,lipsyncer,won,False
+us-11-e05-05,ariel-versace,Ariel Versace,,lipsyncer,lost,True
+us-11-e05-05,shuga-cain,Shuga Cain,,lipsyncer,won,False
+us-11-e06-06,ra-jah-o-hara,Ra'Jah O'Hara,,lipsyncer,won,False
+us-11-e06-06,scarlet-envy,Scarlet Envy,,lipsyncer,lost,True
+us-11-e07-07,a-keria-c-davenport,A'keria C. Davenport,,lipsyncer,won,False
+us-11-e07-07,ra-jah-o-hara,Ra'Jah O'Hara,,lipsyncer,lost,True
+us-11-e08-08,brooke-lynn-hytes,Brooke Lynn Hytes,,lipsyncer,tie_won,False
+us-11-e08-08,yvie-oddly,Yvie Oddly,,lipsyncer,tie_won,False
+us-11-e09-09,plastique-tiara,Plastique Tiara,,lipsyncer,lost,True
+us-11-e09-09,vanessa-vanjie-mateo,Vanessa Vanjie Mateo,,lipsyncer,won,False
+us-11-e10-10,shuga-cain,Shuga Cain,,lipsyncer,lost,True
+us-11-e10-10,vanessa-vanjie-mateo,Vanessa Vanjie Mateo,,lipsyncer,won,False
+us-11-e11-11,nina-west,Nina West,,lipsyncer,lost,True
+us-11-e11-11,silky-nutmeg-ganache,Silky Nutmeg Ganache,,lipsyncer,won,False
+us-11-e12-12,brooke-lynn-hytes,Brooke Lynn Hytes,,lipsyncer,won,False
+us-11-e12-12,vanessa-vanjie-mateo,Vanessa Vanjie Mateo,,lipsyncer,lost,True
+us-11-e14-13,brooke-lynn-hytes,Brooke Lynn Hytes,,lipsyncer,won,False
+us-11-e14-13,silky-nutmeg-ganache,Silky Nutmeg Ganache,,lipsyncer,lost,False
+us-11-e14-14,a-keria-c-davenport,A'keria C. Davenport,,lipsyncer,lost,False
+us-11-e14-14,yvie-oddly,Yvie Oddly,,lipsyncer,won,False
+us-11-e14-15,brooke-lynn-hytes,Brooke Lynn Hytes,,lipsyncer,lost,False
+us-11-e14-15,yvie-oddly,Yvie Oddly,,lipsyncer,won,False
+us-12-e01-01,gigi-goode,Gigi Goode,,lipsyncer,lost,False
+us-12-e01-01,widow-von-du,Widow Von'Du,,lipsyncer,won,False
+us-12-e02-02,jaida-essence-hall,Jaida Essence Hall,,lipsyncer,won,False
+us-12-e02-02,sherry-pie,Sherry Pie,,lipsyncer,lost,False
+us-12-e03-03,dahlia-sin,Dahlia Sin,,lipsyncer,lost,True
+us-12-e03-03,nicky-doll,Nicky Doll,,lipsyncer,won,False
+us-12-e04-04,brita-filter,Brita,,lipsyncer,won,False
+us-12-e04-04,rock-m-sakura,Rock M. Sakura,,lipsyncer,lost,True
+us-12-e05-05,heidi-n-closet,Heidi N Closet,,lipsyncer,won,False
+us-12-e05-05,nicky-doll,Nicky Doll,,lipsyncer,lost,True
+us-12-e06-06,aiden-zhane,Aiden Zhane,,lipsyncer,lost,True
+us-12-e06-06,brita-filter,Brita,,lipsyncer,won,False
+us-12-e07-07,brita-filter,Brita,,lipsyncer,lost,True
+us-12-e07-07,heidi-n-closet,Heidi N Closet,,lipsyncer,won,False
+us-12-e08-08,jan-sport,Jan,,lipsyncer,lost,True
+us-12-e08-08,widow-von-du,Widow Von'Du,,lipsyncer,won,False
+us-12-e09-09,jackie-cox,Jackie Cox,,lipsyncer,won,False
+us-12-e09-09,widow-von-du,Widow Von'Du,,lipsyncer,lost,True
+us-12-e10-10,heidi-n-closet,Heidi N Closet,,lipsyncer,tie_won,False
+us-12-e10-10,jackie-cox,Jackie Cox,,lipsyncer,tie_won,False
+us-12-e11-11,heidi-n-closet,Heidi N Closet,,lipsyncer,lost,True
+us-12-e11-11,jaida-essence-hall,Jaida Essence Hall,,lipsyncer,won,False
+us-12-e12-12,crystal-methyd,Crystal Methyd,,lipsyncer,won,False
+us-12-e12-12,jackie-cox,Jackie Cox,,lipsyncer,lost,True
+us-12-e14-13,crystal-methyd,Crystal Methyd,,lipsyncer,no_result,False
+us-12-e14-13,gigi-goode,Gigi Goode,,lipsyncer,no_result,False
+us-12-e14-13,jaida-essence-hall,Jaida Essence Hall,,lipsyncer,no_result,False
+us-12-e14-14,crystal-methyd,Crystal Methyd,,lipsyncer,no_result,False
+us-12-e14-15,gigi-goode,Gigi Goode,,lipsyncer,no_result,False
+us-12-e14-16,jaida-essence-hall,Jaida Essence Hall,,lipsyncer,no_result,False
+us-12-e14-17,crystal-methyd,Crystal Methyd,,lipsyncer,lost,False
+us-12-e14-17,gigi-goode,Gigi Goode,,lipsyncer,lost,False
+us-12-e14-17,jaida-essence-hall,Jaida Essence Hall,,lipsyncer,won,False
+us-13-e01-01,joey-jay,Joey Jay,,lipsyncer,lost,False
+us-13-e01-01,kandy-muse,Kandy Muse,,lipsyncer,won,False
+us-13-e01-02,denali,Denali,,lipsyncer,lost,False
+us-13-e01-02,lala-ri,LaLa Ri,,lipsyncer,won,False
+us-13-e01-03,symone,Symone,,lipsyncer,won,False
+us-13-e01-03,tamisha-iman,Tamisha Iman,,lipsyncer,lost,False
+us-13-e01-04,gottmik,Gottmik,,lipsyncer,won,False
+us-13-e01-04,utica-queen,Utica Queen,,lipsyncer,lost,False
+us-13-e01-05,olivia-lux,Olivia Lux,,lipsyncer,won,False
+us-13-e01-05,rose,Rosé,,lipsyncer,lost,False
+us-13-e01-06,elliott-with-2-ts,Elliott with 2 Ts,,lipsyncer,lost,False
+us-13-e01-06,kahmora-hall,Kahmora Hall,,lipsyncer,lost,False
+us-13-e01-06,tina-burner,Tina Burner,,lipsyncer,won,False
+us-13-e02-07,olivia-lux,Olivia Lux,,lipsyncer,lost,False
+us-13-e02-07,symone,Symone,,lipsyncer,won,False
+us-13-e03-08,denali,Denali,,lipsyncer,won,False
+us-13-e03-08,rose,Rosé,,lipsyncer,lost,False
+us-13-e04-09,denali,Denali,,lipsyncer,won,False
+us-13-e04-09,kahmora-hall,Kahmora Hall,,lipsyncer,lost,True
+us-13-e05-10,joey-jay,Joey Jay,,lipsyncer,lost,True
+us-13-e05-10,lala-ri,LaLa Ri,,lipsyncer,won,False
+us-13-e06-11,kandy-muse,Kandy Muse,,lipsyncer,won,False
+us-13-e06-11,tamisha-iman,Tamisha Iman,,lipsyncer,lost,True
+us-13-e07-12,elliott-with-2-ts,Elliott with 2 Ts,,lipsyncer,won,False
+us-13-e07-12,lala-ri,LaLa Ri,,lipsyncer,lost,True
+us-13-e08-13,kandy-muse,Kandy Muse,,lipsyncer,tie_won,False
+us-13-e08-13,symone,Symone,,lipsyncer,tie_won,False
+us-13-e09-14,elliott-with-2-ts,Elliott with 2 Ts,,lipsyncer,lost,True
+us-13-e09-14,utica-queen,Utica Queen,,lipsyncer,won,False
+us-13-e10-15,denali,Denali,,lipsyncer,lost,True
+us-13-e10-15,olivia-lux,Olivia Lux,,lipsyncer,won,False
+us-13-e11-16,tina-burner,Tina Burner,,lipsyncer,lost,True
+us-13-e11-16,utica-queen,Utica Queen,,lipsyncer,won,False
+us-13-e12-17,symone,Symone,,lipsyncer,won,False
+us-13-e12-17,utica-queen,Utica Queen,,lipsyncer,lost,True
+us-13-e13-18,kandy-muse,Kandy Muse,,lipsyncer,won,False
+us-13-e13-18,olivia-lux,Olivia Lux,,lipsyncer,lost,True
+us-13-e14-19,gottmik,Gottmik,,lipsyncer,tie_won,False
+us-13-e14-19,kandy-muse,Kandy Muse,,lipsyncer,tie_won,False
+us-13-e14-19,rose,Rosé,,lipsyncer,tie_won,False
+us-13-e14-19,symone,Symone,,lipsyncer,tie_won,False
+us-13-e15-20,kahmora-hall,Kahmora Hall,,lipsyncer,no_result,False
+us-13-e15-21,joey-jay,Joey Jay,,lipsyncer,no_result,False
+us-13-e15-22,tamisha-iman,Tamisha Iman,,lipsyncer,no_result,False
+us-13-e15-23,lala-ri,LaLa Ri,,lipsyncer,no_result,False
+us-13-e15-24,elliott-with-2-ts,Elliott with 2 Ts,,lipsyncer,no_result,False
+us-13-e15-25,denali,Denali,,lipsyncer,no_result,False
+us-13-e15-26,tina-burner,Tina Burner,,lipsyncer,no_result,False
+us-13-e15-27,utica-queen,Utica Queen,,lipsyncer,no_result,False
+us-13-e15-28,olivia-lux,Olivia Lux,,lipsyncer,no_result,False
+us-13-e15-29,denali,Denali,,lipsyncer,won,False
+us-13-e15-29,lala-ri,LaLa Ri,,lipsyncer,lost,False
+us-13-e16-30,kandy-muse,Kandy Muse,,lipsyncer,won,False
+us-13-e16-30,rose,Rosé,,lipsyncer,lost,False
+us-13-e16-31,gottmik,Gottmik,,lipsyncer,lost,False
+us-13-e16-31,symone,Symone,,lipsyncer,won,False
+us-13-e16-32,kandy-muse,Kandy Muse,,lipsyncer,lost,False
+us-13-e16-32,symone,Symone,,lipsyncer,won,False
+us-14-e01-01,june-jambalaya,June Jambalaya,,lipsyncer,won,False
+us-14-e01-01,orion-story,Orion Story,,lipsyncer,lost,True
+us-14-e02-02,daya-betty,Daya Betty,,lipsyncer,lost,True
+us-14-e02-02,deja-skye,DeJa Skye,,lipsyncer,won,False
+us-14-e03-03,june-jambalaya,June Jambalaya,,lipsyncer,lost,True
+us-14-e03-03,maddy-morphosis,Maddy Morphosis,,lipsyncer,won,False
+us-14-e04-04,alyssa-hunter,Alyssa Hunter,,lipsyncer,lost,True
+us-14-e04-04,kerri-colby,Kerri Colby,,lipsyncer,won,False
+us-14-e05-05,jorgeous,Jorgeous,,lipsyncer,won,False
+us-14-e05-05,orion-story,Orion Story,,lipsyncer,lost,True
+us-14-e06-06,jasmine-kennedie,Jasmine Kennedie,,lipsyncer,won,False
+us-14-e06-06,maddy-morphosis,Maddy Morphosis,,lipsyncer,lost,True
+us-14-e07-07,daya-betty,Daya Betty,,lipsyncer,lost,False
+us-14-e07-07,lady-camden,Lady Camden,,lipsyncer,won,False
+us-14-e08-08,jasmine-kennedie,Jasmine Kennedie,,lipsyncer,won,False
+us-14-e08-08,kerri-colby,Kerri Colby,,lipsyncer,lost,True
+us-14-e09-09,jasmine-kennedie,Jasmine Kennedie,,lipsyncer,tie_won,False
+us-14-e09-09,jorgeous,Jorgeous,,lipsyncer,tie_won,False
+us-14-e11-10,daya-betty,Daya Betty,,lipsyncer,won,False
+us-14-e11-10,jasmine-kennedie,Jasmine Kennedie,,lipsyncer,lost,False
+us-14-e11-11,bosco,Bosco,,lipsyncer,lost,False
+us-14-e11-11,willow-pill,Willow Pill,,lipsyncer,won,False
+us-14-e11-12,angeria-paris-vanmicheals,Angeria Paris VanMicheals,,lipsyncer,lost,False
+us-14-e11-12,jorgeous,Jorgeous,,lipsyncer,won,False
+us-14-e11-12,lady-camden,Lady Camden,,lipsyncer,lost,False
+us-14-e11-13,bosco,Bosco,,lipsyncer,lost,False
+us-14-e11-13,lady-camden,Lady Camden,,lipsyncer,won,False
+us-14-e11-14,angeria-paris-vanmicheals,Angeria Paris VanMicheals,,lipsyncer,won,False
+us-14-e11-14,jasmine-kennedie,Jasmine Kennedie,,lipsyncer,lost,False
+us-14-e11-15,bosco,Bosco,,lipsyncer,won,False
+us-14-e11-15,jasmine-kennedie,Jasmine Kennedie,,lipsyncer,lost,True
+us-14-e12-16,bosco,Bosco,,lipsyncer,tie_won,False
+us-14-e12-16,jorgeous,Jorgeous,,lipsyncer,tie_won,False
+us-14-e13-17,daya-betty,Daya Betty,,lipsyncer,won,False
+us-14-e13-17,deja-skye,DeJa Skye,,lipsyncer,lost,True
+us-14-e13-17,jorgeous,Jorgeous,,lipsyncer,lost,True
+us-14-e14-18,angeria-paris-vanmicheals,Angeria Paris VanMicheals,,lipsyncer,tie_won,False
+us-14-e14-18,willow-pill,Willow Pill,,lipsyncer,tie_won,False
+us-14-e16-19,lady-camden,Lady Camden,,lipsyncer,lost,False
+us-14-e16-19,willow-pill,Willow Pill,,lipsyncer,won,False
+us-15-e02-01,amethyst,Amethyst,,lipsyncer,won,False
+us-15-e02-01,irene-the-alien,Irene Dubois,,lipsyncer,lost,True
+us-15-e03-02,amethyst,Amethyst,,lipsyncer,won,False
+us-15-e03-02,princess-poppy,Princess Poppy,,lipsyncer,lost,True
+us-15-e04-03,spice,Spice,,lipsyncer,won,False
+us-15-e04-03,sugar,Sugar,,lipsyncer,lost,True
+us-15-e05-04,amethyst,Amethyst,,lipsyncer,lost,True
+us-15-e05-04,salina-estitties,Salina EsTitties,,lipsyncer,won,False
+us-15-e06-05,jax,Jax,,lipsyncer,won,False
+us-15-e06-05,robin-fierce,Robin Fierce,,lipsyncer,lost,True
+us-15-e07-06,aura-mayari,Aura Mayari,,lipsyncer,lost,True
+us-15-e07-06,jax,Jax,,lipsyncer,won,False
+us-15-e08-07,malaysia-babydoll-foxx,Malaysia Babydoll Foxx,,lipsyncer,lost,False
+us-15-e08-07,marcia-marcia-marcia,Marcia Marcia Marcia,,lipsyncer,won,False
+us-15-e08-08,loosey-laduca,Loosey LaDuca,,lipsyncer,won,False
+us-15-e08-08,spice,Spice,,lipsyncer,lost,False
+us-15-e08-09,luxx-noir-london,Luxx Noir London,,lipsyncer,lost,False
+us-15-e08-09,salina-estitties,Salina EsTitties,,lipsyncer,won,False
+us-15-e08-10,jax,Jax,,lipsyncer,lost,False
+us-15-e08-10,mistress-isabelle-brooks,Mistress Isabelle Brooks,,lipsyncer,won,False
+us-15-e08-11,anetra,Anetra,,lipsyncer,lost,False
+us-15-e08-11,sasha-colby,Sasha Colby,,lipsyncer,won,False
+us-15-e08-12,malaysia-babydoll-foxx,Malaysia Babydoll Foxx,,lipsyncer,won,False
+us-15-e08-12,spice,Spice,,lipsyncer,lost,False
+us-15-e08-13,anetra,Anetra,,lipsyncer,lost,False
+us-15-e08-13,jax,Jax,,lipsyncer,lost,False
+us-15-e08-13,luxx-noir-london,Luxx Noir London,,lipsyncer,won,False
+us-15-e08-14,anetra,Anetra,,lipsyncer,won,False
+us-15-e08-14,jax,Jax,,lipsyncer,lost,True
+us-15-e09-15,salina-estitties,Salina EsTitties,,lipsyncer,won,False
+us-15-e09-15,spice,Spice,,lipsyncer,lost,True
+us-15-e10-16,malaysia-babydoll-foxx,Malaysia Babydoll Foxx,,lipsyncer,lost,True
+us-15-e10-16,salina-estitties,Salina EsTitties,,lipsyncer,won,False
+us-15-e11-17,anetra,Anetra,,lipsyncer,won,False
+us-15-e11-17,marcia-marcia-marcia,Marcia Marcia Marcia,,lipsyncer,lost,True
+us-15-e12-18,loosey-laduca,Loosey LaDuca,,lipsyncer,won,False
+us-15-e12-18,salina-estitties,Salina EsTitties,,lipsyncer,lost,True
+us-15-e13-19,loosey-laduca,Loosey LaDuca,,lipsyncer,lost,True
+us-15-e13-19,luxx-noir-london,Luxx Noir London,,lipsyncer,won,False
+us-15-e14-20,anetra,Anetra,,lipsyncer,tie_won,False
+us-15-e14-20,mistress-isabelle-brooks,Mistress Isabelle Brooks,,lipsyncer,tie_won,False
+us-15-e16-21,anetra,Anetra,,lipsyncer,lost,False
+us-15-e16-21,sasha-colby,Sasha Colby,,lipsyncer,won,False
+us-16-e01-01,q,Q,,lipsyncer,lost,False
+us-16-e01-01,sapphira-cristal,Sapphira Cristál,,lipsyncer,won,False
+us-16-e02-02,geneva-karr,Geneva Karr,,lipsyncer,lost,False
+us-16-e02-02,plane-jane,Plane Jane,,lipsyncer,won,False
+us-16-e03-03,geneva-karr,Geneva Karr,,lipsyncer,won,False
+us-16-e03-03,hershii-liqcour-jete,Hershii LiqCour-Jeté,,lipsyncer,lost,True
+us-16-e04-04,geneva-karr,Geneva Karr,,lipsyncer,won,False
+us-16-e04-04,mirage,Mirage,,lipsyncer,lost,True
+us-16-e05-05,amanda-tori-meating,Amanda Tori Meating,,lipsyncer,lost,True
+us-16-e05-05,q,Q,,lipsyncer,won,False
+us-16-e06-06,geneva-karr,Geneva Karr,,lipsyncer,lost,True
+us-16-e06-06,mhi-ya-iman-le-paige,Mhi'ya Iman Le'Paige,,lipsyncer,won,False
+us-16-e07-07,megami,Megami,,lipsyncer,lost,True
+us-16-e07-07,mhi-ya-iman-le-paige,Mhi'ya Iman Le'Paige,,lipsyncer,won,False
+us-16-e08-08,morphine-love-dion,Morphine Love Dion,,lipsyncer,won,False
+us-16-e08-08,xunami-muse,Xunami Muse,,lipsyncer,lost,True
+us-16-e09-09,mhi-ya-iman-le-paige,Mhi'ya Iman Le'Paige,,lipsyncer,won,False
+us-16-e09-09,plasma,Plasma,,lipsyncer,lost,True
+us-16-e10-10,morphine-love-dion,Morphine Love Dion,,lipsyncer,lost,False
+us-16-e10-10,sapphira-cristal,Sapphira Cristál,,lipsyncer,won,False
+us-16-e11-11,mhi-ya-iman-le-paige,Mhi'ya Iman Le'Paige,,lipsyncer,lost,True
+us-16-e11-11,morphine-love-dion,Morphine Love Dion,,lipsyncer,won,False
+us-16-e12-12,dawn,Dawn,,lipsyncer,lost,True
+us-16-e12-12,morphine-love-dion,Morphine Love Dion,,lipsyncer,won,False
+us-16-e13-13,morphine-love-dion,Morphine Love Dion,,lipsyncer,lost,True
+us-16-e13-13,sapphira-cristal,Sapphira Cristál,,lipsyncer,won,False
+us-16-e14-14,plane-jane,Plane Jane,,lipsyncer,won,False
+us-16-e14-14,q,Q,,lipsyncer,lost,True
+us-16-e15-15,amanda-tori-meating,Amanda Tori Meating,,lipsyncer,won,False
+us-16-e15-15,dawn,Dawn,,lipsyncer,lost,False
+us-16-e15-16,megami,Megami,,lipsyncer,won,False
+us-16-e15-16,q,Q,,lipsyncer,lost,False
+us-16-e15-17,geneva-karr,Geneva Karr,,lipsyncer,lost,False
+us-16-e15-17,morphine-love-dion,Morphine Love Dion,,lipsyncer,won,False
+us-16-e15-18,hershii-liqcour-jete,Hershii LiqCour-Jeté,,lipsyncer,lost,False
+us-16-e15-18,mirage,Mirage,,lipsyncer,won,False
+us-16-e15-19,mhi-ya-iman-le-paige,Mhi'ya Iman Le'Paige,,lipsyncer,won,False
+us-16-e15-19,plasma,Plasma,,lipsyncer,lost,False
+us-16-e15-19,xunami-muse,Xunami Muse,,lipsyncer,lost,False
+us-16-e15-20,amanda-tori-meating,Amanda Tori Meating,,lipsyncer,lost,False
+us-16-e15-20,megami,Megami,,lipsyncer,won,False
+us-16-e15-21,mirage,Mirage,,lipsyncer,lost,False
+us-16-e15-21,morphine-love-dion,Morphine Love Dion,,lipsyncer,won,False
+us-16-e15-22,megami,Megami,,lipsyncer,won,False
+us-16-e15-22,mhi-ya-iman-le-paige,Mhi'ya Iman Le'Paige,,lipsyncer,lost,False
+us-16-e15-23,megami,Megami,,lipsyncer,lost,False
+us-16-e15-23,morphine-love-dion,Morphine Love Dion,,lipsyncer,won,False
+us-16-e16-24,nymphia-wind,Nymphia Wind,,lipsyncer,won,False
+us-16-e16-24,sapphira-cristal,Sapphira Cristál,,lipsyncer,lost,False
+us-17-e01-01,jewels-sparkles,Jewels Sparkles,,lipsyncer,lost,False
+us-17-e01-01,suzie-toot,Suzie Toot,,lipsyncer,won,False
+us-17-e02-02,crystal-envy,Crystal Envy,,lipsyncer,lost,False
+us-17-e02-02,lexi-love,Lexi Love,,lipsyncer,won,False
+us-17-e02-03,acacia-forgot,Acacia Forgot,,lipsyncer,tie_won,False
+us-17-e02-03,hormona-lisa,Hormona Lisa,,lipsyncer,tie_won,False
+us-17-e03-04,joella,Joella,,lipsyncer,won,False
+us-17-e03-04,lucky-starzzz,Lucky Starzzz,,lipsyncer,lost,True
+us-17-e04-05,joella,Joella,,lipsyncer,lost,True
+us-17-e04-05,kori-king,Kori King,,lipsyncer,won,False
+us-17-e05-06,arrietty,Arrietty,,lipsyncer,tie_won,False
+us-17-e05-06,lydia-b-kollins,Lydia B Kollins,,lipsyncer,tie_won,False
+us-17-e06-07,hormona-lisa,Hormona Lisa,,lipsyncer,lost,True
+us-17-e06-07,lana-ja-rae,Lana Ja'Rae,,lipsyncer,won,False
+us-17-e07-08,crystal-envy,Crystal Envy,,lipsyncer,lost,True
+us-17-e07-08,lana-ja-rae,Lana Ja'Rae,,lipsyncer,won,False
+us-17-e08-09,acacia-forgot,Acacia Forgot,,lipsyncer,lost,True
+us-17-e08-09,kori-king,Kori King,,lipsyncer,won,False
+us-17-e09-10,kori-king,Kori King,,lipsyncer,lost,True
+us-17-e09-10,lydia-b-kollins,Lydia B Kollins,,lipsyncer,won,False
+us-17-e10-11,arrietty,Arrietty,,lipsyncer,lost,True
+us-17-e10-11,jewels-sparkles,Jewels Sparkles,,lipsyncer,won,False
+us-17-e11-12,lana-ja-rae,Lana Ja'Rae,,lipsyncer,won,False
+us-17-e11-12,lydia-b-kollins,Lydia B Kollins,,lipsyncer,lost,True
+us-17-e12-13,lana-ja-rae,Lana Ja'Rae,,lipsyncer,lost,True
+us-17-e12-13,sam-star,Sam Star,,lipsyncer,won,False
+us-17-e13-14,jewels-sparkles,Jewels Sparkles,,lipsyncer,tie_won,False
+us-17-e13-14,onya-nurve,Onya Nurve,,lipsyncer,tie_won,False
+us-17-e14-15,sam-star,Sam Star,,lipsyncer,won,False
+us-17-e14-15,suzie-toot,Suzie Toot,,lipsyncer,lost,True
+us-17-e15-16,hormona-lisa,Hormona Lisa,,lipsyncer,lost,False
+us-17-e15-16,lydia-b-kollins,Lydia B Kollins,,lipsyncer,won,False
+us-17-e15-17,joella,Joella,,lipsyncer,lost,False
+us-17-e15-17,suzie-toot,Suzie Toot,,lipsyncer,won,False
+us-17-e15-18,acacia-forgot,Acacia Forgot,,lipsyncer,lost,False
+us-17-e15-18,lucky-starzzz,Lucky Starzzz,,lipsyncer,won,False
+us-17-e15-19,arrietty,Arrietty,,lipsyncer,lost,False
+us-17-e15-19,kori-king,Kori King,,lipsyncer,won,False
+us-17-e15-20,crystal-envy,Crystal Envy,,lipsyncer,lost,False
+us-17-e15-20,lana-ja-rae,Lana Ja'Rae,,lipsyncer,won,False
+us-17-e15-21,lucky-starzzz,Lucky Starzzz,,lipsyncer,lost,False
+us-17-e15-21,suzie-toot,Suzie Toot,,lipsyncer,won,False
+us-17-e15-22,kori-king,Kori King,,lipsyncer,won,False
+us-17-e15-22,lana-ja-rae,Lana Ja'Rae,,lipsyncer,lost,False
+us-17-e15-22,lydia-b-kollins,Lydia B Kollins,,lipsyncer,lost,False
+us-17-e15-23,suzie-toot,Suzie Toot,,lipsyncer,won,False
+us-17-e15-23,kori-king,Kori King,,lipsyncer,lost,False
+us-17-e16-24,jewels-sparkles,Jewels Sparkles,,lipsyncer,lost,False
+us-17-e16-24,onya-nurve,Onya Nurve,,lipsyncer,won,False
+us-18-e01-01,nini-coco,Nini Coco,,lipsyncer,won,False
+us-18-e01-01,vita-vontesse-starr,Vita VonTesse Starr,,lipsyncer,lost,False
+us-18-e02-02,dd-fuego,DD Fuego,,lipsyncer,lost,True
+us-18-e02-02,mandy-mango,Mandy Mango,,lipsyncer,won,False
+us-18-e03-03,briar-blush,Briar Blush,,lipsyncer,won,False
+us-18-e03-03,mandy-mango,Mandy Mango,,lipsyncer,lost,True
+us-18-e04-04,briar-blush,Briar Blush,,lipsyncer,lost,True
+us-18-e04-04,kenya-pleaser,Kenya Pleaser,,lipsyncer,won,False
+us-18-e05-05,juicy-love-dion,Juicy Love Dion,,lipsyncer,tie_won,False
+us-18-e05-05,mia-starr,Mia Starr,,lipsyncer,tie_won,False
+us-18-e06-06,athena-dion,Athena Dion,,lipsyncer,won,False
+us-18-e06-06,jane-don-t,Jane Don't,,lipsyncer,lost,False
+us-18-e06-07,ciara-myst,Ciara Myst,,lipsyncer,lost,True
+us-18-e06-07,myki-meeks,Myki Meeks,,lipsyncer,won,False
+us-18-e07-08,juicy-love-dion,Juicy Love Dion,,lipsyncer,won,False
+us-18-e07-08,vita-vontesse-starr,Vita VonTesse Starr,,lipsyncer,lost,True
+us-18-e08-09,kenya-pleaser,Kenya Pleaser,,lipsyncer,won,False
+us-18-e08-09,mia-starr,Mia Starr,,lipsyncer,lost,True
+us-18-e09-10,athena-dion,Athena Dion,,lipsyncer,lost,True
+us-18-e09-10,juicy-love-dion,Juicy Love Dion,,lipsyncer,won,False
+us-18-e10-11,jane-don-t,Jane Don't,,lipsyncer,won,False
+us-18-e10-11,kenya-pleaser,Kenya Pleaser,,lipsyncer,lost,False
+us-18-e11-12,juicy-love-dion,Juicy Love Dion,,lipsyncer,won,False
+us-18-e11-12,kenya-pleaser,Kenya Pleaser,,lipsyncer,lost,True
+us-18-e12-13,discord-addams,Discord Addams,,lipsyncer,lost,True
+us-18-e12-13,nini-coco,Nini Coco,,lipsyncer,won,False
+us-18-e13-14,jane-don-t,Jane Don't,,lipsyncer,lost,True
+us-18-e13-14,nini-coco,Nini Coco,,lipsyncer,won,False
+us-18-e14-15,juicy-love-dion,Juicy Love Dion,,lipsyncer,lost,True
+us-18-e14-15,nini-coco,Nini Coco,,lipsyncer,won,False
+us-18-e15-16,athena-dion,Athena Dion,,lipsyncer,lost,False
+us-18-e15-16,ciara-myst,Ciara Myst,,lipsyncer,won,False
+us-18-e15-17,mandy-mango,Mandy Mango,,lipsyncer,lost,False
+us-18-e15-17,mia-starr,Mia Starr,,lipsyncer,won,False
+us-18-e15-18,dd-fuego,DD Fuego,,lipsyncer,lost,False
+us-18-e15-18,vita-vontesse-starr,Vita VonTesse Starr,,lipsyncer,won,False
+us-18-e15-19,mia-starr,Mia Starr,,lipsyncer,won,False
+us-18-e15-19,vita-vontesse-starr,Vita VonTesse Starr,,lipsyncer,lost,False
+us-18-e15-20,ciara-myst,Ciara Myst,,lipsyncer,lost,False
+us-18-e15-20,kenya-pleaser,Kenya Pleaser,,lipsyncer,won,False
+us-18-e15-21,discord-addams,Discord Addams,,lipsyncer,lost,False
+us-18-e15-21,jane-don-t,Jane Don't,,lipsyncer,won,False
+us-18-e15-22,jane-don-t,Jane Don't,,lipsyncer,lost,False
+us-18-e15-22,juicy-love-dion,Juicy Love Dion,,lipsyncer,won,False
+us-18-e15-23,kenya-pleaser,Kenya Pleaser,,lipsyncer,lost,False
+us-18-e15-23,mia-starr,Mia Starr,,lipsyncer,won,False
+us-18-e15-24,juicy-love-dion,Juicy Love Dion,,lipsyncer,won,False
+us-18-e15-24,mia-starr,Mia Starr,,lipsyncer,lost,False
+us-18-e16-25,myki-meeks,Myki Meeks,,lipsyncer,won,False
+us-18-e16-25,nini-coco,Nini Coco,,lipsyncer,lost,False
+us-as-01-e01-01,mimi-imfurst,Mimi Imfurst,Mandora,lipsyncer,lost,True
+us-as-01-e01-01,chad-michaels,Chad Michaels,Shad,lipsyncer,won,False
+us-as-01-e02-02,tammie-brown,Tammie Brown,Brown Flowers,lipsyncer,lost,True
+us-as-01-e02-02,latrice-royale,Latrice Royale,Latrila,lipsyncer,won,False
+us-as-01-e03-03,manila-luzon,Manila Luzon,Latrila,lipsyncer,lost,True
+us-as-01-e03-03,jujubee,Jujubee,Rujubee,lipsyncer,won,False
+us-as-01-e04-04,raven,Raven,Rujubee,lipsyncer,won,False
+us-as-01-e04-04,alexis-mateo,Alexis Mateo,Yarlexis,lipsyncer,lost,True
+us-as-01-e04-04,yara-sofia,Yara Sofia,Yarlexis,lipsyncer,lost,True
+us-as-01-e05-05,jujubee,Jujubee,,lipsyncer,tie_won,False
+us-as-01-e05-05,raven,Raven,,lipsyncer,tie_won,False
+us-as-01-e06-06,chad-michaels,Chad Michaels,,lipsyncer,won,False
+us-as-01-e06-06,raven,Raven,,lipsyncer,lost,False
+us-as-02-e01-01,roxxxy-andrews,Roxxxy Andrews,,lipsyncer,won,False
+us-as-02-e01-01,tatianna,Tatianna,,lipsyncer,lost,False
+us-as-02-e02-02,alaska-thunderfuck,Alaska,,lipsyncer,won,False
+us-as-02-e02-02,katya-zamolodchikova,Katya,,lipsyncer,lost,False
+us-as-02-e03-03,alyssa-edwards,Alyssa Edwards,,lipsyncer,won,False
+us-as-02-e03-03,detox,Detox,,lipsyncer,lost,False
+us-as-02-e04-04,alaska-thunderfuck,Alaska,,lipsyncer,won,False
+us-as-02-e04-04,jaremi-carey,Phi Phi O'Hara,,lipsyncer,lost,False
+us-as-02-e05-05,alyssa-edwards,Alyssa Edwards,,lipsyncer,tie_won,False
+us-as-02-e05-05,tatianna,Tatianna,,lipsyncer,tie_won,False
+us-as-02-e06-06,alaska-thunderfuck,Alaska,,lipsyncer,won,False
+us-as-02-e06-06,katya-zamolodchikova,Katya,,lipsyncer,lost,False
+us-as-02-e07-07,detox,Detox,,lipsyncer,won,False
+us-as-02-e07-07,katya-zamolodchikova,Katya,,lipsyncer,lost,False
+us-as-02-e08-08,alaska-thunderfuck,Alaska,,lipsyncer,won,False
+us-as-02-e08-08,detox,Detox,,lipsyncer,lost,False
+us-as-02-e08-08,katya-zamolodchikova,Katya,,lipsyncer,lost,False
+us-as-03-e01-01,aja,Aja,,lipsyncer,lost,False
+us-as-03-e01-01,bendelacreme,BenDeLaCreme,,lipsyncer,won,False
+us-as-03-e02-02,bendelacreme,BenDeLaCreme,,lipsyncer,lost,False
+us-as-03-e02-02,shangela,Shangela,,lipsyncer,won,False
+us-as-03-e03-03,bendelacreme,BenDeLaCreme,,lipsyncer,lost,False
+us-as-03-e03-03,kennedy-davenport,Kennedy Davenport,,lipsyncer,won,False
+us-as-03-e04-04,bendelacreme,BenDeLaCreme,,lipsyncer,tie_won,False
+us-as-03-e04-04,shangela,Shangela,,lipsyncer,tie_won,False
+us-as-03-e05-05,bebe-zahara-benet,BeBe Zahara Benet,,lipsyncer,won,False
+us-as-03-e05-05,trixie-mattel,Trixie Mattel,,lipsyncer,lost,False
+us-as-03-e06-06,bebe-zahara-benet,BeBe Zahara Benet,,lipsyncer,lost,False
+us-as-03-e06-06,bendelacreme,BenDeLaCreme,,lipsyncer,won,True
+us-as-03-e07-07,shangela,Shangela,,lipsyncer,won,False
+us-as-03-e07-07,trixie-mattel,Trixie Mattel,,lipsyncer,lost,False
+us-as-03-e08-08,kennedy-davenport,Kennedy Davenport,,lipsyncer,lost,False
+us-as-03-e08-08,trixie-mattel,Trixie Mattel,,lipsyncer,won,False
+us-as-04-e01-01,mo-heart,Monique Heart,,lipsyncer,lost,False
+us-as-04-e01-01,trinity-the-tuck,Trinity the Tuck,,lipsyncer,won,False
+us-as-04-e02-02,monet-x-change,Monét X Change,,lipsyncer,lost,False
+us-as-04-e02-02,valentina,Valentina,,lipsyncer,won,False
+us-as-04-e03-03,manila-luzon,Manila Luzon,,lipsyncer,won,False
+us-as-04-e03-03,trinity-the-tuck,Trinity the Tuck,,lipsyncer,lost,False
+us-as-04-e04-04,manila-luzon,Manila Luzon,,lipsyncer,lost,False
+us-as-04-e04-04,mo-heart,Monique Heart,,lipsyncer,won,False
+us-as-04-e05-05,manila-luzon,Manila Luzon,,lipsyncer,tie_won,False
+us-as-04-e05-05,monet-x-change,Monét X Change,,lipsyncer,tie_won,False
+us-as-04-e06-06,jasmine-masters,Jasmine Masters,,lipsyncer,lost,False
+us-as-04-e06-06,trinity-the-tuck,Trinity the Tuck,,lipsyncer,won,False
+us-as-04-e06-07,farrah-moan,Farrah Moan,,lipsyncer,lost,False
+us-as-04-e06-07,valentina,Valentina,,lipsyncer,won,False
+us-as-04-e06-08,gia-gunn,Gia Gunn,,lipsyncer,lost,False
+us-as-04-e06-08,naomi-smalls,Naomi Smalls,,lipsyncer,won,False
+us-as-04-e06-09,latrice-royale,Latrice Royale,,lipsyncer,tie_won,False
+us-as-04-e06-09,mo-heart,Monique Heart,,lipsyncer,tie_won,False
+us-as-04-e07-10,latrice-royale,Latrice Royale,,lipsyncer,won,False
+us-as-04-e07-10,trinity-the-tuck,Trinity the Tuck,,lipsyncer,lost,False
+us-as-04-e08-11,monet-x-change,Monét X Change,,lipsyncer,lost,False
+us-as-04-e08-11,naomi-smalls,Naomi Smalls,,lipsyncer,won,False
+us-as-04-e09-12,mo-heart,Monique Heart,,lipsyncer,lost,False
+us-as-04-e09-12,trinity-the-tuck,Trinity the Tuck,,lipsyncer,won,False
+us-as-04-e10-13,monet-x-change,Monét X Change,,lipsyncer,tie_won,False
+us-as-04-e10-13,trinity-the-tuck,Trinity the Tuck,,lipsyncer,tie_won,False
+us-as-05-e01-01,india-ferrah,India Ferrah,,lipsyncer,lost,False
+us-as-05-e01-01,yvie-oddly,Yvie Oddly,,assassin,won,False
+us-as-05-e02-02,shea-coulee,Shea Couleé,,lipsyncer,won,False
+us-as-05-e02-02,alyssa-edwards,Alyssa Edwards,,assassin,lost,False
+us-as-05-e03-03,jujubee,Jujubee,,lipsyncer,lost,False
+us-as-05-e03-03,monet-x-change,Monét X Change,,assassin,won,False
+us-as-05-e04-04,miz-cracker,Miz Cracker,,lipsyncer,tie_won,False
+us-as-05-e04-04,morgan-mcmichaels,Morgan McMichaels,,assassin,tie_won,False
+us-as-05-e05-05,shea-coulee,Shea Couleé,,lipsyncer,won,False
+us-as-05-e05-05,vanessa-vanjie-mateo,Vanessa Vanjie Mateo,,assassin,lost,False
+us-as-05-e06-06,miz-cracker,Miz Cracker,,lipsyncer,lost,False
+us-as-05-e06-06,roxxxy-andrews,Roxxxy Andrews,,assassin,won,False
+us-as-05-e07-07,miz-cracker,Miz Cracker,,lipsyncer,won,False
+us-as-05-e07-07,kennedy-davenport,Kennedy Davenport,,assassin,lost,False
+us-as-05-e08-08,jujubee,Jujubee,,lipsyncer,lost,False
+us-as-05-e08-08,miz-cracker,Miz Cracker,,lipsyncer,lost,False
+us-as-05-e08-08,shea-coulee,Shea Couleé,,lipsyncer,won,False
+us-as-06-e01-01,yara-sofia,Yara Sofia,,lipsyncer,lost,False
+us-as-06-e01-01,coco-montrese,Coco Montrese,,assassin,won,False
+us-as-06-e02-02,ra-jah-o-hara,Ra'Jah O'Hara,,lipsyncer,tie_won,False
+us-as-06-e02-02,brooke-lynn-hytes,Brooke Lynn Hytes,,assassin,tie_won,False
+us-as-06-e03-03,trinity-k-bonet,Trinity K. Bonet,,lipsyncer,lost,False
+us-as-06-e03-03,laganja-estranja,Laganja Estranja,,assassin,won,False
+us-as-06-e04-04,jan-sport,Jan,,lipsyncer,lost,False
+us-as-06-e04-04,jessica-wild,Jessica Wild,,assassin,won,False
+us-as-06-e05-05,ginger-minj,Ginger Minj,,lipsyncer,won,False
+us-as-06-e05-05,mayhem-miller,Mayhem Miller,,assassin,lost,False
+us-as-06-e06-06,kylie-sonique-love,Kylie Sonique Love,,lipsyncer,won,False
+us-as-06-e06-06,manila-luzon,Manila Luzon,,assassin,lost,False
+us-as-06-e07-07,trinity-k-bonet,Trinity K. Bonet,,lipsyncer,lost,False
+us-as-06-e07-07,alexis-mateo,Alexis Mateo,,assassin,won,False
+us-as-06-e08-08,ginger-minj,Ginger Minj,,lipsyncer,won,False
+us-as-06-e08-08,heidi-n-closet,Heidi N Closet,,assassin,lost,False
+us-as-06-e09-09,ra-jah-o-hara,Ra'Jah O'Hara,,lipsyncer,lost,False
+us-as-06-e09-09,kameron-michaels,Kameron Michaels,,assassin,won,False
+us-as-06-e10-10,jiggly-caliente,Jiggly Caliente,,lipsyncer,won,False
+us-as-06-e10-10,serena-chacha,Serena ChaCha,,lipsyncer,lost,False
+us-as-06-e10-11,jiggly-caliente,Jiggly Caliente,,lipsyncer,lost,False
+us-as-06-e10-11,silky-nutmeg-ganache,Silky Nutmeg Ganache,,lipsyncer,won,False
+us-as-06-e10-12,silky-nutmeg-ganache,Silky Nutmeg Ganache,,lipsyncer,won,False
+us-as-06-e10-12,yara-sofia,Yara Sofia,,lipsyncer,lost,False
+us-as-06-e10-13,scarlet-envy,Scarlet Envy,,lipsyncer,lost,False
+us-as-06-e10-13,silky-nutmeg-ganache,Silky Nutmeg Ganache,,lipsyncer,won,False
+us-as-06-e10-14,silky-nutmeg-ganache,Silky Nutmeg Ganache,,lipsyncer,no_result,False
+us-as-06-e10-15,jan-sport,Jan,,lipsyncer,lost,False
+us-as-06-e10-15,silky-nutmeg-ganache,Silky Nutmeg Ganache,,lipsyncer,won,False
+us-as-06-e10-16,pandora-boxx,Pandora Boxx,,lipsyncer,lost,False
+us-as-06-e10-16,silky-nutmeg-ganache,Silky Nutmeg Ganache,,lipsyncer,won,False
+us-as-06-e10-17,eureka-o-hara,Eureka!,,lipsyncer,won,False
+us-as-06-e10-17,silky-nutmeg-ganache,Silky Nutmeg Ganache,,lipsyncer,lost,False
+us-as-06-e11-18,eureka-o-hara,Eureka!,,lipsyncer,tie_won,False
+us-as-06-e11-18,jaida-essence-hall,Jaida Essence Hall,,assassin,tie_won,False
+us-as-06-e12-19,eureka-o-hara,Eureka!,,lipsyncer,lost,False
+us-as-06-e12-19,ginger-minj,Ginger Minj,,lipsyncer,lost,False
+us-as-06-e12-19,kylie-sonique-love,Kylie Sonique Love,,lipsyncer,won,False
+us-as-06-e12-19,ra-jah-o-hara,Ra'Jah O'Hara,,lipsyncer,lost,False
+us-as-07-e01-01,monet-x-change,Monét X Change,,lipsyncer,lost,False
+us-as-07-e01-01,shea-coulee,Shea Couleé,,lipsyncer,won,False
+us-as-07-e02-02,jinkx-monsoon,Jinkx Monsoon,,lipsyncer,won,False
+us-as-07-e02-02,trinity-the-tuck,Trinity the Tuck,,lipsyncer,lost,False
+us-as-07-e03-03,jaida-essence-hall,Jaida Essence Hall,,lipsyncer,won,False
+us-as-07-e03-03,trinity-the-tuck,Trinity the Tuck,,lipsyncer,lost,False
+us-as-07-e04-04,jinkx-monsoon,Jinkx Monsoon,,lipsyncer,lost,False
+us-as-07-e04-04,the-vivienne,The Vivienne,,lipsyncer,won,False
+us-as-07-e05-05,jinkx-monsoon,Jinkx Monsoon,,lipsyncer,won,False
+us-as-07-e05-05,raja-gemini,Raja,,lipsyncer,lost,False
+us-as-07-e06-06,the-vivienne,The Vivienne,,lipsyncer,won,False
+us-as-07-e06-06,yvie-oddly,Yvie Oddly,,lipsyncer,lost,False
+us-as-07-e07-07,jaida-essence-hall,Jaida Essence Hall,,lipsyncer,lost,False
+us-as-07-e07-07,trinity-the-tuck,Trinity the Tuck,,lipsyncer,won,False
+us-as-07-e08-08,raja-gemini,Raja,,lipsyncer,won,False
+us-as-07-e08-08,the-vivienne,The Vivienne,,lipsyncer,lost,False
+us-as-07-e09-09,jinkx-monsoon,Jinkx Monsoon,,lipsyncer,lost,False
+us-as-07-e09-09,monet-x-change,Monét X Change,,lipsyncer,won,False
+us-as-07-e10-10,jinkx-monsoon,Jinkx Monsoon,,lipsyncer,won,False
+us-as-07-e10-10,trinity-the-tuck,Trinity the Tuck,,lipsyncer,lost,False
+us-as-07-e11-11,monet-x-change,Monét X Change,,lipsyncer,lost,False
+us-as-07-e11-11,shea-coulee,Shea Couleé,,lipsyncer,won,False
+us-as-07-e12-12,the-vivienne,The Vivienne,,lipsyncer,lost,False
+us-as-07-e12-12,yvie-oddly,Yvie Oddly,,lipsyncer,won,False
+us-as-07-e12-13,jaida-essence-hall,Jaida Essence Hall,,lipsyncer,lost,False
+us-as-07-e12-13,raja-gemini,Raja,,lipsyncer,won,False
+us-as-07-e12-14,jinkx-monsoon,Jinkx Monsoon,,lipsyncer,won,False
+us-as-07-e12-14,shea-coulee,Shea Couleé,,lipsyncer,lost,False
+us-as-07-e12-15,monet-x-change,Monét X Change,,lipsyncer,won,False
+us-as-07-e12-15,trinity-the-tuck,Trinity the Tuck,,lipsyncer,lost,False
+us-as-07-e12-16,raja-gemini,Raja,,lipsyncer,won,False
+us-as-07-e12-16,yvie-oddly,Yvie Oddly,,lipsyncer,lost,False
+us-as-07-e12-17,jinkx-monsoon,Jinkx Monsoon,,lipsyncer,won,False
+us-as-07-e12-17,monet-x-change,Monét X Change,,lipsyncer,lost,False
+us-as-08-e01-01,kahanna-montrese,Kahanna Montrese,,lipsyncer,lost,False
+us-as-08-e01-01,aja,Aja,,assassin,won,False
+us-as-08-e02-02,jimbo,Jimbo,,lipsyncer,lost,False
+us-as-08-e02-02,pangina-heals,Pangina Heals,,assassin,won,False
+us-as-08-e03-03,jessica-wild,Jessica Wild,,lipsyncer,won,False
+us-as-08-e03-03,ra-jah-o-hara,Ra'Jah O'Hara,,assassin,lost,False
+us-as-08-e04-04,jimbo,Jimbo,,lipsyncer,lost,False
+us-as-08-e04-04,shannel,Shannel,,assassin,won,False
+us-as-08-e05-05,jimbo,Jimbo,,lipsyncer,lost,False
+us-as-08-e05-05,jasmine-kennedie,Jasmine Kennedie,,assassin,won,False
+us-as-08-e06-06,kandy-muse,Kandy Muse,,lipsyncer,won,False
+us-as-08-e06-06,angeria-paris-vanmicheals,Angeria Paris VanMicheals,,assassin,lost,False
+us-as-08-e07-07,lala-ri,LaLa Ri,,lipsyncer,won,False
+us-as-08-e07-07,jorgeous,Jorgeous,,assassin,lost,False
+us-as-08-e08-08,alexis-michelle,Alexis Michelle,,lipsyncer,won,False
+us-as-08-e08-08,nicky-doll,Nicky Doll,,assassin,lost,False
+us-as-08-e09-09,jimbo,Jimbo,,lipsyncer,won,False
+us-as-08-e09-09,silky-nutmeg-ganache,Silky Nutmeg Ganache,,assassin,lost,False
+us-as-08-e10-10,kandy-muse,Kandy Muse,,lipsyncer,lost,False
+us-as-08-e10-10,priyanka,Priyanka,,assassin,won,False
+us-as-08-e11-11,jaymes-mansfield,Jaymes Mansfield,,lipsyncer,tie_won,False
+us-as-08-e11-11,lala-ri,LaLa Ri,,lipsyncer,tie_won,False
+us-as-08-e12-12,jimbo,Jimbo,,lipsyncer,won,False
+us-as-08-e12-12,kandy-muse,Kandy Muse,,lipsyncer,lost,False
+us-as-09-e01-01,angeria-paris-vanmicheals,Angeria Paris VanMicheals,,lipsyncer,won,False
+us-as-09-e01-01,jorgeous,Jorgeous,,lipsyncer,lost,False
+us-as-09-e02-02,gottmik,Gottmik,,lipsyncer,won,False
+us-as-09-e02-02,plastique-tiara,Plastique Tiara,,lipsyncer,lost,False
+us-as-09-e03-03,gottmik,Gottmik,,lipsyncer,won,False
+us-as-09-e03-03,nina-west,Nina West,,lipsyncer,lost,False
+us-as-09-e04-04,roxxxy-andrews,Roxxxy Andrews,,lipsyncer,tie_won,False
+us-as-09-e04-04,vanessa-vanjie-mateo,Vanessa Vanjie,,lipsyncer,tie_won,False
+us-as-09-e05-05,plastique-tiara,Plastique Tiara,,lipsyncer,lost,False
+us-as-09-e05-05,roxxxy-andrews,Roxxxy Andrews,,lipsyncer,won,False
+us-as-09-e06-06,angeria-paris-vanmicheals,Angeria Paris VanMicheals,,lipsyncer,won,False
+us-as-09-e06-06,plastique-tiara,Plastique Tiara,,lipsyncer,lost,False
+us-as-09-e07-07,angeria-paris-vanmicheals,Angeria Paris VanMicheals,,lipsyncer,won,False
+us-as-09-e07-07,nina-west,Nina West,,lipsyncer,lost,False
+us-as-09-e08-08,plastique-tiara,Plastique Tiara,,lipsyncer,lost,False
+us-as-09-e08-08,roxxxy-andrews,Roxxxy Andrews,,lipsyncer,won,False
+us-as-09-e09-09,jorgeous,Jorgeous,,lipsyncer,tie_won,False
+us-as-09-e09-09,shannel,Shannel,,lipsyncer,tie_won,False
+us-as-09-e10-10,angeria-paris-vanmicheals,Angeria Paris VanMicheals,,lipsyncer,won,False
+us-as-09-e10-10,gottmik,Gottmik,,lipsyncer,lost,False
+us-as-09-e10-11,plastique-tiara,Plastique Tiara,,lipsyncer,lost,False
+us-as-09-e10-11,vanessa-vanjie-mateo,Vanessa Vanjie,,lipsyncer,won,False
+us-as-09-e10-12,nina-west,Nina West,,lipsyncer,lost,False
+us-as-09-e10-12,shannel,Shannel,,lipsyncer,won,False
+us-as-09-e10-13,jorgeous,Jorgeous,,lipsyncer,lost,False
+us-as-09-e10-13,roxxxy-andrews,Roxxxy Andrews,,lipsyncer,won,False
+us-as-09-e10-14,shannel,Shannel,,lipsyncer,won,False
+us-as-09-e10-14,vanessa-vanjie-mateo,Vanessa Vanjie,,lipsyncer,lost,False
+us-as-09-e10-15,angeria-paris-vanmicheals,Angeria Paris VanMicheals,,lipsyncer,lost,False
+us-as-09-e10-15,roxxxy-andrews,Roxxxy Andrews,,lipsyncer,won,False
+us-as-09-e10-16,roxxxy-andrews,Roxxxy Andrews,,lipsyncer,won,False
+us-as-09-e10-16,shannel,Shannel,,lipsyncer,lost,False
+us-as-09-e12-17,angeria-paris-vanmicheals,Angeria Paris VanMicheals,,lipsyncer,won,False
+us-as-09-e12-17,roxxxy-andrews,Roxxxy Andrews,,lipsyncer,lost,False
+us-as-09-e12-17,vanessa-vanjie-mateo,Vanessa Vanjie,,lipsyncer,lost,False
+us-as-10-e01-01,aja,Aja,,lipsyncer,won,False
+us-as-10-e01-01,irene-the-alien,Irene the Alien,,lipsyncer,lost,False
+us-as-10-e02-02,bosco,Bosco,,lipsyncer,won,False
+us-as-10-e02-02,irene-the-alien,Irene the Alien,,lipsyncer,lost,False
+us-as-10-e03-03,bosco,Bosco,,lipsyncer,lost,False
+us-as-10-e03-03,irene-the-alien,Irene the Alien,,lipsyncer,won,False
+us-as-10-e04-04,lydia-b-kollins,Lydia B Kollins,,lipsyncer,won,False
+us-as-10-e04-04,tina-burner,Tina Burner,,lipsyncer,lost,False
+us-as-10-e05-05,jorgeous,Jorgeous,,lipsyncer,tie_won,False
+us-as-10-e05-05,mistress-isabelle-brooks,Mistress Isabelle Brooks,,lipsyncer,tie_won,False
+us-as-10-e06-06,jorgeous,Jorgeous,,lipsyncer,won,False
+us-as-10-e06-06,lydia-b-kollins,Lydia B Kollins,,lipsyncer,lost,False
+us-as-10-e07-07,daya-betty,Daya Betty,,lipsyncer,lost,False
+us-as-10-e07-07,ginger-minj,Ginger Minj,,lipsyncer,won,False
+us-as-10-e08-08,denali,Denali,,lipsyncer,lost,False
+us-as-10-e08-08,ginger-minj,Ginger Minj,,lipsyncer,won,False
+us-as-10-e09-09,daya-betty,Daya Betty,,lipsyncer,won,False
+us-as-10-e09-09,ginger-minj,Ginger Minj,,lipsyncer,lost,False
+us-as-10-e10-10,cynthia-lee-fontaine,Cynthia Lee Fontaine,,lipsyncer,lost,True
+us-as-10-e10-10,mistress-isabelle-brooks,Mistress Isabelle Brooks,,lipsyncer,won,False
+us-as-10-e11-11,lydia-b-kollins,Lydia B Kollins,,lipsyncer,won,False
+us-as-10-e11-11,mistress-isabelle-brooks,Mistress Isabelle Brooks,,lipsyncer,lost,True
+us-as-10-e12-12,ginger-minj,Ginger Minj,,lipsyncer,won,False
+us-as-10-e12-12,kerri-colby,Kerri Colby,,lipsyncer,lost,True
+us-as-10-e12-13,irene-the-alien,Irene the Alien,,lipsyncer,lost,True
+us-as-10-e12-13,lydia-b-kollins,Lydia B Kollins,,lipsyncer,won,False
+us-as-10-e12-14,aja,Aja,,lipsyncer,lost,True
+us-as-10-e12-14,jorgeous,Jorgeous,,lipsyncer,won,False
+us-as-10-e12-15,bosco,Bosco,,lipsyncer,won,False
+us-as-10-e12-15,daya-betty,Daya Betty,,lipsyncer,lost,True
+us-as-10-e12-16,bosco,Bosco,,lipsyncer,lost,True
+us-as-10-e12-16,ginger-minj,Ginger Minj,,lipsyncer,won,False
+us-as-10-e12-17,jorgeous,Jorgeous,,lipsyncer,won,False
+us-as-10-e12-17,lydia-b-kollins,Lydia B Kollins,,lipsyncer,lost,True
+us-as-10-e12-18,ginger-minj,Ginger Minj,,lipsyncer,won,False
+us-as-10-e12-18,jorgeous,Jorgeous,,lipsyncer,lost,False
+us-as-11-e01-01,dawn,Dawn,,lipsyncer,lost,False
+us-as-11-e01-01,morgan-mcmichaels,Morgan McMichaels,,lipsyncer,won,False
+us-as-11-e02-02,a-keria-c-davenport,A'keria C. Davenport,,lipsyncer,won,False
+us-as-11-e02-02,dawn,Dawn,,lipsyncer,lost,False
+us-as-11-e03-03,dawn,Dawn,,lipsyncer,won,False
+us-as-11-e03-03,morgan-mcmichaels,Morgan McMichaels,,lipsyncer,lost,False
+us-as-11-e04-04,aura-mayari,Aura Mayari,,lipsyncer,lost,False
+us-as-11-e04-04,crystal-methyd,Crystal Methyd,,lipsyncer,won,False
+us-as-11-e05-05,crystal-methyd,Crystal Methyd,,lipsyncer,lost,False
+us-as-11-e05-05,silky-nutmeg-ganache,Silky Nutmeg Ganache,,lipsyncer,won,False
+us-as-11-e06-06,salina-estitties,Salina EsTitties,,lipsyncer,won,False
+us-as-11-e06-06,vivacious,Vivacious,,lipsyncer,lost,False
+us-as-11-e07-07,jasmine-kennedie,Jasmine Kennedie,,lipsyncer,lost,False
+us-as-11-e07-07,sam-star,Sam Star,,lipsyncer,won,False
+us-as-11-e08-08,hershii-liqcour-jete,Hershii LiqCour-Jeté,,lipsyncer,lost,False
+us-as-11-e08-08,kennedy-davenport,Kennedy Davenport,,lipsyncer,won,False
+us-as-11-e09-09,kennedy-davenport,Kennedy Davenport,,lipsyncer,won,False
+us-as-11-e09-09,sam-star,Sam Star,,lipsyncer,lost,False
+us-as-11-e10-10,a-keria-c-davenport,A'keria C. Davenport,,lipsyncer,won,False
+us-as-11-e10-10,kennedy-davenport,Kennedy Davenport,,lipsyncer,lost,True
+us-as-11-e11-11,a-keria-c-davenport,A'keria C. Davenport,,lipsyncer,won,False
+us-as-11-e11-11,sam-star,Sam Star,,lipsyncer,lost,True
+us-as-11-e12-12,dawn,Dawn,,lipsyncer,lost,True
+us-as-11-e12-12,silky-nutmeg-ganache,Silky Nutmeg Ganache,,lipsyncer,won,False
+us-as-11-e12-13,a-keria-c-davenport,A'keria C. Davenport,,lipsyncer,lost,True
+us-as-11-e12-13,joey-jay,Joey Jay,,lipsyncer,won,False
+us-as-11-e12-14,joey-jay,Joey Jay,,lipsyncer,won,False
+us-as-11-e12-14,silky-nutmeg-ganache,Silky Nutmeg Ganache,,lipsyncer,lost,True
+us-as-11-e12-15,crystal-methyd,Crystal Methyd,,lipsyncer,won,False
+us-as-11-e12-15,jasmine-kennedie,Jasmine Kennedie,,lipsyncer,lost,True
+us-as-11-e12-16,crystal-methyd,Crystal Methyd,,lipsyncer,won,False
+us-as-11-e12-16,joey-jay,Joey Jay,,lipsyncer,lost,False
+uk-01-e01-01,gothy-kendoll,Gothy Kendoll,,lipsyncer,lost,True
+uk-01-e01-01,vinegar-strokes,Vinegar Strokes,,lipsyncer,won,False
+uk-01-e02-02,blu-hydrangea,Blu Hydrangea,,lipsyncer,won,False
+uk-01-e02-02,scaredy-kat,Scaredy Kat,,lipsyncer,lost,True
+uk-01-e03-03,sum-ting-wong,Sum Ting Wong,,lipsyncer,won,False
+uk-01-e03-03,vinegar-strokes,Vinegar Strokes,,lipsyncer,lost,True
+uk-01-e04-04,crystal,Crystal,,lipsyncer,won,False
+uk-01-e04-04,sum-ting-wong,Sum Ting Wong,,lipsyncer,lost,True
+uk-01-e05-05,crystal,Crystal,,lipsyncer,lost,True
+uk-01-e05-05,the-vivienne,The Vivienne,,lipsyncer,won,False
+uk-01-e06-06,blu-hydrangea,Blu Hydrangea,,lipsyncer,lost,True
+uk-01-e06-06,cheryl,Cheryl Hole,,lipsyncer,won,False
+uk-01-e07-07,baga-chipz,Baga Chipz,,lipsyncer,won,False
+uk-01-e07-07,cheryl,Cheryl Hole,,lipsyncer,lost,True
+uk-01-e08-08,divina-de-campo,Divina de Campo,,lipsyncer,lost,False
+uk-01-e08-08,the-vivienne,The Vivienne,,lipsyncer,won,False
+uk-02-e01-01,bimini-bon-boulash,Bimini Bon-Boulash,,lipsyncer,won,False
+uk-02-e01-01,joe-black,Joe Black,,lipsyncer,lost,True
+uk-02-e02-02,cherry-valentine,Cherry Valentine,,lipsyncer,lost,True
+uk-02-e02-02,tayce,Tayce,,lipsyncer,won,False
+uk-02-e03-03,asttina-mandella,Asttina Mandella,,lipsyncer,lost,True
+uk-02-e03-03,tia-kofi,Tia Kofi,,lipsyncer,won,False
+uk-02-e04-04,ginny-lemon,Ginny Lemon,,lipsyncer,lost,True
+uk-02-e04-04,sister-sister,Sister Sister,,lipsyncer,won,False
+uk-02-e05-05,joe-black,Joe Black,,lipsyncer,lost,True
+uk-02-e05-05,tia-kofi,Tia Kofi,,lipsyncer,won,False
+uk-02-e06-06,lawrence-chaney,Lawrence Chaney,,lipsyncer,won,False
+uk-02-e06-06,tia-kofi,Tia Kofi,,lipsyncer,lost,True
+uk-02-e07-07,sister-sister,Sister Sister,,lipsyncer,lost,True
+uk-02-e07-07,tayce,Tayce,,lipsyncer,won,False
+uk-02-e08-08,a-whora,A'Whora,,lipsyncer,lost,True
+uk-02-e08-08,tayce,Tayce,,lipsyncer,won,False
+uk-02-e09-09,ellie-diamond,Ellie Diamond,,lipsyncer,tie_won,False
+uk-02-e09-09,tayce,Tayce,,lipsyncer,tie_won,False
+uk-02-e10-10,bimini-bon-boulash,Bimini Bon-Boulash,,lipsyncer,lost,False
+uk-02-e10-10,lawrence-chaney,Lawrence Chaney,,lipsyncer,won,False
+uk-02-e10-10,tayce,Tayce,,lipsyncer,lost,False
+uk-03-e01-01,krystal-versace,Krystal Versace,,lipsyncer,won,False
+uk-03-e01-01,victoria-scone,Victoria Scone,,lipsyncer,lost,False
+uk-03-e01-02,anubis-finch,Anubis,,lipsyncer,lost,True
+uk-03-e01-02,elektra-fence,Elektra Fence,,lipsyncer,won,False
+uk-03-e02-03,vanity-milan,Vanity Milan,,lipsyncer,won,False
+uk-03-e02-03,elektra-fence,Elektra Fence,,lipsyncer,lost,True
+uk-03-e03-04,vanity-milan,Vanity Milan,,lipsyncer,won,False
+uk-03-e03-04,veronica-green,Veronica Green,,lipsyncer,lost,True
+uk-03-e04-05,charity-kase,Charity Kase,,lipsyncer,tie_won,False
+uk-03-e04-05,scarlett-harlett,Scarlett Harlett,,lipsyncer,tie_won,False
+uk-03-e05-06,charity-kase,Charity Kase,,lipsyncer,lost,True
+uk-03-e05-06,scarlett-harlett,Scarlett Harlett,,lipsyncer,won,False
+uk-03-e06-07,choriza-may,Choriza May,,lipsyncer,tie_lost,True
+uk-03-e06-07,river-medway,River Medway,,lipsyncer,tie_lost,True
+uk-03-e07-08,scarlett-harlett,Scarlett Harlett,,lipsyncer,lost,True
+uk-03-e07-08,vanity-milan,Vanity Milan,,lipsyncer,won,False
+uk-03-e08-09,ella-vaday,Ella Vaday,,lipsyncer,tie_won,False
+uk-03-e08-09,kitty-scott-claus,Kitty Scott-Claus,,lipsyncer,tie_won,False
+uk-03-e09-10,krystal-versace,Krystal Versace,,lipsyncer,won,False
+uk-03-e09-10,vanity-milan,Vanity Milan,,lipsyncer,lost,True
+uk-03-e10-11,ella-vaday,Ella Vaday,,lipsyncer,lost,False
+uk-03-e10-11,kitty-scott-claus,Kitty Scott-Claus,,lipsyncer,lost,False
+uk-03-e10-11,krystal-versace,Krystal Versace,,lipsyncer,won,False
+uk-04-e01-01,dakota-schiffer,Dakota Schiffer,,lipsyncer,won,False
+uk-04-e01-01,just-may,Just May,,lipsyncer,lost,True
+uk-04-e02-02,jonbers-blonde,Jonbers Blonde,,lipsyncer,won,False
+uk-04-e02-02,starlet,Starlet,,lipsyncer,lost,True
+uk-04-e03-03,black-peppa,Black Peppa,,lipsyncer,won,False
+uk-04-e03-03,copper-topp,Copper Topp,,lipsyncer,lost,True
+uk-04-e04-04,baby,Baby,,lipsyncer,won,False
+uk-04-e04-04,sminty-drop,Sminty Drop,,lipsyncer,lost,True
+uk-04-e05-05,baby,Baby,,lipsyncer,lost,True
+uk-04-e05-05,dakota-schiffer,Dakota Schiffer,,lipsyncer,won,False
+uk-04-e06-06,black-peppa,Black Peppa,,lipsyncer,won,False
+uk-04-e06-06,le-fil,Le Fil,,lipsyncer,lost,True
+uk-04-e07-07,dakota-schiffer,Dakota Schiffer,,lipsyncer,lost,True
+uk-04-e07-07,pixie-polite,Pixie Polite,,lipsyncer,won,False
+uk-04-e08-08,black-peppa,Black Peppa,,lipsyncer,tie_won,False
+uk-04-e08-08,jonbers-blonde,Jonbers Blonde,,lipsyncer,tie_won,False
+uk-04-e09-09,black-peppa,Black Peppa,,lipsyncer,won,False
+uk-04-e09-09,pixie-polite,Pixie Polite,,lipsyncer,lost,True
+uk-04-e10-10,cheddar-gorgeous,Cheddar Gorgeous,,lipsyncer,lost,False
+uk-04-e10-10,danny-beard,Danny Beard,,lipsyncer,won,False
+uk-05-e01-01,cara-melle,Cara Melle,,lipsyncer,lost,False
+uk-05-e01-01,vicki-vivacious,Vicki Vivacious,,lipsyncer,won,False
+uk-05-e02-02,alexis-saint-pete,Alexis Saint-Pete,,lipsyncer,lost,True
+uk-05-e02-02,miss-naomi-carter,Miss Naomi Carter,,lipsyncer,won,False
+uk-05-e03-03,cara-melle,Cara Melle,,lipsyncer,won,False
+uk-05-e03-03,tomara-thomas,Tomara Thomas,,lipsyncer,lost,False
+uk-05-e04-04,cara-melle,Cara Melle,,lipsyncer,won,False
+uk-05-e04-04,miss-naomi-carter,Miss Naomi Carter,,lipsyncer,lost,True
+uk-05-e05-05,banksie,Banksie,,lipsyncer,lost,True
+uk-05-e05-05,dedelicious,DeDeLicious,,lipsyncer,won,False
+uk-05-e06-06,dedelicious,DeDeLicious,,lipsyncer,won,False
+uk-05-e06-06,vicki-vivacious,Vicki Vivacious,,lipsyncer,lost,True
+uk-05-e07-07,cara-melle,Cara Melle,,lipsyncer,lost,True
+uk-05-e07-07,michael-marouli,Michael Marouli,,lipsyncer,won,False
+uk-05-e08-08,dedelicious,DeDeLicious,,lipsyncer,won,False
+uk-05-e08-08,kate-butch,Kate Butch,,lipsyncer,lost,True
+uk-05-e09-09,dedelicious,DeDeLicious,,lipsyncer,lost,True
+uk-05-e09-09,tomara-thomas,Tomara Thomas,,lipsyncer,won,False
+uk-05-e10-10,ginger-johnson,Ginger Johnson,,lipsyncer,won,False
+uk-05-e10-10,michael-marouli,Michael Marouli,,lipsyncer,lost,False
+uk-06-e01-01,kyran-thrax,Kyran Thrax,,lipsyncer,won,False
+uk-06-e01-01,la-voix,La Voix,,lipsyncer,lost,False
+uk-06-e02-02,chanel-o-conor,Chanel O'Conor,,lipsyncer,lost,False
+uk-06-e02-02,lill,Lill,,lipsyncer,won,False
+uk-06-e02-02,marmalade,Marmalade,,lipsyncer,lost,False
+uk-06-e03-03,dita-garbo,Dita Garbo,,lipsyncer,lost,True
+uk-06-e03-03,kiki-snatch,Kiki Snatch,,lipsyncer,won,False
+uk-06-e04-04,lill,Lill,,lipsyncer,won,False
+uk-06-e04-04,zahirah-zapanta,Zahirah Zapanta,,lipsyncer,lost,True
+uk-06-e05-05,actavia,Actavia,,lipsyncer,won,False
+uk-06-e05-05,kiki-snatch,Kiki Snatch,,lipsyncer,lost,True
+uk-06-e06-06,chanel-o-conor,Chanel O'Conor,,lipsyncer,lost,True
+uk-06-e06-06,rileasa-slaves,Rileasa Slaves,,lipsyncer,won,False
+uk-06-e07-07,actavia,Actavia,,lipsyncer,lost,True
+uk-06-e07-07,lill,Lill,,lipsyncer,won,False
+uk-06-e08-08,charra-tea,Charra Tea,,lipsyncer,lost,True
+uk-06-e08-08,rileasa-slaves,Rileasa Slaves,,lipsyncer,won,False
+uk-06-e09-09,lill,Lill,,lipsyncer,lost,True
+uk-06-e09-09,rileasa-slaves,Rileasa Slaves,,lipsyncer,won,False
+uk-06-e10-10,kyran-thrax,Kyran Thrax,,lipsyncer,won,False
+uk-06-e10-10,la-voix,La Voix,,lipsyncer,lost,False
+uk-07-e01-01,nyongbella,Nyongbella,,lipsyncer,tie_won,False
+uk-07-e01-01,pasty,Pasty,,lipsyncer,tie_won,False
+uk-07-e02-02,pasty,Pasty,,lipsyncer,lost,True
+uk-07-e02-02,viola,Viola,,lipsyncer,won,False
+uk-07-e03-03,nyongbella,Nyongbella,,lipsyncer,won,False
+uk-07-e03-03,viola,Viola,,lipsyncer,lost,True
+uk-07-e04-04,nyongbella,Nyongbella,,lipsyncer,lost,True
+uk-07-e04-04,silllexa-diction,Silllexa Diction,,lipsyncer,won,False
+uk-07-e05-05,bones,Bones,,lipsyncer,won,False
+uk-07-e05-05,chai-t-grande,Chai T Grande,,lipsyncer,lost,True
+uk-07-e06-06,sallytm,Sally™,,lipsyncer,lost,True
+uk-07-e06-06,tayris-mongardi,Tayris Mongardi,,lipsyncer,won,False
+uk-07-e07-07,bones,Bones,,lipsyncer,won,False
+uk-07-e07-07,paige-three,Paige Three,,lipsyncer,lost,True
+uk-07-e08-08,bonnie-ann-clyde,Bonnie Ann Clyde,,lipsyncer,lost,True
+uk-07-e08-08,catrin-feelings,Catrin Feelings,,lipsyncer,won,False
+uk-07-e09-09,catrin-feelings,Catrin Feelings,,lipsyncer,won,False
+uk-07-e09-09,tayris-mongardi,Tayris Mongardi,,lipsyncer,lost,True
+uk-07-e10-10,bones,Bones,,lipsyncer,won,False
+uk-07-e10-10,elle-vosque,Elle Vosque,,lipsyncer,lost,False
+uk-08-e01-01,ky-kelly,KY Kelly,,lipsyncer,won,False
+uk-08-e01-01,naya-thorn,Naya Thorn,,lipsyncer,lost,False
+uk-08-e02-02,ma-danni-x,ma_danni_x,,lipsyncer,lost,True
+uk-08-e02-02,tequila-thirst,Tequila Thirst,,lipsyncer,won,False
+uk-08-e03-03,alik,Alik,,lipsyncer,won,False
+uk-08-e03-03,tequila-thirst,Tequila Thirst,,lipsyncer,lost,True
+uk-08-e04-04,paris-baby,Paris Baby,,lipsyncer,won,False
+uk-08-e04-04,the-delta-quadrant,The Delta Quadrant,,lipsyncer,lost,True
+uk-08-e05-05,ky-kelly,KY Kelly,,lipsyncer,won,False
+uk-08-e05-05,paris-baby,Paris Baby,,lipsyncer,lost,True
+uk-08-e06-06,anita-piss,Anita Piss,,lipsyncer,lost,True
+uk-08-e06-06,naya-thorn,Naya Thorn,,lipsyncer,won,False
+uk-08-e07-07,coral-hole-mandi,Coral-Hole Mandi,,lipsyncer,lost,False
+uk-08-e07-07,naya-thorn,Naya Thorn,,lipsyncer,won,False
+uk-08-e08-08,alik,Alik,,lipsyncer,won,False
+uk-08-e08-08,coral-hole-mandi,Coral-Hole Mandi,,lipsyncer,lost,True
+uk-08-e09-09,alik,Alik,,lipsyncer,won,False
+uk-08-e09-09,ky-kelly,KY Kelly,,lipsyncer,lost,True
+uk-08-e10-10,flesh,Flesh,,lipsyncer,won,False
+uk-08-e10-10,mocha,Mocha,,lipsyncer,lost,False
+uk-08-e10-10,naya-thorn,Naya Thorn,,lipsyncer,lost,False
+uk-vtw-01-e01-01,jimbo,Jimbo,,lipsyncer,lost,False
+uk-vtw-01-e01-01,pangina-heals,Pangina Heals,,lipsyncer,won,False
+uk-vtw-01-e02-02,janey-jacke,Janey Jacké,,lipsyncer,won,False
+uk-vtw-01-e02-02,jimbo,Jimbo,,lipsyncer,lost,False
+uk-vtw-01-e03-03,janey-jacke,Janey Jacké,,lipsyncer,lost,False
+uk-vtw-01-e03-03,pangina-heals,Pangina Heals,,lipsyncer,won,False
+uk-vtw-01-e04-04,baga-chipz,Baga Chipz,,lipsyncer,lost,False
+uk-vtw-01-e04-04,blu-hydrangea,Blu Hydrangea,,lipsyncer,won,False
+uk-vtw-01-e05-05,jujubee,Jujubee,,lipsyncer,won,False
+uk-vtw-01-e05-05,mo-heart,Mo Heart,,lipsyncer,lost,False
+uk-vtw-01-e06-06,baga-chipz,Baga Chipz,,lipsyncer,lost,False
+uk-vtw-01-e06-06,mo-heart,Mo Heart,,lipsyncer,won,False
+uk-vtw-01-e06-07,blu-hydrangea,Blu Hydrangea,,lipsyncer,won,False
+uk-vtw-01-e06-07,jujubee,Jujubee,,lipsyncer,lost,False
+uk-vtw-01-e06-08,blu-hydrangea,Blu Hydrangea,,lipsyncer,won,False
+uk-vtw-01-e06-08,mo-heart,Mo Heart,,lipsyncer,lost,False
+uk-vtw-02-e01-01,la-grande-dame,La Grande Dame,,lipsyncer,lost,False
+uk-vtw-02-e01-01,marina-summers,Marina Summers,,lipsyncer,won,False
+uk-vtw-02-e02-02,keta-minaj,Keta Minaj,,lipsyncer,lost,False
+uk-vtw-02-e02-02,la-grande-dame,La Grande Dame,,lipsyncer,won,False
+uk-vtw-02-e03-03,scarlet-envy,Scarlet Envy,,lipsyncer,won,False
+uk-vtw-02-e03-03,tia-kofi,Tia Kofi,,lipsyncer,lost,False
+uk-vtw-02-e04-04,hannah-conda,Hannah Conda,,lipsyncer,lost,False
+uk-vtw-02-e04-04,tia-kofi,Tia Kofi,,lipsyncer,won,False
+uk-vtw-02-e05-05,marina-summers,Marina Summers,,lipsyncer,won,False
+uk-vtw-02-e05-05,tia-kofi,Tia Kofi,,lipsyncer,lost,False
+uk-vtw-02-e06-06,hannah-conda,Hannah Conda,,lipsyncer,lost,False
+uk-vtw-02-e06-06,marina-summers,Marina Summers,,lipsyncer,won,False
+uk-vtw-02-e07-07,hannah-conda,Hannah Conda,,lipsyncer,won,False
+uk-vtw-02-e07-07,tia-kofi,Tia Kofi,,lipsyncer,lost,False
+uk-vtw-02-e08-08,hannah-conda,Hannah Conda,,lipsyncer,won,False
+uk-vtw-02-e08-08,marina-summers,Marina Summers,,lipsyncer,lost,False
+uk-vtw-02-e08-09,la-grande-dame,La Grande Dame,,lipsyncer,lost,False
+uk-vtw-02-e08-09,tia-kofi,Tia Kofi,,lipsyncer,won,False
+uk-vtw-02-e08-10,hannah-conda,Hannah Conda,,lipsyncer,lost,False
+uk-vtw-02-e08-10,tia-kofi,Tia Kofi,,lipsyncer,won,False
+uk-vtw-03-e01-01,fontana,Fontana,,lipsyncer,won,False
+uk-vtw-03-e01-01,gawdland,Gawdland,,lipsyncer,lost,False
+uk-vtw-03-e02-02,melinda-verga,Melinda Verga,,lipsyncer,lost,True
+uk-vtw-03-e02-02,the-only-naomy,The Only Naomy,,lipsyncer,won,False
+uk-vtw-03-e03-03,fontana,Fontana,,lipsyncer,won,False
+uk-vtw-03-e03-03,minty-fresh,Minty Fresh,,lipsyncer,lost,True
+uk-vtw-03-e04-04,serena-morena,Serena Morena,,lipsyncer,won,False
+uk-vtw-03-e04-04,sminty-drop,Sminty Drop,,lipsyncer,lost,True
+uk-vtw-03-e05-05,fontana,Fontana,,lipsyncer,won,False
+uk-vtw-03-e05-05,serena-morena,Serena Morena,,lipsyncer,lost,True
+uk-vtw-03-e06-06,mariah-paris-balenciaga,Mariah Balenciaga,,lipsyncer,won,False
+uk-vtw-03-e06-06,zahirah-zapanta,Zahirah Zapanta,,lipsyncer,lost,True
+uk-vtw-03-e07-07,kate-butch,Kate Butch,,lipsyncer,won,False
+uk-vtw-03-e07-07,the-only-naomy,The Only Naomy,,lipsyncer,lost,True
+uk-vtw-03-e08-08,gawdland,Gawdland,,lipsyncer,won,False
+uk-vtw-03-e08-08,mariah-paris-balenciaga,Mariah Balenciaga,,lipsyncer,lost,False
+uk-vtw-03-e08-09,fontana,Fontana,,lipsyncer,lost,False
+uk-vtw-03-e08-09,kate-butch,Kate Butch,,lipsyncer,won,False
+uk-vtw-03-e08-10,gawdland,Gawdland,,lipsyncer,won,False
+uk-vtw-03-e08-10,kate-butch,Kate Butch,,lipsyncer,lost,False
+ca-01-e01-01,juice-boxx,Juice Boxx,,lipsyncer,lost,True
+ca-01-e01-01,lemon,Lemon,,lipsyncer,won,False
+ca-01-e02-02,kyne,Kyne,,lipsyncer,lost,True
+ca-01-e02-02,tynomi-banks,Tynomi Banks,,lipsyncer,won,False
+ca-01-e03-03,anastarzia-anaquway,Anastarzia Anaquway,,lipsyncer,lost,True
+ca-01-e03-03,tynomi-banks,Tynomi Banks,,lipsyncer,won,False
+ca-01-e04-04,ilona-verley,Ilona Verley,,lipsyncer,won,False
+ca-01-e04-04,tynomi-banks,Tynomi Banks,,lipsyncer,lost,True
+ca-01-e05-05,kiara,Kiara,,lipsyncer,lost,True
+ca-01-e05-05,priyanka,Priyanka,,lipsyncer,won,False
+ca-01-e06-06,boa,BOA,,lipsyncer,lost,True
+ca-01-e06-06,ilona-verley,Ilona Verley,,lipsyncer,won,False
+ca-01-e07-07,ilona-verley,Ilona Verley,,lipsyncer,lost,True
+ca-01-e07-07,priyanka,Priyanka,,lipsyncer,won,False
+ca-01-e08-08,lemon,Lemon,,lipsyncer,lost,True
+ca-01-e08-08,rita-baga,Rita Baga,,lipsyncer,won,False
+ca-01-e09-09,jimbo,Jimbo,,lipsyncer,lost,True
+ca-01-e09-09,rita-baga,Rita Baga,,lipsyncer,won,False
+ca-01-e10-10,priyanka,Priyanka,,lipsyncer,won,False
+ca-01-e10-10,rita-baga,Rita Baga,,lipsyncer,lost,False
+ca-01-e10-10,scarlett-bobo,Scarlett BoBo,,lipsyncer,lost,False
+ca-02-e01-01,beth,Beth,,lipsyncer,lost,True
+ca-02-e01-01,gia-metric,Gia Metric,,lipsyncer,won,False
+ca-02-e02-02,icesis-couture,Icesis Couture,,lipsyncer,won,False
+ca-02-e02-02,oceane-aqua-black,Océane Aqua-Black,,lipsyncer,lost,True
+ca-02-e03-03,stephanie-prince,Stephanie Prince,,lipsyncer,lost,True
+ca-02-e03-03,synthia-kiss,Synthia Kiss,,lipsyncer,won,False
+ca-02-e04-04,eve-6000,Eve 6000,,lipsyncer,won,False
+ca-02-e04-04,suki-doll,Suki Doll,,lipsyncer,lost,True
+ca-02-e05-05,eve-6000,Eve 6000,,lipsyncer,lost,True
+ca-02-e05-05,synthia-kiss,Synthia Kiss,,lipsyncer,won,False
+ca-02-e06-06,kendall-gender,Kendall Gender,,lipsyncer,won,False
+ca-02-e06-06,synthia-kiss,Synthia Kiss,,lipsyncer,lost,True
+ca-02-e07-07,gia-metric,Gia Metric,,lipsyncer,won,False
+ca-02-e07-07,kimora-amour,Kimora Amour,,lipsyncer,lost,True
+ca-02-e08-08,adriana,Adriana,,lipsyncer,lost,True
+ca-02-e08-08,icesis-couture,Icesis Couture,,lipsyncer,won,False
+ca-02-e09-09,gia-metric,Gia Metric,,lipsyncer,lost,False
+ca-02-e09-09,kendall-gender,Kendall Gender,,lipsyncer,won,False
+ca-02-e09-10,icesis-couture,Icesis Couture,,lipsyncer,won,False
+ca-02-e09-10,pythia,Pythia,,lipsyncer,lost,False
+ca-02-e09-11,gia-metric,Gia Metric,,lipsyncer,lost,True
+ca-02-e09-11,pythia,Pythia,,lipsyncer,won,False
+ca-02-e10-12,icesis-couture,Icesis Couture,,lipsyncer,won,False
+ca-02-e10-12,kendall-gender,Kendall Gender,,lipsyncer,lost,False
+ca-02-e10-12,pythia,Pythia,,lipsyncer,lost,False
+ca-03-e01-01,halal-bae,Halal Bae,,lipsyncer,lost,True
+ca-03-e01-01,miss-moco,Miss Moço,,lipsyncer,won,False
+ca-03-e02-02,jada-shada-hudson,Jada Shada Hudson,,lipsyncer,won,False
+ca-03-e02-02,miss-moco,Miss Moço,,lipsyncer,lost,True
+ca-03-e03-03,chelazon-leroux,Chelazon Leroux,,lipsyncer,lost,True
+ca-03-e03-03,miss-fiercalicious,Miss Fiercalicious,,lipsyncer,won,False
+ca-03-e04-04,jada-shada-hudson,Jada Shada Hudson,,lipsyncer,won,False
+ca-03-e04-04,kaos,Kaos,,lipsyncer,lost,True
+ca-03-e05-05,kimmy-couture,Kimmy Couture,,lipsyncer,won,False
+ca-03-e05-05,lady-boom-boom,Lady Boom Boom,,lipsyncer,lost,True
+ca-03-e06-06,bombae,Bombae,,lipsyncer,lost,True
+ca-03-e06-06,irma-gerd,Irma Gerd,,lipsyncer,won,False
+ca-03-e07-07,gisele-lullaby,Gisèle Lullaby,,lipsyncer,won,False
+ca-03-e07-07,irma-gerd,Irma Gerd,,lipsyncer,lost,True
+ca-03-e08-08,kimmy-couture,Kimmy Couture,,lipsyncer,won,False
+ca-03-e08-08,vivian-vanderpuss,Vivian Vanderpuss,,lipsyncer,lost,True
+ca-03-e09-09,gisele-lullaby,Gisèle Lullaby,,lipsyncer,won,False
+ca-03-e09-09,jada-shada-hudson,Jada Shada Hudson,,lipsyncer,lost,False
+ca-04-e01-01,denim,Denim,,lipsyncer,lost,False
+ca-04-e01-01,venus,Venus,,lipsyncer,won,False
+ca-04-e02-02,luna-dubois,Luna DuBois,,lipsyncer,won,False
+ca-04-e02-02,sisi-superstar,Sisi Superstar,,lipsyncer,lost,True
+ca-04-e03-03,kitten-kaboodle,Kitten Kaboodle,,lipsyncer,won,False
+ca-04-e03-03,the-girlfriend-experience,The Girlfriend Experience,,lipsyncer,lost,True
+ca-04-e04-04,aimee-yonce-shennel,Aimee Yonce Shennel,,lipsyncer,tie_won,False
+ca-04-e04-04,nearah-nuff,Nearah Nuff,,lipsyncer,tie_won,False
+ca-04-e05-05,aurora-matrix,Aurora Matrix,,lipsyncer,won,False
+ca-04-e05-05,luna-dubois,Luna DuBois,,lipsyncer,lost,True
+ca-04-e06-06,kitten-kaboodle,Kitten Kaboodle,,lipsyncer,lost,False
+ca-04-e06-06,melinda-verga,Melinda Verga,,lipsyncer,won,False
+ca-04-e06-07,aurora-matrix,Aurora Matrix,,lipsyncer,won,False
+ca-04-e06-07,denim,Denim,,lipsyncer,lost,False
+ca-04-e06-08,aimee-yonce-shennel,Aimee Yonce Shennel,,lipsyncer,lost,False
+ca-04-e06-08,nearah-nuff,Nearah Nuff,,lipsyncer,won,False
+ca-04-e06-09,kiki-coe,Kiki Coe,,lipsyncer,lost,False
+ca-04-e06-09,venus,Venus,,lipsyncer,won,False
+ca-04-e06-10,aurora-matrix,Aurora Matrix,,lipsyncer,won,False
+ca-04-e06-10,melinda-verga,Melinda Verga,,lipsyncer,lost,False
+ca-04-e06-11,nearah-nuff,Nearah Nuff,,lipsyncer,won,False
+ca-04-e06-11,venus,Venus,,lipsyncer,lost,False
+ca-04-e06-12,aurora-matrix,Aurora Matrix,,lipsyncer,lost,False
+ca-04-e06-12,nearah-nuff,Nearah Nuff,,lipsyncer,won,False
+ca-04-e06-13,aimee-yonce-shennel,Aimee Yonce Shennel,,lipsyncer,lost,True
+ca-04-e06-13,kiki-coe,Kiki Coe,,lipsyncer,won,False
+ca-04-e06-13,kitten-kaboodle,Kitten Kaboodle,,lipsyncer,lost,True
+ca-04-e07-14,denim,Denim,,lipsyncer,won,False
+ca-04-e07-14,kiki-coe,Kiki Coe,,lipsyncer,lost,True
+ca-04-e08-15,melinda-verga,Melinda Verga,,lipsyncer,lost,True
+ca-04-e08-15,nearah-nuff,Nearah Nuff,,lipsyncer,won,False
+ca-04-e09-16,aurora-matrix,Aurora Matrix,,lipsyncer,lost,False
+ca-04-e09-16,venus,Venus,,lipsyncer,won,False
+ca-05-e01-01,makayla-couture,Makayla Couture,,lipsyncer,lost,False
+ca-05-e01-01,the-virgo-queen,The Virgo Queen,,lipsyncer,won,False
+ca-05-e02-02,tara-nova,Tara Nova,,lipsyncer,lost,True
+ca-05-e02-02,tiffany-ann-co,Tiffany Ann Co.,,lipsyncer,won,False
+ca-05-e03-03,makayla-couture,Makayla Couture,,lipsyncer,won,False
+ca-05-e03-03,minhi-wang,Minhi Wang,,lipsyncer,lost,False
+ca-05-e03-04,helena-poison,Helena Poison,,lipsyncer,won,False
+ca-05-e03-04,jaylene-tyme,Jaylene Tyme,,lipsyncer,lost,False
+ca-05-e03-05,uma-gahd,Uma Gahd,,lipsyncer,won,False
+ca-05-e03-05,xana,Xana,,lipsyncer,lost,False
+ca-05-e03-06,the-virgo-queen,The Virgo Queen,,lipsyncer,won,False
+ca-05-e03-06,tiffany-ann-co,Tiffany Ann Co.,,lipsyncer,lost,False
+ca-05-e03-07,perla,Perla,,lipsyncer,lost,False
+ca-05-e03-07,sanjina-dabish-queen,Sanjina DaBish Queen,,lipsyncer,won,False
+ca-05-e03-08,perla,Perla,,lipsyncer,won,False
+ca-05-e03-08,tiffany-ann-co,Tiffany Ann Co.,,lipsyncer,lost,True
+ca-05-e04-09,sanjina-dabish-queen,Sanjina DaBish Queen,,lipsyncer,lost,True
+ca-05-e04-09,uma-gahd,Uma Gahd,,lipsyncer,won,False
+ca-05-e05-10,jaylene-tyme,Jaylene Tyme,,lipsyncer,lost,True
+ca-05-e05-10,xana,Xana,,lipsyncer,won,False
+ca-05-e06-11,makayla-couture,Makayla Couture,,lipsyncer,won,False
+ca-05-e06-11,the-virgo-queen,The Virgo Queen,,lipsyncer,won,False
+ca-05-e06-11,uma-gahd,Uma Gahd,,lipsyncer,lost,True
+ca-05-e07-12,the-virgo-queen,The Virgo Queen,,lipsyncer,won,False
+ca-05-e07-12,xana,Xana,,lipsyncer,lost,True
+ca-05-e08-13,makayla-couture,Makayla Couture,,lipsyncer,won,False
+ca-05-e08-13,perla,Perla,,lipsyncer,lost,True
+ca-05-e09-14,makayla-couture,Makayla Couture,,lipsyncer,lost,False
+ca-05-e09-14,the-virgo-queen,The Virgo Queen,,lipsyncer,won,False
+ca-06-e01-01,van-goth,Van Goth,,lipsyncer,no_result,False
+ca-06-e01-01,brooke-lynn-hytes,Brooke Lynn Hytes,,assassin,no_result,False
+ca-06-e02-02,paolo-perfeccion,Paolo Perfección,,lipsyncer,lost,True
+ca-06-e02-02,sami-landri,Sami Landri,,lipsyncer,won,False
+ca-06-e03-03,karamilk,Karamilk,,lipsyncer,won,False
+ca-06-e03-03,star-doll,Star Doll,,lipsyncer,lost,True
+ca-06-e04-04,hazel,Hazel,,lipsyncer,lost,True
+ca-06-e04-04,pm,PM,,lipsyncer,won,False
+ca-06-e05-05,dulce,Dulce,,lipsyncer,lost,True
+ca-06-e05-05,karamilk,Karamilk,,lipsyncer,won,False
+ca-06-e06-06,mya-foxx,Mya Foxx,,lipsyncer,lost,False
+ca-06-e06-06,saltina-shaker,Saltina Shaker,,lipsyncer,won,False
+ca-06-e06-07,pm,PM,,lipsyncer,lost,False
+ca-06-e06-07,sami-landri,Sami Landri,,lipsyncer,won,False
+ca-06-e06-08,eboni-la-belle,Eboni La'Belle,,lipsyncer,won,False
+ca-06-e06-08,van-goth,Van Goth,,lipsyncer,lost,False
+ca-06-e06-09,karamilk,Karamilk,,lipsyncer,won,False
+ca-06-e06-09,velma-jones,Velma Jones,,lipsyncer,lost,False
+ca-06-e06-10,saltina-shaker,Saltina Shaker,,lipsyncer,won,False
+ca-06-e06-10,sami-landri,Sami Landri,,lipsyncer,lost,False
+ca-06-e06-11,eboni-la-belle,Eboni La'Belle,,lipsyncer,won,False
+ca-06-e06-11,karamilk,Karamilk,,lipsyncer,lost,False
+ca-06-e06-12,eboni-la-belle,Eboni La'Belle,,lipsyncer,won,False
+ca-06-e06-12,saltina-shaker,Saltina Shaker,,lipsyncer,lost,False
+ca-06-e06-13,mya-foxx,Mya Foxx,,lipsyncer,tie_lost,True
+ca-06-e06-13,velma-jones,Velma Jones,,lipsyncer,tie_lost,True
+ca-06-e07-14,pm,PM,,lipsyncer,won,False
+ca-06-e07-14,saltina-shaker,Saltina Shaker,,lipsyncer,lost,True
+ca-06-e08-15,karamilk,Karamilk,,lipsyncer,lost,True
+ca-06-e08-15,sami-landri,Sami Landri,,lipsyncer,won,False
+ca-06-e09-16,eboni-la-belle,Eboni La'Belle,,lipsyncer,lost,False
+ca-06-e09-16,van-goth,Van Goth,,lipsyncer,won,False
+ca-07-e01-01,bliss,Bliss,,lipsyncer,won,False
+ca-07-e01-01,paolo-perfeccion,Paolo Perfección,,lipsyncer,lost,False
+ca-07-e02-02,gravy,Gravy,,lipsyncer,won,False
+ca-07-e02-02,guy-anabella,Guy Anabella,,lipsyncer,lost,True
+ca-07-e03-03,gravy,Gravy,,lipsyncer,lost,True
+ca-07-e03-03,pheromone-killz,Pheromone Killz,,lipsyncer,won,False
+ca-vtw-01-e01-01,rita-baga,Rita Baga,,lipsyncer,lost,False
+ca-vtw-01-e01-01,vanity-milan,Vanity Milan,,lipsyncer,won,False
+ca-vtw-01-e02-02,icesis-couture,Icesis Couture,,lipsyncer,won,False
+ca-vtw-01-e02-02,ra-jah-o-hara,Ra'Jah O'Hara,,lipsyncer,lost,False
+ca-vtw-01-e03-03,silky-nutmeg-ganache,Silky Nutmeg Ganache,,lipsyncer,won,False
+ca-vtw-01-e03-03,victoria-scone,Victoria Scone,,lipsyncer,lost,False
+ca-vtw-01-e04-04,silky-nutmeg-ganache,Silky Nutmeg Ganache,,lipsyncer,lost,False
+ca-vtw-01-e04-04,victoria-scone,Victoria Scone,,lipsyncer,won,False
+ca-vtw-01-e05-05,rita-baga,Rita Baga,,lipsyncer,won,False
+ca-vtw-01-e05-05,victoria-scone,Victoria Scone,,lipsyncer,lost,False
+ca-vtw-01-e06-06,ra-jah-o-hara,Ra'Jah O'Hara,,lipsyncer,won,False
+ca-vtw-01-e06-06,victoria-scone,Victoria Scone,,lipsyncer,lost,False
+ca-vtw-01-e06-07,rita-baga,Rita Baga,,lipsyncer,lost,False
+ca-vtw-01-e06-07,silky-nutmeg-ganache,Silky Nutmeg Ganache,,lipsyncer,won,False
+ca-vtw-01-e06-08,ra-jah-o-hara,Ra'Jah O'Hara,,lipsyncer,won,False
+ca-vtw-01-e06-08,silky-nutmeg-ganache,Silky Nutmeg Ganache,,lipsyncer,lost,False
+ca-vtw-02-e01-01,eureka-o-hara,Eureka!,,lipsyncer,won,False
+ca-vtw-02-e01-01,la-kahena,La Kahena,,lipsyncer,lost,True
+ca-vtw-02-e02-02,le-fil,Le Fil,,lipsyncer,lost,True
+ca-vtw-02-e02-02,tynomi-banks,Tynomi Banks,,lipsyncer,won,False
+ca-vtw-02-e03-03,cheryl,Cheryl,,lipsyncer,won,False
+ca-vtw-02-e03-03,tynomi-banks,Tynomi Banks,,lipsyncer,lost,True
+ca-vtw-02-e04-04,eureka-o-hara,Eureka!,,lipsyncer,lost,True
+ca-vtw-02-e04-04,miss-fiercalicious,Miss Fiercalicious,,lipsyncer,won,False
+ca-vtw-02-e05-05,alexis-mateo,Alexis Mateo,,lipsyncer,won,False
+ca-vtw-02-e05-05,miss-fiercalicious,Miss Fiercalicious,,lipsyncer,lost,True
+ca-vtw-02-e06-06,kennedy-davenport,Kennedy Davenport,,lipsyncer,lost,False
+ca-vtw-02-e06-06,lemon,Lemon,,lipsyncer,won,False
+ca-vtw-02-e06-07,alexis-mateo,Alexis Mateo,,lipsyncer,won,False
+ca-vtw-02-e06-07,cheryl,Cheryl,,lipsyncer,lost,False
+ca-vtw-02-e06-08,alexis-mateo,Alexis Mateo,,lipsyncer,lost,False
+ca-vtw-02-e06-08,lemon,Lemon,,lipsyncer,won,False
+ca-as-01-e01-01,jackie-cox,Jackie Cox,,lipsyncer,lost,True
+ca-as-01-e01-01,nearah-nuff,Nearah Nuff,,lipsyncer,won,False
+ca-as-01-e02-02,makayla-couture,Makayla Couture,,lipsyncer,won,False
+ca-as-01-e02-02,pythia,Pythia,,lipsyncer,lost,True
+ca-as-01-e03-03,juice-boxx,Juice Boxx,,lipsyncer,lost,True
+ca-as-01-e03-03,tiffany-ann-co,Tiffany Ann Co.,,lipsyncer,won,False
+ca-as-01-e04-04,aurora-matrix,Aurora Matrix,,lipsyncer,won,False
+ca-as-01-e04-04,makayla-couture,Makayla Couture,,lipsyncer,lost,True
+ca-as-01-e05-05,nearah-nuff,Nearah Nuff,,lipsyncer,won,False
+ca-as-01-e05-05,tiffany-ann-co,Tiffany Ann Co.,,lipsyncer,lost,True
+ca-as-01-e06-06,jackie-cox,Jackie Cox,,lipsyncer,lost,False
+ca-as-01-e06-06,juice-boxx,Juice Boxx,,lipsyncer,lost,False
+ca-as-01-e06-06,makayla-couture,Makayla Couture,,lipsyncer,won,False
+ca-as-01-e06-06,pythia,Pythia,,lipsyncer,lost,False
+ca-as-01-e06-06,tiffany-ann-co,Tiffany Ann Co.,,lipsyncer,lost,False
+ca-as-01-e06-07,aurora-matrix,Aurora Matrix,,lipsyncer,won,False
+ca-as-01-e06-07,sami-landri,Sami Landri,,lipsyncer,lost,False
+ca-as-01-e06-08,jada-shada-hudson,Jada Shada Hudson,,lipsyncer,lost,False
+ca-as-01-e06-08,nearah-nuff,Nearah Nuff,,lipsyncer,won,False
+ca-as-01-e06-09,aurora-matrix,Aurora Matrix,,lipsyncer,won,False
+ca-as-01-e06-09,nearah-nuff,Nearah Nuff,,lipsyncer,lost,False
+du-01-e01-01,elektra-shock,Elektra Shock,,lipsyncer,won,False
+du-01-e01-01,jojo-zaho,Jojo Zaho,,lipsyncer,lost,True
+du-01-e02-02,art-simone,Art Simone,,lipsyncer,lost,True
+du-01-e02-02,coco-jumbo,Coco Jumbo,,lipsyncer,won,False
+du-01-e03-03,coco-jumbo,Coco Jumbo,,lipsyncer,lost,True
+du-01-e03-03,elektra-shock,Elektra Shock,,lipsyncer,won,False
+du-01-e04-04,anita-wigl-it,Anita Wigl'it,,lipsyncer,lost,True
+du-01-e04-04,karen-from-finance,Karen from Finance,,lipsyncer,won,False
+du-01-e05-05,etcetera-etcetera,Etcetera Etcetera,,lipsyncer,lost,True
+du-01-e05-05,maxi-shield,Maxi Shield,,lipsyncer,won,False
+du-01-e06-06,maxi-shield,Maxi Shield,,lipsyncer,lost,True
+du-01-e06-06,scarlet-adams,Scarlet Adams,,lipsyncer,won,False
+du-01-e07-07,elektra-shock,Elektra Shock,,lipsyncer,lost,True
+du-01-e07-07,kita-mean,Kita Mean,,lipsyncer,won,False
+du-01-e08-08,art-simone,Art Simone,,lipsyncer,lost,False
+du-01-e08-08,karen-from-finance,Karen from Finance,,lipsyncer,lost,False
+du-01-e08-08,kita-mean,Kita Mean,,lipsyncer,won,False
+du-01-e08-08,scarlet-adams,Scarlet Adams,,lipsyncer,lost,False
+du-02-e01-01,faux-fur,Faúx Fúr,,lipsyncer,lost,True
+du-02-e01-01,spankie-jackzon,Spankie Jackzon,,lipsyncer,won,False
+du-02-e02-02,aubrey-haive,Aubrey Haive,,lipsyncer,lost,True
+du-02-e02-02,kween-kong,Kween Kong,,lipsyncer,won,False
+du-02-e03-03,beverly-kills,Beverly Kills,,lipsyncer,won,False
+du-02-e03-03,pomara-fifth,Pomara Fifth,,lipsyncer,lost,True
+du-02-e04-04,beverly-kills,Beverly Kills,,lipsyncer,won,False
+du-02-e04-04,minnie-cooper,Minnie Cooper,,lipsyncer,lost,True
+du-02-e05-05,molly-poppinz,Molly Poppinz,,lipsyncer,won,False
+du-02-e05-05,yuri-guaii,Yuri Guaii,,lipsyncer,lost,True
+du-02-e06-06,beverly-kills,Beverly Kills,,lipsyncer,lost,True
+du-02-e06-06,kween-kong,Kween Kong,,lipsyncer,won,False
+du-02-e07-07,hannah-conda,Hannah Conda,,lipsyncer,won,False
+du-02-e07-07,molly-poppinz,Molly Poppinz,,lipsyncer,lost,True
+du-02-e08-08,hannah-conda,Hannah Conda,,lipsyncer,lost,False
+du-02-e08-08,kween-kong,Kween Kong,,lipsyncer,lost,False
+du-02-e08-08,spankie-jackzon,Spankie Jackzon,,lipsyncer,won,False
+du-03-e01-01,amyl,Amyl,,lipsyncer,lost,True
+du-03-e01-01,ivory-glaze,Ivory Glaze,,lipsyncer,won,False
+du-03-e02-02,ivory-glaze,Ivory Glaze,,lipsyncer,lost,True
+du-03-e02-02,rita-menu,Rita Menu,,lipsyncer,won,False
+du-03-e03-03,ivanna-drink,Ivanna Drink,,lipsyncer,lost,True
+du-03-e03-03,rita-menu,Rita Menu,,lipsyncer,won,False
+du-03-e04-04,flor,Flor,,lipsyncer,won,False
+du-03-e04-04,rita-menu,Rita Menu,,lipsyncer,lost,True
+du-03-e05-05,ashley-madison,Ashley Madison,,lipsyncer,lost,True
+du-03-e05-05,bumpa-love,Bumpa Love,,lipsyncer,won,False
+du-03-e06-06,bumpa-love,Bumpa Love,,lipsyncer,lost,True
+du-03-e06-06,gabriella-labucci,Gabriella Labucci,,lipsyncer,won,False
+du-03-e07-07,gabriella-labucci,Gabriella Labucci,,lipsyncer,won,False
+du-03-e07-07,hollywould-star,Hollywould Star,,lipsyncer,lost,True
+du-03-e08-08,gabriella-labucci,Gabriella Labucci,,lipsyncer,lost,False
+du-03-e08-08,isis-avis-loren,Isis Avis Loren,,lipsyncer,won,False
+du-04-e01-01,karna-ford,Karna Ford,,lipsyncer,tie_won,False
+du-04-e01-01,lucina-innocence,Lucina Innocence,,lipsyncer,tie_won,False
+du-04-e02-02,lucina-innocence,Lucina Innocence,,lipsyncer,won,False
+du-04-e02-02,olivia-dreams,Olivia Dreams,,lipsyncer,lost,True
+du-04-e03-03,karna-ford,Karna Ford,,lipsyncer,lost,True
+du-04-e03-03,max-drag-queen,Max Drag Queen,,lipsyncer,won,False
+du-04-e03-03,nikita-iman,Nikita Iman,,lipsyncer,won,False
+du-04-e04-04,freya-armani,Freya Armani,,lipsyncer,won,False
+du-04-e04-04,lucina-innocence,Lucina Innocence,,lipsyncer,lost,True
+du-04-e05-05,brenda-bressed,Brenda Bressed,,lipsyncer,lost,True
+du-04-e05-05,max-drag-queen,Max Drag Queen,,lipsyncer,won,False
+du-04-e06-06,max-drag-queen,Max Drag Queen,,lipsyncer,lost,True
+du-04-e06-06,nikita-iman,Nikita Iman,,lipsyncer,won,False
+du-04-e07-07,mandy-moobs,Mandy Moobs,,lipsyncer,won,False
+du-04-e07-07,nikita-iman,Nikita Iman,,lipsyncer,lost,True
+du-04-e08-08,lazy-susan,Lazy Susan,,lipsyncer,won,False
+du-04-e08-08,mandy-moobs,Mandy Moobs,,lipsyncer,lost,False
+du-04-e08-08,vybe,Vybe,,lipsyncer,lost,False
+du-vtw-01-e01-01,m1ss-jade-so,M1ss Jade So,,lipsyncer,lost,False
+du-vtw-01-e01-01,michael-marouli,Michael Marouli,,lipsyncer,won,False
+du-vtw-01-e02-02,art-simone,Art Simone,,lipsyncer,won,False
+du-vtw-01-e02-02,flor,Flor,,lipsyncer,lost,False
+du-vtw-01-e03-03,art-simone,Art Simone,,lipsyncer,won,False
+du-vtw-01-e03-03,vybe,Vybe,,lipsyncer,lost,False
+du-vtw-01-e04-04,art-simone,Art Simone,,lipsyncer,lost,False
+du-vtw-01-e04-04,m1ss-jade-so,M1ss Jade So,,lipsyncer,won,False
+du-vtw-01-e05-05,lala-ri,LaLa Ri,,lipsyncer,won,False
+du-vtw-01-e05-05,michael-marouli,Michael Marouli,,lipsyncer,lost,False
+du-vtw-01-e06-06,m1ss-jade-so,M1ss Jade So,,lipsyncer,lost,False
+du-vtw-01-e06-06,michael-marouli,Michael Marouli,,lipsyncer,won,False
+du-vtw-01-e07-07,art-simone,Art Simone,,lipsyncer,lost,False
+du-vtw-01-e07-07,michael-marouli,Michael Marouli,,lipsyncer,won,False
+du-vtw-01-e08-08,art-simone,Art Simone,,lipsyncer,lost,False
+du-vtw-01-e08-08,michael-marouli,Michael Marouli,,lipsyncer,won,False
+th-01-e01-01,meannie-minaj,Meannie Minaj,,lipsyncer,lost,True
+th-01-e01-01,morrigan,Morrigan,,lipsyncer,won,False
+th-01-e02-02,bunny-be-fly,Bunny Be Fly,,lipsyncer,lost,True
+th-01-e02-02,petchra,Petchra,,lipsyncer,won,False
+th-01-e03-03,dearis-doll,Dearis Doll,,lipsyncer,won,False
+th-01-e03-03,morrigan,Morrigan,,lipsyncer,lost,True
+th-01-e04-04,amadiva,Amadiva,,lipsyncer,tie_won,False
+th-01-e04-04,natalia-pliacam,Natalia Pliacam,,lipsyncer,tie_won,False
+th-01-e05-05,annee-maywong,Année Maywong,,lipsyncer,won,False
+th-01-e05-05,jaja,JAJA,,lipsyncer,won,False
+th-01-e05-05,petchra,Petchra,,lipsyncer,lost,True
+th-01-e06-06,amadiva,Amadiva,,lipsyncer,tie_lost,True
+th-01-e06-06,jaja,JAJA,,lipsyncer,tie_lost,True
+th-01-e07-07,b-ella,B Ella,,lipsyncer,lost,True
+th-01-e07-07,dearis-doll,Dearis Doll,,lipsyncer,won,False
+th-02-e01-01,m-stranger-fox,M Stranger Fox,,lipsyncer,lost,True
+th-02-e01-01,silver-sonic,Silver Sonic,,lipsyncer,won,False
+th-02-e02-02,mocha-diva,Mocha Diva,,lipsyncer,won,False
+th-02-e02-02,silver-sonic,Silver Sonic,,lipsyncer,lost,True
+th-02-e03-03,kana-warrior,Kana Warrior,,lipsyncer,won,False
+th-02-e03-03,katy-killer,Katy Killer,,lipsyncer,lost,True
+th-02-e04-04,kana-warrior,Kana Warrior,,lipsyncer,won,False
+th-02-e04-04,kandy-zyanide,Kandy Zyanide,,lipsyncer,lost,True
+th-02-e04-04,srimala,Srimala,,lipsyncer,won,False
+th-02-e05-05,kana-warrior,Kana Warrior,,lipsyncer,tie_lost,True
+th-02-e05-05,maya-b-haro,Maya B'Haro,,lipsyncer,tie_lost,True
+th-02-e06-06,mocha-diva,Mocha Diva,,lipsyncer,lost,True
+th-02-e06-06,srimala,Srimala,,lipsyncer,won,False
+th-02-e07-07,genie,Genie,,lipsyncer,lost,True
+th-02-e07-07,tormai,Tormai,,lipsyncer,won,False
+th-02-e07-07,vanda-miss-joaquim,Vanda Miss Joaquim,,lipsyncer,won,False
+th-02-e08-08,srimala,Srimala,,lipsyncer,won,False
+th-02-e08-08,tormai,Tormai,,lipsyncer,lost,True
+th-02-e09-09,angele-anang,Angele Anang,,lipsyncer,tie_won,False
+th-02-e09-09,kana-warrior,Kana Warrior,,lipsyncer,tie_won,False
+th-02-e10-10,srimala,Srimala,,lipsyncer,lost,True
+th-02-e10-10,vanda-miss-joaquim,Vanda Miss Joaquim,,lipsyncer,won,False
+th-02-e11-11,angele-anang,Angele Anang,,lipsyncer,won,False
+th-02-e11-11,bandit,Bandit,,lipsyncer,lost,True
+th-02-e11-11,vanda-miss-joaquim,Vanda Miss Joaquim,,lipsyncer,lost,True
+th-03-e01-01,shortgun,Shortgun,,lipsyncer,tie_won,False
+th-03-e01-01,srirasha-hotsauce,Srirasha Hotsauce,,lipsyncer,tie_won,False
+th-03-e02-02,spicy-sunshine,Spicy Sunshine,,lipsyncer,won,False
+th-03-e02-02,srirasha-hotsauce,Srirasha Hotsauce,,lipsyncer,lost,True
+th-03-e03-03,kara-might,Kara Might,,lipsyncer,lost,True
+th-03-e03-03,spicy-sunshine,Spicy Sunshine,,lipsyncer,won,False
+th-03-e04-04,benze-diva,Benze Diva,,lipsyncer,won,False
+th-03-e04-04,shortgun,Shortgun,,lipsyncer,lost,True
+th-03-e05-05,benze-diva,Benze Diva,,lipsyncer,lost,True
+th-03-e05-05,gigi-ferocious,Gigi Ferocious,,lipsyncer,won,False
+th-03-e06-06,gigi-ferocious,Gigi Ferocious,,lipsyncer,won,False
+th-03-e06-06,siam-phusri,Siam Phusri,,lipsyncer,lost,True
+th-03-e07-07,gigi-ferocious,Gigi Ferocious,,lipsyncer,lost,True
+th-03-e07-07,nane-sphera,Nane Sphera,,lipsyncer,won,False
+th-03-e08-08,nane-sphera,Nane Sphera,,lipsyncer,lost,True
+th-03-e08-08,spicy-sunshine,Spicy Sunshine,,lipsyncer,won,False
+th-03-e09-09,spicy-sunshine,Spicy Sunshine,,lipsyncer,tie_won,False
+th-03-e09-09,zepee,Zepee,,lipsyncer,tie_won,False
+th-03-e10-10,frankie-wonga,Frankie Wonga,,lipsyncer,won,False
+th-03-e10-10,zepee,Zepee,,lipsyncer,lost,False
+nl-01-e01-01,megan-schoonbrood,Megan Schoonbrood,,lipsyncer,won,False
+nl-01-e01-01,roem,Roem,,lipsyncer,lost,True
+nl-01-e02-02,madame-madness,Madame Madness,,lipsyncer,won,False
+nl-01-e02-02,patty-pam-pam,Patty Pam-Pam,,lipsyncer,lost,True
+nl-01-e03-03,megan-schoonbrood,Megan Schoonbrood,,lipsyncer,lost,True
+nl-01-e03-03,miss-abby-omg,Miss Abby OMG,,lipsyncer,won,False
+nl-01-e04-04,madame-madness,Madame Madness,,lipsyncer,lost,True
+nl-01-e04-04,ma-ma-queen,Ma'Ma Queen,,lipsyncer,won,False
+nl-01-e04-04,miss-abby-omg,Miss Abby OMG,,lipsyncer,won,False
+nl-01-e05-05,miss-abby-omg,Miss Abby OMG,,lipsyncer,won,False
+nl-01-e05-05,sederginne,Sederginne,,lipsyncer,lost,True
+nl-01-e06-06,chelseaboy,ChelseaBoy,,lipsyncer,lost,True
+nl-01-e06-06,janey-jacke,Janey Jacké,,lipsyncer,won,False
+nl-01-e07-07,ma-ma-queen,Ma'Ma Queen,,lipsyncer,tie_won,False
+nl-01-e07-07,miss-abby-omg,Miss Abby OMG,,lipsyncer,tie_won,False
+nl-01-e08-08,envy-peru,Envy Peru,,lipsyncer,won,False
+nl-01-e08-08,janey-jacke,Janey Jacké,,lipsyncer,lost,False
+nl-02-e01-01,juicy-kutoure,Juicy Kutoure,,lipsyncer,lost,True
+nl-02-e01-01,reggy-b,Reggy B,,lipsyncer,won,False
+nl-02-e02-02,ivy-elyse,Ivy-Elyse,,lipsyncer,won,False
+nl-02-e02-02,reggy-b,Reggy B,,lipsyncer,lost,True
+nl-02-e03-03,ivy-elyse,Ivy-Elyse,,lipsyncer,won,False
+nl-02-e03-03,love-masisi,Love Masisi,,lipsyncer,lost,True
+nl-02-e04-04,ivy-elyse,Ivy-Elyse,,lipsyncer,lost,True
+nl-02-e04-04,the-countess,The Countess,,lipsyncer,won,False
+nl-02-e05-05,my-little-puny,My Little Puny,,lipsyncer,won,False
+nl-02-e05-05,tabitha,Tabitha,,lipsyncer,won,False
+nl-02-e05-05,the-countess,The Countess,,lipsyncer,lost,True
+nl-02-e06-06,tabitha,Tabitha,,lipsyncer,lost,True
+nl-02-e06-06,vivaldi,Vivaldi,,lipsyncer,won,False
+nl-02-e07-07,keta-minaj,Keta Minaj,,lipsyncer,lost,True
+nl-02-e07-07,vivaldi,Vivaldi,,lipsyncer,won,False
+nl-02-e08-08,my-little-puny,My Little Puny,,lipsyncer,lost,False
+nl-02-e08-08,vanessa-van-cartier,Vanessa Van Cartier,,lipsyncer,won,False
+es-01-e01-01,dovima-nurmi,Dovima Nurmi,,lipsyncer,won,False
+es-01-e01-01,the-macarena,The Macarena,,lipsyncer,lost,True
+es-01-e02-02,arantxa-castilla-la-mancha,Arantxa Castilla-La Mancha,,lipsyncer,won,False
+es-01-e02-02,drag-vulcano,Drag Vulcano,,lipsyncer,lost,True
+es-01-e03-03,dovima-nurmi,Dovima Nurmi,,lipsyncer,no_result,False
+es-01-e04-04,arantxa-castilla-la-mancha,Arantxa Castilla-La Mancha,,lipsyncer,lost,True
+es-01-e04-04,hugaceo-crujiente,Hugáceo Crujiente,,lipsyncer,won,False
+es-01-e05-05,hugaceo-crujiente,Hugáceo Crujiente,,lipsyncer,lost,True
+es-01-e05-05,killer-queen,Killer Queen,,lipsyncer,won,False
+es-01-e06-06,dovima-nurmi,Dovima Nurmi,,lipsyncer,lost,True
+es-01-e06-06,sagittaria,Sagittaria,,lipsyncer,won,False
+es-01-e07-07,killer-queen,Killer Queen,,lipsyncer,won,False
+es-01-e07-07,pupi-poisson,Pupi Poisson,,lipsyncer,lost,True
+es-01-e07-07,sagittaria,Sagittaria,,lipsyncer,won,False
+es-01-e09-08,carmen-farala,Carmen Farala,,lipsyncer,won,False
+es-01-e09-08,killer-queen,Killer Queen,,lipsyncer,lost,False
+es-01-e09-08,sagittaria,Sagittaria,,lipsyncer,lost,False
+es-02-e01-01,marisa-prisa,Marisa Prisa,,lipsyncer,lost,True
+es-02-e01-01,samantha-ballentines,Samantha Ballentines,,lipsyncer,won,False
+es-02-e02-02,ariel-rec,Ariel Rec,,lipsyncer,lost,True
+es-02-e02-02,samantha-ballentines,Samantha Ballentines,,lipsyncer,won,False
+es-02-e03-03,jota-carajota,Jota Carajota,,lipsyncer,won,False
+es-02-e03-03,samantha-ballentines,Samantha Ballentines,,lipsyncer,lost,True
+es-02-e04-04,jota-carajota,Jota Carajota,,lipsyncer,lost,True
+es-02-e04-04,juriji-der-klee,Juriji der Klee,,lipsyncer,won,False
+es-02-e05-05,diamante-merybrown,Diamante Merybrown,,lipsyncer,won,False
+es-02-e05-05,onyx,Onyx,,lipsyncer,lost,True
+es-02-e06-06,diamante-merybrown,Diamante Merybrown,,lipsyncer,lost,True
+es-02-e06-06,estrella-xtravaganza,Estrella Xtravaganza,,lipsyncer,won,False
+es-02-e07-07,drag-sethlas,Drag Sethlas,,lipsyncer,lost,True
+es-02-e07-07,marina,Marina,,lipsyncer,won,False
+es-02-e08-08,juriji-der-klee,Juriji der Klee,,lipsyncer,lost,True
+es-02-e08-08,venedita-von-dash,Venedita Von Däsh,,lipsyncer,won,False
+es-02-e09-09,estrella-xtravaganza,Estrella Xtravaganza,,lipsyncer,tie_won,False
+es-02-e09-09,marina,Marina,,lipsyncer,tie_won,False
+es-02-e11-10,estrella-xtravaganza,Estrella Xtravaganza,,lipsyncer,lost,False
+es-02-e11-10,sharonne,Sharonne,,lipsyncer,won,False
+es-02-e11-10,venedita-von-dash,Venedita Von Däsh,,lipsyncer,lost,False
+es-03-e01-01,drag-chuchi,Drag Chuchi,,lipsyncer,won,False
+es-03-e01-01,maria-edilia,María Edilia,,lipsyncer,lost,True
+es-03-e02-02,drag-chuchi,Drag Chuchi,,lipsyncer,lost,True
+es-03-e02-02,vania-vainilla,Vania Vainilla,,lipsyncer,won,False
+es-03-e03-03,chanel-anorex,Chanel Anorex,,lipsyncer,lost,True
+es-03-e03-03,kelly-roller,Kelly Roller,,lipsyncer,won,False
+es-03-e04-04,clover-bish,Clover Bish,,lipsyncer,won,False
+es-03-e04-04,kelly-roller,Kelly Roller,,lipsyncer,lost,True
+es-03-e05-05,pakita,Pakita,,lipsyncer,won,False
+es-03-e05-05,the-macarena,The Macarena,,lipsyncer,lost,True
+es-03-e06-06,clover-bish,Clover Bish,,lipsyncer,won,False
+es-03-e06-06,visa,Visa,,lipsyncer,lost,True
+es-03-e07-07,pakita,Pakita,,lipsyncer,lost,True
+es-03-e07-07,pink-chadora,Pink Chadora,,lipsyncer,lost,True
+es-03-e07-07,pitita,Pitita,,lipsyncer,won,False
+es-03-e08-08,bestiah,Bestiah,,lipsyncer,lost,True
+es-03-e08-08,kelly-roller,Kelly Roller,,lipsyncer,won,False
+es-03-e09-09,clover-bish,Clover Bish,,lipsyncer,lost,True
+es-03-e09-09,hornella-gongora,Hornella Góngora,,lipsyncer,won,False
+es-03-e11-10,pitita,Pitita,,lipsyncer,won,False
+es-03-e11-10,vania-vainilla,Vania Vainilla,,lipsyncer,lost,False
+es-04-e01-01,la-nina-delantro,La Niña Delantro,,lipsyncer,won,False
+es-04-e01-01,shani-lasanta,Shani LaSanta,,lipsyncer,lost,True
+es-04-e02-02,miss-khristo,Miss Khristo,,lipsyncer,won,False
+es-04-e02-02,porca-theclubkid,Porca Theclubkid,,lipsyncer,lost,True
+es-04-e03-03,dita-dubois,Dita Dubois,,lipsyncer,lost,True
+es-04-e03-03,mariana-stars,Mariana Stars,,lipsyncer,won,False
+es-04-e04-04,angelita-la-perversa,Angelita La Perversa,,lipsyncer,won,False
+es-04-e04-04,kelly-passa,Kelly Passa!?,,lipsyncer,lost,True
+es-04-e05-05,angelita-la-perversa,Angelita La Perversa,,lipsyncer,won,False
+es-04-e05-05,miss-khristo,Miss Khristo,,lipsyncer,lost,True
+es-04-e06-06,chloe-vittu,Chloe Vittu,,lipsyncer,tie_won,False
+es-04-e06-06,la-nina-delantro,La Niña Delantro,,lipsyncer,tie_won,False
+es-04-e07-07,angelita-la-perversa,Angelita La Perversa,,lipsyncer,lost,True
+es-04-e07-07,la-nina-delantro,La Niña Delantro,,lipsyncer,won,False
+es-04-e08-08,mariana-stars,Mariana Stars,,lipsyncer,won,False
+es-04-e08-08,megui-yeillow,Megui Yeillow,,lipsyncer,lost,True
+es-04-e09-09,le-coco,Le Cocó,,lipsyncer,won,False
+es-04-e09-09,mariana-stars,Mariana Stars,,lipsyncer,lost,True
+es-04-e11-10,chloe-vittu,Chloe Vittu,,lipsyncer,no_result,False
+es-04-e11-11,la-nina-delantro,La Niña Delantro,,lipsyncer,no_result,True
+es-04-e11-12,la-bella-vampi,La Bella Vampi,,lipsyncer,no_result,False
+es-04-e11-13,le-coco,Le Cocó,,lipsyncer,no_result,False
+es-04-e11-14,chloe-vittu,Chloe Vittu,,lipsyncer,tie_won,False
+es-04-e11-14,la-bella-vampi,La Bella Vampi,,lipsyncer,tie_won,False
+es-04-e11-14,le-coco,Le Cocó,,lipsyncer,tie_won,False
+es-04-e12-15,la-bella-vampi,La Bella Vampi,,lipsyncer,lost,False
+es-04-e12-15,le-coco,Le Cocó,,lipsyncer,won,False
+es-05-e01-01,dafne-mugler,Dafne Mugler,,lipsyncer,won,False
+es-05-e01-01,satin-greco,Satín Greco,,lipsyncer,lost,False
+es-05-e02-02,krystal-forever,Krystal Forever,,lipsyncer,won,False
+es-05-e02-02,nori,Nori,,lipsyncer,lost,True
+es-05-e03-03,margarita-kalifata,Margarita Kalifata,,lipsyncer,tie_won,False
+es-05-e03-03,satin-greco,Satín Greco,,lipsyncer,tie_won,False
+es-05-e04-04,la-escandalo,La Escándalo,,lipsyncer,lost,True
+es-05-e04-04,eva-harrington,Eva Harrington,,lipsyncer,lost,True
+es-05-e04-04,nix,Nix,,lipsyncer,won,False
+es-05-e05-05,alexandra-del-raval,Alexandra del Raval,,lipsyncer,won,False
+es-05-e05-05,krystal-forever,Krystal Forever,,lipsyncer,lost,True
+es-05-e06-06,alexandra-del-raval,Alexandra del Raval,,lipsyncer,won,False
+es-05-e06-06,denebola-murnau,Denébola Murnau,,lipsyncer,lost,True
+es-05-e07-07,alexandra-del-raval,Alexandra del Raval,,lipsyncer,won,False
+es-05-e07-07,ferrxn,Ferrxn,,lipsyncer,lost,True
+es-05-e08-08,alexandra-del-raval,Alexandra del Raval,,lipsyncer,lost,True
+es-05-e08-08,dafne-mugler,Dafne Mugler,,lipsyncer,won,False
+es-05-e09-09,dafne-mugler,Dafne Mugler,,lipsyncer,lost,True
+es-05-e09-09,margarita-kalifata,Margarita Kalifata,,lipsyncer,won,False
+es-05-e11-10,margarita-kalifata,Margarita Kalifata,,lipsyncer,won,False
+es-05-e11-10,nix,Nix,,lipsyncer,lost,False
+es-05-e11-11,laca-udilla-es,Laca Udilla [es],,lipsyncer,lost,False
+es-05-e11-11,satin-greco,Satín Greco,,lipsyncer,won,False
+es-05-e11-12,margarita-kalifata,Margarita Kalifata,,lipsyncer,lost,False
+es-05-e11-12,satin-greco,Satín Greco,,lipsyncer,won,False
+es-06-e01-01,joan-chevalier,Joan Chevalier,,lipsyncer,tie_won,False
+es-06-e01-01,liak,Liak,,lipsyncer,tie_won,False
+es-06-e02-02,alex-marteen,Àlex Marteen,,lipsyncer,lost,True
+es-06-e02-02,liz-dust,Liz Dust,,lipsyncer,won,False
+es-06-e03-03,joan-chevalier,Joan Chevalier,,lipsyncer,lost,True
+es-06-e03-03,liak,Liak,,lipsyncer,won,False
+es-06-e04-04,liak,Liak,,lipsyncer,won,False
+es-06-e04-04,liz-dust,Liz Dust,,lipsyncer,lost,True
+es-06-e05-05,marcus-massalami,Marcus Massalami,,lipsyncer,lost,True
+es-06-e05-05,vanessa-artiles,Vanessa Artiles,,lipsyncer,won,False
+es-06-e06-06,maitetxu-mia,Maitetxu Mia,,lipsyncer,won,False
+es-06-e06-06,vanessa-artiles,Vanessa Artiles,,lipsyncer,lost,True
+es-06-e07-07,liak,Liak,,lipsyncer,lost,True
+es-06-e07-07,maitetxu-mia,Maitetxu Mia,,lipsyncer,won,False
+es-06-e08-08,coco-luna,Coco Luna,,lipsyncer,lost,True
+es-06-e08-08,kim-miller,Kim Miller,,lipsyncer,won,False
+es-06-e09-09,alma-desoul,Alma DeSoul,,lipsyncer,won,False
+es-06-e09-09,maitetxu-mia,Maitetxu Mia,,lipsyncer,lost,True
+es-as-01-e01-01,drag-sethlas,Drag Sethlas,,lipsyncer,won,False
+es-as-01-e01-01,hornella-gongora,Hornella Góngora,,lipsyncer,lost,False
+es-as-01-e02-02,drag-sethlas,Drag Sethlas,,lipsyncer,lost,False
+es-as-01-e02-02,pupi-poisson,Pupi Poisson,,lipsyncer,won,False
+es-as-01-e03-03,drag-sethlas,Drag Sethlas,,lipsyncer,won,False
+es-as-01-e03-03,juriji-der-klee,Juriji der Klee,,lipsyncer,lost,False
+es-as-01-e04-04,juriji-der-klee,Juriji der Klee,,lipsyncer,lost,False
+es-as-01-e04-04,samantha-ballentines,Samantha Ballentines,,lipsyncer,won,False
+es-as-01-e05-05,drag-sethlas,Drag Sethlas,,lipsyncer,lost,False
+es-as-01-e05-05,samantha-ballentines,Samantha Ballentines,,lipsyncer,won,False
+es-as-01-e07-06,juriji-der-klee,Juriji der Klee,,lipsyncer,lost,False
+es-as-01-e07-06,samantha-ballentines,Samantha Ballentines,,lipsyncer,won,False
+es-as-01-e07-07,drag-sethlas,Drag Sethlas,,lipsyncer,won,False
+es-as-01-e07-07,hornella-gongora,Hornella Góngora,,lipsyncer,lost,False
+es-as-01-e07-08,drag-sethlas,Drag Sethlas,,lipsyncer,won,False
+es-as-01-e07-08,samantha-ballentines,Samantha Ballentines,,lipsyncer,lost,False
+it-01-e01-01,divinity,Divinity,,lipsyncer,tie_won,False
+it-01-e01-01,luquisha-lubamba,Luquisha Lubamba,,lipsyncer,tie_won,False
+it-01-e02-02,ivana-vamp,Ivana Vamp,,lipsyncer,lost,True
+it-01-e02-02,le-riche,Le Riche,,lipsyncer,won,False
+it-01-e03-03,ava-hangar,Ava Hangar,,lipsyncer,tie_won,False
+it-01-e03-03,le-riche,Le Riche,,lipsyncer,tie_won,False
+it-01-e04-04,ava-hangar,Ava Hangar,,lipsyncer,won,False
+it-01-e04-04,enorma-jean,Enorma Jean,,lipsyncer,lost,True
+it-01-e04-05,ava-hangar,Ava Hangar,,lipsyncer,won,False
+it-01-e04-05,divinity,Divinity,,lipsyncer,lost,True
+it-01-e05-06,ava-hangar,Ava Hangar,,lipsyncer,lost,True
+it-01-e05-06,luquisha-lubamba,Luquisha Lubamba,,lipsyncer,won,False
+it-01-e06-07,elecktra-bionic,Elecktra Bionic,,lipsyncer,won,False
+it-01-e06-07,farida-kant,Farida Kant,,lipsyncer,lost,False
+it-01-e06-07,le-riche,Le Riche,,lipsyncer,lost,False
+it-02-e01-01,narciso,Narciso,,lipsyncer,lost,True
+it-02-e01-01,panthera-virus,Panthera Virus,,lipsyncer,won,False
+it-02-e02-02,obama,Obama,,lipsyncer,won,False
+it-02-e02-02,tanissa-yonce,Tanissa Yoncè,,lipsyncer,lost,True
+it-02-e03-03,obama,Obama,,lipsyncer,lost,True
+it-02-e03-03,panthera-virus,Panthera Virus,,lipsyncer,won,False
+it-02-e04-04,gioffre,Gioffré,,lipsyncer,won,False
+it-02-e04-04,panthera-virus,Panthera Virus,,lipsyncer,lost,True
+it-02-e05-05,la-petite-noire,La Petite Noire,,lipsyncer,won,False
+it-02-e05-05,nehellenia,Nehellenia,,lipsyncer,lost,False
+it-02-e06-06,gioffre,Gioffré,,lipsyncer,lost,True
+it-02-e06-06,skandalove,Skandalove,,lipsyncer,won,False
+it-02-e07-07,la-petite-noire,La Petite Noire,,lipsyncer,won,False
+it-02-e07-07,skandalove,Skandalove,,lipsyncer,lost,True
+it-02-e08-08,aura-eternal,Aura Eternal,,lipsyncer,lost,False
+it-02-e08-08,la-diamond,La Diamond,,lipsyncer,won,False
+it-02-e08-08,nehellenia,Nehellenia,,lipsyncer,lost,False
+it-03-e01-01,adriana-picasso,Adriana Picasso,,lipsyncer,lost,True
+it-03-e01-01,la-prada,La Prada,,lipsyncer,won,False
+it-03-e02-02,amy-krania,Amy Krania,,lipsyncer,lost,True
+it-03-e02-02,leila-yarn,Leila Yarn,,lipsyncer,won,False
+it-03-e03-03,sissy-lea,Sissy Lea,,lipsyncer,won,False
+it-03-e03-03,vezirja,Vezirja,,lipsyncer,lost,True
+it-03-e04-04,lightning-aurora,Lightning Aurora,,lipsyncer,lost,True
+it-03-e04-04,morgana-cosmica,Morgana Cosmica,,lipsyncer,won,False
+it-03-e05-05,la-sheeva,La Sheeva,,lipsyncer,won,False
+it-03-e05-05,morgana-cosmica,Morgana Cosmica,,lipsyncer,lost,True
+it-03-e06-06,sissy-lea,Sissy Lea,,lipsyncer,lost,True
+it-03-e06-06,sypario,Sypario,,lipsyncer,won,False
+it-03-e07-07,la-prada,La Prada,,lipsyncer,lost,True
+it-03-e07-07,lina-galore,Lina Galore,,lipsyncer,won,False
+it-03-e08-08,la-sheeva,La Sheeva,,lipsyncer,won,False
+it-03-e08-08,leila-yarn,Leila Yarn,,lipsyncer,lost,True
+it-03-e09-09,lina-galore,Lina Galore,,lipsyncer,won,False
+it-03-e09-09,sypario,Sypario,,lipsyncer,lost,True
+it-03-e10-10,la-sheeva,La Sheeva,,lipsyncer,tie_won,False
+it-03-e10-10,silvana-della-magliana,Silvana Della Magliana,,lipsyncer,tie_won,False
+it-03-e12-11,lina-galore,Lina Galore,,lipsyncer,won,False
+it-03-e12-11,melissa-bianchini,Melissa Bianchini,,lipsyncer,lost,False
+fr-01-e01-01,la-kahena,La Kahena,,lipsyncer,lost,True
+fr-01-e01-01,lova-ladiva,Lova Ladiva,,lipsyncer,won,False
+fr-01-e02-02,lova-ladiva,Lova Ladiva,,lipsyncer,lost,True
+fr-01-e02-02,soa-de-muse,Soa de Muse,,lipsyncer,won,False
+fr-01-e03-03,la-briochee,La Briochée,,lipsyncer,lost,True
+fr-01-e03-03,soa-de-muse,Soa de Muse,,lipsyncer,won,False
+fr-01-e04-04,la-big-bertha,La Big Bertha,,lipsyncer,won,False
+fr-01-e04-04,kam-hugh,Kam Hugh,,lipsyncer,lost,True
+fr-01-e05-05,elips,Elips,,lipsyncer,lost,True
+fr-01-e05-05,paloma,Paloma,,lipsyncer,won,False
+fr-01-e06-06,la-big-bertha,La Big Bertha,,lipsyncer,lost,True
+fr-01-e06-06,lolita-banana,Lolita Banana,,lipsyncer,won,False
+fr-01-e07-07,lolita-banana,Lolita Banana,,lipsyncer,lost,False
+fr-01-e07-07,soa-de-muse,Soa de Muse,,lipsyncer,won,False
+fr-01-e07-08,la-grande-dame,La Grande Dame,,lipsyncer,lost,False
+fr-01-e07-08,paloma,Paloma,,lipsyncer,won,False
+fr-01-e07-09,la-grande-dame,La Grande Dame,,lipsyncer,won,False
+fr-01-e07-09,lolita-banana,Lolita Banana,,lipsyncer,lost,True
+fr-01-e08-10,la-grande-dame,La Grande Dame,,lipsyncer,lost,False
+fr-01-e08-10,paloma,Paloma,,lipsyncer,won,False
+fr-01-e08-10,soa-de-muse,Soa de Muse,,lipsyncer,lost,False
+fr-02-e01-01,kitty-space,Kitty Space,,lipsyncer,won,False
+fr-02-e01-01,rose--fr,Rose,,lipsyncer,lost,True
+fr-02-e02-02,cookie-kunty,Cookie Kunty,,lipsyncer,won,False
+fr-02-e02-02,vespi,Vespi,,lipsyncer,lost,True
+fr-02-e03-03,cookie-kunty,Cookie Kunty,,lipsyncer,won,False
+fr-02-e03-03,kitty-space,Kitty Space,,lipsyncer,lost,True
+fr-02-e04-04,ginger-bitch,Ginger Bitch,,lipsyncer,won,False
+fr-02-e04-04,piche,Piche,,lipsyncer,lost,True
+fr-02-e05-05,ginger-bitch,Ginger Bitch,,lipsyncer,lost,True
+fr-02-e05-05,punani,Punani,,lipsyncer,won,False
+fr-02-e06-06,sara-forever,Sara Forever,,lipsyncer,no_result,False
+fr-02-e07-07,cookie-kunty,Cookie Kunty,,lipsyncer,lost,True
+fr-02-e07-07,piche,Piche,,lipsyncer,won,False
+fr-02-e08-08,piche,Piche,,lipsyncer,lost,True
+fr-02-e08-08,punani,Punani,,lipsyncer,won,False
+fr-02-e09-09,keiona-revlon,Keiona,,lipsyncer,won,False
+fr-02-e09-09,sara-forever,Sara Forever,,lipsyncer,lost,False
+fr-03-e01-01,afrodite-amour,Afrodite Amour,,lipsyncer,lost,True
+fr-03-e01-01,edeha-noire,Edeha Noire,,lipsyncer,won,False
+fr-03-e02-02,magnetica,Magnetica,,lipsyncer,lost,True
+fr-03-e02-02,ruby-on-the-nail,Ruby on the Nail,,lipsyncer,won,False
+fr-03-e03-03,edeha-noire,Edeha Noire,,lipsyncer,lost,True
+fr-03-e03-03,ruby-on-the-nail,Ruby on the Nail,,lipsyncer,won,False
+fr-03-e04-04,le-filip,Le Filip,,lipsyncer,lost,False
+fr-03-e04-04,leona-winter,Leona Winter,,lipsyncer,won,False
+fr-03-e05-05,le-filip,Le Filip,,lipsyncer,won,False
+fr-03-e05-05,norma-bell,Norma Bell,,lipsyncer,lost,True
+fr-03-e06-06,misty-phoenix,Misty Phoenix,,lipsyncer,won,False
+fr-03-e06-06,perseo,Perseo,,lipsyncer,lost,True
+fr-03-e07-07,leona-winter,Leona Winter,,lipsyncer,won,False
+fr-03-e07-07,misty-phoenix,Misty Phoenix,,lipsyncer,lost,True
+fr-03-e08-08,le-filip,Le Filip,,lipsyncer,won,False
+fr-03-e08-08,ruby-on-the-nail,Ruby on the Nail,,lipsyncer,lost,False
+fr-04-e01-01,creatine-price,Creatine Price,,lipsyncer,lost,True
+fr-04-e01-01,margarette,Margarette,,lipsyncer,won,False
+fr-04-e02-02,holly-white,Holly White,,lipsyncer,won,False
+fr-04-e02-02,malawitte,Malawitte,,lipsyncer,lost,True
+fr-04-e03-03,lana-cotta,Lana Cotta,,lipsyncer,won,False
+fr-04-e03-03,margarette,Margarette,,lipsyncer,lost,True
+fr-04-e04-04,azemylia,Azemylia,,lipsyncer,won,False
+fr-04-e04-04,holly-white,Holly White,,lipsyncer,lost,True
+fr-04-e05-05,fluffy-bidule,Fluffy Bidule,,lipsyncer,lost,True
+fr-04-e05-05,la-harpie,La Harpie,,lipsyncer,won,False
+fr-04-e06-06,daisy-superbitch,Daisy Superbitch,,lipsyncer,tie_won,False
+fr-04-e06-06,sublyme,Sublyme,,lipsyncer,tie_won,False
+fr-04-e07-07,azemylia,Azemylia,,lipsyncer,won,False
+fr-04-e07-07,la-harpie,La Harpie,,lipsyncer,lost,True
+fr-04-e08-08,daisy-superbitch,Daisy Superbitch,,lipsyncer,lost,False
+fr-04-e08-08,lana-cotta,Lana Cotta,,lipsyncer,won,False
+fr-as-01-e01-01,mami-watta,Mami Watta,,lipsyncer,won,False
+fr-as-01-e01-01,misty-phoenix,Misty Phoenix,,lipsyncer,lost,False
+fr-as-01-e02-02,elips,Elips,,lipsyncer,won,False
+fr-as-01-e02-02,kam-hugh,Kam Hugh,,lipsyncer,lost,False
+fr-as-01-e03-03,misty-phoenix,Misty Phoenix,,lipsyncer,won,False
+fr-as-01-e03-03,punani,Punani,,lipsyncer,lost,False
+fr-as-01-e04-04,mami-watta,Mami Watta,,lipsyncer,won,False
+fr-as-01-e04-04,piche,Piche,,lipsyncer,lost,False
+fr-as-01-e05-05,elips,Elips,,lipsyncer,won,False
+fr-as-01-e05-05,kam-hugh,Kam Hugh,,lipsyncer,lost,False
+fr-as-01-e06-06,elips,Elips,,lipsyncer,lost,False
+fr-as-01-e06-06,piche,Piche,,lipsyncer,won,False
+fr-as-01-e07-07,mami-watta,Mami Watta,,lipsyncer,won,False
+fr-as-01-e07-07,misty-phoenix,Misty Phoenix,,lipsyncer,lost,False
+fr-as-01-e08-08,elips,Elips,,lipsyncer,won,False
+fr-as-01-e08-08,piche,Piche,,lipsyncer,lost,False
+fr-as-01-e08-09,mami-watta,Mami Watta,,lipsyncer,won,False
+fr-as-01-e08-09,misty-phoenix,Misty Phoenix,,lipsyncer,lost,False
+fr-as-01-e08-10,elips,Elips,,lipsyncer,lost,False
+fr-as-01-e08-10,mami-watta,Mami Watta,,lipsyncer,won,False
+be-01-e01-01,amanda-tears,Amanda Tears,,lipsyncer,won,False
+be-01-e01-01,brittany-von-bottoks,Brittany Von Bottoks,,lipsyncer,lost,True
+be-01-e02-02,amanda-tears,Amanda Tears,,lipsyncer,lost,True
+be-01-e02-02,valenciaga,Valenciaga,,lipsyncer,won,False
+be-01-e03-03,edna-sorgelsen,Edna Sorgelsen,,lipsyncer,lost,True
+be-01-e03-03,mocca-bone,Mocca Bone,,lipsyncer,won,False
+be-01-e03-03,valenciaga,Valenciaga,,lipsyncer,won,False
+be-01-e04-04,mocca-bone,Mocca Bone,,lipsyncer,lost,True
+be-01-e04-04,susan,Susan,,lipsyncer,won,False
+be-01-e05-05,peach,Peach,,lipsyncer,won,False
+be-01-e05-05,valenciaga,Valenciaga,,lipsyncer,lost,True
+be-01-e06-06,mademoiselle-boop,Mademoiselle Boop,,lipsyncer,won,False
+be-01-e06-06,peach,Peach,,lipsyncer,lost,True
+be-01-e07-07,athena-sorgelikis,Athena Sorgelikis,,lipsyncer,won,False
+be-01-e07-07,mademoiselle-boop,Mademoiselle Boop,,lipsyncer,lost,True
+be-01-e08-08,athena-sorgelikis,Athena Sorgelikis,,lipsyncer,lost,False
+be-01-e08-08,drag-couenne,Drag Couenne,,lipsyncer,won,False
+be-02-e01-01,chloe-clarke,Chloe Clarke,,lipsyncer,tie_won,False
+be-02-e01-01,gabanna,Gabanna,,lipsyncer,tie_won,False
+be-02-e02-02,chloe-clarke,Chloe Clarke,,lipsyncer,won,False
+be-02-e02-02,sarah-logan,Sarah Logan,,lipsyncer,lost,True
+be-02-e03-03,la-veuve,La Veuve,,lipsyncer,won,False
+be-02-e03-03,madame-yoko,Madame Yoko,,lipsyncer,lost,True
+be-02-e04-04,loulou-velvet,Loulou Velvet,,lipsyncer,no_result,False
+be-02-e05-05,gabanna,Gabanna,,lipsyncer,won,False
+be-02-e05-05,star,Star,,lipsyncer,lost,True
+be-02-e06-06,chloe-clarke,Chloe Clarke,,lipsyncer,lost,True
+be-02-e06-06,loulou-velvet,Loulou Velvet,,lipsyncer,won,False
+be-02-e07-07,alvilda,Alvilda,,lipsyncer,tie_won,False
+be-02-e07-07,loulou-velvet,Loulou Velvet,,lipsyncer,tie_won,False
+be-02-e08-08,alvilda,Alvilda,,lipsyncer,won,False
+be-02-e08-08,gabanna,Gabanna,,lipsyncer,lost,False
+be-02-e08-09,la-veuve,La Veuve,,lipsyncer,won,False
+be-02-e08-09,loulou-velvet,Loulou Velvet,,lipsyncer,lost,False
+be-02-e08-10,alvilda,Alvilda,,lipsyncer,won,False
+be-02-e08-10,la-veuve,La Veuve,,lipsyncer,lost,False
+ph-01-e01-01,lady-morgana,Lady Morgana,,lipsyncer,won,False
+ph-01-e01-01,prince,Prince,,lipsyncer,lost,True
+ph-01-e02-02,corazon,Corazon,,lipsyncer,lost,True
+ph-01-e02-02,turing,Turing,,lipsyncer,won,False
+ph-01-e03-03,gigi-era,Gigi Era,,lipsyncer,lost,True
+ph-01-e03-03,xilhouete,Xilhouete,,lipsyncer,won,False
+ph-01-e04-04,lady-morgana,Lady Morgana,,lipsyncer,won,False
+ph-01-e04-04,turing,Turing,,lipsyncer,lost,True
+ph-01-e05-05,brigiding,Brigiding,,lipsyncer,won,False
+ph-01-e05-05,lady-morgana,Lady Morgana,,lipsyncer,lost,True
+ph-01-e06-06,brigiding,Brigiding,,lipsyncer,tie_won,False
+ph-01-e06-06,minty-fresh,Minty Fresh,,lipsyncer,tie_won,False
+ph-01-e07-07,eva-le-queen,Eva Le Queen,,lipsyncer,won,False
+ph-01-e07-07,vinas-deluxe,Viñas DeLuxe,,lipsyncer,lost,True
+ph-01-e08-08,brigiding,Brigiding,,lipsyncer,lost,True
+ph-01-e08-08,minty-fresh,Minty Fresh,,lipsyncer,won,False
+ph-01-e09-09,minty-fresh,Minty Fresh,,lipsyncer,lost,True
+ph-01-e09-09,xilhouete,Xilhouete,,lipsyncer,won,False
+ph-01-e10-10,eva-le-queen,Eva Le Queen,,lipsyncer,lost,False
+ph-01-e10-10,precious-paula-nicole,Precious Paula Nicole,,lipsyncer,won,False
+ph-01-e10-11,marina-summers,Marina Summers,,lipsyncer,won,False
+ph-01-e10-11,xilhouete,Xilhouete,,lipsyncer,lost,False
+ph-01-e10-12,marina-summers,Marina Summers,,lipsyncer,lost,False
+ph-01-e10-12,precious-paula-nicole,Precious Paula Nicole,,lipsyncer,won,False
+ph-02-e01-01,nicole-pardaux,Nicole Pardaux,,lipsyncer,lost,True
+ph-02-e01-01,tiny-deluxe,Tiny DeLuxe,,lipsyncer,won,False
+ph-02-e02-02,astrid-mercury,Astrid Mercury,,lipsyncer,lost,True
+ph-02-e02-02,hana-beshie,Hana Beshie,,lipsyncer,won,False
+ph-02-e03-03,arizona-brandy,Arizona Brandy,,lipsyncer,won,False
+ph-02-e03-03,tiny-deluxe,Tiny DeLuxe,,lipsyncer,lost,True
+ph-02-e04-04,deedee-marie-holliday,DeeDee Marié Holliday,,lipsyncer,won,False
+ph-02-e04-04,matilduh,Matilduh,,lipsyncer,won,False
+ph-02-e04-04,veruschka-levels,Veruschka Levels,,lipsyncer,lost,True
+ph-02-e05-05,m1ss-jade-so,M1ss Jade So,,lipsyncer,won,False
+ph-02-e05-05,matilduh,Matilduh,,lipsyncer,lost,True
+ph-02-e06-06,deedee-marie-holliday,DeeDee Marié Holliday,,lipsyncer,lost,True
+ph-02-e06-06,m1ss-jade-so,M1ss Jade So,,lipsyncer,won,False
+ph-02-e07-07,bernie,Bernie,,lipsyncer,won,False
+ph-02-e07-07,ov-cunt,ØV Cünt,,lipsyncer,lost,False
+ph-02-e08-08,bernie,Bernie,,lipsyncer,tie_won,False
+ph-02-e08-08,captivating-katkat,Captivating Katkat,,lipsyncer,tie_won,False
+ph-02-e09-09,arizona-brandy,Arizona Brandy,,lipsyncer,won,False
+ph-02-e09-09,hana-beshie,Hana Beshie,,lipsyncer,lost,True
+ph-02-e09-09,ov-cunt,ØV Cünt,,lipsyncer,lost,True
+ph-02-e10-10,bernie,Bernie,,lipsyncer,lost,False
+ph-02-e10-10,captivating-katkat,Captivating Katkat,,lipsyncer,won,False
+ph-02-e10-11,arizona-brandy,Arizona Brandy,,lipsyncer,won,False
+ph-02-e10-11,m1ss-jade-so,M1ss Jade So,,lipsyncer,lost,False
+ph-02-e10-12,arizona-brandy,Arizona Brandy,,lipsyncer,lost,False
+ph-02-e10-12,captivating-katkat,Captivating Katkat,,lipsyncer,won,False
+ph-03-e01-01,khianna,Khianna,,lipsyncer,won,False
+ph-03-e01-01,zymba-ding,Zymba Ding,,lipsyncer,lost,False
+ph-03-e02-02,angel-galang,Angel,,lipsyncer,tie_won,False
+ph-03-e02-02,your-tita-baby,Tita Baby,,lipsyncer,tie_won,False
+ph-03-e03-03,myx-chanel,Myx Chanel,,lipsyncer,won,False
+ph-03-e03-03,versex,Versex,,lipsyncer,lost,True
+ph-03-e04-04,j-quinn,J Quinn,,lipsyncer,won,False
+ph-03-e04-04,yudipota,Yudipota,,lipsyncer,lost,True
+ph-03-e05-05,j-quinn,J Quinn,,lipsyncer,lost,True
+ph-03-e05-05,zymba-ding,Zymba Ding,,lipsyncer,won,False
+ph-03-e06-06,john-fedellaga,John Fedellaga,,lipsyncer,lost,True
+ph-03-e06-06,popstar-bench,Popstar Bench,,lipsyncer,won,False
+ph-03-e07-07,khianna,Khianna,,lipsyncer,won,False
+ph-03-e07-07,popstar-bench,Popstar Bench,,lipsyncer,lost,True
+ph-03-e08-08,myx-chanel,Myx Chanel,,lipsyncer,lost,False
+ph-03-e08-08,your-tita-baby,Tita Baby,,lipsyncer,won,False
+ph-03-e08-09,angel-galang,Angel,,lipsyncer,won,False
+ph-03-e08-09,khianna,Khianna,,lipsyncer,lost,False
+ph-03-e08-10,maxie,Maxie,,lipsyncer,won,False
+ph-03-e08-10,zymba-ding,Zymba Ding,,lipsyncer,lost,False
+ph-03-e08-11,myx-chanel,Myx Chanel,,lipsyncer,lost,True
+ph-03-e08-11,zymba-ding,Zymba Ding,,lipsyncer,won,False
+ph-03-e09-12,your-tita-baby,Tita Baby,,lipsyncer,won,False
+ph-03-e09-12,zymba-ding,Zymba Ding,,lipsyncer,lost,True
+ph-03-e10-13,khianna,Khianna,,lipsyncer,lost,False
+ph-03-e10-13,maxie,Maxie,,lipsyncer,won,False
+ph-04-e01-01,katana,Katana,,lipsyncer,tie_won,False
+ph-04-e01-01,manza,Manza,,lipsyncer,tie_won,False
+ph-04-e02-02,katana,Katana,,lipsyncer,lost,False
+ph-04-e02-02,merckz,Merckz,,lipsyncer,won,False
+ph-04-e03-03,andy-crocker,Andy Crocker,,lipsyncer,won,False
+ph-04-e03-03,dixxxy-decoy,Dixxxy Decoy,,lipsyncer,lost,True
+ph-04-e04-04,bombalicious-eklaver,Bombalicious Eklaver,,lipsyncer,won,False
+ph-04-e04-04,ghulli-ghush,Ghulli Ghush,,lipsyncer,lost,True
+ph-04-e05-05,andy-crocker,Andy Crocker,,lipsyncer,won,False
+ph-04-e05-05,bombalicious-eklaver,Bombalicious Eklaver,,lipsyncer,lost,True
+ph-04-e06-06,bhorj-gum,Bhorj Gum,,lipsyncer,lost,True
+ph-04-e06-06,maureen-biology,Maureen Biology,,lipsyncer,won,False
+ph-04-e07-07,andy-crocker,Andy Crocker,,lipsyncer,lost,True
+ph-04-e07-07,taylor-sheesh,Taylor Sheesh,,lipsyncer,won,False
+ph-04-e08-08,manza,Manza,,lipsyncer,won,False
+ph-04-e08-08,merckz,Merckz,,lipsyncer,lost,True
+ph-04-e09-09,manza,Manza,,lipsyncer,won,False
+ph-04-e09-09,taylor-sheesh,Taylor Sheesh,,lipsyncer,lost,True
+ph-04-e10-10,katana,Katana,,lipsyncer,won,False
+ph-04-e10-10,manza,Manza,,lipsyncer,lost,False
+ph-04-e10-11,maureen-biology,Maureen Biology,,lipsyncer,won,False
+ph-04-e10-11,valeria,Valeria,,lipsyncer,lost,False
+ph-04-e10-12,katana,Katana,,lipsyncer,won,False
+ph-04-e10-12,maureen-biology,Maureen Biology,,lipsyncer,lost,False
+ph-sr-01-e01-01,khianna,Khianna,,lipsyncer,won,False
+ph-sr-01-e01-01,siam-phusri,Siam Phusri,,lipsyncer,lost,False
+ph-sr-01-e02-02,arizona-brandy,Arizona Brandy,,lipsyncer,lost,False
+ph-sr-01-e02-02,vinas-deluxe,Viñas DeLuxe,,lipsyncer,won,False
+ph-sr-01-e03-03,kitty-space,Kitty Space,,lipsyncer,lost,False
+ph-sr-01-e03-03,vinas-deluxe,Viñas DeLuxe,,lipsyncer,won,False
+ph-sr-01-e04-04,arizona-brandy,Arizona Brandy,,lipsyncer,won,False
+ph-sr-01-e04-04,brigiding,Brigiding,,lipsyncer,lost,False
+ph-sr-01-e05-05,brigiding,Brigiding,,lipsyncer,won,False
+ph-sr-01-e05-05,suki-doll,Suki Doll,,lipsyncer,lost,False
+ph-sr-01-e06-06,brigiding,Brigiding,,lipsyncer,lost,False
+ph-sr-01-e06-06,vinas-deluxe,Viñas DeLuxe,,lipsyncer,lost,False
+ph-sr-01-e06-06,yuhua-hamasaki,Yuhua,,lipsyncer,won,False
+ph-sr-01-e07-07,suki-doll,Suki Doll,,lipsyncer,won,False
+ph-sr-01-e07-07,yuhua-hamasaki,Yuhua,,lipsyncer,lost,False
+ph-sr-01-e07-08,brigiding,Brigiding,,lipsyncer,won,False
+ph-sr-01-e07-08,vinas-deluxe,Viñas DeLuxe,,lipsyncer,lost,False
+ph-sr-01-e07-09,arizona-brandy,Arizona Brandy,,lipsyncer,won,False
+ph-sr-01-e07-09,khianna,Khianna,,lipsyncer,lost,False
+ph-sr-01-e07-10,arizona-brandy,Arizona Brandy,,lipsyncer,lost,False
+ph-sr-01-e07-10,brigiding,Brigiding,,lipsyncer,won,False
+ph-sr-01-e07-10,suki-doll,Suki Doll,,lipsyncer,lost,False
+ph-sr-01-e07-11,khianna,Khianna,,lipsyncer,won,False
+ph-sr-01-e07-11,yuhua-hamasaki,Yuhua,,lipsyncer,lost,True
+ph-sr-01-e08-12,khianna,Khianna,,lipsyncer,lost,True
+ph-sr-01-e08-12,vinas-deluxe,Viñas DeLuxe,,lipsyncer,won,False
+ph-sr-01-e09-13,suki-doll,Suki Doll,,lipsyncer,tie_won,False
+ph-sr-01-e09-13,vinas-deluxe,Viñas DeLuxe,,lipsyncer,tie_won,False
+ph-sr-01-e10-14,brigiding,Brigiding,,lipsyncer,won,False
+ph-sr-01-e10-14,vinas-deluxe,Viñas DeLuxe,,lipsyncer,lost,False
+mx-01-e01-01,miss-vallarta,Miss Vallarta,,lipsyncer,tie_won,False
+mx-01-e01-01,vermelha-noir,Vermelha Noir,,lipsyncer,tie_won,False
+mx-01-e02-02,miss-vallarta,Miss Vallarta,,lipsyncer,lost,True
+mx-01-e02-02,serena-morena,Serena Morena,,lipsyncer,won,False
+mx-01-e03-03,serena-morena,Serena Morena,,lipsyncer,won,False
+mx-01-e03-03,vermelha-noir,Vermelha Noir,,lipsyncer,lost,True
+mx-01-e04-04,argennis,Argennis,,lipsyncer,won,False
+mx-01-e04-04,pixie-pixie,Pixie Pixie,,lipsyncer,lost,True
+mx-01-e05-05,argennis,Argennis,,lipsyncer,won,False
+mx-01-e05-05,serena-morena,Serena Morena,,lipsyncer,lost,True
+mx-01-e06-06,argennis,Argennis,,lipsyncer,lost,True
+mx-01-e06-06,gala-varo,Gala Varo,,lipsyncer,won,False
+mx-01-e07-07,lady-kero,Lady Kero,,lipsyncer,won,False
+mx-01-e07-07,margaret-y-ya,Margaret Y Ya,,lipsyncer,lost,True
+mx-01-e08-08,gala-varo,Gala Varo,,lipsyncer,lost,False
+mx-01-e08-08,matraka,Matraka,,lipsyncer,won,False
+mx-01-e09-09,gala-varo,Gala Varo,,lipsyncer,won,False
+mx-01-e09-09,lady-kero,Lady Kero,,lipsyncer,lost,True
+mx-01-e10-10,matraka,Matraka,,lipsyncer,tie_won,False
+mx-01-e10-10,regina-voce,Regina Voce,,lipsyncer,tie_won,False
+mx-01-e12-11,cristian-peralta,Cristian Peralta,,lipsyncer,won,False
+mx-01-e12-11,gala-varo,Gala Varo,,lipsyncer,lost,False
+mx-01-e12-11,matraka,Matraka,,lipsyncer,lost,False
+mx-01-e12-11,regina-voce,Regina Voce,,lipsyncer,lost,False
+mx-02-e01-01,ava-pocket,Ava Pocket,,lipsyncer,won,False
+mx-02-e01-01,ignus-ars,Ignus Ars,,lipsyncer,lost,True
+mx-02-e02-02,nina-de-la-fuente,Nina de la Fuente,,lipsyncer,lost,True
+mx-02-e02-02,unique,Unique,,lipsyncer,won,False
+mx-02-e03-03,luna-lansman,Luna Lansman,,lipsyncer,won,False
+mx-02-e03-03,maria-bonita,María Bonita,,lipsyncer,lost,True
+mx-02-e04-04,garconne,Garçonne,,lipsyncer,lost,True
+mx-02-e04-04,unique,Unique,,lipsyncer,won,False
+mx-02-e05-05,ava-pocket,Ava Pocket,,lipsyncer,lost,True
+mx-02-e05-05,elektra-vandergeld,Elektra Vandergeld,,lipsyncer,won,False
+mx-02-e06-06,suculenta,Suculenta,,lipsyncer,lost,True
+mx-02-e06-06,unique,Unique,,lipsyncer,won,False
+mx-02-e07-07,horacio-potasio,Horacio Potasio,,lipsyncer,won,False
+mx-02-e07-07,luna-lansman,Luna Lansman,,lipsyncer,lost,True
+mx-02-e08-08,horacio-potasio,Horacio Potasio,,lipsyncer,tie_won,False
+mx-02-e08-08,leexa-fox,Leexa Fox,,lipsyncer,tie_won,False
+mx-02-e09-09,jenary-bloom,Jenary Bloom,,lipsyncer,won,False
+mx-02-e09-09,unique,Unique,,lipsyncer,lost,True
+mx-02-e10-10,elektra-vandergeld,Elektra Vandergeld,,lipsyncer,lost,True
+mx-02-e10-10,jenary-bloom,Jenary Bloom,,lipsyncer,won,False
+mx-02-e12-11,eva-blunt,Eva Blunt,,lipsyncer,lost,False
+mx-02-e12-11,horacio-potasio,Horacio Potasio,,lipsyncer,lost,False
+mx-02-e12-11,jenary-bloom,Jenary Bloom,,lipsyncer,lost,False
+mx-02-e12-11,leexa-fox,Leexa Fox,,lipsyncer,won,False
+mx-lr-01-e01-01,elektra-vandergeld,Elektra Vandergeld,,lipsyncer,won,False
+mx-lr-01-e01-01,eva-blunt,Eva Blunt,,lipsyncer,lost,False
+mx-lr-01-e02-02,miss-abby-omg,Miss Abby OMG,,lipsyncer,lost,False
+mx-lr-01-e02-02,regina-voce,Regina Voce,,lipsyncer,won,False
+mx-lr-01-e03-03,alexis-mateo,Alexis Mateo,,lipsyncer,lost,False
+mx-lr-01-e03-03,matraka,Matraka,,lipsyncer,won,False
+mx-lr-01-e04-04,elektra-vandergeld,Elektra Vandergeld,,lipsyncer,lost,False
+mx-lr-01-e04-04,xunami-muse,Xunami Muse,,lipsyncer,won,False
+mx-lr-01-e05-05,elektra-vandergeld,Elektra Vandergeld,,lipsyncer,lost,False
+mx-lr-01-e05-05,matraka,Matraka,,lipsyncer,won,False
+mx-lr-01-e06-06,horacio-potasio,Horacio Potasio,,lipsyncer,won,False
+mx-lr-01-e06-06,mariana-stars,Mariana Stars,,lipsyncer,lost,False
+mx-lr-01-e07-07,eva-blunt,Eva Blunt,,lipsyncer,lost,False
+mx-lr-01-e07-07,mariana-stars,Mariana Stars,,lipsyncer,won,False
+mx-lr-01-e08-08,matraka,Matraka,,lipsyncer,lost,False
+mx-lr-01-e08-08,regina-voce,Regina Voce,,lipsyncer,won,False
+mx-lr-01-e09-09,eva-blunt,Eva Blunt,,lipsyncer,won,False
+mx-lr-01-e09-09,regina-voce,Regina Voce,,lipsyncer,lost,False
+mx-lr-01-e10-10,elektra-vandergeld,Elektra Vandergeld,,lipsyncer,won,False
+mx-lr-01-e10-10,matraka,Matraka,,lipsyncer,lost,False
+br-01-e02-01,betina-polaroid,Betina Polaroid,,lipsyncer,won,False
+br-01-e02-01,diva-more,Diva More,,lipsyncer,lost,True
+br-01-e03-02,dallas-de-vil,Dallas de Vil,,lipsyncer,won,False
+br-01-e03-02,tristan-soledade,Tristan Soledade,,lipsyncer,lost,True
+br-01-e04-03,aquarela,Aquarela,,lipsyncer,won,False
+br-01-e04-03,melusine-sparkle,Melusine Sparkle,,lipsyncer,lost,True
+br-01-e05-04,aquarela,Aquarela,,lipsyncer,lost,True
+br-01-e05-04,dallas-de-vil,Dallas de Vil,,lipsyncer,won,False
+br-01-e06-05,naza,Naza,,lipsyncer,won,False
+br-01-e06-05,rubi-ocean,Rubi Ocean,,lipsyncer,lost,True
+br-01-e07-06,dallas-de-vil,Dallas de Vil,,lipsyncer,lost,True
+br-01-e07-06,shannon-skarllet,Shannon Skarllet,,lipsyncer,won,False
+br-01-e08-07,hellena-malditta,Hellena Malditta,,lipsyncer,won,False
+br-01-e08-07,naza,Naza,,lipsyncer,lost,True
+br-01-e09-08,organzza,Organzza,,lipsyncer,tie_won,False
+br-01-e09-08,shannon-skarllet,Shannon Skarllet,,lipsyncer,tie_won,False
+br-01-e10-09,miranda-lebrao,Miranda Lebrão,,lipsyncer,won,False
+br-01-e10-09,shannon-skarllet,Shannon Skarllet,,lipsyncer,lost,True
+br-01-e12-10,betina-polaroid,Betina Polaroid,,lipsyncer,lost,False
+br-01-e12-10,hellena-malditta,Hellena Malditta,,lipsyncer,lost,False
+br-01-e12-10,miranda-lebrao,Miranda Lebrão,,lipsyncer,lost,False
+br-01-e12-10,organzza,Organzza,,lipsyncer,won,False
+br-02-e01-01,melina-blley,Melina Blley,,lipsyncer,lost,False
+br-02-e01-01,ruby-nox,Ruby Nox,,lipsyncer,won,False
+br-02-e02-02,chanel,Chanel,,lipsyncer,lost,True
+br-02-e02-02,poseidon-drag,Poseidon Drag,,lipsyncer,won,False
+br-02-e03-03,melina-blley,Melina Blley,,lipsyncer,won,False
+br-02-e03-03,paola-hoffmann-van-cartier,Paola Hoffmann Van Cartier,,lipsyncer,lost,True
+br-02-e04-04,desiree-beck,DesiRée Beck,,lipsyncer,tie_won,False
+br-02-e04-04,mellody-queen,Mellody Queen,,lipsyncer,tie_won,False
+br-02-e05-05,adora-black,Adora Black,,lipsyncer,won,False
+br-02-e05-05,mercedez-vulcao,Mercedez Vulcão,,lipsyncer,lost,True
+br-02-e06-06,desiree-beck,DesiRée Beck,,lipsyncer,lost,True
+br-02-e06-06,mellody-queen,Mellody Queen,,lipsyncer,won,False
+br-02-e07-07,bhelchi,Bhelchi,,lipsyncer,lost,False
+br-02-e07-07,melina-blley,Melina Blley,,lipsyncer,won,False
+br-02-e07-08,adora-black,Adora Black,,lipsyncer,lost,False
+br-02-e07-08,poseidon-drag,Poseidon Drag,,lipsyncer,won,False
+br-02-e07-09,mellody-queen,Mellody Queen,,lipsyncer,won,False
+br-02-e07-09,ruby-nox,Ruby Nox,,lipsyncer,lost,False
+br-02-e07-10,adora-black,Adora Black,,lipsyncer,lost,True
+br-02-e07-10,ruby-nox,Ruby Nox,,lipsyncer,won,False
+br-02-e08-11,melina-blley,Melina Blley,,lipsyncer,tie_won,False
+br-02-e08-11,poseidon-drag,Poseidon Drag,,lipsyncer,tie_won,False
+br-02-e09-12,bhelchi,Bhelchi,,lipsyncer,lost,True
+br-02-e09-12,mellody-queen,Mellody Queen,,lipsyncer,won,False
+br-02-e10-13,mellody-queen,Mellody Queen,,lipsyncer,lost,False
+br-02-e10-13,ruby-nox,Ruby Nox,,lipsyncer,won,False
+se-01-e01-01,almighty-aphroditey,Almighty Aphroditey,,lipsyncer,lost,True
+se-01-e01-01,endigo,Endigo,,lipsyncer,won,False
+se-01-e02-02,antonina-nutshell,Antonina Nutshell,,lipsyncer,lost,True
+se-01-e02-02,vanity-vain,Vanity Vain,,lipsyncer,won,False
+se-01-e03-03,elecktra,Elecktra,,lipsyncer,won,False
+se-01-e03-03,endigo,Endigo,,lipsyncer,lost,True
+se-01-e04-04,antonina-nutshell,Antonina Nutshell,,lipsyncer,won,False
+se-01-e04-04,imaa-queen,Imaa Queen,,lipsyncer,lost,True
+se-01-e05-05,fontana,Fontana,,lipsyncer,won,False
+se-01-e05-05,santana-sexmachine,Santana Sexmachine,,lipsyncer,lost,True
+se-01-e06-06,antonina-nutshell,Antonina Nutshell,,lipsyncer,lost,True
+se-01-e06-06,elecktra,Elecktra,,lipsyncer,won,False
+se-01-e07-07,elecktra,Elecktra,,lipsyncer,lost,True
+se-01-e07-07,vanity-vain,Vanity Vain,,lipsyncer,won,False
+de-01-e01-01,tessa-testicle,Tessa Testicle,,lipsyncer,tie_won,False
+de-01-e01-01,victoria-shakespears,Victoria Shakespears,,lipsyncer,tie_won,False
+de-01-e02-02,barbie-q,Barbie Q,,lipsyncer,lost,True
+de-01-e02-02,victoria-shakespears,Victoria Shakespears,,lipsyncer,won,False
+de-01-e03-03,tessa-testicle,Tessa Testicle,,lipsyncer,won,False
+de-01-e03-03,the-only-naomy,The Only Naomy,,lipsyncer,lost,True
+de-01-e04-04,lele-cocoon,LéLé Cocoon,,lipsyncer,lost,True
+de-01-e04-04,tessa-testicle,Tessa Testicle,,lipsyncer,won,False
+de-01-e05-05,pandora-nox,Pandora Nox,,lipsyncer,won,False
+de-01-e05-05,tessa-testicle,Tessa Testicle,,lipsyncer,lost,True
+de-01-e06-06,loreley-rivers,Loreley Rivers,,lipsyncer,won,False
+de-01-e06-06,nikita-vegaz,Nikita Vegaz,,lipsyncer,lost,True
+de-01-e06-06,victoria-shakespears,Victoria Shakespears,,lipsyncer,won,False
+de-01-e07-07,loreley-rivers,Loreley Rivers,,lipsyncer,won,False
+de-01-e07-07,victoria-shakespears,Victoria Shakespears,,lipsyncer,lost,True
+de-01-e08-08,loreley-rivers,Loreley Rivers,,lipsyncer,lost,True
+de-01-e08-08,pandora-nox,Pandora Nox,,lipsyncer,won,False
+de-01-e09-09,metamorkid,Metamorkid,,lipsyncer,won,False
+de-01-e09-09,yvonne-nightstand,Yvonne Nightstand,,lipsyncer,lost,False
+de-01-e10-10,kelly-heelton,Kelly Heelton,,lipsyncer,lost,True
+de-01-e10-10,metamorkid,Metamorkid,,lipsyncer,won,False
+de-01-e12-11,metamorkid,Metamorkid,,lipsyncer,lost,False
+de-01-e12-11,pandora-nox,Pandora Nox,,lipsyncer,won,False
+de-01-e12-11,yvonne-nightstand,Yvonne Nightstand,,lipsyncer,lost,False
+global-as-01-e01-01,alyssa-edwards,Alyssa Edwards,,lipsyncer,tie_won,False
+global-as-01-e01-01,kween-kong,Kween Kong,,lipsyncer,tie_won,False
+global-as-01-e02-02,eva-le-queen,Eva Le Queen,,lipsyncer,lost,False
+global-as-01-e02-02,vanity-vain,Vanity Vain,,lipsyncer,won,False
+global-as-01-e03-03,athena-sorgelikis,Athena Likis,,lipsyncer,lost,True
+global-as-01-e03-03,soa-de-muse,Soa de Muse,,lipsyncer,won,False
+global-as-01-e04-04,miranda-lebrao,Miranda Lebrão,,lipsyncer,lost,True
+global-as-01-e04-04,vanity-vain,Vanity Vain,,lipsyncer,won,False
+global-as-01-e05-05,eva-le-queen,Eva Le Queen,,lipsyncer,lost,True
+global-as-01-e05-05,gala-varo,Gala Varo,,lipsyncer,won,False
+global-as-01-e06-06,gala-varo,Gala Varo,,lipsyncer,won,False
+global-as-01-e06-06,soa-de-muse,Soa de Muse,,lipsyncer,lost,True
+global-as-01-e07-07,gala-varo,Gala Varo,,lipsyncer,lost,True
+global-as-01-e07-07,vanity-vain,Vanity Vain,,lipsyncer,won,False
+global-as-01-e08-08,pythia,Pythia,,lipsyncer,lost,True
+global-as-01-e08-08,vanity-vain,Vanity Vain,,lipsyncer,won,False
+global-as-01-e09-09,kitty-scott-claus,Kitty Scott-Claus,,lipsyncer,won,False
+global-as-01-e09-09,vanity-vain,Vanity Vain,,lipsyncer,lost,True
+global-as-01-e10-10,kween-kong,Kween Kong,,lipsyncer,won,False
+global-as-01-e10-10,tessa-testicle,Tessa Testicle,,lipsyncer,lost,True
+global-as-01-e11-11,eva-le-queen,Eva Le Queen,,lipsyncer,won,False
+global-as-01-e11-11,vanity-vain,Vanity Vain,,lipsyncer,lost,False
+global-as-01-e11-12,soa-de-muse,Soa de Muse,,lipsyncer,won,False
+global-as-01-e11-12,tessa-testicle,Tessa Testicle,,lipsyncer,lost,False
+global-as-01-e11-13,athena-sorgelikis,Athena Likis,,lipsyncer,won,False
+global-as-01-e11-13,pythia,Pythia,,lipsyncer,lost,False
+global-as-01-e11-14,gala-varo,Gala Varo,,lipsyncer,won,False
+global-as-01-e11-14,miranda-lebrao,Miranda Lebrão,,lipsyncer,lost,False
+global-as-01-e11-15,eva-le-queen,Eva Le Queen,,lipsyncer,lost,False
+global-as-01-e11-15,gala-varo,Gala Varo,,lipsyncer,won,False
+global-as-01-e11-16,athena-sorgelikis,Athena Likis,,lipsyncer,lost,False
+global-as-01-e11-16,soa-de-muse,Soa de Muse,,lipsyncer,won,False
+global-as-01-e11-17,gala-varo,Gala Varo,,lipsyncer,lost,False
+global-as-01-e11-17,soa-de-muse,Soa de Muse,,lipsyncer,won,False
+global-as-01-e12-18,alyssa-edwards,Alyssa Edwards,,lipsyncer,won,False
+global-as-01-e12-18,kitty-scott-claus,Kitty Scott-Claus,,lipsyncer,lost,False
+global-as-01-e12-18,kween-kong,Kween Kong,,lipsyncer,lost,False
+global-as-01-e12-18,nehellenia,Nehellenia,,lipsyncer,lost,False

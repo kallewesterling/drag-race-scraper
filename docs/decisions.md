@@ -331,3 +331,20 @@ page was hard to use on a phone.
 
 **For the write-up.** Show-wide records are where format differences bite: a record list
 across franchises is only fair if the formats count the same things.
+
+## 2026-12-10 · Downloads on the site
+
+**Decision.** A Data tab offers the full tables (CSV and Parquet, per table and zipped),
+the DuckDB database, the model outputs and the dashboard's own JSON. The files are made by
+`dashboard/export.py` into `web/downloads/` and committed with the site (about 9 MB).
+
+**Options.** Link to GitHub (people would have to know git); GitHub Releases (a separate
+step to keep in sync); files next to the site.
+
+**Why.** One export makes the charts and the downloads from the same build, so they
+can't drift apart, and anyone can get the data in one click.
+
+**Consequences.** Each re-export rewrites binary files in git (the DuckDB file is 3.7 MB).
+That's acceptable at this size; if it grows, move the bundles to Releases. Every zip has a
+README with the CC BY-SA 4.0 notice and a link to SCHEMA.md. The tables include what
+Wikipedia publishes about each queen (age at filming, hometown), nothing more.

@@ -42,7 +42,8 @@ Pages are fetched from the Wikimedia REST API. A `settings.yml` (see
 franchises compared, who gets invited back, records, songs), **Franchises** (one
 franchise across its seasons), **Seasons** (track records, the favourite episode by
 episode, every lip sync), **Queens** (a profile for every queen) and **Models**. It needs
-no build step and can be hosted anywhere that serves files.
+no build step and can be hosted anywhere that serves files. A sixth tab, **Data**, offers
+every table as CSV and Parquet (also zipped), the DuckDB database and the model outputs.
 
 ```sh
 uv run --group analysis python analysis/placement_model.py   # models → output/analysis/
