@@ -88,6 +88,40 @@
     return n + (s[(v - 20) % 10] || s[v] || s[0]);
   };
 
+  // ---------- careers and headline counts, summed from per-season rows (so seasons hidden
+  // as spoilers drop out; with nothing hidden they equal careers.json and summary.json)
+  dash.calc('careers', {
+    inputs: ['career_seasons'],
+    fn: (rows) => {
+      const out = d3.groups(rows, (r) => r.queen_id).flatMap(([queen_id, all]) => {
+        const rs = all.filter((r) => r.cast);   // seasons she was cast in
+        if (!rs.length) return [];
+        const ranks = rs.map((r) => r.final_rank).filter((v) => v != null);
+        const sum = (k) => d3.sum(rs, (r) => r[k]);
+        return {
+          queen_id, name: rs[0].name, n_seasons: rs.length, n_franchises: new Set(rs.map((r) => r.franchise_id)).size,
+          best_rank: ranks.length ? Math.min(...ranks) : null, n_titles: rs.filter((r) => r.is_winner).length,
+          challenge_wins: sum('challenge_wins'), bottoms: sum('bottoms'),
+          lipsync_wins: d3.sum(all, (r) => r.lipsync_wins), lipsync_losses: d3.sum(all, (r) => r.lipsync_losses),
+          seasons: rs.map((r) => r.season_id).join(' '),
+        };
+      });
+      return out.sort((a, b) => b.n_seasons - a.n_seasons || b.challenge_wins - a.challenge_wins);
+    },
+  });
+  dash.calc('summary', {
+    inputs: ['seasons', 'careers'],
+    fn: (seasons, careers) => {
+      const years = seasons.map((s) => +String(s.premiere_date).slice(0, 4));
+      return [{
+        seasons: seasons.length, franchises: new Set(seasons.map((s) => s.franchise_id)).size, queens: careers.length,
+        episodes: d3.sum(seasons, (s) => s.n_episodes), lipsyncs: d3.sum(seasons, (s) => s.n_lipsyncs),
+        first_year: d3.min(years), last_year: d3.max(years),
+        multi_franchise_queens: careers.filter((c) => c.n_franchises > 1).length,
+      }];
+    },
+  });
+
   // ---------- current choices (from the URL, with defaults)
   window.drSeason = () => {
     const s = dash.data('seasons');
@@ -267,7 +301,7 @@
 
   // ---------- footer: when the data were built
   dash.draw('built-at', (el) => {
-    const d = dash.data('summary');
+    const d = dash.raw('seasons');
     const at = d.status === 'ok' && d.meta && d.meta.data_built;
     el.textContent = at ? String(at).slice(0, 10) : '';
   });

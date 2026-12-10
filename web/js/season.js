@@ -3,18 +3,26 @@
 
 (function () {
   dash.draw('season-select', (sel) => {
-    const s = dash.data('seasons');
-    if (s.status !== 'ok') { sel.replaceChildren(); return; }
-    if (!sel.options.length) {
+    // every season, hidden ones too (marked): choosing one shows the spoiler gate
+    const s = dash.raw('seasons');
+    const hidden = drHidden();
+    if (s.status !== 'ok' || !hidden) { sel.replaceChildren(); return; }
+    const key = [...hidden].join(' ');
+    if (!sel.options.length || sel._key !== key) {
+      sel._key = key;
       const groups = d3.groups(s.data, (r) => r.franchise);
       sel.replaceChildren(...groups.map(([franchise, rows]) => {
         const g = document.createElement('optgroup'); g.label = franchise;
-        rows.forEach((r) => g.append(new Option(r.number && (r.format === 'main' || rows.length > 1) ? `Season ${r.number}${r.airing ? ' (airing)' : ''}` : (r.airing ? `${franchise} (airing)` : franchise), r.season_id)));
+        rows.forEach((r) => {
+          const note = hidden.has(r.season_id) ? ` (${r.airing ? 'airing' : 'just ended'}, hidden)` : r.airing ? ' (airing)' : '';
+          g.append(new Option(r.number && (r.format === 'main' || rows.length > 1) ? `Season ${r.number}${note}` : `${franchise}${note}`, r.season_id));
+        });
         return g;
       }));
       sel.onchange = () => dash.setParams({ season: sel.value });
     }
-    sel.value = drSeason();
+    const p = dash.params().season;
+    sel.value = p && hidden.has(p) ? p : drSeason();
   });
 
   const season = () => drBy('seasons', 'season_id').get(drSeason());

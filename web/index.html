@@ -22,6 +22,7 @@
   </div>
 </header>
 <main class="dr" id="content">
+<div class="dr-spoiler-bar" data-draw="spoiler-bar" role="status"></div>
 
 <div data-panel="overview" class="dr-panel">
   <header>
@@ -129,6 +130,7 @@
     <div class="dr-controls">
       <select class="dash-select" aria-label="Season" data-draw="season-select"></select>
     </div>
+    <div data-draw="spoiler-gate" data-scope="season"></div>
     <p class="dr-muted" data-draw="season-caption"></p>
   </header>
   <div class="dr-tiles" data-draw="season-tiles"></div>
@@ -167,6 +169,7 @@
     <div class="dr-controls">
       <select class="dash-select" aria-label="Season" data-draw="season-select"></select>
     </div>
+    <div data-draw="spoiler-gate" data-scope="season"></div>
     <p class="dr-muted" data-draw="season-caption"></p>
     <div data-draw="whatif-intro"></div>
   </header>
@@ -209,6 +212,7 @@
       <input type="search" class="dash-select dr-search" list="queen-names" aria-label="Find a queen" data-draw="queen-search" autocomplete="off">
       <datalist id="queen-names"></datalist>
     </div>
+    <div data-draw="spoiler-gate" data-scope="queen"></div>
     <h1 data-draw="queen-name"></h1>
     <p class="dr-muted" data-draw="queen-caption"></p>
   </header>
@@ -238,6 +242,7 @@
   <header>
     <h1>Download the data</h1>
     <p class="dr-lede">Everything behind this site: every season of every franchise as linked tables, the model results, and the dashboard's own datasets. Data built <span data-draw="downloads-built"></span>.</p>
+    <p class="dr-muted">Spoiler warning: the downloads hold every season, including those still airing, whatever the spoiler setting on the other tabs.</p>
   </header>
 
   <section class="dr-section">
@@ -343,6 +348,7 @@
 <noscript><p style="text-align:center">This page draws its charts with JavaScript.</p></noscript>
 <script src="vendor/d3/d3.min.js"></script>
 <script src="js/runtime.js"></script>
+<script src="js/spoilers.js"></script>
 <script src="js/common.js"></script>
 <script src="js/overview.js"></script>
 <script src="js/franchise.js"></script>

@@ -378,3 +378,46 @@ exactly the probabilities in the frontrunner chart (tested: 6,055 of 6,055 match
 three times the odds (e^1.11), a bottom divides them by about 2.3. Sending a favourite
 home early often leaves no clear successor, which says something about how flat the
 field is after episode 3 or 4.
+
+## 2026-12-10 · Spoilers: hide seasons airing or just ended, by default
+
+**Decision.** Results of seasons still airing, or whose finale aired in the last 14 days,
+are left out of the whole site by default: counts, records, careers, charts, model curves,
+the what-if tab. A banner names them; a reader can show all, or one season at a time, and
+the choice is stored in their browser, not in the URL. Pages about a hidden season, or a
+queen known only from one, show a spoiler gate instead.
+
+**Options.** A label only ("(airing)"); hide airing seasons on their own pages only; hide
+them everywhere (chosen); keep the choice in the URL.
+
+**Why.** Results leak through aggregates (a queen's career wins, the records table, a
+model's favourite), not only through the season's page, so the filter sits under every
+dataset. A choice in the URL would let a shared link spoil its reader; in the browser it
+can't. Two weeks after the finale covers people who watch a few days late.
+
+**Consequences.**
+- Careers and headline counts are now summed in the page from a new per-season dataset
+  (`career_seasons`), which includes lip syncs in seasons a queen wasn't cast in (lip
+  sync assassins), as `careers` always did. Tested equal to the exported totals.
+- Lip sync ratings were fitted on all aired lip syncs; hidden seasons drop out of the
+  table but still shaped the ratings a little.
+- Downloads are not filtered; the Data tab says so.
+- Found on the way: `seasons.airing` was "no single winner", so All Stars 4 (co-winners)
+  counted as airing. Now "nobody has won yet".
+
+## 2026-12-10 · Scheduled refresh opens a pull request, never publishes
+
+**Decision.** A daily systemd timer on the build machine re-downloads airing seasons,
+rebuilds, runs tests, audit and models, re-exports, and opens or updates a PR from
+`auto/refresh` when data rows changed. Merging stays a person's decision.
+
+**Options.** Cron vs. systemd timer (timer: logs in the journal, catches up after
+downtime); GitHub Actions (would need the whole pipeline in CI, and Wikipedia's API from
+CI); push straight to main (publishes unreviewed data); PR (chosen).
+
+**Why.** Parsing surprises happen most on airing seasons, whose pages change shape week
+to week; a PR shows the diff before it goes public.
+
+**Consequences.** Exports must be deterministic, or every run would open a PR: tie-breakers
+added to every `ORDER BY` (rows with the same premiere date and episode, and a
+Miss Congeniality list, came out in varying order).

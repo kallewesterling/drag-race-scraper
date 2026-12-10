@@ -56,6 +56,33 @@ python3 -m http.server -d web 8000                           # preview on http:/
 Pushing changes under `web/` to `main` publishes the site to GitHub Pages
 (`.github/workflows/pages.yml`; set Settings → Pages → Source to "GitHub Actions" once).
 
+### Spoilers
+
+Results of seasons still airing, or whose finale aired in the last two weeks, are left out
+of every page by default (counts, records, careers, charts, models' curves). A banner says
+which; readers can show them all, or one season at a time, and the choice is kept in their
+browser. The downloads always hold everything.
+
+## Scheduled refresh
+
+`scripts/refresh.sh` re-downloads the pages of seasons airing or just ended, rebuilds,
+runs the tests, audit and models, and re-exports the site's data, in its own worktree
+(`~/scratch/drag-race-refresh`) on `origin/main`. If any dataset's rows changed, it pushes
+the branch `auto/refresh` and opens (or updates) a pull request; merging it publishes the
+site. If a step fails it opens a GitHub issue. `DRY_RUN=1 scripts/refresh.sh` stops before
+committing.
+
+It runs daily at 08:00 from a systemd user timer:
+
+```sh
+cp scripts/systemd/drag-race-refresh.* ~/.config/systemd/user/
+systemctl --user daemon-reload && systemctl --user enable --now drag-race-refresh.timer
+systemctl --user list-timers drag-race-refresh.timer      # next run
+journalctl --user -u drag-race-refresh                    # what happened
+```
+
+(For the timer to run without anyone logged in: `loginctl enable-linger`.)
+
 ## Adding a season
 
 Add an entry to `seasons.yml` with the page's canonical English Wikipedia title, then run
