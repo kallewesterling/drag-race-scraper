@@ -27,12 +27,23 @@ revision each season was parsed from.
 | `queen_id` | slug, stable across seasons and franchises | `trinity-the-tuck` |
 | `lipsync_id` | `<season_id>-e<EE>-<seq>` | `us-13-e01-03` |
 
+### Wikidata items (`*_qid`)
+
+Every `wikidata_qid`, `*_qid` and `*_qids` column comes from the Wikipedia article the page
+links to (its Wikidata item), checked for kind: a judge or artist must be a person or a
+musical group, a song a musical work, a hometown a place, a network a broadcaster or
+streaming service. A link that redirects elsewhere (a song without an article redirects to
+its album or singer) and lands on the wrong kind of item gives null, not a wrong item. An
+item with no kind recorded on Wikidata is trusted only for a link straight to its
+article. Queens without an article are matched as described under `queens`. The lookups
+are cached in `cache/` and re-asked weekly (`dragrace/wikidata.py`).
+
 ### How `queen_id` is assigned
 
 1. If the contestants table links the queen to her own Wikipedia article, the id comes
    from that article after following redirects. "Trinity Taylor" in season 9 and "Trinity
    the Tuck" in All Stars 4 link to the same article, so they get one id.
-   `queens.wikidata_qid` is set for these queens (527 of 802).
+   `queens.wikidata_qid` is set for these queens (527 of 802; more through Wikidata, below).
 2. A queen without an article who appears in an All Stars or versus season is matched by
    name to the seasons listed as her original season(s). The match also works in reverse:
    a linked returnee identifies her unlinked original appearance.
@@ -47,7 +58,8 @@ the same `queen_id`.
 
 ### `franchises`
 `franchise_id`, `name`, `country`, `format`, `wiki_page` (the franchise's article),
-`wikidata_qid` (its Wikidata item; all 26 have one)
+`wikidata_qid` (its Wikidata item; all 26 have one), `country_qids` (list: the country's
+item; two for Down Under, none for Global All Stars)
 
 `format` is one of:
 - `main`: new queens
@@ -63,14 +75,18 @@ and what the page's infobox claims, for the audit: `infobox_n_episodes`,
 Wikidata item of the season's article. A franchise with only one season has one article
 for both, so its season and franchise share an item (9 seasons, such as `de-01`); a
 season whose page redirects to the franchise's article in a franchise with several
-seasons gets none (none do, as of 2026-12).
+seasons gets none (none do, as of 2026-12). `network_wikis` (list: the articles the
+infobox's network row links to) and `network_qids` (their items, in the same order).
 
 ### `queens`
 `queen_id`, `name` (most recent billed name), `names` (every billed name), `wiki_title`,
-`wikidata_qid`
+`wikidata_qid`, `wikidata_source`: where the link comes from: `wikipedia` (her article,
+527), `wikidata_season` (no English article linked, but Wikidata lists exactly one item of
+that name as a participant in her season, 107), `reviewed` (checked by hand, in
+`wikidata.yml`, 10), or null (no item found, 158). No item is linked to two queens.
 
 ### `appearances`: one row per queen per season
-`season_id`, `queen_id`, `name_as_billed`, `age`, `hometown`, `hometown_wiki`,
+`season_id`, `queen_id`, `name_as_billed`, `age`, `hometown`, `hometown_wiki`, `hometown_qid`,
 `outcome` (text, e.g. "4th place"), `final_rank` (1 = winner, including both co-winners of
 All Stars 4; tied places share a rank; null for queens Wikipedia does not rank: the
 disqualified, Misua (Philippines 4, who died during filming), Raven (the Down Under vs.
@@ -144,11 +160,12 @@ default table otherwise. Each season's legend is in `placement_codes`.
 
 ### `judges`
 `season_id`, `episode`, `role` (`guest_judge`, `alternating_judge`, `special_guest`,
-`guest_host`, `coach`), `name`, `wiki_title`
+`guest_host`, `coach`), `name`, `wiki_title`, `wikidata_qid`
 
 ### `lipsyncs`
 `lipsync_id`, `season_id`, `episode`, `seq`, `song`, `artist`, `song_wiki`,
-`artist_wikis`, `participant_header`, `winner_text`, `eliminated_text`, `other` (JSON)
+`artist_wikis`, `participant_header`, `winner_text`, `eliminated_text`, `other` (JSON),
+`song_qid`, `artist_qids` (list, parallel to `artist_wikis`)
 
 `participant_header` is the column heading of the lip sync: "Bottom contestants", "Top
 All Stars", "Eliminated contestants" and so on. It is the most reliable signal of what was

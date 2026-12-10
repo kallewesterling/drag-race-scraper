@@ -463,3 +463,30 @@ by standard tools without us maintaining one.
 - Found on the way: list cells in the CSVs were Python reprs (`['us-04']`); now JSON arrays.
 - Keys and references are checked before they are declared, and `tests/test_csvw.py`
   checks every value against its declared type.
+
+## 2026-12-10 · Link everything we can to Wikidata, and check each link's kind
+
+**Decision.** Wikidata IDs for judges, lip sync songs and artists, hometowns, networks and
+franchise countries, from the Wikipedia links we already parse, plus more queens through
+Wikidata itself. Every link from a Wikipedia title is checked for kind (person or group,
+musical work, place, broadcaster or streaming service); a mismatch gives null.
+
+**Why the kind check.** Wikipedia redirects things without an article: a song to its
+album or singer (*Lieben wir* to Shirin David), a judge to a family or a show (Rajo
+Laurel, Evan Biddell). Following the redirect would link the song to the singer. An
+item with no kind recorded is trusted only when the link went straight to its article.
+
+**Queens without an article.** Wikidata lists participants (P1344) for 85 of our 92
+seasons. Matching names within a season, never across, links 107 more queens. Tested
+first on queens we already link: it agreed 609 times out of 611. Ten more name-only
+matches were checked by hand (right country, described as a drag performer) and listed in
+`wikidata.yml`. That makes 644 of 802; the other 158 have no item.
+
+**Consequences.**
+- The two disagreements are probably duplicate items on Wikidata: Robin Fierce
+  (Q121603053 from her article, Q117217293 as a US 15 participant) and Katana (Q142352799,
+  Q142311981). Worth merging there, by hand.
+- Six of the hand-checked queens have English articles that their season pages don't link.
+- Things without any Wikipedia link (some guest judges, songs, artists) are not matched by
+  name: too risky without a review.
+- The build now asks Wikidata (cached; re-asked weekly), so the scheduled refresh does too.

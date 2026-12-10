@@ -122,6 +122,23 @@
       "datatype": "string",
       "propertyUrl": "http://www.w3.org/2002/07/owl#sameAs",
       "valueUrl": "http://www.wikidata.org/entity/{wikidata_qid}"
+     },
+     {
+      "name": "network_wikis",
+      "titles": "network_wikis",
+      "datatype": {
+       "base": "string",
+       "dc:description": "a list, written as a JSON array"
+      }
+     },
+     {
+      "name": "network_qids",
+      "titles": "network_qids",
+      "datatype": {
+       "base": "string",
+       "dc:description": "a list, written as a JSON array"
+      },
+      "dc:description": "Wikidata items (http://www.wikidata.org/entity/<id>), a JSON array; null where an item was not found or not of the right kind"
      }
     ],
     "aboutUrl": "https://westerling.nu/the-werkroom/?tab=seasons&season={season_id}",
@@ -181,6 +198,15 @@
       "datatype": "string",
       "propertyUrl": "http://www.w3.org/2002/07/owl#sameAs",
       "valueUrl": "http://www.wikidata.org/entity/{wikidata_qid}"
+     },
+     {
+      "name": "country_qids",
+      "titles": "country_qids",
+      "datatype": {
+       "base": "string",
+       "dc:description": "a list, written as a JSON array"
+      },
+      "dc:description": "Wikidata items (http://www.wikidata.org/entity/<id>), a JSON array; null where an item was not found or not of the right kind"
      }
     ],
     "aboutUrl": "https://westerling.nu/the-werkroom/?tab=franchises&franchise={franchise_id}",
@@ -222,6 +248,11 @@
       "datatype": "string",
       "propertyUrl": "http://www.w3.org/2002/07/owl#sameAs",
       "valueUrl": "http://www.wikidata.org/entity/{wikidata_qid}"
+     },
+     {
+      "name": "wikidata_source",
+      "titles": "wikidata_source",
+      "datatype": "string"
      }
     ],
     "aboutUrl": "https://westerling.nu/the-werkroom/?tab=queens&queen={queen_id}",
@@ -304,6 +335,12 @@
       "name": "extra",
       "titles": "extra",
       "datatype": "string"
+     },
+     {
+      "name": "hometown_qid",
+      "titles": "hometown_qid",
+      "datatype": "string",
+      "valueUrl": "http://www.wikidata.org/entity/{hometown_qid}"
      }
     ],
     "primaryKey": [
@@ -496,6 +533,21 @@
       "name": "other",
       "titles": "other",
       "datatype": "string"
+     },
+     {
+      "name": "song_qid",
+      "titles": "song_qid",
+      "datatype": "string",
+      "valueUrl": "http://www.wikidata.org/entity/{song_qid}"
+     },
+     {
+      "name": "artist_qids",
+      "titles": "artist_qids",
+      "datatype": {
+       "base": "string",
+       "dc:description": "a list, written as a JSON array"
+      },
+      "dc:description": "Wikidata items (http://www.wikidata.org/entity/<id>), a JSON array; null where an item was not found or not of the right kind"
      }
     ],
     "primaryKey": "lipsync_id",
@@ -745,6 +797,12 @@
       "name": "wiki_title",
       "titles": "wiki_title",
       "datatype": "string"
+     },
+     {
+      "name": "wikidata_qid",
+      "titles": "wikidata_qid",
+      "datatype": "string",
+      "valueUrl": "http://www.wikidata.org/entity/{wikidata_qid}"
      }
     ],
     "foreignKeys": [

@@ -19,7 +19,7 @@
  "@type": "Dataset",
  "name": "The Werkroom: Drag Race in data",
  "alternateName": "The Werkroom",
- "description": "Every season of every Drag Race franchise (92 seasons in 26 franchises, 2009–2026), scraped from English Wikipedia into linked tables: seasons, episodes, 802 queens with one id across franchises, every placement and 1047 lip syncs, with judges, challenges and episode summaries; plus models of final placement, All Stars casting and lip sync strength. Queens, seasons and franchises are linked to Wikidata.",
+ "description": "Every season of every Drag Race franchise (92 seasons in 26 franchises, 2009–2026), scraped from English Wikipedia into linked tables: seasons, episodes, 802 queens with one id across franchises, every placement and 1047 lip syncs, with judges, challenges and episode summaries; plus models of final placement, All Stars casting and lip sync strength. Queens, seasons, franchises, judges, songs, artists, hometowns, networks and countries are linked to Wikidata.",
  "url": "https://westerling.nu/the-werkroom/",
  "identifier": "https://doi.org/10.5281/zenodo.25055050",
  "sameAs": [
@@ -398,7 +398,7 @@
     <h2>Everything at once</h2>
     <div class="dr-downloads" data-draw="downloads-bundles"></div>
     <p class="dr-muted">Tables join on <code>season_id</code>, <code>queen_id</code>, <code>lipsync_id</code> and <code>franchise_id</code>. A queen keeps one <code>queen_id</code> across all her seasons and franchises. What every column means, and the known gaps, are in <a href="https://github.com/kallewesterling/the-werkroom/blob/main/SCHEMA.md">SCHEMA.md</a>.</p>
-    <p class="dr-muted">Linked data: every queen, season and franchise carries its Wikidata ID (<code>wikidata_qid</code>) where Wikidata has one: all 92 seasons and 26 franchises, and the queens with a Wikipedia article. The CSV folder includes <a href="downloads/csv/csv-metadata.json">csv-metadata.json</a>, a W3C <a href="https://www.w3.org/TR/tabular-data-primer/">CSV on the Web</a> description of every table: column types, keys, and links to Wikidata. Lists inside a CSV cell are JSON arrays.</p>
+    <p class="dr-muted">Linked data: things are linked to their Wikidata items (columns ending <code>_qid</code>): all 92 seasons and 26 franchises with their countries and networks, 644 of 802 queens (the rest have no item yet), guest judges, lip sync songs and artists, and hometowns. A link is only made when the item is the right kind of thing (a song must be a musical work), so a few are left empty rather than wrong. The CSV folder includes <a href="downloads/csv/csv-metadata.json">csv-metadata.json</a>, a W3C <a href="https://www.w3.org/TR/tabular-data-primer/">CSV on the Web</a> description of every table: column types, keys, and links to Wikidata. Lists inside a CSV cell are JSON arrays.</p>
   </section>
 
   <section class="dr-section">
