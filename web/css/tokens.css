@@ -43,6 +43,7 @@
   --cds-chart-reference: #8a8a8a;
   --cds-chart-muted: #d4d4d4;
   --cds-chart-status-critical: #dc3c3d;
+  --dr-sent-home: #8e1416;
 
   /* categorical series, in this order */
   --series-1: #257de0;
@@ -75,6 +76,7 @@
     --cds-chart-reference: #7a7a7a;
     --cds-chart-muted: #4a4a4a;
     --cds-chart-status-critical: #dc3c3d;
+    --dr-sent-home: #b81f22;
 
     --series-1: #338ced;
     --series-2: #e76624;

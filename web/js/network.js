@@ -275,7 +275,7 @@
           if (ra === 'won' && rb === 'lost') { /* a beat b */ } else if (rb === 'won' && ra === 'lost') { from = b; to = a; }
           else if (ra && ra === rb && ra.startsWith('tie')) dir = false;
           else continue;
-          out.push({ from: from.queen_id, to: to.queen_id, fromName: from.name, toName: to.name, dir, season_id: l.season_id, episode: l.episode, song: l.song });
+          out.push({ from: from.queen_id, to: to.queen_id, fromName: from.name, toName: to.name, dir, elim: dir && !!to.eliminated, season_id: l.season_id, episode: l.episode, song: l.song });
         }
       }
       return out;
@@ -298,6 +298,7 @@
     // ring 1: her opponents, with her record against each
     const ring1 = d3.groups(mine, (e) => other(e, me)).map(([id, es]) => ({
       id, es, won: es.filter((e) => e.dir && e.from === me).length, lost: es.filter((e) => e.dir && e.to === me).length,
+      home: es.filter((e) => e.dir && e.to === me && e.elim).length,
     }));
     ring1.sort((a, b) => d3.ascending(d3.min(a.es, (e) => e.season_id + String(e.episode).padStart(2, '0')), d3.min(b.es, (e) => e.season_id + String(e.episode).padStart(2, '0'))));
     const inner = new Set([me, ...ring1.map((o) => o.id)]);
@@ -314,12 +315,15 @@
       const a = o.a + (arr.length === 1 ? 0 : (-0.5 + i / (arr.length - 1)) * span * 0.8);
       pos.set(n.id, { x: cx + R2 * Math.cos(a), y: cy + R2 * Math.sin(a) });
     }));
-    const blue = dash.colors[0], red = 'var(--cds-chart-status-critical)', grey = 'var(--cds-chart-reference)';
-    const tone = (o) => (o.won && !o.lost ? blue : o.lost && !o.won ? red : grey);
+    const blue = dash.colors[0], red = 'var(--cds-chart-status-critical)', deep = 'var(--dr-sent-home)', grey = 'var(--cds-chart-reference)';
+    // she never beat them: red, a deeper red if one of those losses sent her home
+    const kind = (o) => (o.won && !o.lost ? 'blue' : o.lost && !o.won ? (o.home ? 'deep' : 'red') : 'grey');
+    const colorOf = { blue, red, deep, grey };
+    const tone = (o) => colorOf[kind(o)];
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
       .attr('aria-label', `${names.get(me)}'s lip syncs: ${ring1.length} opponents around her, blue if she beat them, red if they beat her; the small grey dots are the queens they faced. The table below lists every lip sync.`);
     const defs = svg.append('defs');
-    [['blue', blue], ['red', red], ['grey', grey]].forEach(([id, c]) => defs.append('marker').attr('id', `dr-arrow-${id}`).attr('viewBox', '0 0 10 10')
+    [['blue', blue], ['red', red], ['deep', deep], ['grey', grey]].forEach(([id, c]) => defs.append('marker').attr('id', `dr-arrow-${id}`).attr('viewBox', '0 0 10 10')
       .attr('refX', 10).attr('refY', 5).attr('markerWidth', 6).attr('markerHeight', 6).attr('orient', 'auto-start-reverse')
       .append('path').attr('d', 'M0,0L10,5L0,10z').style('fill', c));
     // ring 2 links (quiet)
@@ -338,12 +342,14 @@
     svg.append('g').selectAll('line').data(ring1).join('line')
       .each(function (o) { const a = arrow(o); d3.select(this).attr('x1', a.sx).attr('y1', a.sy).attr('x2', a.tx).attr('y2', a.ty); })
       .style('stroke', tone).attr('stroke-width', (o) => 1.5 + o.es.length).attr('stroke-dasharray', (o) => (!o.won && !o.lost ? '4 3' : null))
-      .attr('marker-end', (o) => (!o.won && !o.lost ? null : `url(#dr-arrow-${o.won && !o.lost ? 'blue' : o.lost && !o.won ? 'red' : 'grey'})`));
+      .attr('marker-end', (o) => (!o.won && !o.lost ? null : `url(#dr-arrow-${kind(o)})`));
     const tip = drTip(el);
     const g2 = svg.append('g').selectAll('circle').data([...ring2.values()]).join('circle')
       .attr('cx', (n) => pos.get(n.id).x).attr('cy', (n) => pos.get(n.id).y).attr('r', 3.5).style('fill', grey).attr('opacity', 0.7);
     const g1 = svg.append('g').selectAll('g').data(ring1).join('g').attr('transform', (o) => `translate(${pos.get(o.id).x},${pos.get(o.id).y})`);
     g1.append('circle').attr('r', nodeR).style('fill', tone).style('stroke', 'var(--color-bg)').attr('stroke-width', 2);
+    // sent her home: an outline ring as well as the colour (dark mode, colour blindness)
+    g1.filter((o) => kind(o) === 'deep').append('circle').attr('r', nodeR + 3).attr('fill', 'none').style('stroke', deep).attr('stroke-width', 1.5);
     if (ring1.length <= (narrow ? 10 : 16)) {
       const side = (o) => (narrow ? 0 : Math.cos(o.a) > 0.3 ? 1 : Math.cos(o.a) < -0.3 ? -1 : 0);
       g1.append('text').attr('class', 'dr-axis-label').attr('text-anchor', (o) => ['end', 'middle', 'start'][side(o) + 1])
@@ -354,7 +360,7 @@
     svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 12).style('fill', 'var(--color-fg)');
     svg.append('text').attr('class', 'dr-axis-label').attr('x', cx).attr('y', cy + 26).attr('text-anchor', 'middle').style('font-weight', 600)
       .style('paint-order', 'stroke').style('stroke', 'var(--color-bg)').attr('stroke-width', 3).text(names.get(me));
-    const line = (e) => `${drSeasonLabel(e.season_id)}, ep. ${e.episode}${e.song ? `: “${e.song}”` : ''} — ${!e.dir ? 'a tie' : e.from === me ? 'she won' : 'she lost'}`;
+    const line = (e) => `${drSeasonLabel(e.season_id)}, ep. ${e.episode}${e.song ? `: “${e.song}”` : ''} — ${!e.dir ? 'a tie' : e.from === me ? (e.elim ? 'she won, sending her home' : 'she won') : e.elim ? 'she lost and was sent home' : 'she lost'}`;
     g1.append('circle').attr('r', 16).attr('fill', 'transparent').style('cursor', 'pointer')
       .on('pointermove', (event, o) => tip.show(event, [names.get(o.id), ...o.es.map(line)], { action: 'open her page' }))
       .on('pointerleave', () => tip.hide())
@@ -366,9 +372,10 @@
   });
 
   dash.draw('queen-web-legend', (el) => {
-    const items = [[dash.colors[0], 'She won'], ['var(--cds-chart-status-critical)', 'She lost'], ['var(--cds-chart-reference)', 'Both, or a tie']];
-    el.replaceChildren(...items.map(([c, label]) => {
+    const items = [[dash.colors[0], 'She won'], ['var(--cds-chart-status-critical)', 'She lost'], ['var(--dr-sent-home)', 'She lost and was sent home', true], ['var(--cds-chart-reference)', 'Both, or a tie']];
+    el.replaceChildren(...items.map(([c, label, ring]) => {
       const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'dr-swatch'; sw.style.background = c;
+      if (ring) sw.style.outline = `1.5px solid ${c}`, sw.style.outlineOffset = '2px', sw.style.margin = '0 2px 0 3px';
       s.append(sw, document.createTextNode(label)); return s;
     }));
   });

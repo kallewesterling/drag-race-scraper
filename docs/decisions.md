@@ -785,3 +785,15 @@ networks: too few are shared across franchises to be more than a list.
 between two queens who tied; the two winners (or two losers) of a three-way lip sync didn't
 beat each other, so they get no link. Separation counts any shared season, All Stars and
 versus seasons included: those are what connect the franchises at all.
+
+## 2026-12-11 · Lip sync web: a deeper red when the loss sent her home
+
+**Decision.** In a queen's lip sync web, an opponent she never beat is drawn in a deeper red
+(`--dr-sent-home`: #8e1416 on light, #b81f22 on dark) with an outline ring when one of
+those losses eliminated her (`eliminated` in `lipsyncs`); other losses stay the usual red.
+The tooltip says "she lost and was sent home". Lip syncs for your legacy on All Stars, and
+other losses that don't eliminate, stay plain red.
+
+**Why.** Kalle's suggestion: being sent home is a worse loss than losing a lip sync that
+doesn't eliminate. The ring is there because a deep red is hard to see on the dark
+background, and so the difference doesn't rest on colour alone.
