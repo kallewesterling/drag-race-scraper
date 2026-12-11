@@ -53,3 +53,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - Lip sync web: deeper red with a ring for the opponent whose win sent her home.
 - Festive restyle (tokens.css, dashboard.css, Abril Fatface), new validated chart palette; title now 'The Werkroom: Drag Race in Data'. Shimmering gold, silver and bronze on medal tiles and gold decoration.
 - Faces: queen_images table (Wikidata P18 → Commons thumbnail, author, licence); portraits on queen pages (with credit), in the lip sync web, the separation chain and the phone popup; gold ring for winners.
+- Faces in the season's queens table (gold ring for that season's winner only); portraits keep a fixed square, so they stay round in tall rows.

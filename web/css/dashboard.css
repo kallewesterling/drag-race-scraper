@@ -270,7 +270,7 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 /* portraits (drPortrait): a picture in a circle, or her initials; a ring in the festive
    gradient, shimmering gold for a winner */
 .dr-face { --ring: linear-gradient(135deg, var(--dr-accent), var(--dr-accent-2)); --size: 28px;
-           position: relative; display: inline-grid; place-items: center; flex: none; width: var(--size); height: var(--size);
+           position: relative; display: inline-block; box-sizing: border-box; flex: none; width: var(--size); height: var(--size); aspect-ratio: 1;
            border-radius: 50%; padding: calc(var(--size) * 0.06 + 1px); background: var(--ring); background-size: 300% 100%; vertical-align: middle; }
 .dr-face img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 18%; display: block;
                background: var(--color-panel); box-shadow: 0 0 0 2px var(--color-bg); }
@@ -291,3 +291,6 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-credit:empty { display: none; }
 .dr-credit a { color: inherit; }
 .dr-sheet-queen { display: flex; align-items: center; gap: 12px; }
+.dr-with-face { display: inline-flex; align-items: center; gap: 8px; }
+.dr-with-face > span { min-width: 0; }
+.dr-with-face > .dr-face { margin: -3px 0; }
