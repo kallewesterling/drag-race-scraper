@@ -356,3 +356,81 @@
     wrap.append(l, seg); return wrap;
   };
 })();
+
+// ---------- on phones: a link in a table or records list opens a summary sheet first,
+// with a clear button to the page (a tap in a dense table is easy to make by mistake)
+(function () {
+  const touch = () => window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const rows = (name) => { const d = dash.data(name); return d.status === 'ok' ? d.data : null; };
+  const fmtDate = (x) => (x ? new Date(x).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) : '…');
+
+  const facts = (params) => {
+    if (params.season) {
+      const s = (rows('seasons') || []).find((r) => r.season_id === params.season);
+      if (!s) return null;
+      return { title: s.label, open: 'Open the season', items: [
+        ['Aired', `${fmtDate(s.premiere_date)} – ${fmtDate(s.finale_date)}`],
+        ['Winner', s.winner || (s.airing ? 'Still airing' : '–')],
+        ['Runner-up', s.runner_up || '–'],
+        ['Miss Congeniality', s.miss_congeniality ? s.miss_congeniality + (s.miss_congeniality_note ? ' †' : '') : '–'],
+        ['Queens · episodes', `${s.n_queens} · ${s.n_episodes}`],
+        ['Lip syncs', String(s.n_lipsyncs)],
+      ], note: s.miss_congeniality_note ? `† ${s.miss_congeniality_note}` : null };
+    }
+    if (params.queen) {
+      const c = (rows('careers') || []).find((r) => r.queen_id === params.queen);
+      if (!c) return null;
+      const seasons = c.seasons.split(' ').map((sid) => drSeasonLabel(sid)).join(', ');
+      return { title: c.name, open: 'Open her page', items: [
+        ['Seasons', `${c.n_seasons}: ${seasons}`],
+        ['Best placing', c.n_titles ? `Won ${c.n_titles === 1 ? 'once' : `${c.n_titles} times`}` : c.best_rank ? drRankText(c.best_rank) : '–'],
+        ['Challenge wins', String(c.challenge_wins)],
+        ['Lip syncs', `${c.lipsync_wins} won, ${c.lipsync_losses} lost`],
+      ] };
+    }
+    if (params.franchise) {
+      const ss = (rows('seasons') || []).filter((r) => r.franchise_id === params.franchise);
+      if (!ss.length) return null;
+      const years = ss.map((r) => +r.year);
+      return { title: ss[0].franchise, open: 'Open the franchise', items: [
+        ['Seasons', `${ss.length} (${Math.min(...years)}${Math.max(...years) > Math.min(...years) ? `–${Math.max(...years)}` : ''})`],
+        ['Queens', String(d3.sum(ss, (r) => r.n_queens))],
+        ['Latest winner', (ss.filter((r) => r.winner).pop() || {}).winner || '–'],
+      ] };
+    }
+    return null;
+  };
+
+  let dlg;
+  const sheet = (a, f) => {
+    if (!dlg) {
+      dlg = document.createElement('dialog'); dlg.className = 'dr-sheet';
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });   // tap outside
+      document.body.append(dlg);
+    }
+    const h = document.createElement('h3'); h.textContent = f.title;
+    const dl = document.createElement('dl');
+    f.items.forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); });
+    const go = document.createElement('a'); go.className = 'dr-sheet-go'; go.href = a.href; go.textContent = f.open + ' →';
+    go.addEventListener('click', (e) => { e.preventDefault(); dlg.close(); dash.go(Object.fromEntries(new URL(a.href, location.href).searchParams)); });
+    const close = document.createElement('button'); close.type = 'button'; close.className = 'dr-sheet-close'; close.textContent = 'Close';
+    close.onclick = () => dlg.close();
+    const parts = [h, dl];
+    if (f.note) { const n = document.createElement('p'); n.className = 'dr-muted'; n.textContent = f.note; parts.push(n); }
+    const actions = document.createElement('div'); actions.className = 'dr-sheet-actions'; actions.append(go, close);
+    dlg.replaceChildren(...parts, actions);
+    dlg.showModal();
+    go.focus();
+  };
+
+  // capture phase: runs before the runtime's own link handling
+  document.addEventListener('click', (e) => {
+    if (!touch() || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+    const a = e.target.closest && e.target.closest('.dr-table a[data-nav], .dr-card ol a[data-nav]');
+    if (!a || (dlg && dlg.contains(a))) return;
+    const f = facts(Object.fromEntries(new URL(a.href, location.href).searchParams));
+    if (!f) return;   // nothing to summarise: follow the link
+    e.preventDefault(); e.stopPropagation();
+    sheet(a, f);
+  }, true);
+})();
