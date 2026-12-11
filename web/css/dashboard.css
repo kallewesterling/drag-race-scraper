@@ -198,3 +198,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .dr-footnote { font-size: 13px; margin: 8px 0 0; }
 .dr-footnote p { margin: 2px 0; }
 .dr-footnote:empty { display: none; }
+
+/* format toggles: a swatch inside the button */
+.dr-seg button .dr-swatch { margin-right: 6px; vertical-align: -1px; }
+/* on/off toggles (several can be on): on = plain and bold, off = faded and struck through */
+.dr-toggles { flex-wrap: wrap; }
+.dr-toggles button[aria-pressed="true"] { background: var(--color-panel); color: var(--color-fg); font-weight: 600; }
+.dr-toggles button[aria-pressed="false"] { text-decoration: line-through; opacity: 0.6; }
+.dr-toggles button[aria-pressed="false"] .dr-swatch { opacity: 0.35; }
