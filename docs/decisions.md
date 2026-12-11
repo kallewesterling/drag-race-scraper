@@ -797,3 +797,24 @@ other losses that don't eliminate, stay plain red.
 **Why.** Kalle's suggestion: being sent home is a worse loss than losing a lip sync that
 doesn't eliminate. The ring is there because a deep red is hard to see on the dark
 background, and so the difference doesn't rest on colour alone.
+
+## 2026-12-11 · A festive look, and the title "The Werkroom: Drag Race in Data"
+
+**Decision.** Kalle asked for more festive colours ("it is a page about drag after all"):
+hot pink and royal violet as accents with gold, a soft blush page in light mode and a deep
+plum night in dark mode, a pride gradient under the top bar and above the footer, gradient
+accents on tiles, the selected tab and buttons, a sparkle in the brand and favicon, and
+Abril Fatface (a fashion-magazine Didone, SIL Open Font License, self-hosted in
+`web/vendor/fonts/` with its licence) for headings and tile values.
+
+The chart palette changed with it, but stayed validated (dataviz validator: lightness
+band, chroma, adjacent colour-blind separation, normal-vision separation, contrast; light
+against #ffffff, dark against #1b1320): violet, pink, gold, teal, orange, blue, plum, green.
+Series 1, the "good" colour (a challenge win, a won lip sync), is violet rather than pink, so
+it stays far from the red used for eliminations. The returns chart now colours All Stars
+and versus as the format chart does (pink, gold), with blue for "both" (checked as a
+triple). Buttons with white text use a deeper pink (#d4246f, 4.9:1), not the chart pink
+(4.4:1).
+
+The title is now "The Werkroom: Drag Race in Data" everywhere (page, citation, Zenodo, CSVW,
+downloads), and the Overview heading shows it in full.

@@ -50,7 +50,7 @@ MODELS = {
     "pooling.json": "Should the win model share its weights across formats and franchises: held-out comparison",
     "audit.json": "Completeness audit of every season against its Wikipedia infobox",
 }
-NOTICE = """The Werkroom: Drag Race in data
+NOTICE = """The Werkroom: Drag Race in Data
 
 Derived from English Wikipedia's Drag Race season pages, by their contributors.
 Licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/): you may share
@@ -60,7 +60,7 @@ Built {built_at}. Column meanings: {repo}/blob/main/SCHEMA.md
 Code that made it: {repo}
 
 Use in research: welcome, no need to ask. Please cite
-  Westerling, Kalle ({year}). The Werkroom: Drag Race in data. Dataset, built {built_date}.
+  Westerling, Kalle ({year}). The Werkroom: Drag Race in Data. Dataset, built {built_date}.
   https://doi.org/10.5281/zenodo.25055050
   (site: https://westerling.nu/the-werkroom/)
 (also in {repo}/blob/main/CITATION.cff)

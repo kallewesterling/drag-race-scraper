@@ -3,7 +3,7 @@ message: >-
   Researchers are welcome to use these datasets: no need to ask. If you do, please cite
   this project as below and say which build date you used (the data follow Wikipedia,
   so they change).
-title: "The Werkroom: Drag Race in data"
+title: "The Werkroom: Drag Race in Data"
 type: dataset
 authors:
   - family-names: Westerling

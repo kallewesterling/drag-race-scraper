@@ -1,4 +1,4 @@
-# The Werkroom: Drag Race in data
+# The Werkroom: Drag Race in Data
 
 The repo is github.com/kallewesterling/the-werkroom (renamed from drag-race-scraper on
 2026-12-10); the site is https://westerling.nu/the-werkroom/. The local checkout and the

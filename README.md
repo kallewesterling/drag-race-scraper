@@ -1,4 +1,4 @@
-# The Werkroom: Drag Race in data
+# The Werkroom: Drag Race in Data
 
 The site: https://westerling.nu/the-werkroom/ · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25055050.svg)](https://doi.org/10.5281/zenodo.25055050)
 
@@ -158,7 +158,7 @@ Researchers, students, journalists and fans are welcome to use the datasets (the
 [Data tab](https://westerling.nu/the-werkroom/?tab=data), or `web/downloads/`). There's no
 need to ask. Please cite the project and link back, and say which build date you used:
 
-> Westerling, Kalle (2026). *The Werkroom: Drag Race in data*. Dataset, built YYYY-MM-DD.
+> Westerling, Kalle (2026). *The Werkroom: Drag Race in Data*. Dataset, built YYYY-MM-DD.
 > Derived from English Wikipedia, CC BY-SA 4.0. https://doi.org/10.5281/zenodo.25055050
 
 [CITATION.cff](CITATION.cff) has the same in machine-readable form. If you publish
