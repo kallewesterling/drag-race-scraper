@@ -49,3 +49,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - Overview 'The show over time': format toggles, franchise filter, trend lines (per-format least squares with 95% band; dashed when flat fits as well) and optional yearly average; trends summarised in words below.
 - Touch: charts' tooltips work by tap (tip stays; second tap opens), no text selection or long-press menu on charts, bigger hit areas on the trend chart's dots. Tested with Playwright (phone and desktop emulation).
 - Phones: links in tables and records lists open a summary sheet with an 'Open …' button (common.js, capture-phase click handler); desktop unchanged.
+- Networks: degrees of separation and the franchise network on the Overview, a lip sync web on queen pages (web/js/network.js); checked on phone and desktop with Playwright.

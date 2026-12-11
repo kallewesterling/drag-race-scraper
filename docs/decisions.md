@@ -759,3 +759,29 @@ to summarise the link is followed. Tested with Playwright (phone and desktop emu
 
 **Why.** In a dense table a tap meant to scroll or read often lands on a link; the sheet
 makes that harmless and shows the essentials without leaving the page.
+
+## 2026-12-11 · Networks: degrees of separation, the franchise web, a queen's lip sync web
+
+**Decision.** Three network views, all computed in the page from the spoiler-filtered
+`career_seasons` (cast rows only) and `lipsyncs`, so no new export:
+
+1. *Degrees of separation* (Overview): two queens are one step apart if they were cast in
+   the same season; a breadth-first search gives the shortest chain. It opens on the two
+   queens furthest apart, and a footnote gives the network's shape: how many queens are
+   linked, the average separation, and which seasons no returning queen links to the rest.
+2. *How the franchises connect* (Overview): one dot per franchise (sized by its queens,
+   coloured by format), a line where franchises share queens (width by count). A seeded
+   force layout (`d3.randomLcg(7)`), so it looks the same on every visit; labels that collide
+   try other sides and are hidden if none is free (the tooltip still names every dot).
+3. *Her lip sync web* (Queens tab): her opponents around her, an arrow from winner to loser
+   (thicker for more lip syncs; grey if they split or tied), and in a faint outer ring the
+   queens those opponents faced.
+
+**Options considered.** One force graph of every queen or every lip sync: a hairball, mostly
+separate per-season clusters, and unreadable on a phone. Shared guest judges or songs as
+networks: too few are shared across franchises to be more than a list.
+
+**Choices worth a paragraph.** A lip sync link is drawn only between a winner and a loser, or
+between two queens who tied; the two winners (or two losers) of a three-way lip sync didn't
+beat each other, so they get no link. Separation counts any shared season, All Stars and
+versus seasons included: those are what connect the franchises at all.
