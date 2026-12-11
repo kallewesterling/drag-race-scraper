@@ -28,7 +28,7 @@ us-02,7,guest_judge,Gigi Levangie,Gigi Levangie,Q3103782
 us-02,7,guest_judge,Jackie Collins,Jackie Collins,Q1837775
 us-02,8,guest_judge,Debbie Reynolds,Debbie Reynolds,Q263696
 us-02,8,guest_judge,Cloris Leachman,Cloris Leachman,Q230131
-us-02,8,guest_judge,Toni Ko,,
+us-02,8,guest_judge,Toni Ko,,Q26984653
 us-02,9,guest_judge,Tatum O'Neal,Tatum O'Neal,Q230138
 us-02,9,guest_judge,Marissa Jaret Winokur,Marissa Jaret Winokur,Q459363
 us-03,2,guest_judge,Bruce Vilanch,Bruce Vilanch,Q991864
@@ -224,7 +224,7 @@ us-09,7,alternating_judge,Carson Kressley,,Q2470009
 us-09,8,guest_judge,Fortune Feimster,Fortune Feimster,Q22277760
 us-09,8,guest_judge,Tamar Braxton,Tamar Braxton,Q437375
 us-09,8,alternating_judge,Ross Mathews,,Q7369503
-us-09,9,guest_judge,Lisa Robertson,,
+us-09,9,guest_judge,Lisa Robertson,,Q116473076
 us-09,9,guest_judge,Noah Galvin,Noah Galvin,Q22959195
 us-09,9,alternating_judge,Carson Kressley,,Q2470009
 us-09,10,guest_judge,Kesha,Kesha,Q33605
@@ -940,8 +940,7 @@ ca-03,6,guest_judge,Mei Pang,,
 ca-03,7,guest_judge,Jeremy Dutcher,Jeremy Dutcher,Q55092446
 ca-03,8,guest_judge,Lesley Hampton,Lesley Hampton,Q112626139
 ca-03,9,guest_judge,Sarah Nurse,Sarah Nurse,Q21622238
-ca-04,1,guest_judge,Tegan,,
-ca-04,1,guest_judge,Sara,,
+ca-04,1,guest_judge,Tegan and Sara,Tegan and Sara,Q734756
 ca-04,2,guest_judge,Ra'Jah O'Hara,Ra'Jah O'Hara,Q64224739
 ca-04,3,guest_judge,Rêve,Rêve (singer),Q111943020
 ca-04,4,guest_judge,Christian Allaire,Christian Allaire,Q123674228
@@ -1083,10 +1082,9 @@ th-02,8,guest_judge,Hungry,,
 th-02,8,guest_judge,Metinee Kingpayom,Metinee Kingpayom,Q16138844
 th-02,8,guest_judge,"Khemanit ""Pancake"" Jamikorn",Khemanit Jamikorn,Q13024483
 th-02,9,guest_judge,Apaporn Nakornsawan,,Q13023981
-th-02,9,guest_judge,Jennifer Kim,,
+th-02,9,guest_judge,Jennifer Kim,,Q13024611
 th-02,9,guest_judge,"Sombat ""Tue"" Tirasaroj",,
-th-02,10,guest_judge,New,,
-th-02,10,guest_judge,Jiew,,
+th-02,10,guest_judge,New & Jiew,,
 th-02,10,guest_judge,New Atiwat,,
 th-02,10,guest_judge,Petch Paopetch,,
 th-02,11,guest_judge,Gene Kasidit,,
@@ -1306,7 +1304,7 @@ be-02,7,guest_judge,Loïc Nottet,Loïc Nottet,Q18439233
 be-02,8,guest_judge,Nick Coutsier,,
 be-02,8,guest_judge,Santa,,Q123370607
 ph-01,1,guest_judge,Pops Fernandez,Pops Fernandez,Q3543396
-ph-01,1,alternating_judge,BJ Pascual,,
+ph-01,1,alternating_judge,BJ Pascual,,Q115591049
 ph-01,2,guest_judge,Pokwang,Pokwang,Q7208757
 ph-01,2,alternating_judge,Rajo Laurel,Rajo Laurel,Q115592067
 ph-01,3,guest_judge,Nadine Lustre,Nadine Lustre,Q6957803
@@ -1316,8 +1314,8 @@ ph-01,4,alternating_judge,Jon Santos,,Q141488313
 ph-01,5,guest_judge,Pia Wurtzbach,Pia Wurtzbach,Q19405355
 ph-01,5,alternating_judge,Rajo Laurel,Rajo Laurel,Q115592067
 ph-01,6,alternating_judge,Jon Santos,,Q141488313
-ph-01,6,alternating_judge,BJ Pascual,,
-ph-01,7,alternating_judge,BJ Pascual,,
+ph-01,6,alternating_judge,BJ Pascual,,Q115591049
+ph-01,7,alternating_judge,BJ Pascual,,Q115591049
 ph-01,7,alternating_judge,Rajo Laurel,,Q115592067
 ph-01,8,guest_judge,Patrick Starrr,Patrick Starrr,Q113565074
 ph-01,8,alternating_judge,Rajo Laurel,,Q115592067
@@ -1327,10 +1325,10 @@ ph-01,10,alternating_judge,Rajo Laurel,,Q115592067
 ph-01,10,alternating_judge,Jon Santos,,Q141488313
 ph-02,1,guest_judge,Almira,,
 ph-02,1,guest_judge,Mylene Cercado,,
-ph-02,1,alternating_judge,BJ Pascual,,
+ph-02,1,alternating_judge,BJ Pascual,,Q115591049
 ph-02,2,guest_judge,Celina,,
 ph-02,2,guest_judge,Irene Cercado,,
-ph-02,2,alternating_judge,BJ Pascual,,
+ph-02,2,alternating_judge,BJ Pascual,,Q115591049
 ph-02,3,guest_judge,Tessa Prieto,Tessa Prieto,Q115592267
 ph-02,3,alternating_judge,Jon Santos,,Q141488313
 ph-02,3,alternating_judge,Rajo Laurel,,Q115592067
@@ -1343,30 +1341,30 @@ ph-02,6,alternating_judge,Jon Santos,,Q141488313
 ph-02,7,guest_judge,Gloria Diaz,Gloria Diaz,Q2713606
 ph-02,7,alternating_judge,Rajo Laurel,,Q115592067
 ph-02,8,guest_judge,Pangina Heals,Pangina Heals,Q108389830
-ph-02,8,alternating_judge,BJ Pascual,,
+ph-02,8,alternating_judge,BJ Pascual,,Q115591049
 ph-02,9,guest_judge,Bretman Rock,Bretman Rock,Q66360945
 ph-02,9,alternating_judge,Jon Santos,,Q141488313
-ph-02,10,alternating_judge,BJ Pascual,,
+ph-02,10,alternating_judge,BJ Pascual,,Q115591049
 ph-02,10,alternating_judge,Jon Santos,,Q141488313
 ph-02,10,alternating_judge,Rajo Laurel,,Q115592067
 ph-03,1,guest_judge,Jolina Magdangal-Escueta,Jolina Magdangal,Q468456
 ph-03,1,alternating_judge,Jon Santos,,Q141488313
 ph-03,2,guest_judge,R'Bonney Gabriel,R'Bonney Gabriel,Q114395063
 ph-03,3,guest_judge,Angeline Quinto,Angeline Quinto,Q4762765
-ph-03,3,alternating_judge,BJ Pascual,,
+ph-03,3,alternating_judge,BJ Pascual,,Q115591049
 ph-03,4,guest_judge,Melai Cantiveros,Melai Cantiveros,Q6812590
-ph-03,4,alternating_judge,BJ Pascual,,
+ph-03,4,alternating_judge,BJ Pascual,,Q115591049
 ph-03,5,guest_judge,Kyle Echarri,Kyle Echarri,Q28741200
 ph-03,5,alternating_judge,Jon Santos,,Q141488313
 ph-03,6,guest_judge,Precious Paula Nicole,Precious Paula Nicole,Q114827915
 ph-03,6,alternating_judge,Jon Santos,,Q141488313
 ph-03,7,guest_judge,Sharon Cuneta,Sharon Cuneta,Q466942
 ph-03,7,alternating_judge,Rajo Laurel,,Q115592067
-ph-03,8,alternating_judge,BJ Pascual,,
+ph-03,8,alternating_judge,BJ Pascual,,Q115591049
 ph-03,8,alternating_judge,Jon Santos,,Q141488313
 ph-03,9,guest_judge,Janella Salvador,Janella Salvador,Q16226196
-ph-03,9,alternating_judge,BJ Pascual,,
-ph-03,10,alternating_judge,BJ Pascual,,
+ph-03,9,alternating_judge,BJ Pascual,,Q115591049
+ph-03,10,alternating_judge,BJ Pascual,,Q115591049
 ph-03,10,alternating_judge,Jon Santos,,Q141488313
 ph-03,10,alternating_judge,Rajo Laurel,,Q115592067
 ph-sr-01,1,guest_judge,Jimbo,Jimbo (drag queen),Q104844641

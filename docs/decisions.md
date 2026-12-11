@@ -592,8 +592,8 @@ lists its seasons, so the spoiler filter can hide it.
 finale; leave out queens cast back within 15 months; don't use follower counts or
 sitelinks (recorded now, after any casting).
 
-**Result.** The signal is having an article at all (odds × 18, held-out AUC 0.71 → 0.79),
-not how much it was read (× 0.79 per tenfold). Not added to the published casting model
+**Result.** The signal is having an article at all (odds × 18, held-out AUC 0.70 → 0.79),
+not how much it was read (× 0.80 per tenfold). Not added to the published casting model
 (D), which covers seasons back to 2009: pageviews start in 2015. Reported beside it.
 
 **Caveat accepted.** Articles deleted since are invisible and probably belonged to queens
@@ -631,3 +631,26 @@ bottom would; a format-aware fix is possible but would be a modelling choice of 
 **Skipped, no change.** Seasons answered "skip" for Miss Congeniality stay blank (not
 recorded), and the two Wikidata duplicates noted as "the same person" keep their current
 item.
+
+## 2026-12-11 · Open review questions answered by research; local Miss Congeniality names
+
+**Decision.** Claude answered the open review questions it could settle from sources, as
+answers in `review/answers.jsonl` marked `"by": "claude"`, each with its evidence. Kalle
+can override any of them in the app (the latest answer counts). Sources: the season pages'
+own descriptions of guest judges, other-language Wikipedias (es, fr, it, pt, sv, nl, de,
+th), and each Wikidata candidate's description, occupation, dates and identifiers.
+
+- **Miss Congeniality under local names** counts as Miss Congeniality (voted by the other
+  queens; Italian and French Wikipedia list them as such): Germany's Miss Darling, Italy's
+  Miss Drag Simpatia, Global All Stars' Miss Global Peacemaker, with `MC`. The `code`
+  column keeps the original.
+- A Miss Congeniality named in an answer is set on her last row in the season (Down Under
+  vs the World 1: Nicole Paige Brooks, voted but not broadcast, per English Wikipedia).
+- US All Stars seasons: none awarded. Holland 1 (Ma'Ma Queen, named unofficially on a
+  podcast after the season) left to Kalle. Fifteen other seasons: no source names one; left
+  blank ("not recorded").
+- Name splitting keeps acts with "and"/"&" in their names whole (`names.ONE_ACT`: Tegan
+  and Sara, New & Jiew), found because "Sara" was queued as a judge.
+
+**Why research answers in the same file.** One place for every answer, with who gave it
+and why, keeps the build simple and the provenance visible.
