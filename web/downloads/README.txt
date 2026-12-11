@@ -4,7 +4,7 @@ Derived from English Wikipedia's Drag Race season pages, by their contributors.
 Licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/): you may share
 and adapt it, with attribution, under the same licence.
 
-Built 2026-12-11T11:32:32+00:00. Column meanings: https://github.com/kallewesterling/the-werkroom/blob/main/SCHEMA.md
+Built 2026-12-11T11:40:04+00:00. Column meanings: https://github.com/kallewesterling/the-werkroom/blob/main/SCHEMA.md
 Code that made it: https://github.com/kallewesterling/the-werkroom
 
 Use in research: welcome, no need to ask. Please cite
