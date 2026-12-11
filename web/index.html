@@ -216,6 +216,22 @@
     <div class="dr-chart" data-draw="returns" style="min-height:200px"></div>
   </section>
 
+  <section class="dr-section" id="separation">
+    <h2>Degrees of separation</h2>
+    <p class="dr-muted">All Stars and the versus seasons tie the franchises together. Pick two queens to see the shortest chain of shared seasons between them: each step is two queens who competed in the same season.</p>
+    <div class="dr-controls" data-draw="sep-inputs"></div>
+    <div data-draw="sep-path"></div>
+    <p class="dr-muted dr-footnote" data-draw="sep-stats"></p>
+  </section>
+
+  <section class="dr-section" id="franchise-network">
+    <h2>How the franchises connect</h2>
+    <p class="dr-muted">One dot per franchise, sized by its queens; a line joins two franchises that share queens, thicker for more. Point at (tap) a franchise to see its links.</p>
+    <div class="dr-legend" data-draw="growth-legend"></div>
+    <div class="dr-chart" data-draw="franchise-net" style="min-height:420px"></div>
+    <p class="dr-muted dr-footnote" data-draw="franchise-net-list"></p>
+  </section>
+
   <section class="dr-section" id="records">
     <h2>Records</h2>
     <p class="dr-muted">Excluding <i>The Switch</i> (Chile), whose duel format makes its counts incomparable; its records are on its franchise page.</p>
@@ -380,6 +396,9 @@
   <section class="dr-section">
     <h2>Lip syncs</h2>
     <p class="dr-muted" data-draw="queen-strength"></p>
+    <p class="dr-muted">Her lip sync web: everyone she lip synced against, around her, with an arrow from the winner to the loser (thicker for more than one lip sync); the small grey dots are the queens they faced in turn. Point at (tap) a queen for the lip syncs.</p>
+    <div class="dr-legend" data-draw="queen-web-legend"></div>
+    <div class="dr-chart" data-draw="queen-web" style="min-height:380px"></div>
     <div class="dr-table-wrap"><table class="dr-table dr-table-wrapcells" data-draw="queen-lipsyncs"></table></div>
   </section>
 
@@ -556,6 +575,7 @@
 <script src="js/franchise.js"></script>
 <script src="js/season.js"></script>
 <script src="js/queen.js"></script>
+<script src="js/network.js"></script>
 <script src="js/whatif-engine.js"></script>
 <script src="js/whatif.js"></script>
 <script src="js/models.js"></script>
