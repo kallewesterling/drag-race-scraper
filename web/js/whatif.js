@@ -110,7 +110,7 @@
     const scale = (v) => `${Math.min(100, (v / Math.max(max, 0.2)) * 100)}%`;
     const rows = note ? [] : ranked(val).map(([q, p]) => {
       const row = document.createElement('div'); row.className = 'dr-chance';
-      const nm = document.createElement('span'); nm.className = 'dr-chance-name'; nm.append(drQueenLink(q, st.name.get(q)));
+      const nm = document.createElement('span'); nm.className = 'dr-chance-name'; nm.append(drQueenFaced(q, st.name.get(q), 'xs', { gold: false }));
       const track = document.createElement('span'); track.className = 'dr-chance-track';
       if (rng.has(q)) {
         const [lo, hi] = rng.get(q);

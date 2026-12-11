@@ -248,6 +248,14 @@
     }
     return el;
   };
+  // a face and her linked name, side by side (tables and lists); returns the wrapper, whose
+  // second child is the span holding the link (for anything added after the name)
+  window.drQueenFaced = (qid, name, size = 'sm', opts = {}) => {
+    const wrap = document.createElement('span'); wrap.className = 'dr-with-face';
+    const span = document.createElement('span'); span.append(drQueenLink(qid, name));
+    wrap.append(drPortrait(qid, name, size, opts), span);
+    return wrap;
+  };
   window.drPhotoCredit = (qid) => {
     const face = drFace(qid);
     if (!face) return null;

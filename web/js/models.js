@@ -129,7 +129,7 @@
   const signed = d3.format('+.2f');
   dash.draw('challenge-crown-body', body('challenge_crown', (r) => [r.label, String(r.queens_who_won_one), pct(r.share_crowned),
     `${signed(r.estimate)} (${signed(r.lo)} to ${signed(r.hi)})`], 1));
-  dash.draw('strongest-body', body('strongest_queens', (r) => [drQueenLink(r.queen_id, r.name),
+  dash.draw('strongest-body', body('strongest_queens', (r) => [drQueenFaced(r.queen_id, r.name),
     (() => { const f = document.createDocumentFragment(); (r.seasons || []).forEach((sid, k) => { if (k) f.append(', '); f.append(drSeasonLink(sid)); }); return f; })(),
     String(r.episodes), `${f2(r.general)} (${f2(r.lo)} to ${f2(r.hi)})`], 2));
   dash.draw('fame-body', body('fame_by_views', (r) => [r.group[0].toUpperCase() + r.group.slice(1), String(r.n),
@@ -264,7 +264,7 @@
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     tb.replaceChildren(...d.data.slice(0, 10).map((r) => {
       const tr = document.createElement('tr'); tr.dataset.key = r.queen_id;
-      [[drQueenLink(r.queen_id, r.name)], [s.status === 'ok' ? drSeasonLink(r.season_id) : r.season_id], [pct(r.min_p_win), 1], [r.episode, 1]].forEach(([v, num]) => {
+      [[drQueenFaced(r.queen_id, r.name)], [s.status === 'ok' ? drSeasonLink(r.season_id) : r.season_id], [pct(r.min_p_win), 1], [r.episode, 1]].forEach(([v, num]) => {
         const td = document.createElement('td'); if (num) td.className = 'num'; td.append(v); tr.append(td);
       });
       return tr;

@@ -393,8 +393,8 @@
       const ol = document.createElement('ol');
       rows.forEach((r) => {
         const li = document.createElement('li'); const row = document.createElement('div'); row.className = 'dr-record-row';
-        const who = document.createElement('span'); who.append(drQueenLink(r.queen_id, r.name));
-        if (withSeason) { const s = document.createElement('span'); s.className = 'dr-muted'; s.append(' · ', drSeasonLink(r.season_id, !!only)); who.append(s); }
+        const who = drQueenFaced(r.queen_id, r.name, 'xs');
+        if (withSeason) { const s = document.createElement('span'); s.className = 'dr-muted'; s.append(' · ', drSeasonLink(r.season_id, !!only)); who.lastChild.append(s); }
         const v = document.createElement('span'); v.className = 'dr-record-value'; v.textContent = value(r);
         row.append(who, v); li.append(row); ol.append(li);
       });
