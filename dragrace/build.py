@@ -384,10 +384,21 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
 
     # her picture on Wikimedia Commons (Wikidata P18), with the credit its licence asks for
     pics = wikidata.images({q["wikidata_qid"] for q in queens if q.get("wikidata_qid")}, offline=offline)
-    queen_images = [{"queen_id": q["queen_id"], "wikidata_qid": q["wikidata_qid"], "image_file": p["file"],
-                     "thumb_url": p["thumb"], "file_page_url": p["page"], "author": p["author"],
-                     "license": p["license"], "license_url": p["license_url"]}
-                    for q in sorted(queens, key=lambda q: q["queen_id"]) if (p := pics.get(q.get("wikidata_qid")))]
+    # ... or, for a queen without one, the file chosen in the review app (kind queen_photo)
+    chosen = {k.split(":", 1)[1]: a["value"] for k, a in answered.items()
+              if k.startswith("queen_photo:") and a["value"] not in ("skip", "none")}
+    picked_files = wikidata.files(set(chosen.values()), offline=offline)
+    def image_row(q):
+        if (p := pics.get(q.get("wikidata_qid"))):
+            src = "wikidata"
+        elif (p := picked_files.get(chosen.get(q["queen_id"]))):
+            src = "reviewed"
+        else:
+            return None
+        return {"queen_id": q["queen_id"], "wikidata_qid": q.get("wikidata_qid"), "image_file": p["file"],
+                "thumb_url": p["thumb"], "file_page_url": p["page"], "author": p["author"],
+                "license": p["license"], "license_url": p["license_url"], "source": src}
+    queen_images = [row for q in sorted(queens, key=lambda q: q["queen_id"]) if (row := image_row(q))]
 
     # Miss Congeniality from the review app, where the progress table doesn't show it:
     # set on the queen's last row in the season. A tie is "id1,id2,id3".

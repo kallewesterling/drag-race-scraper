@@ -94,7 +94,10 @@ several), looked up on Wikimedia Commons (`dragrace/wikidata.py`, `images()`, ca
 (the file's name on Commons), `thumb_url` (a 250 px wide thumbnail on Wikimedia's servers),
 `file_page_url` (the file's page on Commons), `author` (Commons' "Artist" field as text, or
 its "Credit" if there is none; sometimes only a web address, such as a Flickr profile; null
-for a few), `license` (e.g. `CC BY 2.0`), `license_url` (null for public domain). The images
+for a few), `license` (e.g. `CC BY 2.0`), `license_url` (null for public domain), `source`: `wikidata`
+(her item's picture) or `reviewed` (no picture on Wikidata; a photo from her own category on
+Commons, chosen by hand in the review app, kind `queen_photo`, looked up with
+`wikidata.files()` and cached in `cache/commons_files.json`). The images
 are not part of this dataset: each has its own licence, and whoever shows one must credit it
 as its licence asks (the site does, on each queen's page). See `report.json`'s
 `rows.queen_images` and `queen_image_licenses` for the counts.

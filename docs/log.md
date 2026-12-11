@@ -60,3 +60,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - Faces in the remaining lists: most-seasons table, franchise returnees, records, What if? chances (never gold: no spoiler), strongest lip syncers, biggest comebacks; even rings on small faces.
 - Share card (web/og.png) and Open Graph/Twitter tags; source in tools/share-card/.
 - Accessibility: axe on all tabs (0 violations); contrast computed by hand over the glow; brighter/deeper text-gradient tokens (--dr-ink-accent*).
+- Photo review: queen_photo items in the review app (38 queens with a Commons category), picks go into queen_images (source=reviewed); queue remade.

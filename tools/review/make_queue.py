@@ -165,6 +165,77 @@ def fame(e: dict) -> int:
     return len(e.get("sitelinks", {}))
 
 
+COMMONS = "https://commons.wikimedia.org/w/api.php"
+PHOTO_TYPES = {"image/jpeg", "image/png", "image/webp"}
+
+
+def _commons(s, **params):
+    r = s.get(COMMONS, params={"action": "query", "format": "json", "formatversion": 2, **params}, timeout=60)
+    r.raise_for_status()
+    return r.json()
+
+
+def _members(s, cat: str, typ: str) -> list[str]:
+    out, cont = [], {}
+    while True:
+        j = _commons(s, list="categorymembers", cmtitle=cat, cmtype=typ, cmlimit=500, **cont)
+        out += [m["title"] for m in j["query"]["categorymembers"]]
+        if "continue" not in j:
+            return out
+        cont = j["continue"]
+
+
+def photo_items(s, q, seasons) -> list[dict]:
+    """queen_photo items: for each queen without a picture whose own category on Commons we
+    can find, up to 8 photos from it to choose from (or none)."""
+    missing = q("""SELECT q.queen_id, q.name, list(a.season_id ORDER BY a.season_id) FROM queens q
+                   JOIN appearances a USING (queen_id) LEFT JOIN queen_images i USING (queen_id)
+                   WHERE i.queen_id IS NULL GROUP BY 1, 2 ORDER BY 2""")
+    by_name = {norm_name(n): (qid, n, sids) for qid, n, sids in missing}
+    cats: dict[str, str] = {}
+    for franchise_cat in _members(s, "Category:Drag Race contestants", "subcat"):
+        for cat in _members(s, franchise_cat, "subcat"):
+            hit = by_name.get(norm_name(re.sub(r"\s*\(.*\)$", "", cat.split(":", 1)[1])))
+            if hit:
+                cats.setdefault(hit[0], cat)
+    # a category of her exact name, filed under drag queens or Drag Race
+    rest = [(qid, n) for qid, n, _ in missing if qid not in cats]
+    for i in range(0, len(rest), 50):
+        chunk = rest[i:i + 50]
+        j = _commons(s, prop="categoryinfo|categories", cllimit="max", redirects=1,
+                     titles="|".join(f"Category:{n}" for _, n in chunk))
+        for page in j["query"].get("pages", []):
+            parents = " ".join(c["title"].lower() for c in page.get("categories", []))
+            if (page.get("categoryinfo") or {}).get("files") and any(k in parents for k in ("drag queen", "drag race", "rupaul")):
+                hit = by_name.get(norm_name(page["title"].split(":", 1)[1]))
+                if hit:
+                    cats.setdefault(hit[0], page["title"])
+    items = []
+    for qid_, cat in sorted(cats.items()):
+        _, name, sids = by_name[next(k for k, v in by_name.items() if v[0] == qid_)]
+        def photos(c):
+            j = _commons(s, generator="categorymembers", gcmtitle=c, gcmtype="file", gcmlimit=30,
+                         prop="imageinfo", iiprop="url|mime", iiurlwidth=240)
+            return sorted((p for p in j.get("query", {}).get("pages", [])
+                           if (p.get("imageinfo") or [{}])[0].get("mime") in PHOTO_TYPES), key=lambda p: p["title"])
+        files = photos(cat)
+        if len(files) < 8:   # photos are often filed one level down (by event or year)
+            for sub in _members(s, cat, "subcat")[:5]:
+                files += [f for f in photos(sub) if f["title"] not in {x["title"] for x in files}]
+        files = files[:8]
+        if not files:
+            continue
+        items.append({"id": f"queen_photo:{qid_}", "kind": "queen_photo", "title": name,
+                      "question": "Which of these photos shows her best (in drag, face visible)? It goes in a circle on her page, credited.",
+                      "context": [", ".join(seasons[x] for x in sids), f"From {cat} on Wikimedia Commons"],
+                      "links": [{"label": f"{cat} on Commons", "url": "https://commons.wikimedia.org/wiki/" + cat.replace(" ", "_")}],
+                      "options": [{"value": f["title"].split(":", 1)[1], "label": f["title"].split(":", 1)[1][:60],
+                                   "thumb": f["imageinfo"][0]["thumburl"].split("?")[0],
+                                   "commons": f["imageinfo"][0]["descriptionurl"]} for f in files],
+                      "none": "None of these is her, or none is good"})
+    return items
+
+
 def main():
     con = duckdb.connect(str(DB), read_only=True)
     q = lambda sql, *a: con.execute(sql, list(a)).fetchall()
@@ -304,6 +375,10 @@ def main():
                       "question": "Wikidata has two items for her. Which should we use? (If they're the same person, they can be merged on Wikidata.)",
                       "context": [", ".join(seasons[x] for x in sids)], "links": [],
                       "options": opts, "none": "They're different people"})
+
+    # ---------- photos for queens without one: the files in her own category on Commons
+    # (under "Drag Race contestants", or a category of her name filed under drag queens)
+    items += photo_items(s, q, seasons)
 
     # ---------- data questions
     report = json.loads((ROOT / "output/report.json").read_text())
