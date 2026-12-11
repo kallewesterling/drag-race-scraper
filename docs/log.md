@@ -62,3 +62,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - Accessibility: axe on all tabs (0 violations); contrast computed by hand over the glow; brighter/deeper text-gradient tokens (--dr-ink-accent*).
 - Photo review: queen_photo items in the review app (38 queens with a Commons category), picks go into queen_images (source=reviewed); queue remade.
 - docs/todo.md started: check Perla's photo (a two-person shot).
+- Tabs: the selected tab is a pill (the underline doubled the pride stripe).

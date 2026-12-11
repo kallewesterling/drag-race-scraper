@@ -910,3 +910,9 @@ category holds crowd shots, out-of-drag photos and other people, and a wrong fac
 queen's page is worse than none. Adding the picks to Wikidata (P18): that's an edit to a
 shared database, for Kalle to choose to do, not something the build should do. Matching
 categories by name alone: half the hits were other things (Category:Milan, Category:Gravy).
+
+## 2026-12-11 · The selected tab is a pill, not an underline
+
+**Decision.** The selected tab's gradient underline sat 3 px above the pride stripe under the
+top bar, so two lines showed. The selected tab is now a soft pink pill (15% accent with a thin
+ring; hover a fainter one); the bar keeps its height and the pride stripe is the only line.
