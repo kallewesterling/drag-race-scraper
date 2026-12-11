@@ -29,3 +29,28 @@ def test_files_offline_from_cache(tmp_path):
                                            "license": "CC BY 4.0", "license_url": "u"}}))
     got = wikidata.files({"A.jpg", "B.jpg", ""}, offline=True, cache_file=cache)
     assert set(got) == {"A.jpg"}     # files never looked up (or not found) are left out
+
+
+class _FakeCommons:
+    """Answers imageinfo for two files (a crop with no author, its original) and the crop's wikitext."""
+    def get(self, url, params, headers=None, timeout=None):
+        class R:
+            status_code = 200
+            def __init__(self, j): self._j = j
+            def json(self): return self._j
+            def raise_for_status(self): pass
+        if params.get("prop") == "revisions":
+            return R({"query": {"pages": [{"revisions": [{"slots": {"main": {"content": "{{Extracted from|1=Orig.jpg}}"}}}]}]}})
+        pages = []
+        for t in params["titles"].split("|"):
+            em = {"LicenseShortName": {"value": "CC BY 2.0"}}
+            if t == "File:Orig.jpg":
+                em["Artist"] = {"value": '<a href="//x">Someone</a>'}
+            pages.append({"title": t, "imageinfo": [{"url": "u", "descriptionurl": "d", "user": "Uploader", "extmetadata": em}]})
+        return R({"query": {"pages": pages}})
+
+
+def test_crop_takes_the_originals_author():
+    meta = wikidata.commons_meta(_FakeCommons(), {"Crop.jpg"})
+    assert meta["Crop.jpg"]["author"] == "Someone"
+    assert "_user" not in meta["Crop.jpg"]
