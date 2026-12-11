@@ -3,7 +3,7 @@
   "method": "The win model (placement_model.py, model B) answers one question: given the record so\nfar, who wins? This adds a model of each episode and plays the rest of a season out:",
   "n_sims": 4000,
   "seed": 20261210,
-  "fitted_at": "2026-12-10T16:24:19+00:00",
+  "fitted_at": "2026-12-11T11:20:49+00:00",
   "tier_rule": "One winner; bottom k + 1 (two when nobody goes home); up to two highs and two lows from\nthe rest, half each. Same rule in the engine."
  },
  "coefficients": {

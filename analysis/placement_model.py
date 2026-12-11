@@ -638,11 +638,7 @@ def casting_table(seasons, apps, res, qs) -> pd.DataFrame:
     main = main[main.premiere_date <= cutoff]
     t = qs[qs.season_id.isin(main.season_id) & qs.final_rank.notna()].copy()
     t = t.merge(main[["season_id", "premiere_date", "franchise_id", "n_queens"]], on="season_id")
-    miss_c = res[res.award.isin(["Miss C", "MC"])]
-    # us-16 lists both "Miss C" (Xunami Muse) and an unexplained "MC" (Sapphira Cristal):
-    # where a season has "Miss C", only that counts.
-    has_missc = set(res[res.award == "Miss C"].season_id)
-    miss_c = miss_c[(miss_c.award == "Miss C") | ~miss_c.season_id.isin(has_missc)]
+    miss_c = res[res.award == "Miss C"]   # the build maps "MC" to "Miss C" (us-16 had two)
     mc = set(zip(miss_c.season_id, miss_c.queen_id))
     t["miss_congeniality"] = [float((s, q) in mc) for s, q in zip(t.season_id, t.queen_id)]
     size = t.groupby("season_id").final_rank.transform("max")

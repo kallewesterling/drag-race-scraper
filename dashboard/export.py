@@ -111,7 +111,7 @@ def main() -> None:
                s.n_queens, s.n_episodes, q.name AS winner, s.winner_queen_id AS winner_id,
                (SELECT string_agg(q2.name, ', ' ORDER BY q2.name) FROM appearances a JOIN queens q2 USING (queen_id)
                   WHERE a.season_id = s.season_id AND a.final_rank = 2) AS runner_up,
-               -- "Miss C" only: some seasons also use an unexplained "MC" code (see docs/decisions.md)
+               -- "Miss C" (the build maps the award code "MC" to it; see docs/decisions.md)
                (SELECT string_agg(DISTINCT q3.name, ', ' ORDER BY q3.name) FROM results r JOIN queens q3 USING (queen_id)
                   WHERE r.season_id = s.season_id AND r.award = 'Miss C') AS miss_congeniality,
                (SELECT count(*) FROM lipsyncs l WHERE l.season_id = s.season_id) AS n_lipsyncs,

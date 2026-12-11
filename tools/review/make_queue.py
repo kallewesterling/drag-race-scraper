@@ -239,7 +239,7 @@ def main():
                                   {"value": "both", "label": "Both: the code means something else here"}],
                       "none": None})
     for sid, who, ep in q("""SELECT r.season_id, q.name, r.episode FROM results r JOIN queens q USING (queen_id)
-                             WHERE r.code = 'MC' ORDER BY 1"""):
+                             WHERE r.code = 'MC' AND r.award IS DISTINCT FROM 'Miss C' ORDER BY 1"""):
         other = q("SELECT q.name FROM results r JOIN queens q USING (queen_id) WHERE r.season_id = ? AND r.award = 'Miss C'", sid)
         items.append({"id": f"mc_code:{sid}", "kind": "mc_code", "title": f"“MC” in {seasons[sid]}",
                       "question": f"{who} has the code MC in episode {ep}, and the legend doesn't explain it. What does it mean?",

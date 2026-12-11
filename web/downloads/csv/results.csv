@@ -1829,7 +1829,7 @@ us-16,13,1,sapphira-cristal,BTM,the contestant was up for elimination.,bottom,ne
 us-16,14,1,sapphira-cristal,SAFE,the contestant was declared safe by the judges.,safe,positive,high,False,False,
 us-16,15,1,sapphira-cristal,Guest,the contestant returned as a guest.,guest,,guest,False,False,
 us-16,16,1,sapphira-cristal,Runner-up,,runner_up,,runner_up,False,False,
-us-16,16,2,sapphira-cristal,MC,,guest,,guest,False,False,MC
+us-16,16,2,sapphira-cristal,MC,,guest,,guest,False,False,Miss C
 us-16,2,1,plane-jane,WIN,the contestant won the challenge.,win,,win,True,False,
 us-16,3,1,plane-jane,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
 us-16,4,1,plane-jane,SAFE,the contestant was declared safe by the judges.,safe,positive,high,False,False,
@@ -7097,7 +7097,7 @@ ph-sr-01,7,1,suki-doll,TOP3,"the contestant won the challenge, but lost the Lip 
 ph-sr-01,8,1,suki-doll,WIN,the contestant won the challenge.,win,,win,True,False,
 ph-sr-01,9,1,suki-doll,BTM,the contestant was up for elimination.,bottom,,bottom,False,True,
 ph-sr-01,10,1,suki-doll,Eliminated,,eliminated,,eliminated,False,True,
-ph-sr-01,10,2,suki-doll,MC,,guest,,guest,False,False,MC
+ph-sr-01,10,2,suki-doll,MC,,guest,,guest,False,False,Miss C
 ph-sr-01,1,1,khianna,WIN,the contestant won the challenge.,win,,win,True,False,
 ph-sr-01,2,1,khianna,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
 ph-sr-01,3,1,khianna,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
@@ -7965,7 +7965,7 @@ cl-01,16,1,jessica-parker,SAFE,the contestant was declared safe by the judges.,s
 cl-01,17,1,jessica-parker,DUEL,the contestant was up for elimination.,bottom,,bottom,False,True,
 cl-01,18,1,jessica-parker,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
 cl-01,19,1,jessica-parker,ELIM,the contestant was eliminated.,eliminated,,eliminated,False,True,
-cl-01,24,1,jessica-parker,MC,,guest,,guest,False,False,MC
+cl-01,24,1,jessica-parker,MC,,guest,,guest,False,False,Miss C
 cl-01,1,1,paulette-palmery,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
 cl-01,2,1,paulette-palmery,WIN,the contestant won the immunity.,win,,win,True,False,
 cl-01,3,1,paulette-palmery,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,

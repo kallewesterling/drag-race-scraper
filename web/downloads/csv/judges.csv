@@ -102,7 +102,7 @@ us-05,4,guest_judge,Travis Wall,Travis Wall,Q7836395
 us-05,5,guest_judge,Julie Brown,Julie Brown,Q454119
 us-05,5,guest_judge,Downtown Julie Brown,Downtown Julie Brown,Q5303476
 us-05,6,guest_judge,La Toya Jackson,La Toya Jackson,Q217427
-us-05,6,guest_judge,The Pointer Sisters,,
+us-05,6,guest_judge,The Pointer Sisters,,Q1161836
 us-05,7,guest_judge,Leslie Jordan,Leslie Jordan,Q684370
 us-05,7,guest_judge,Jeffrey Moran,,
 us-05,8,guest_judge,Aubrey O'Day,Aubrey O'Day,Q2724748
@@ -155,7 +155,7 @@ us-07,4,alternating_judge,Ross Mathews,,Q7369503
 us-07,5,guest_judge,Isaac Mizrahi,Isaac Mizrahi,Q1673431
 us-07,5,alternating_judge,Ross Mathews,,Q7369503
 us-07,6,guest_judge,Ariana Grande,Ariana Grande,Q151892
-us-07,6,guest_judge,Merle Ginsberg,,
+us-07,6,guest_judge,Merle Ginsberg,,Q105899433
 us-07,6,alternating_judge,Ross Mathews,,Q7369503
 us-07,7,guest_judge,Michael Urie,Michael Urie,Q356331
 us-07,7,guest_judge,Tamar Braxton,Tamar Braxton,Q437375
@@ -369,7 +369,7 @@ us-14,1,guest_judge,Lizzo,Lizzo,Q16232225
 us-14,1,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
 us-14,2,guest_judge,Alicia Keys,Alicia Keys,Q121507
 us-14,2,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
-us-14,3,guest_judge,Christine Chiu,Bling Empire,
+us-14,3,guest_judge,Christine Chiu,Bling Empire,Q105491159
 us-14,3,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
 us-14,4,guest_judge,Loni Love,Loni Love,Q1305094
 us-14,4,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
@@ -438,7 +438,7 @@ us-16,10,guest_judge,Jamal Sims,Jamal Sims,Q101084480
 us-16,10,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
 us-16,11,guest_judge,Joel Kim Booster,Joel Kim Booster,Q60048482
 us-16,11,alternating_judge,Ross Mathews,Ross Mathews,Q7369503
-us-16,12,guest_judge,Mayan Lopez,,
+us-16,12,guest_judge,Mayan Lopez,,Q55970774
 us-16,12,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
 us-16,13,guest_judge,Kelsea Ballerini,Kelsea Ballerini,Q18637137
 us-16,13,alternating_judge,Ts Madison,Ts Madison,Q18044716
@@ -668,7 +668,7 @@ us-as-10,7,guest_judge,Cynthia Erivo,Cynthia Erivo,Q21592474
 us-as-10,7,alternating_judge,Law Roach,Law Roach,Q95920109
 us-as-10,8,guest_judge,Jamal Sims,Jamal Sims,Q101084480
 us-as-10,8,alternating_judge,Ross Matthews,Ross Matthews,Q7369503
-us-as-10,9,guest_judge,Mayan Lopez,,
+us-as-10,9,guest_judge,Mayan Lopez,,Q55970774
 us-as-10,9,alternating_judge,Ts Madison,Ts Madison,Q18044716
 us-as-10,10,guest_judge,Sarah Michelle Gellar,Sarah Michelle Gellar,Q180665
 us-as-10,10,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
@@ -694,7 +694,7 @@ us-as-11,8,guest_judge,Brian Tyree Henry,Brian Tyree Henry,Q26924801
 us-as-11,8,alternating_judge,Jamal Sims,Jamal Sims,Q101084480
 us-as-11,9,guest_judge,Bronwyn Newport,Bronwyn Newport,Q136412483
 us-as-11,9,alternating_judge,Law Roach,Law Roach,Q95920109
-us-as-11,10,guest_judge,Evan Mulrooney,,
+us-as-11,10,guest_judge,Evan Mulrooney,,Q140898009
 us-as-11,10,alternating_judge,Carson Kressley,Carson Kressley,Q2470009
 us-as-11,11,guest_judge,Cooper Koch,Cooper Koch,Q110823038
 us-as-11,11,alternating_judge,Ts Madison,Ts Madison,Q18044716
@@ -1012,7 +1012,7 @@ ca-as-01,2,guest_judge,Rebecca Black,Rebecca Black,Q18804
 ca-as-01,3,guest_judge,Christian Allaire,Christian Allaire,Q123674228
 ca-as-01,4,guest_judge,Robby Hoffman,Robby Hoffman,Q105044503
 ca-as-01,5,guest_judge,Lemon,Lemon (drag queen),Q107723113
-du-01,4,guest_judge,Elz Carrad,,
+du-01,4,guest_judge,Elz Carrad,,Q121375400
 du-01,5,guest_judge,Rena Owen,Rena Owen,Q434301
 du-02,2,guest_judge,Lucy Lawless,Lucy Lawless,Q133112
 du-02,3,guest_judge,Urzila Carlson,Urzila Carlson,Q62057888
@@ -1047,7 +1047,7 @@ th-01,1,guest_judge,Madame Mod,,
 th-01,1,guest_judge,Madeaw,,
 th-01,1,guest_judge,Pa-Tue,,
 th-01,2,guest_judge,Marsha Vadhanapanich,Marsha Vadhanapanich,Q3182888
-th-01,2,guest_judge,Jai Sira,,
+th-01,2,guest_judge,Jai Sira,,Q139900259
 th-01,3,guest_judge,Mae Baan Mee Nuad,,
 th-01,3,guest_judge,Prapakas,,
 th-01,3,guest_judge,Cris Horwang,Cris Horwang,Q13013719
@@ -1063,11 +1063,11 @@ th-01,7,guest_judge,Ploy Chermarn,Laila Boonyasak,Q2056133
 th-01,7,guest_judge,Utt Uttsada,Utt Panichkul,Q1627393
 th-01,7,guest_judge,Chom,,
 th-02,1,guest_judge,Yai Amat Nimitpark,,
-th-02,1,guest_judge,Pitt Karchai,,
+th-02,1,guest_judge,Pitt Karchai,,Q16139529
 th-02,1,guest_judge,Tae Piyarat Kaljareuk,,
 th-02,2,guest_judge,Nut Prakopsantisook,,
 th-02,2,guest_judge,Sonya Couling,Sonya Couling,Q4272902
-th-02,3,guest_judge,Sakuntala Thianphairot,,
+th-02,3,guest_judge,Sakuntala Thianphairot,,Q16140164
 th-02,3,guest_judge,Vatanika,,
 th-02,4,guest_judge,Robert Poonpipat,,
 th-02,4,guest_judge,Surivipa Poonpipat,,
@@ -1082,7 +1082,7 @@ th-02,7,guest_judge,Tae Piyarat Kaljareuk,,
 th-02,8,guest_judge,Hungry,,
 th-02,8,guest_judge,Metinee Kingpayom,Metinee Kingpayom,Q16138844
 th-02,8,guest_judge,"Khemanit ""Pancake"" Jamikorn",Khemanit Jamikorn,Q13024483
-th-02,9,guest_judge,Apaporn Nakornsawan,,
+th-02,9,guest_judge,Apaporn Nakornsawan,,Q13023981
 th-02,9,guest_judge,Jennifer Kim,,
 th-02,9,guest_judge,"Sombat ""Tue"" Tirasaroj",,
 th-02,10,guest_judge,New,,
@@ -1090,10 +1090,10 @@ th-02,10,guest_judge,Jiew,,
 th-02,10,guest_judge,New Atiwat,,
 th-02,10,guest_judge,Petch Paopetch,,
 th-02,11,guest_judge,Gene Kasidit,,
-th-02,11,guest_judge,Jai Sira,,
+th-02,11,guest_judge,Jai Sira,,Q139900259
 th-03,1,guest_judge,Rhatha Phongam,Rhatha Phongam,Q13019248
 th-03,2,guest_judge,Maria Lynn Ehren,Maria Lynn Ehren,Q33952045
-th-03,3,guest_judge,Badmixy,,
+th-03,3,guest_judge,Badmixy,,Q124079486
 th-03,3,guest_judge,Paolo Ballesteros,Paolo Ballesteros,Q7132143
 th-03,4,guest_judge,Title Kittiphak,,
 th-03,5,guest_judge,Cindy Bishop,Cindy Bishop,Q2972733
@@ -1108,19 +1108,19 @@ nl-01,1,alternating_judge,Claes Iversen [nl],,
 nl-01,1,alternating_judge,Sanne Wallis de Vries [nl],,
 nl-01,2,guest_judge,Nikkie de Jager,Nikkie de Jager,Q28112642
 nl-01,2,alternating_judge,Roxeanne Hazes [nl],,
-nl-01,3,guest_judge,Rick Paul van Mulligen,,
-nl-01,3,alternating_judge,Claes Iversen,,
+nl-01,3,guest_judge,Rick Paul van Mulligen,,Q18746666
+nl-01,3,alternating_judge,Claes Iversen,,Q15711751
 nl-01,4,guest_judge,Amber Vineyard,,
-nl-01,4,alternating_judge,Sanne Wallis de Vries,,
+nl-01,4,alternating_judge,Sanne Wallis de Vries,,Q2171998
 nl-01,5,guest_judge,Carlo Boszhard,Carlo Boszhard,Q1041909
 nl-01,5,guest_judge,Ruth Jacott,Ruth Jacott,Q289881
 nl-01,6,guest_judge,Ryanne van Dorst [nl],,
 nl-01,6,guest_judge,Loiza Lamers,Loiza Lamers,Q21259502
 nl-01,7,guest_judge,Edsilia Rombley,Edsilia Rombley,Q463424
-nl-01,7,alternating_judge,Roxeanne Hazes,,
+nl-01,7,alternating_judge,Roxeanne Hazes,,Q2787606
 nl-01,8,guest_judge,Nikkie de Jager,Nikkie de Jager,Q28112642
-nl-01,8,alternating_judge,Sanne Wallis de Vries,,
-nl-01,8,alternating_judge,Claes Iversen,,
+nl-01,8,alternating_judge,Sanne Wallis de Vries,,Q2171998
+nl-01,8,alternating_judge,Claes Iversen,,Q15711751
 nl-02,1,alternating_judge,Carlo Boszhard,Carlo Boszhard,Q1041909
 nl-02,1,guest_judge,Elise Schaap,Elise Schaap,Q2056490
 nl-02,2,alternating_judge,Carlo Boszhard,Carlo Boszhard,Q1041909
@@ -1169,7 +1169,7 @@ es-04,3,guest_judge,Loles León,Loles León,Q265719
 es-04,4,guest_judge,Belén Aguilera,Belén Aguilera,Q111311248
 es-04,5,guest_judge,Valeria Vegas,Valeria Vegas,Q61538759
 es-04,6,guest_judge,Melody,Melody (Spanish singer),Q466111
-es-04,7,guest_judge,Eduardo Navarrete,,
+es-04,7,guest_judge,Eduardo Navarrete,,Q135550128
 es-04,8,guest_judge,Valeria Ros,Valeria Ros,Q50360111
 es-05,1,guest_judge,Amaia,Amaia (singer),Q45212227
 es-05,2,guest_judge,Yolanda Ramos,Yolanda Ramos,Q3572483
@@ -1188,8 +1188,8 @@ it-01,2,guest_judge,Gianmarco Saurino [it],,
 it-01,3,guest_judge,Vladimir Luxuria,Vladimir Luxuria,Q258305
 it-01,3,guest_judge,Nick Cerioni,,
 it-01,4,guest_judge,Donatella Rettore,Donatella Rettore,Q403587
-it-01,4,guest_judge,Giancarlo Commare,,
-it-01,5,guest_judge,Coco Rebecca Edogamhe,,
+it-01,4,guest_judge,Giancarlo Commare,,Q109376618
+it-01,5,guest_judge,Coco Rebecca Edogamhe,,Q107587241
 it-01,5,guest_judge,Enzo Miccio,Enzo Miccio,Q2612164
 it-01,6,guest_judge,Ambra Angiolini,Ambra Angiolini,Q437455
 it-02,1,guest_judge,Patty Pravo,Patty Pravo,Q466422
@@ -1221,17 +1221,17 @@ it-03,12,guest_judge,Melissa Satta,Melissa Satta,Q1102536
 fr-01,1,guest_judge,Iris Mittenaere,Iris Mittenaere,Q21782661
 fr-01,1,guest_judge,Jean-Paul Gaultier,Jean-Paul Gaultier,Q242868
 fr-01,2,guest_judge,Marianne James,Marianne James,Q1896838
-fr-01,3,guest_judge,Chantal Thomass,,
-fr-01,3,guest_judge,Véronique Philipponnat,,
+fr-01,3,guest_judge,Chantal Thomass,,Q2362011
+fr-01,3,guest_judge,Véronique Philipponnat,,Q108902424
 fr-01,4,guest_judge,Bilal Hassani,Bilal Hassani,Q60458248
 fr-01,5,guest_judge,Shy'm,Shy'm,Q242432
 fr-01,5,guest_judge,Yanis Marshall,Yanis Marshall,Q54358658
-fr-01,6,guest_judge,Alexandre Mattiussi,,
+fr-01,6,guest_judge,Alexandre Mattiussi,,Q131747155
 fr-01,6,guest_judge,Yseult,Yseult (singer),Q29788794
 fr-01,7,guest_judge,Loïc Prigent,,Q16661427
-fr-01,7,guest_judge,Raya Martigny,,
+fr-01,7,guest_judge,Raya Martigny,,Q138782306
 fr-01,8,guest_judge,Olivier Rousteing,Olivier Rousteing,Q18209916
-fr-01,8,guest_judge,Nicolas Huchard,,
+fr-01,8,guest_judge,Nicolas Huchard,,Q107064596
 fr-02,1,guest_judge,Chris,Christine and the Queens,Q15838567
 fr-02,1,guest_judge,Nicola Sirkis,Nicola Sirkis,Q1411001
 fr-02,2,guest_judge,Zahia Dehar,Zahia Dehar,Q3574603
@@ -1243,7 +1243,7 @@ fr-02,5,guest_judge,Barbara Butch,Barbara Butch,Q112243712
 fr-02,5,guest_judge,Juliette Armanet,Juliette Armanet,Q29591607
 fr-02,6,guest_judge,Léna Situations,Léna Situations,Q93549102
 fr-02,6,guest_judge,Christian Louboutin,Christian Louboutin,Q452136
-fr-02,7,guest_judge,Victor Weinsanto,,
+fr-02,7,guest_judge,Victor Weinsanto,,Q124709943
 fr-02,7,guest_judge,Virginie Despentes,Virginie Despentes,Q295015
 fr-02,8,guest_judge,La Zarra,La Zarra,Q111269595
 fr-02,8,guest_judge,Nicholas Huchard,,
@@ -1263,9 +1263,9 @@ fr-03,7,guest_judge,Diane Kruger,Diane Kruger,Q57118
 fr-03,7,guest_judge,Panayotis Pascot [fr],,
 fr-04,1,guest_judge,Isabelle Adjani,Isabelle Adjani,Q106383
 fr-04,2,guest_judge,Bilal Hassani,Bilal Hassani,Q60458248
-fr-04,2,guest_judge,Kevin Germanier,,
+fr-04,2,guest_judge,Kevin Germanier,,Q111159818
 fr-04,3,guest_judge,Camille Cottin,Camille Cottin,Q16535251
-fr-04,3,guest_judge,Noam Sinseau,,
+fr-04,3,guest_judge,Noam Sinseau,,Q141604203
 fr-04,4,guest_judge,Fatou Guinea [fr],,
 fr-04,4,guest_judge,Jessé Rémond Lacroix [fr],,
 fr-04,5,guest_judge,Ebony,Ebony Cham,Q130569483
@@ -1275,10 +1275,10 @@ fr-04,6,guest_judge,Vinii Revlon,Vinii Revlon,Q135975516
 fr-as-01,1,guest_judge,Thomas Jolly,Thomas Jolly,Q3525264
 fr-as-01,2,guest_judge,Marion Cotillard,Marion Cotillard,Q8927
 fr-as-01,3,guest_judge,Camille Razat,Camille Razat,Q27919040
-fr-as-01,3,guest_judge,Noam Sinseau,,
+fr-as-01,3,guest_judge,Noam Sinseau,,Q141604203
 fr-as-01,4,guest_judge,Yelle,Yelle,Q18574071
 fr-as-01,6,guest_judge,Judith Godrèche,Judith Godrèche,Q267542
-fr-as-01,6,guest_judge,Mehdi Kerkouche,,
+fr-as-01,6,guest_judge,Mehdi Kerkouche,,Q123009687
 fr-as-01,7,guest_judge,Santa,Santa (singer),Q123370607
 fr-as-01,7,guest_judge,Marcus,,
 be-01,1,guest_judge,Fanny Ruwet [fr],,
@@ -1301,30 +1301,30 @@ be-02,3,guest_judge,Gaëlle Garcia Diaz [fr],,
 be-02,4,guest_judge,Gustaph,Gustaph (singer),Q106916412
 be-02,5,guest_judge,Cécile Djunga [fr],,
 be-02,5,guest_judge,Charles [fr],,
-be-02,6,guest_judge,Coralie Barbier,,
+be-02,6,guest_judge,Coralie Barbier,,Q273913
 be-02,7,guest_judge,Loïc Nottet,Loïc Nottet,Q18439233
 be-02,8,guest_judge,Nick Coutsier,,
 be-02,8,guest_judge,Santa,,Q123370607
 ph-01,1,guest_judge,Pops Fernandez,Pops Fernandez,Q3543396
 ph-01,1,alternating_judge,BJ Pascual,,
 ph-01,2,guest_judge,Pokwang,Pokwang,Q7208757
-ph-01,2,alternating_judge,Rajo Laurel,Rajo Laurel,
+ph-01,2,alternating_judge,Rajo Laurel,Rajo Laurel,Q115592067
 ph-01,3,guest_judge,Nadine Lustre,Nadine Lustre,Q6957803
-ph-01,3,alternating_judge,Rajo Laurel,Rajo Laurel,
+ph-01,3,alternating_judge,Rajo Laurel,Rajo Laurel,Q115592067
 ph-01,4,guest_judge,Regine Velasquez,Regine Velasquez,Q446854
-ph-01,4,alternating_judge,Jon Santos,,
+ph-01,4,alternating_judge,Jon Santos,,Q141488313
 ph-01,5,guest_judge,Pia Wurtzbach,Pia Wurtzbach,Q19405355
-ph-01,5,alternating_judge,Rajo Laurel,Rajo Laurel,
-ph-01,6,alternating_judge,Jon Santos,,
+ph-01,5,alternating_judge,Rajo Laurel,Rajo Laurel,Q115592067
+ph-01,6,alternating_judge,Jon Santos,,Q141488313
 ph-01,6,alternating_judge,BJ Pascual,,
 ph-01,7,alternating_judge,BJ Pascual,,
-ph-01,7,alternating_judge,Rajo Laurel,,
+ph-01,7,alternating_judge,Rajo Laurel,,Q115592067
 ph-01,8,guest_judge,Patrick Starrr,Patrick Starrr,Q113565074
-ph-01,8,alternating_judge,Rajo Laurel,,
+ph-01,8,alternating_judge,Rajo Laurel,,Q115592067
 ph-01,9,guest_judge,Boy Abunda,Boy Abunda,Q4952054
-ph-01,9,alternating_judge,Jon Santos,,
-ph-01,10,alternating_judge,Rajo Laurel,,
-ph-01,10,alternating_judge,Jon Santos,,
+ph-01,9,alternating_judge,Jon Santos,,Q141488313
+ph-01,10,alternating_judge,Rajo Laurel,,Q115592067
+ph-01,10,alternating_judge,Jon Santos,,Q141488313
 ph-02,1,guest_judge,Almira,,
 ph-02,1,guest_judge,Mylene Cercado,,
 ph-02,1,alternating_judge,BJ Pascual,,
@@ -1332,43 +1332,43 @@ ph-02,2,guest_judge,Celina,,
 ph-02,2,guest_judge,Irene Cercado,,
 ph-02,2,alternating_judge,BJ Pascual,,
 ph-02,3,guest_judge,Tessa Prieto,Tessa Prieto,Q115592267
-ph-02,3,alternating_judge,Jon Santos,,
-ph-02,3,alternating_judge,Rajo Laurel,,
+ph-02,3,alternating_judge,Jon Santos,,Q141488313
+ph-02,3,alternating_judge,Rajo Laurel,,Q115592067
 ph-02,4,guest_judge,Kim Molina,Kim Molina,Q24006724
-ph-02,4,alternating_judge,Jon Santos,,
+ph-02,4,alternating_judge,Jon Santos,,Q141488313
 ph-02,5,guest_judge,Anne Curtis,Anne Curtis,Q3550254
-ph-02,5,alternating_judge,Jon Santos,,
+ph-02,5,alternating_judge,Jon Santos,,Q141488313
 ph-02,6,guest_judge,Maricel Soriano,Maricel Soriano,Q3291420
-ph-02,6,alternating_judge,Jon Santos,,
+ph-02,6,alternating_judge,Jon Santos,,Q141488313
 ph-02,7,guest_judge,Gloria Diaz,Gloria Diaz,Q2713606
-ph-02,7,alternating_judge,Rajo Laurel,,
+ph-02,7,alternating_judge,Rajo Laurel,,Q115592067
 ph-02,8,guest_judge,Pangina Heals,Pangina Heals,Q108389830
 ph-02,8,alternating_judge,BJ Pascual,,
 ph-02,9,guest_judge,Bretman Rock,Bretman Rock,Q66360945
-ph-02,9,alternating_judge,Jon Santos,,
+ph-02,9,alternating_judge,Jon Santos,,Q141488313
 ph-02,10,alternating_judge,BJ Pascual,,
-ph-02,10,alternating_judge,Jon Santos,,
-ph-02,10,alternating_judge,Rajo Laurel,,
+ph-02,10,alternating_judge,Jon Santos,,Q141488313
+ph-02,10,alternating_judge,Rajo Laurel,,Q115592067
 ph-03,1,guest_judge,Jolina Magdangal-Escueta,Jolina Magdangal,Q468456
-ph-03,1,alternating_judge,Jon Santos,,
+ph-03,1,alternating_judge,Jon Santos,,Q141488313
 ph-03,2,guest_judge,R'Bonney Gabriel,R'Bonney Gabriel,Q114395063
 ph-03,3,guest_judge,Angeline Quinto,Angeline Quinto,Q4762765
 ph-03,3,alternating_judge,BJ Pascual,,
 ph-03,4,guest_judge,Melai Cantiveros,Melai Cantiveros,Q6812590
 ph-03,4,alternating_judge,BJ Pascual,,
 ph-03,5,guest_judge,Kyle Echarri,Kyle Echarri,Q28741200
-ph-03,5,alternating_judge,Jon Santos,,
+ph-03,5,alternating_judge,Jon Santos,,Q141488313
 ph-03,6,guest_judge,Precious Paula Nicole,Precious Paula Nicole,Q114827915
-ph-03,6,alternating_judge,Jon Santos,,
+ph-03,6,alternating_judge,Jon Santos,,Q141488313
 ph-03,7,guest_judge,Sharon Cuneta,Sharon Cuneta,Q466942
-ph-03,7,alternating_judge,Rajo Laurel,,
+ph-03,7,alternating_judge,Rajo Laurel,,Q115592067
 ph-03,8,alternating_judge,BJ Pascual,,
-ph-03,8,alternating_judge,Jon Santos,,
+ph-03,8,alternating_judge,Jon Santos,,Q141488313
 ph-03,9,guest_judge,Janella Salvador,Janella Salvador,Q16226196
 ph-03,9,alternating_judge,BJ Pascual,,
 ph-03,10,alternating_judge,BJ Pascual,,
-ph-03,10,alternating_judge,Jon Santos,,
-ph-03,10,alternating_judge,Rajo Laurel,,
+ph-03,10,alternating_judge,Jon Santos,,Q141488313
+ph-03,10,alternating_judge,Rajo Laurel,,Q115592067
 ph-sr-01,1,guest_judge,Jimbo,Jimbo (drag queen),Q104844641
 ph-sr-01,1,guest_judge,Maxie,Maxie (drag queen),Q127421515
 ph-sr-01,2,guest_judge,Jimbo,Jimbo (drag queen),Q104844641
@@ -1401,19 +1401,19 @@ ph-sr-01,10,guest_judge,Nymphia Wind,Nymphia Wind,Q123688341
 mx-01,1,guest_judge,Christian Chávez,Christian Chávez,Q638209
 mx-01,2,guest_judge,Rojstar,,
 mx-01,3,guest_judge,Danna Paola,Danna Paola,Q138824
-mx-01,4,guest_judge,Karime Pindter,,
+mx-01,4,guest_judge,Karime Pindter,,Q131454167
 mx-01,5,guest_judge,Alejandra Bogue,Alejandra Bogue,Q4714441
 mx-01,6,guest_judge,Mauricio Martínez,Mauricio Martínez (actor),Q6007013
 mx-01,7,guest_judge,Alan Estrada,Alan Estrada,Q4706588
 mx-01,8,guest_judge,Mabel Cadena,Mabel Cadena,Q41796284
-mx-01,9,guest_judge,Manu NNa,,
+mx-01,9,guest_judge,Manu NNa,,Q123008268
 mx-01,10,guest_judge,Laura Carmine,Laura Carmine,Q375064
 mx-02,1,guest_judge,Lucía Méndez,Lucía Méndez,Q1834613
 mx-02,2,guest_judge,Herly RG,,
 mx-02,3,guest_judge,Polo Morín,Polo Morín,Q17364441
-mx-02,4,guest_judge,Victoria Volkova,,
+mx-02,4,guest_judge,Victoria Volkova,,Q99968345
 mx-02,5,guest_judge,Turbulence,,
-mx-02,5,guest_judge,Burrita Burrona,,
+mx-02,5,guest_judge,Burrita Burrona,,Q123906566
 mx-02,6,guest_judge,Jhonny Caz,Grupo Firme,Q99733765
 mx-02,7,guest_judge,Chantal Andere,Chantal Andere,Q653635
 mx-02,8,guest_judge,La Supermana,Desde Gayola,
@@ -1425,7 +1425,7 @@ mx-lr-01,3,guest_judge,Grag Queen,Grag Queen,Q111531803
 mx-lr-01,4,guest_judge,Cristian Peralta,Cristian Peralta,Q121841161
 mx-lr-01,5,guest_judge,Cristian Peralta,Cristian Peralta,Q121841161
 br-01,1,guest_judge,Gretchen,Gretchen (singer),Q1791104
-br-01,2,guest_judge,Flávio Verne,,
+br-01,2,guest_judge,Flávio Verne,,Q138773747
 br-01,3,guest_judge,Hugo Gloss,Hugo Gloss,Q27843003
 br-01,4,guest_judge,Raphael Dumaresq,The Circle (Brazilian TV series),
 br-01,5,guest_judge,Esse Menino,,
@@ -1433,7 +1433,7 @@ br-01,6,guest_judge,Kéfera Buchmann,Kéfera Buchmann,Q18708005
 br-01,7,guest_judge,Maria Casadevall,Maria Casadevall,Q16337882
 br-01,8,guest_judge,Bruna Linzmeyer,Bruna Linzmeyer,Q4978841
 br-01,9,guest_judge,Júnior Chicó,,
-br-01,10,guest_judge,Mauro Sousa,,
+br-01,10,guest_judge,Mauro Sousa,,Q141372147
 br-02,1,guest_judge,Blogueirinha,Blogueirinha,
 br-02,2,guest_judge,Fontana,Fontana (drag queen),Q119228957
 br-02,3,guest_judge,Bielo Pereira,,
