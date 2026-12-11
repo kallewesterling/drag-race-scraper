@@ -65,6 +65,15 @@
     const s = drBy('seasons', 'season_id').get(sid);
     return s ? s.label : sid;
   };
+  // a franchise's name, short: "RuPaul's Drag Race" -> "US", "Canada's Drag Race: Canada vs. the World" -> "Canada vs the World"
+  window.drFranchiseShort = (n) => n.replace(/^RuPaul's /, '').replace(/^Canada's Drag Race: /, '').replace(/^Canada's Drag Race/, 'Canada')
+    .replace(/^Drag Race: /, '').replace(/^Drag Race (Philippines|México): /, '').replace(/^Drag Race /, '').replace(/ vs\. the World$/i, ' vs the World').replace(/^Drag Race$/, 'US');
+  // a season, short with its franchise: "US 6", "All Stars 4", "UK vs the World 1"
+  window.drSeasonTag = (sid) => {
+    const s = drBy('seasons', 'season_id').get(sid);
+    if (!s) return sid;
+    return `${drFranchiseShort(s.franchise)}${s.number != null ? ` ${s.number}` : ''}`;
+  };
   window.drSeasonShort = (sid) => {
     const s = drBy('seasons', 'season_id').get(sid);
     if (!s) return sid;

@@ -863,3 +863,13 @@ there is one copy of them; runtime.js re-reads the chart colours and redraws on
 
 **Why.** Kalle asked for a switcher. Without JavaScript the page stays light, but the
 dashboard needs JavaScript for everything else anyway.
+
+## 2026-12-11 · "Every winner" gallery; joint winners named in the seasons export
+
+**Decision.** The Overview gets a gallery of every crowned queen (faces in gold rings, newest
+first, the newest 18 with a button for all), read from `season_records` so All Stars 4's two
+winners both appear. Building it showed that `web/data/seasons.json` had no winner for All
+Stars 4 (its `winner_queen_id` is null because two queens won), so its season page said
+"Still airing". The export now names joint winners ("Monét X Change, Trinity the Tuck");
+`winner_id` stays null for them, as in the `seasons` table. Short season tags ("US 6", "UK vs
+the World 1") now come from one shared helper (`drFranchiseShort`, `drSeasonTag`).

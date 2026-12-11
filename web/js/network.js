@@ -164,8 +164,7 @@
     },
   });
 
-  const shortName = (n) => n.replace(/^RuPaul's /, '').replace(/^Canada's Drag Race: /, '').replace(/^Canada's Drag Race/, 'Canada')
-    .replace(/^Drag Race: /, '').replace(/^Drag Race (Philippines|México): /, '').replace(/^Drag Race /, '').replace(/ vs\. the World$/i, ' vs the World').replace(/^Drag Race$/, 'US');
+  const shortName = (n) => drFranchiseShort(n);
 
   // keep labels inside the chart; a label that collides with an earlier one (or a dot)
   // tries the other places in turn, and is hidden if none is free (the tooltip names it)

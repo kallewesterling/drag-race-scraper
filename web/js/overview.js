@@ -428,4 +428,48 @@
   };
   dash.draw('songs', songTable('song'));
   dash.draw('artists', songTable('artist'));
+
+  // ---------- every winner: a gallery of faces in gold rings, in broadcast order
+  const winners = () => {
+    const recs = dash.data('season_records'), ss = dash.data('seasons');
+    if (recs.status !== 'ok' || ss.status !== 'ok') return null;
+    const sBy = drBy('seasons', 'season_id');
+    return recs.data.filter((r) => r.is_winner && sBy.has(r.season_id))
+      .map((r) => ({ ...r, s: sBy.get(r.season_id) }))
+      .sort((a, b) => d3.descending(a.s.premiere_date, b.s.premiere_date) || d3.ascending(a.season_id, b.season_id) || d3.ascending(a.name, b.name));
+  };
+  const GALLERY_FIRST = 18;   // the newest; a button shows the rest
+  let galleryAll = false;
+  dash.draw('winners-gallery', (el) => {
+    const ws = winners();
+    drMessage(el, ws ? 'ok' : drReady('season_records', 'seasons'), 'The winners');
+    el.querySelectorAll('a, .dr-gallery-more').forEach((n) => n.remove());
+    if (!ws) return;
+    const shown = galleryAll ? ws : ws.slice(0, GALLERY_FIRST);
+    el.append(...shown.map((w) => {
+      const a = drLink('', { tab: 'seasons', season: w.season_id }, 'dr-gallery-item');
+      a.replaceChildren();
+      const name = document.createElement('span'); name.className = 'dr-gallery-name'; name.textContent = w.name;
+      const where = document.createElement('span'); where.className = 'dr-gallery-season'; where.textContent = `${drSeasonTag(w.season_id)} · ${w.s.year}`;
+      a.append(drPortrait(w.queen_id, w.name, 'md', { gold: true }), name, where);
+      a.title = `${w.name}, winner of ${drSeasonLabel(w.season_id)}`;
+      return a;
+    }));
+    if (ws.length > GALLERY_FIRST) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'dr-button dr-gallery-more';
+      b.textContent = galleryAll ? 'Show only the newest' : `Show all ${ws.length} winners`;
+      b.setAttribute('aria-expanded', String(galleryAll));
+      b.onclick = () => { galleryAll = !galleryAll; dash.setParams({}); if (!galleryAll) el.scrollIntoView({ block: 'start' }); };
+      el.append(b);
+    }
+  });
+  dash.draw('winners-gallery-note', (el) => {
+    const ws = winners();
+    if (!ws) { el.textContent = ''; return; }
+    const multi = d3.rollups(ws, (v) => v.length, (w) => w.queen_id).filter(([, n]) => n > 1);
+    const named = multi.map(([id, n]) => `${ws.find((w) => w.queen_id === id).name} (${n})`);
+    const ties = d3.rollups(ws, (v) => v.length, (w) => w.season_id).filter(([, n]) => n > 1).map(([sid]) => drSeasonLabel(sid));
+    el.textContent = `${ws.length} crowns.` + (named.length ? ` Won more than one: ${named.join(', ')}.` : '')
+      + (ties.length ? ` Shared crowns: ${ties.join(', ')}.` : '') + ' Photos: Wikimedia Commons; credits on each queen\'s page.';
+  });
 })();
