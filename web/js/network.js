@@ -304,6 +304,7 @@
     // ring 2: the queens they faced (one step further), attached to the first opponent who faced them
     const ring2 = new Map();
     ring1.forEach((o) => touching(o.id).forEach((e) => { const x = other(e, o.id); if (!inner.has(x) && !ring2.has(x)) ring2.set(x, { id: x, parent: o.id }); }));
+    if (!el.clientWidth) return;   // hidden (the queen search's results are showing): drawn when shown
     const W = el.clientWidth, narrow = W < 560, H = narrow ? 380 : 460, cx = W / 2, cy = H / 2;
     const R1 = Math.min(W, H) * (narrow ? 0.22 : 0.25), R2 = Math.min(W / 2 - 16, H / 2 - 16, R1 * 1.75);
     const pos = new Map([[me, { x: cx, y: cy }]]);

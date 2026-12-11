@@ -63,3 +63,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - Photo review: queen_photo items in the review app (38 queens with a Commons category), picks go into queen_images (source=reviewed); queue remade.
 - docs/todo.md started: check Perla's photo (a two-person shot).
 - Tabs: the selected tab is a pill (the underline doubled the pride stripe).
+- Queen search by description (ask-engine.js): rules, chips, 'not understood' notes; ?find= in the URL; test_ask_engine.
