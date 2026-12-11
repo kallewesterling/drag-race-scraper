@@ -139,6 +139,11 @@
        "dc:description": "a list, written as a JSON array"
       },
       "dc:description": "Wikidata items (http://www.wikidata.org/entity/<id>), a JSON array; null where an item was not found or not of the right kind"
+     },
+     {
+      "name": "miss_congeniality_note",
+      "titles": "miss_congeniality_note",
+      "datatype": "string"
      }
     ],
     "aboutUrl": "https://westerling.nu/the-werkroom/?tab=seasons&season={season_id}",

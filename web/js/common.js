@@ -197,6 +197,16 @@
   };
 
   // ---------- tiles: drTiles(el, [[label, value | Node], ...])
+  // a value with a footnote: the text, then a "†" that carries the note for screen readers and hover
+  window.drNoted = (text, note) => {
+    const span = document.createElement('span'); span.append(text);
+    if (note) {
+      const m = document.createElement('sup'); m.className = 'dr-fn'; m.textContent = '†';
+      m.title = note; m.setAttribute('aria-label', `Note: ${note}`); span.append(m);
+    }
+    return span;
+  };
+
   window.drTiles = (el, items) => {
     el.replaceChildren(...items.map(([label, value]) => {
       const card = document.createElement('div'); card.className = 'dr-card';

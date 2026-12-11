@@ -114,6 +114,7 @@ def main() -> None:
                -- "Miss C" (the build maps the award code "MC" to it; see docs/decisions.md)
                (SELECT string_agg(DISTINCT q3.name, ', ' ORDER BY q3.name) FROM results r JOIN queens q3 USING (queen_id)
                   WHERE r.season_id = s.season_id AND r.award = 'Miss C') AS miss_congeniality,
+               s.miss_congeniality_note,
                (SELECT count(*) FROM lipsyncs l WHERE l.season_id = s.season_id) AS n_lipsyncs,
                (SELECT count(DISTINCT p.lipsync_id) FROM lipsync_participants p JOIN lipsyncs l USING (lipsync_id)
                   WHERE l.season_id = s.season_id AND p.result IN ('tie_won', 'tie_lost')) AS n_ties,

@@ -53,7 +53,7 @@
       { key: 'n_episodes', label: 'Episodes', num: true },
       { key: 'winner', label: 'Winner', cell: (s) => (s.winner ? drQueenLink(s.winner_id, s.winner) : (s.airing ? 'airing' : '–')) },
       { key: 'runner_up', label: 'Runner-up' },
-      { key: 'miss_congeniality', label: 'Miss Congeniality' },
+      { key: 'miss_congeniality', label: 'Miss Congeniality', cell: (s) => (s.miss_congeniality ? drNoted(s.miss_congeniality, s.miss_congeniality_note) : '–') },
       { key: 'winner_wins', label: 'Winner’s wins', num: true },
       { key: 'winner_bottoms', label: 'Winner’s bottoms', num: true },
       { key: 'n_lipsyncs', label: 'Lip syncs', num: true },
@@ -61,6 +61,13 @@
       { key: 'favourite_share', label: 'Winner favourite from', num: true,
         cell: (s) => (s.favourite_from === undefined ? '–' : s.favourite_from == null ? 'finale' : `ep. ${s.favourite_from}`) },
     ], { sort: 'premiere_date', dir: 1 });
+  });
+
+  dash.draw('franchise-missc-note', (el) => {
+    const noted = (seasonsOf() || []).filter((s) => s.miss_congeniality && s.miss_congeniality_note);
+    el.replaceChildren(...noted.map((s) => {
+      const p = document.createElement('p'); p.textContent = `† ${s.label}: ${s.miss_congeniality_note}`; return p;
+    }));
   });
 
   // how each winner got there: her placements, counted

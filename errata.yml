@@ -57,3 +57,22 @@ confirm:
   - season_id: us-03
     check: "eliminated without lip syncing"
     why: Alexis Mateo was cut by the judges at the final three (episode 15 summary).
+
+# notes: shown with a field on the site (a "†" and the note). Used for Miss Congeniality
+#        titles given off the show; the answers themselves are in review/answers.jsonl.
+notes:
+  - season_id: nl-01
+    field: miss_congeniality
+    note: Voted by the queens on the official reunion podcast after the season, not on the show.
+  - season_id: ca-01
+    field: miss_congeniality
+    note: Voted by the queens after the season; never announced on the show.
+  - season_id: du-01
+    field: miss_congeniality
+    note: Voted by the queens on Drag Race Yearbook, not on the show.
+  - season_id: uk-vtw-01
+    field: miss_congeniality
+    note: A three-way tie, voted by the queens on Drag Race Yearbook, not on the show.
+  - season_id: du-vtw-01
+    field: miss_congeniality
+    note: Voted by the queens during filming; the moment was never broadcast.

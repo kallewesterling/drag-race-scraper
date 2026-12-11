@@ -710,3 +710,12 @@ Canada 7 (still airing) skipped. UK vs the World 1: a three-way tie, Cheryl Hole
 and Jujubee, voted by their castmates on *Drag Race Yearbook*, not on the show; recorded as a
 tie at Kalle's request, the answer's note saying it was a Yearbook vote (a Miss
 Congeniality answer may name several queens: "id1,id2,id3"). Kalle's notes cite Google AI summaries; they are kept as given.
+
+## 2026-12-11 · A footnote for Miss Congeniality given off the show
+
+**Decision.** Seasons whose Miss Congeniality was voted off the show (after the season, on
+*Drag Race Yearbook*, or never broadcast: Holland 1, Canada 1, Down Under 1, UK vs the World
+1, Down Under vs the World 1) carry `seasons.miss_congeniality_note`, from a new `notes`
+section of `errata.yml`. The site shows a "†" after the name (season tiles, the queens
+table's badge, the franchise table) and the note in words below, not only on hover, so it
+works on phones. The build warns if an answer sets a Miss Congeniality and no note exists.
