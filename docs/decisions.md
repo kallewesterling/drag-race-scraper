@@ -873,3 +873,10 @@ Stars 4 (its `winner_queen_id` is null because two queens won), so its season pa
 "Still airing". The export now names joint winners ("Monét X Change, Trinity the Tuck");
 `winner_id` stays null for them, as in the `seasons` table. Short season tags ("US 6", "UK vs
 the World 1") now come from one shared helper (`drFranchiseShort`, `drSeasonTag`).
+## 2026-12-11 · A share card (og:image)
+
+**Decision.** Links to the site now show a 1200×630 preview card (`web/og.png`, with Open
+Graph and Twitter tags): the title in Abril Fatface, the pride stripe, a gold sparkle and a
+one-line description. It has no numbers (so it never goes stale) and no photos (which would
+need credits a preview can't carry). Its source is `tools/share-card/card.html`; re-render
+with `tools/share-card/render.py`.
