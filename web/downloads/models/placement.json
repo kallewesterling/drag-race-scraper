@@ -1,7 +1,7 @@
 {
  "meta": {
   "method": "A: rank-ordered (Plackett-Luce) conditional logit on smoothed track-record rates, plus a winner-only conditional logit; B: conditional logit for the season winner among the queens remaining after each episode, on record counts so far; C: A and B refitted with progress-table codes only; D: logistic regression with season-clustered errors. All evaluated leave-one-season-out.",
-  "fitted_at": "2026-12-11T12:03:58+00:00",
+  "fitted_at": "2026-12-11T12:31:04+00:00",
   "data_date": "2026-12-09",
   "n_queen_seasons": 1039,
   "n_queen_seasons_main": 757,
@@ -56338,80 +56338,80 @@
   "coefficients": [
    {
     "name": "rank_pct",
-    "estimate": -2.1383,
-    "lo": -2.8922,
-    "hi": -1.3844,
+    "estimate": -2.1434,
+    "lo": -2.8935,
+    "hi": -1.3933,
     "meaning": "relative final placement (0 = winner, 1 = first out); log-odds (odds ratio 0.12)"
    },
    {
     "name": "won_season",
-    "estimate": -2.2166,
-    "lo": -3.1387,
-    "hi": -1.2946,
+    "estimate": -2.2097,
+    "lo": -3.1335,
+    "hi": -1.286,
     "meaning": "won her season; log-odds (odds ratio 0.11)"
    },
    {
     "name": "win_rate",
-    "estimate": -1.0719,
-    "lo": -3.628,
-    "hi": 1.4841,
-    "meaning": "share of competitive episodes won (smoothed); log-odds (odds ratio 0.34)"
+    "estimate": -1.0615,
+    "lo": -3.6259,
+    "hi": 1.5029,
+    "meaning": "share of competitive episodes won (smoothed); log-odds (odds ratio 0.35)"
    },
    {
     "name": "bottom_rate",
-    "estimate": -0.1946,
-    "lo": -2.6508,
-    "hi": 2.2615,
-    "meaning": "share of competitive episodes in the bottom (smoothed); log-odds (odds ratio 0.82)"
+    "estimate": -0.1782,
+    "lo": -2.6305,
+    "hi": 2.2741,
+    "meaning": "share of competitive episodes in the bottom (smoothed); log-odds (odds ratio 0.84)"
    },
    {
     "name": "miss_congeniality",
-    "estimate": 0.6213,
-    "lo": -0.0513,
-    "hi": 1.294,
-    "meaning": "named Miss Congeniality; log-odds (odds ratio 1.86)"
+    "estimate": 0.7359,
+    "lo": 0.0484,
+    "hi": 1.4234,
+    "meaning": "named Miss Congeniality; log-odds (odds ratio 2.09)"
    },
    {
     "name": "age_z",
-    "estimate": -0.0546,
-    "lo": -0.2643,
-    "hi": 0.1551,
-    "meaning": "age at filming, standardised; log-odds (odds ratio 0.95)"
+    "estimate": -0.0595,
+    "lo": -0.2696,
+    "hi": 0.1505,
+    "meaning": "age at filming, standardised; log-odds (odds ratio 0.94)"
    },
    {
     "name": "franchise_uk",
-    "estimate": -0.7976,
-    "lo": -1.8417,
-    "hi": 0.2465,
+    "estimate": -0.7932,
+    "lo": -1.8384,
+    "hi": 0.2521,
     "meaning": "UK franchise (vs. US); log-odds (odds ratio 0.45)"
    },
    {
     "name": "franchise_ca",
-    "estimate": -0.7361,
-    "lo": -1.5423,
-    "hi": 0.0701,
+    "estimate": -0.7411,
+    "lo": -1.5488,
+    "hi": 0.0667,
     "meaning": "Canada franchise (vs. US); log-odds (odds ratio 0.48)"
    },
    {
     "name": "franchise_other",
-    "estimate": -1.2139,
-    "lo": -2.1077,
-    "hi": -0.3201,
-    "meaning": "any other franchise (vs. US); log-odds (odds ratio 0.30)"
+    "estimate": -1.2233,
+    "lo": -2.1176,
+    "hi": -0.3289,
+    "meaning": "any other franchise (vs. US); log-odds (odds ratio 0.29)"
    },
    {
     "name": "log_years",
-    "estimate": 0.4338,
-    "lo": -0.3257,
-    "hi": 1.1933,
+    "estimate": 0.4321,
+    "lo": -0.3288,
+    "hi": 1.193,
     "meaning": "log of years from premiere to the data date (exposure); log-odds (odds ratio 1.54)"
    }
   ],
   "cv": {
    "scheme": "leave-one-season-out",
-   "auc": 0.7185,
+   "auc": 0.7196,
    "auc_rank_only": 0.564,
-   "brier": 0.1998,
+   "brier": 0.1996,
    "brier_base_rate": 0.2292,
    "base_rate": 0.3557,
    "cast_share_by_placement": {
@@ -56432,7 +56432,7 @@
      "n": 259
     }
    },
-   "cast_share_miss_congeniality": 0.5135
+   "cast_share_miss_congeniality": 0.5263
   },
   "n": 537,
   "n_cast": 191,
@@ -56502,9 +56502,9 @@
   },
   {
    "title": "Who gets invited back",
-   "text": "191 of 537 main-season queens (seasons at least 3 years old) were later cast in an All Stars or versus season. Held-out AUC 0.72 (final placement alone: 0.56). Miss Congeniality winners were cast 51% of the time.",
+   "text": "191 of 537 main-season queens (seasons at least 3 years old) were later cast in an All Stars or versus season. Held-out AUC 0.72 (final placement alone: 0.56). Miss Congeniality winners were cast 53% of the time.",
    "numbers": {
-    "auc": 0.7185,
+    "auc": 0.7196,
     "auc_rank_only": 0.564,
     "base_rate": 0.3557,
     "share_winner": 0.1522,

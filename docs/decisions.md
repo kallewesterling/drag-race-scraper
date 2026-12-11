@@ -593,7 +593,7 @@ finale; leave out queens cast back within 15 months; don't use follower counts o
 sitelinks (recorded now, after any casting).
 
 **Result.** The signal is having an article at all (odds × 19, held-out AUC 0.71 → 0.79),
-not how much it was read (× 0.79 per tenfold). Not added to the published casting model
+not how much it was read (× 0.78 per tenfold). Not added to the published casting model
 (D), which covers seasons back to 2009: pageviews start in 2015. Reported beside it.
 
 **Caveat accepted.** Articles deleted since are invisible and probably belonged to queens
@@ -687,3 +687,24 @@ else does not (UK 3: Anubis, a PopBuzz poll). UK 1 and 2: none, as the fan wiki 
 **Consequence.** Both seasons are in the casting model; its numbers shift a little (docs
 updated). Eleven seasons are still unknown after Wikipedia in eight languages and the fan
 wiki: blank, "not recorded".
+
+## 2026-12-11 · Spelling variants as review candidates
+
+**Decision.** For guest judges and lip sync artists without a Wikidata item, the review
+queue also runs Wikidata's fuzzy full-text search ("Name~") and offers a person whose
+label is a near spelling of the name: same number of words, at least 90 % alike
+(`close()` in `tools/review/make_queue.py`). They are marked "≈ spelled …", come after exact
+matches, pass the same age rule, and are never linked without an answer. Items described as
+researchers or scientists (bulk imports) are never offered for a judge.
+
+**Why.** English Wikipedia spells Luca Tommassini "Tomassini"; the prefix search only found
+a businessman. At 85 % the fuzzy search offered three wrong people (Nicholas Hubbard for
+Nicholas Huchard and the like); at 90 % none of those, while Tomassini/Tommassini is 97 %.
+
+## 2026-12-11 · Kalle's Miss Congeniality answers from the app
+
+Down Under 1: Anita Wigl'it, voted by her fellow queens on *Drag Race Yearbook* (June 2021),
+counted under the "voted by the season's own queens" rule. The Switch 2, Down Under 2–4,
+UK 4 and 5, Sweden 1 and Brazil 2: none (unofficial fan or magazine titles not counted).
+UK vs the World 1 (a three-way Yearbook tie: Cheryl Hole, Janey Jacké, Jujubee) and Canada 7
+(still airing) skipped. Kalle's notes cite Google AI summaries; they are kept as given.

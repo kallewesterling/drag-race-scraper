@@ -1,7 +1,7 @@
 {
  "meta": {
   "method": "J. The record. The lip sync model (lipsync_model.py) gives each queen a strength and\n   finds they barely differ. Here its Bradley-Terry fit gets one more covariate: the\n   difference between the two queens' track-record scores *before that episode*, the win\n   model's score (placement_model.py B, the shared fit: wins, highs, lows and bottoms\n   so far, weighted). If judges keep the queen they rate higher, the better record should\n   win more often than lip sync strength alone says. Tested on the lip sync model's own\n   time split (fit on seasons premiering before 2023, tested on the rest).\nK. The song. For songs used in at least MIN_USES decided two-queen lip syncs, does the\n   share won by the queen with the better record differ between songs more than chance?\n   A permutation test (song labels shuffled among those lip syncs, 5,000 times, fixed seed)\n   on the spread of those shares (a chi-square statistic).\n\nWrites output/analysis/lipsync_extras.json. Deterministic.",
-  "fitted_at": "2026-12-11T12:06:15+00:00",
+  "fitted_at": "2026-12-11T12:33:21+00:00",
   "n_pairs": 1087,
   "pairs_without_record": 27,
   "prior_sd": 0.05,

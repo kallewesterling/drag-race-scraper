@@ -20,6 +20,7 @@ session to apply. Items already answered are left out by the server, not here.
 
 from __future__ import annotations
 
+import difflib
 import json
 import re
 import sys
@@ -60,7 +61,35 @@ def search(s, terms: set[str]) -> dict[str, list[dict]]:
             print(f"  searched {i + 1} of {len(todo)}", flush=True)
             SEARCH_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
     SEARCH_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
-    return cache
+    return {k: v for k, v in cache.items() if not k.startswith("~")}   # "~" keys: fuzzy_search
+
+
+def fuzzy_search(s, terms: set[str]) -> dict[str, list[str]]:
+    """Wikidata full-text search with fuzzy terms ("Name~"): finds spelling variants that the
+    prefix search misses (Luca Tomassini -> Luca Tommassini). Cached like search()."""
+    cache = json.loads(SEARCH_CACHE.read_text()) if SEARCH_CACHE.exists() else {}
+    todo = sorted(t for t in terms if t and "~" + t not in cache)
+    for i, t in enumerate(todo):
+        r = s.get(API, params={"action": "query", "list": "search", "srsearch": f"{t}~", "srlimit": 10,
+                               "srnamespace": 0, "format": "json"}, timeout=30)
+        r.raise_for_status()
+        cache["~" + t] = [h["title"] for h in r.json().get("query", {}).get("search", [])]
+        time.sleep(0.1)
+        if i % 50 == 49:
+            print(f"  fuzzy-searched {i + 1} of {len(todo)}", flush=True)
+            SEARCH_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
+    SEARCH_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
+    return {t: cache.get("~" + t, []) for t in terms if t}
+
+
+def close(a: str, b: str) -> bool:
+    """A different spelling of the same name: same number of words, nearly the same letters."""
+    a, b = norm_name(a or ""), norm_name(b or "")
+    return a != b and len(a.split()) == len(b.split()) and difflib.SequenceMatcher(None, a, b).ratio() >= 0.9
+
+
+# bulk-imported scholarly items: never a guest judge
+SCHOLAR = re.compile(r"researcher|orcid|scientist|scholar|professor|academic", re.I)
 
 
 def entities(s, ids: set[str]) -> dict[str, dict]:
@@ -159,7 +188,8 @@ def main():
     s = session()
     print("searching Wikidata…", flush=True)
     found = search(s, {n for n, *_ in judges} | {t for t, *_ in songs} | {a for a, _ in artists})
-    cand_ids = {c["id"] for v in found.values() for c in v}
+    fuzzy = fuzzy_search(s, {n for n, *_ in judges} | {a for a, _ in artists})
+    cand_ids = {c["id"] for v in found.values() for c in v} | {c for v in fuzzy.values() for c in v}
     kinds = wikidata.kinds(cand_ids)
     ents = entities(s, {c for c in cand_ids if {"performer", "musical_work"} & set(kinds.get(c, []))})
     perf_ids = {p for e in ents.values() for p in claim_ids(e, "P175")}
@@ -183,13 +213,26 @@ def main():
                 continue
             cands.append(c["id"])
         cands.sort(key=lambda c: -fame(ents.get(c, {})))
+        spelled = {}
+        for c in fuzzy.get(name, []):   # spelling variants, after the exact matches
+            e = ents.get(c, {})
+            if c in cands or "performer" not in kinds.get(c, []) or not close(label(e), name) \
+                    or SCHOLAR.search((e.get("descriptions", {}).get("en") or {}).get("value", "")):
+                continue
+            why = implausible(e, first_air, last_air) if first_air else None
+            if why:
+                ruled_out.append(f"{name}: {c} ({why})")
+                continue
+            cands.append(c)
+            spelled[c] = label(e)
         if not cands:
             continue
         items.append({"id": f"judge:{norm_name(name)}", "kind": "judge", "title": name,
                       "question": "Which Wikidata item is this guest judge?",
                       "context": [f"Judged {n} episode{'s' if n > 1 else ''}: " + ", ".join(seasons[x] for x in sids)],
                       "links": [{"label": f"{seasons[sids[0]]} on Wikipedia", "url": wp(sids[0])}],
-                      "options": [option(c) for c in cands], "none": "None of these"})
+                      "options": [option(c, f"≈ spelled “{spelled[c]}”" if c in spelled else "") for c in cands],
+                      "none": "None of these"})
     for title, artist, ids, artist_qids in songs:
         aq = {a for a in (artist_qids or []) if a}
         cands = []
@@ -224,6 +267,11 @@ def main():
         cands = sorted((c["id"] for c in found.get(artist, []) if "performer" in kinds.get(c["id"], [])
                         and same(c["label"], artist) and MUSIC.search(c.get("description") or "")),
                        key=lambda c: -fame(ents.get(c, {})))
+        desc = lambda c: (ents.get(c, {}).get("descriptions", {}).get("en") or {}).get("value", "")
+        spelled = {c: label(ents.get(c, {})) for c in fuzzy.get(artist, [])
+                   if c not in cands and "performer" in kinds.get(c, []) and close(label(ents.get(c, {})), artist)
+                   and MUSIC.search(desc(c))}
+        cands += list(spelled)
         if not cands:
             continue
         sids = sorted({i.rsplit("-e", 1)[0] for i in ids})
@@ -231,7 +279,8 @@ def main():
                       "question": "Which Wikidata item is this lip sync artist?",
                       "context": [f"{len(ids)} lip sync{'s' if len(ids) > 1 else ''}: " + ", ".join(seasons[x] for x in sids)],
                       "links": [{"label": f"{seasons[sids[0]]} on Wikipedia", "url": wp(sids[0])}],
-                      "options": [option(c) for c in cands], "none": "None of these"})
+                      "options": [option(c, f"≈ spelled “{spelled[c]}”" if c in spelled else "") for c in cands],
+                      "none": "None of these"})
 
     # ---------- queens linked by hand, and queens with two items
     import yaml
