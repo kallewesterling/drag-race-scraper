@@ -1,12 +1,23 @@
 /* Design tokens: type, spacing and colour, light and dark.
-   The chart colours are a validated categorical palette (colour-blind safe in order);
-   change them only together, and re-check contrast against both surfaces. */
+   The look is festive (hot pink, royal violet, gold; a plum night in dark mode), but the
+   chart colours are still a validated categorical palette: colour-blind safe for adjacent
+   slots, run through the dataviz validator against #ffffff (light) and #1b1320 (dark).
+   Change them only together, and re-run the validator. Series 1 is the "good" colour
+   (a win) and must stay far from --cds-chart-status-critical (red, the "bad" colour).
+   Headings use Abril Fatface (OFL, web/vendor/fonts). */
+
+@font-face { font-family: "Abril Fatface"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(../vendor/fonts/abril-fatface-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Abril Fatface"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(../vendor/fonts/abril-fatface-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 :root {
   color-scheme: light dark;
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: var(--font-sans);
+  --font-display: "Abril Fatface", Didot, "Bodoni 72", "Bodoni MT", Georgia, serif;
 
   --cds-font-size-caption: 13px;
   --cds-font-size-body: 15px;
@@ -24,67 +35,84 @@
   --cds-radius: 8px;
 
   /* surfaces and ink */
-  --color-page: #f9f9f9;
+  --color-page: #fdf5f9;
   --color-bg: #ffffff;
   --color-panel: #ffffff;
-  --color-fg: #191919;
-  --color-fg-muted: #666666;
-  --color-border-line: rgba(11, 11, 11, 0.10);
+  --color-fg: #1d1220;
+  --color-fg-muted: #6f6470;
+  --color-border-line: rgba(80, 20, 60, 0.12);
   --color-bad: #dc3c3d;
-  --color-link: #1b64be;
-  --cds-text-secondary: #666666;
-  --cds-border: rgba(11, 11, 11, 0.10);
+  --color-link: #b0145f;
+  --cds-text-secondary: #6f6470;
+  --cds-border: rgba(80, 20, 60, 0.12);
   --cds-surface-popover: #ffffff;
-  --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --cds-shadow-popover: 0 6px 20px rgba(90, 20, 70, 0.16);
 
   /* chart chrome */
-  --cds-chart-grid: #e7e7e7;
-  --cds-chart-axis: #c2c2c2;
-  --cds-chart-reference: #8a8a8a;
-  --cds-chart-muted: #d4d4d4;
+  --cds-chart-grid: #efe5ec;
+  --cds-chart-axis: #cfc2cc;
+  --cds-chart-reference: #8d7f8b;
+  --cds-chart-muted: #ded3dc;
   --cds-chart-status-critical: #dc3c3d;
   --dr-sent-home: #8e1416;
 
+  /* festive accents (decoration and buttons, not data) */
+  --dr-accent: #d4246f;          /* white text on it: 4.9:1 */
+  --dr-accent-2: #6d33d9;
+  --dr-gold: #e0a400;
+  --dr-glow: rgba(229, 25, 126, 0.10);
+  --dr-pride: linear-gradient(90deg, #e5197e, #f0661c, #e0a400, #2f9a45, #3b87e6, #6d33d9);
+
+  /* metals: a highlight band in the middle of each, swept across by .dr-sheen (decoration only) */
+  --dr-metal-gold: linear-gradient(110deg, #a87400 0%, #d9a520 30%, #e8b830 40%, #fff3c4 50%, #e8b830 60%, #d9a520 70%, #a87400 100%);
+  --dr-metal-silver: linear-gradient(110deg, #7d8591 0%, #b4bac4 30%, #c9ced6 40%, #ffffff 50%, #c9ced6 60%, #b4bac4 70%, #7d8591 100%);
+  --dr-metal-bronze: linear-gradient(110deg, #7a451a 0%, #b06a30 30%, #c27c3e 40%, #ffd7ae 50%, #c27c3e 60%, #b06a30 70%, #7a451a 100%);
+
   /* categorical series, in this order */
-  --series-1: #257de0;
-  --series-2: #f47230;
-  --series-3: #00b894;
-  --series-4: #f2a600;
-  --series-5: #ee7fac;
-  --series-6: #008a17;
-  --series-7: #6a4ce2;
-  --series-8: #ec4647;
+  --series-1: #6d33d9;
+  --series-2: #e5197e;
+  --series-3: #e09b00;
+  --series-4: #0f8f84;
+  --series-5: #f0661c;
+  --series-6: #3b87e6;
+  --series-7: #a0368a;
+  --series-8: #2f9a45;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-page: #0b0b0b;
-    --color-bg: #191919;
-    --color-panel: #191919;
-    --color-fg: #efefef;
-    --color-fg-muted: #9c9c9c;
-    --color-border-line: rgba(255, 255, 255, 0.10);
+    --color-page: #120b15;
+    --color-bg: #1b1320;
+    --color-panel: #1b1320;
+    --color-fg: #f6eef6;
+    --color-fg-muted: #a99aab;
+    --color-border-line: rgba(255, 190, 235, 0.13);
     --color-bad: #eb6263;
-    --color-link: #84b9f3;
-    --cds-text-secondary: #9c9c9c;
-    --cds-border: rgba(255, 255, 255, 0.10);
-    --cds-surface-popover: #222222;
-    --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.5);
+    --color-link: #ff8cc6;
+    --cds-text-secondary: #a99aab;
+    --cds-border: rgba(255, 190, 235, 0.13);
+    --cds-surface-popover: #261b2c;
+    --cds-shadow-popover: 0 6px 20px rgba(0, 0, 0, 0.6);
 
-    --cds-chart-grid: #303030;
-    --cds-chart-axis: #474747;
-    --cds-chart-reference: #7a7a7a;
-    --cds-chart-muted: #4a4a4a;
+    --cds-chart-grid: #2e2333;
+    --cds-chart-axis: #4a3d50;
+    --cds-chart-reference: #85778a;
+    --cds-chart-muted: #4a3d4f;
     --cds-chart-status-critical: #dc3c3d;
     --dr-sent-home: #b81f22;
 
-    --series-1: #338ced;
-    --series-2: #e76624;
-    --series-3: #00a888;
-    --series-4: #d28e05;
-    --series-5: #e24d8b;
-    --series-6: #0aac23;
-    --series-7: #9887ef;
-    --series-8: #eb6263;
+    --dr-accent: #d4246f;
+    --dr-accent-2: #7a45e6;
+    --dr-gold: #f2c14e;
+    --dr-glow: rgba(240, 64, 154, 0.16);
+
+    --series-1: #8f63f5;
+    --series-2: #f0409a;
+    --series-3: #c98a0a;
+    --series-4: #14a395;
+    --series-5: #ec6a2a;
+    --series-6: #4a95ec;
+    --series-7: #c25bb0;
+    --series-8: #34a853;
   }
 }

@@ -44,7 +44,7 @@
     if (!q) { el.replaceChildren(); return; }
     const rs = records();
     drTiles(el, [
-      ['Seasons', q.n_seasons], ['Titles', q.n_titles], ['Best placement', drRankText(q.best_rank)],
+      ['Seasons', q.n_seasons], ['Titles', q.n_titles, q.n_titles ? 'gold' : null], ['Best placement', drRankText(q.best_rank), drMetal(q.best_rank)],
       ['Challenge wins', q.challenge_wins], ['Times in the bottom', d3.sum(rs, (r) => r.bottoms)],
       ['Lip syncs won–lost', `${q.lipsync_wins}–${q.lipsync_losses}`],
     ]);

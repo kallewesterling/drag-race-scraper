@@ -41,8 +41,8 @@
     if (!r) { el.replaceChildren(); return; }
     const d = (x) => (x ? new Date(x).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '…');
     drTiles(el, [
-      ['Winner', r.winner ? drQueenLink(r.winner_id, r.winner) : 'Still airing'],
-      ['Runner-up', r.runner_up || '–'],
+      ['Winner', r.winner ? drQueenLink(r.winner_id, r.winner) : 'Still airing', r.winner ? 'gold' : null],
+      ['Runner-up', r.runner_up || '–', r.runner_up ? 'silver' : null],
       ['Miss Congeniality', r.miss_congeniality ? drNoted(r.miss_congeniality, r.miss_congeniality_note) : '–'],
       ['Aired', `${d(r.premiere_date)} – ${d(r.finale_date)}`],
       ['Lip syncs', `${r.n_lipsyncs}${r.n_ties ? ` (${r.n_ties} tied)` : ''}`],

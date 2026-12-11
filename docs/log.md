@@ -51,3 +51,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - Phones: links in tables and records lists open a summary sheet with an 'Open …' button (common.js, capture-phase click handler); desktop unchanged.
 - Networks: degrees of separation and the franchise network on the Overview, a lip sync web on queen pages (web/js/network.js); checked on phone and desktop with Playwright.
 - Lip sync web: deeper red with a ring for the opponent whose win sent her home.
+- Festive restyle (tokens.css, dashboard.css, Abril Fatface), new validated chart palette; title now 'The Werkroom: Drag Race in Data'. Shimmering gold, silver and bronze on medal tiles and gold decoration.

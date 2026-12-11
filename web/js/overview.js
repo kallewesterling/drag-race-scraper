@@ -320,7 +320,7 @@
   const returnKeys = [['as_only', 'All Stars only'], ['both', 'All Stars and versus'], ['vs_only', 'Versus only']];
   dash.draw('returns-legend', (el) => el.replaceChildren(...returnKeys.map(([, label], i) => {
     const s = document.createElement('span'); const sw = document.createElement('i');
-    sw.className = 'dr-swatch'; sw.style.background = dash.colors[[0, 6, 1][i]];
+    sw.className = 'dr-swatch'; sw.style.background = dash.colors[[1, 5, 2][i]];
     s.append(sw, document.createTextNode(label)); return s;
   })));
   dash.draw('returns', (el) => {
@@ -347,7 +347,7 @@
       returnKeys.forEach(([k], i) => {
         if (!r[k]) return;
         d3.select(this).append('rect').attr('x', x(x0) + (x0 ? 1 : 0)).attr('y', top).attr('height', row - top - 4)
-          .attr('width', Math.max(1, x(x0 + r[k]) - x(x0) - (x0 ? 1 : 0))).attr('rx', 2).style('fill', dash.colors[[0, 6, 1][i]]);
+          .attr('width', Math.max(1, x(x0 + r[k]) - x(x0) - (x0 ? 1 : 0))).attr('rx', 2).style('fill', dash.colors[[1, 5, 2][i]]);
         x0 += r[k];
       });
     });

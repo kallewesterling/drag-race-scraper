@@ -1,5 +1,5 @@
 {
-  "title": "The Werkroom: Drag Race in data",
+  "title": "The Werkroom: Drag Race in Data",
   "upload_type": "dataset",
   "description": "<p>Every season of every <i>Drag Race</i> franchise, scraped from English Wikipedia into linked tables (seasons, episodes, queens with one id across franchises, placements, lip syncs, judges, challenges, episode summaries), with models of final placement, All Stars casting and lip sync strength. Queens, seasons and franchises are linked to Wikidata; the CSV tables come with W3C CSV on the Web metadata. Each release is one build: the data follow Wikipedia, so cite the version you used.</p><p>Browse it at <a href=\"https://westerling.nu/the-werkroom/\">westerling.nu/the-werkroom</a>; the data are in <code>web/downloads/</code>.</p>",
   "creators": [{"name": "Westerling, Kalle"}],

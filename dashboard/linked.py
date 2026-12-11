@@ -18,7 +18,7 @@ from pathlib import Path
 
 SITE = "https://westerling.nu/the-werkroom/"
 REPO = "https://github.com/kallewesterling/the-werkroom"
-TITLE = "The Werkroom: Drag Race in data"
+TITLE = "The Werkroom: Drag Race in Data"
 AUTHOR = {"@type": "Person", "name": "Kalle Westerling", "url": "https://westerling.nu/", "sameAs": "https://github.com/kallewesterling"}
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 WIKIDATA = "http://www.wikidata.org/entity/{%s}"
