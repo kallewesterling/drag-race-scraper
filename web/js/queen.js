@@ -30,6 +30,18 @@
     el.textContent = q ? q.name : '';
   });
 
+  dash.draw('queen-portrait', (el) => {
+    const q = queen();
+    if (!q) { el.replaceChildren(); return; }
+    el.replaceChildren(drPortrait(q.queen_id, q.name, 'lg'));
+  });
+
+  dash.draw('queen-photo-credit', (el) => {
+    const q = queen();
+    const c = q && drPhotoCredit(q.queen_id);
+    if (c) el.replaceChildren(c); else el.replaceChildren();
+  });
+
   dash.draw('queen-caption', (el) => {
     const q = queen();
     if (!q || dash.data('season_records').status !== 'ok') { el.textContent = ''; return; }

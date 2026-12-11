@@ -826,3 +826,27 @@ the heading underlines, and medal tiles, which `drTiles` dresses through an opti
 item: the season's winner (gold) and runner-up (silver), a queen's titles (gold) and her best
 placement (gold, silver or bronze for 1st–3rd). With "reduce motion" set, nothing moves.
 Data marks don't shimmer: a moving fill would pull the eye from the values.
+
+## 2026-12-11 · Queens' faces, from Wikimedia Commons, with their credits
+
+**Decision.** Kalle asked for queens' faces in little circles. Each queen's Wikidata item
+may name a picture (P18) on Wikimedia Commons; the build looks these up (`wikidata.images()`,
+cached weekly) with a 250 px thumbnail, the author and the licence, into a new table
+`queen_images` (390 queens; all freely licensed, mostly CC BY 2.0 and CC BY-SA 4.0: see
+`report.json` `queen_image_licenses`). The site shows them in circles: large on her page,
+with a credit line (author, licence, file page), and small in the lip sync web, the
+degrees-of-separation chain and the phone popup, each with the credit in its tooltip.
+Winners get a shimmering gold ring; queens without a picture get their initials.
+
+**Options considered.** Hosting copies of the images in the repo (no: they're not ours to
+relicense, and the dataset is CC BY-SA while many photos are CC BY or other licences); face
+crops from a face detector (no: heavy, and cropping is a modification some licences ask to be
+noted); the fan wiki's images (no: mostly screenshots of copyrighted TV, not freely licensed).
+
+**Why this way.** The thumbnails are served by Wikimedia itself (hotlinking thumbnails is
+allowed and expected), so the repo holds only links and credits. Attribution: CC licences
+ask for credit "reasonable to the medium"; the full credit is on the queen's page and in
+every picture's tooltip, and the footer says where photos come from. A Commons author given
+only as a web address (often a Flickr profile) is shown as its user name, linked. Tracking
+parameters Commons adds to thumbnail URLs are dropped. The circle crops to the upper part of
+the picture (`object-position: 50% 18%`), where faces usually are in full-length runway photos.

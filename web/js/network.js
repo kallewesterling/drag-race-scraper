@@ -122,7 +122,7 @@
     while (chain[0] !== from) { const [q, sid] = via.get(chain[0]); seasons.unshift(sid); chain.unshift(q); }
     const ol = document.createElement('ol'); ol.className = 'dr-sep';
     chain.forEach((q, i) => {
-      const li = document.createElement('li'); li.className = 'dr-sep-queen'; li.append(drQueenLink(q, g.name.get(q))); ol.append(li);
+      const li = document.createElement('li'); li.className = 'dr-sep-queen'; li.append(drPortrait(q, g.name.get(q), 'sm'), drQueenLink(q, g.name.get(q))); ol.append(li);
       if (i < seasons.length) {
         const s = document.createElement('li'); s.className = 'dr-sep-season dr-muted'; s.append('together in ', drSeasonLink(seasons[i])); ol.append(s);
       }
@@ -331,12 +331,16 @@
       .attr('x1', (n) => pos.get(n.parent).x).attr('y1', (n) => pos.get(n.parent).y).attr('x2', (n) => pos.get(n.id).x).attr('y2', (n) => pos.get(n.id).y)
       .style('stroke', grey).attr('stroke-width', 1).attr('opacity', 0.35);
     // her links: an arrow from winner to loser, shortened to stop at the dot
-    const nodeR = 8;
+    // a queen with a picture is a portrait ringed in her colour; without, a dot
+    const face = (id) => { const f = drFace(id); return f && f.thumb_url ? f : null; };
+    const rOf = (o) => (face(o.id) ? (narrow ? 13 : 15) : 8);
+    const meFace = face(me), meR = meFace ? (narrow ? 22 : 26) : 12;
     const arrow = (o) => {
       const p = pos.get(o.id), dx = p.x - cx, dy = p.y - cy, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len;
       const out = o.won >= o.lost;   // she won (at least as often): arrow points out
-      const [sx, sy, tx, ty] = out ? [cx + ux * 14, cy + uy * 14, p.x - ux * (nodeR + 3), p.y - uy * (nodeR + 3)]
-        : [p.x - ux * (nodeR + 2), p.y - uy * (nodeR + 2), cx + ux * 15, cy + uy * 15];
+      const nodeR = rOf(o);
+      const [sx, sy, tx, ty] = out ? [cx + ux * (meR + 2), cy + uy * (meR + 2), p.x - ux * (nodeR + 3), p.y - uy * (nodeR + 3)]
+        : [p.x - ux * (nodeR + 2), p.y - uy * (nodeR + 2), cx + ux * (meR + 3), cy + uy * (meR + 3)];
       return { sx, sy, tx, ty, both: o.won && o.lost, none: !o.won && !o.lost };
     };
     svg.append('g').selectAll('line').data(ring1).join('line')
@@ -347,21 +351,31 @@
     const g2 = svg.append('g').selectAll('circle').data([...ring2.values()]).join('circle')
       .attr('cx', (n) => pos.get(n.id).x).attr('cy', (n) => pos.get(n.id).y).attr('r', 3.5).style('fill', grey).attr('opacity', 0.7);
     const g1 = svg.append('g').selectAll('g').data(ring1).join('g').attr('transform', (o) => `translate(${pos.get(o.id).x},${pos.get(o.id).y})`);
-    g1.append('circle').attr('r', nodeR).style('fill', tone).style('stroke', 'var(--color-bg)').attr('stroke-width', 2);
+    g1.append('circle').attr('r', rOf).style('fill', tone).style('stroke', 'var(--color-bg)').attr('stroke-width', 2);
+    const clip = (id, rr) => defs.append('clipPath').attr('id', id).append('circle').attr('r', rr);
+    clip('dr-web-clip', (narrow ? 13 : 15) - 3);
+    g1.filter((o) => face(o.id)).append('image').attr('href', (o) => face(o.id).thumb_url).attr('clip-path', 'url(#dr-web-clip)')
+      .attr('x', (o) => -(rOf(o) - 3)).attr('y', (o) => -(rOf(o) - 3)).attr('width', (o) => 2 * (rOf(o) - 3)).attr('height', (o) => 2 * (rOf(o) - 3))
+      .attr('preserveAspectRatio', 'xMidYMin slice');
     // sent her home: an outline ring as well as the colour (dark mode, colour blindness)
-    g1.filter((o) => kind(o) === 'deep').append('circle').attr('r', nodeR + 3).attr('fill', 'none').style('stroke', deep).attr('stroke-width', 1.5);
+    g1.filter((o) => kind(o) === 'deep').append('circle').attr('r', (o) => rOf(o) + 3).attr('fill', 'none').style('stroke', deep).attr('stroke-width', 1.5);
     if (ring1.length <= (narrow ? 10 : 16)) {
       const side = (o) => (narrow ? 0 : Math.cos(o.a) > 0.3 ? 1 : Math.cos(o.a) < -0.3 ? -1 : 0);
       g1.append('text').attr('class', 'dr-axis-label').attr('text-anchor', (o) => ['end', 'middle', 'start'][side(o) + 1])
-        .attr('x', (o) => side(o) * 12).attr('y', (o) => (side(o) ? 4 : Math.sin(o.a) > -0.1 ? 22 : -13))
+        .attr('x', (o) => side(o) * (rOf(o) + 4)).attr('y', (o) => (side(o) ? 4 : Math.sin(o.a) > -0.1 ? rOf(o) + 14 : -(rOf(o) + 5)))
         .style('paint-order', 'stroke').style('stroke', 'var(--color-bg)').attr('stroke-width', 3).text((o) => names.get(o.id));
-      tidyLabels(g1.selectAll('text'), W, [(t, o) => t.attr('text-anchor', 'middle').attr('x', 0).attr('y', Math.sin(o.a) > -0.1 ? -13 : 22)]);
+      tidyLabels(g1.selectAll('text'), W, [(t, o) => t.attr('text-anchor', 'middle').attr('x', 0).attr('y', Math.sin(o.a) > -0.1 ? -(rOf(o) + 5) : rOf(o) + 14)]);
     }
-    svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 12).style('fill', 'var(--color-fg)');
-    svg.append('text').attr('class', 'dr-axis-label').attr('x', cx).attr('y', cy + 26).attr('text-anchor', 'middle').style('font-weight', 600)
+    svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', meR).style('fill', 'var(--color-fg)');
+    if (meFace) {
+      clip('dr-web-clip-me', meR - 3);
+      svg.append('image').attr('href', meFace.thumb_url).attr('clip-path', 'url(#dr-web-clip-me)').attr('transform', `translate(${cx},${cy})`)
+        .attr('x', -(meR - 3)).attr('y', -(meR - 3)).attr('width', 2 * (meR - 3)).attr('height', 2 * (meR - 3)).attr('preserveAspectRatio', 'xMidYMin slice');
+    }
+    svg.append('text').attr('class', 'dr-axis-label').attr('x', cx).attr('y', cy + meR + 14).attr('text-anchor', 'middle').style('font-weight', 600)
       .style('paint-order', 'stroke').style('stroke', 'var(--color-bg)').attr('stroke-width', 3).text(names.get(me));
     const line = (e) => `${drSeasonLabel(e.season_id)}, ep. ${e.episode}${e.song ? `: “${e.song}”` : ''} — ${!e.dir ? 'a tie' : e.from === me ? (e.elim ? 'she won, sending her home' : 'she won') : e.elim ? 'she lost and was sent home' : 'she lost'}`;
-    g1.append('circle').attr('r', 16).attr('fill', 'transparent').style('cursor', 'pointer')
+    g1.append('circle').attr('r', (o) => Math.max(16, rOf(o) + 3)).attr('fill', 'transparent').style('cursor', 'pointer')
       .on('pointermove', (event, o) => tip.show(event, [names.get(o.id), ...o.es.map(line)], { action: 'open her page' }))
       .on('pointerleave', () => tip.hide())
       .on('click', (event, o) => tip.go(event, () => dash.go({ tab: 'queens', queen: o.id })));

@@ -265,6 +265,67 @@
    }
   },
   {
+   "url": "queen_images.csv",
+   "dc:title": "queen_images",
+   "dc:description": "One row per a queen's picture on Wikimedia Commons (from Wikidata), with its author and licence.",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "queen_id",
+      "titles": "queen_id",
+      "datatype": "string",
+      "valueUrl": "https://westerling.nu/the-werkroom/?tab=queens&queen={queen_id}"
+     },
+     {
+      "name": "wikidata_qid",
+      "titles": "wikidata_qid",
+      "datatype": "string",
+      "valueUrl": "http://www.wikidata.org/entity/{wikidata_qid}"
+     },
+     {
+      "name": "image_file",
+      "titles": "image_file",
+      "datatype": "string"
+     },
+     {
+      "name": "thumb_url",
+      "titles": "thumb_url",
+      "datatype": "string"
+     },
+     {
+      "name": "file_page_url",
+      "titles": "file_page_url",
+      "datatype": "string"
+     },
+     {
+      "name": "author",
+      "titles": "author",
+      "datatype": "string"
+     },
+     {
+      "name": "license",
+      "titles": "license",
+      "datatype": "string"
+     },
+     {
+      "name": "license_url",
+      "titles": "license_url",
+      "datatype": "string"
+     }
+    ],
+    "primaryKey": "queen_id",
+    "foreignKeys": [
+     {
+      "columnReference": "queen_id",
+      "reference": {
+       "resource": "queens.csv",
+       "columnReference": "queen_id"
+      }
+     }
+    ]
+   }
+  },
+  {
    "url": "appearances.csv",
    "dc:title": "appearances",
    "dc:description": "One row per one queen in one season (age, hometown, final placement).",

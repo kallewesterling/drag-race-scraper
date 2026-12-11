@@ -128,14 +128,14 @@
   {
    "@type": "DataDownload",
    "name": "drag-race-csv.zip",
-   "description": "All 11 tables as CSV",
+   "description": "All 12 tables as CSV",
    "contentUrl": "https://westerling.nu/the-werkroom/downloads/drag-race-csv.zip",
    "encodingFormat": "application/zip"
   },
   {
    "@type": "DataDownload",
    "name": "drag-race-parquet.zip",
-   "description": "All 11 tables as Parquet",
+   "description": "All 12 tables as Parquet",
    "contentUrl": "https://westerling.nu/the-werkroom/downloads/drag-race-parquet.zip",
    "encodingFormat": "application/zip"
   },
@@ -381,8 +381,14 @@
       <datalist id="queen-names"></datalist>
     </div>
     <div data-draw="spoiler-gate" data-scope="queen"></div>
-    <h1 data-draw="queen-name"></h1>
-    <p class="dr-muted" data-draw="queen-caption"></p>
+    <div class="dr-queen-head">
+      <div data-draw="queen-portrait"></div>
+      <div class="dr-queen-head-text">
+        <h1 data-draw="queen-name"></h1>
+        <p class="dr-muted" data-draw="queen-caption"></p>
+        <p class="dr-muted dr-credit" data-draw="queen-photo-credit"></p>
+      </div>
+    </div>
   </header>
   <div class="dr-tiles" data-draw="queen-tiles"></div>
 
@@ -564,6 +570,8 @@
       are derived from them and shared under the same licence; <a href="?tab=data" data-nav>download the data</a> and use it in your research, with a citation.</p>
     <p>Scraper, models and this page: <a href="https://github.com/kallewesterling/the-werkroom">github.com/kallewesterling/the-werkroom</a>.
       Charts drawn with <a href="https://d3js.org">d3</a> (ISC licence). Data built <span data-draw="built-at"></span>.</p>
+    <p>Photos of queens: <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, linked from Wikidata; each has its own
+      licence and author, credited on the queen's page and in each photo's tooltip. Headings set in Abril Fatface (SIL Open Font License).</p>
   </footer>
 </main>
 <noscript><p style="text-align:center">This page draws its charts with JavaScript.</p></noscript>

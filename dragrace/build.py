@@ -21,7 +21,7 @@ from . import wikidata
 
 OUTPUT = Path("output")
 TABLES = [
-    "franchises", "seasons", "queens", "appearances", "episodes", "results", "placement_codes",
+    "franchises", "seasons", "queens", "queen_images", "appearances", "episodes", "results", "placement_codes",
     "lipsyncs", "lipsync_participants", "judges", "episode_facts",
 ]
 
@@ -382,6 +382,13 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
         if key.startswith("duplicate:") and wikidata.QID.match(a["value"]) and key[10:] in by_id:
             by_id[key[10:]]["wikidata_qid"], by_id[key[10:]]["wikidata_source"] = a["value"], "reviewed"
 
+    # her picture on Wikimedia Commons (Wikidata P18), with the credit its licence asks for
+    pics = wikidata.images({q["wikidata_qid"] for q in queens if q.get("wikidata_qid")}, offline=offline)
+    queen_images = [{"queen_id": q["queen_id"], "wikidata_qid": q["wikidata_qid"], "image_file": p["file"],
+                     "thumb_url": p["thumb"], "file_page_url": p["page"], "author": p["author"],
+                     "license": p["license"], "license_url": p["license_url"]}
+                    for q in sorted(queens, key=lambda q: q["queen_id"]) if (p := pics.get(q.get("wikidata_qid")))]
+
     # Miss Congeniality from the review app, where the progress table doesn't show it:
     # set on the queen's last row in the season. A tie is "id1,id2,id3".
     missc_from_answer = set()
@@ -417,6 +424,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
         "franchises": franchise_rows,
         "seasons": [{k: v for k, v in r.items() if k not in ("order", "sort_key")} for r in season_rows.values()],
         "queens": queens,
+        "queen_images": queen_images,
         "appearances": appearances,
         "episodes": episodes,
         "results": results,
@@ -437,6 +445,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
         "critique_conflicts": conflicts,
         "critique_conflicts_reviewed": conflicts_reviewed,
         "wikidata_queens_unmatched": wikidata_unmatched,
+        "queen_image_licenses": dict(Counter(r["license"] for r in queen_images).most_common()),
         "errata_applied": errata_applied,
         "unresolved_original_seasons": unresolved_originals,
         "unresolved_lipsync_names": sorted({f"{season_of_lipsync[p['lipsync_id']]}: {p['name']}"
