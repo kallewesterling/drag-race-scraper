@@ -706,5 +706,7 @@ Nicholas Huchard and the like); at 90 % none of those, while Tomassini/Tommassin
 Down Under 1: Anita Wigl'it, voted by her fellow queens on *Drag Race Yearbook* (June 2021),
 counted under the "voted by the season's own queens" rule. The Switch 2, Down Under 2–4,
 UK 4 and 5, Sweden 1 and Brazil 2: none (unofficial fan or magazine titles not counted).
-UK vs the World 1 (a three-way Yearbook tie: Cheryl Hole, Janey Jacké, Jujubee) and Canada 7
-(still airing) skipped. Kalle's notes cite Google AI summaries; they are kept as given.
+Canada 7 (still airing) skipped. UK vs the World 1: a three-way tie, Cheryl Hole, Janey Jacké
+and Jujubee, voted by their castmates on *Drag Race Yearbook*, not on the show; recorded as a
+tie at Kalle's request, the answer's note saying it was a Yearbook vote (a Miss
+Congeniality answer may name several queens: "id1,id2,id3"). Kalle's notes cite Google AI summaries; they are kept as given.
