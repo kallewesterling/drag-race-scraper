@@ -654,3 +654,23 @@ th), and each Wikidata candidate's description, occupation, dates and identifier
 
 **Why research answers in the same file.** One place for every answer, with who gave it
 and why, keeps the build simple and the provenance visible.
+
+## 2026-12-11 · Guest-judge candidates must be alive and of a plausible age
+
+**Decision.** The review queue drops a Wikidata candidate for a guest judge if, by its
+birth and death dates, the person would have been under 16 or over 100 when the episodes
+aired, or had died before they aired (`MIN_AGE`, `MAX_AGE`, `implausible()` in
+`tools/review/make_queue.py`). Dates less precise than a year are ignored.
+
+**Why these bounds.** Kalle suggested nobody born before about 1929 (80 before the first
+season, 2009). Wikidata's dates for the 783 judges already linked say otherwise: the oldest
+were 89 at broadcast (Sandra Milo, Ruta Lee), with Georgia Holt 88 and Cloris Leachman 83 or
+84; the youngest 17. So the limits leave margin on both sides. Checked against all 783
+linked judges: none would be ruled out. The rule catches the 1870-born nun offered for Marie
+Guérin and a basketball player born in 2008 offered for Rokia Bamba.
+
+**Found on the way.** Traci Melchor and Victoria Shakespears are "born 1901" on Wikidata: a
+century-precision date ("20th century"), which is why precision is checked.
+
+**Not done.** Rules by occupation (a nun can't judge) would be ad hoc; the age rule covers
+the cases seen so far.

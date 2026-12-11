@@ -99,6 +99,35 @@ def enwiki(e: dict) -> str | None:
 MUSIC = re.compile(r"sing|music|band|rapper|\bdj\b|group|duo|trio|artist|performer|composer|songwriter|drag|producer|idol|entertainer|actress|actor", re.I)
 
 
+# A guest judge is a living person of a plausible age when the episode airs. Judges with
+# known birth years were 17 to 89 at broadcast (2026-12-11), so the bounds leave margin.
+MIN_AGE, MAX_AGE = 16, 100
+
+
+def _when(e: dict, prop: str) -> tuple[int, str] | None:
+    """(precision, ISO date) of a date claim; None if less precise than a year
+    (Wikidata's "20th century" reads as 1901)."""
+    for c in e.get("claims", {}).get(prop, []):
+        v = c["mainsnak"].get("datavalue", {}).get("value", {})
+        if v.get("time") and v.get("precision", 0) >= 9:
+            return v["precision"], v["time"][1:11]
+    return None
+
+
+def implausible(e: dict, first_air: str, last_air: str) -> str | None:
+    """Why this person can't have judged episodes aired first_air..last_air, or None."""
+    born, died = _when(e, "P569"), _when(e, "P570")
+    if born:
+        age = int(last_air[:4]) - int(born[1][:4])
+        if age > MAX_AGE or int(first_air[:4]) - int(born[1][:4]) < MIN_AGE:
+            return f"born {born[1][:4]}"
+    if died:
+        precise = died[0] >= 11
+        if (precise and died[1] < first_air) or (not precise and int(died[1][:4]) < int(first_air[:4])):
+            return f"died {died[1][:4] if not precise else died[1]}"
+    return None
+
+
 def same(a: str, b: str) -> bool:
     return norm_name(a or "") == norm_name(b or "")
 
@@ -118,8 +147,10 @@ def main():
     items = []
 
     # ---------- judges, songs, artists without an item
-    judges = q("""SELECT name, list(DISTINCT season_id ORDER BY season_id), count(*) FROM judges
-                  WHERE wikidata_qid IS NULL GROUP BY 1 ORDER BY 3 DESC, 1""")
+    judges = q("""SELECT j.name, list(DISTINCT j.season_id ORDER BY j.season_id), count(*),
+                         min(e.air_date)::VARCHAR, max(e.air_date)::VARCHAR
+                  FROM judges j LEFT JOIN episodes e USING (season_id, episode)
+                  WHERE j.wikidata_qid IS NULL GROUP BY 1 ORDER BY 3 DESC, 1""")
     songs = q("""SELECT song, artist, list(DISTINCT lipsync_id ORDER BY lipsync_id), any_value(artist_qids)
                  FROM lipsyncs WHERE song IS NOT NULL AND song_qid IS NULL GROUP BY 1, 2 ORDER BY count(*) DESC, 1""")
     artists = q("""SELECT artist, list(DISTINCT lipsync_id ORDER BY lipsync_id) FROM lipsyncs
@@ -140,9 +171,18 @@ def main():
         detail = " · ".join(x for x in [(e.get("descriptions", {}).get("en") or {}).get("value", ""), extra] if x)
         return {"value": cid, "label": label(e) or cid, "detail": detail, "url": WD + cid, "wiki": enwiki(e)}
 
-    for name, sids, n in judges:
-        cands = sorted((c["id"] for c in found.get(name, []) if "performer" in kinds.get(c["id"], []) and same(c["label"], name)),
-                       key=lambda c: -fame(ents.get(c, {})))
+    ruled_out = []
+    for name, sids, n, first_air, last_air in judges:
+        cands = []
+        for c in found.get(name, []):
+            if "performer" not in kinds.get(c["id"], []) or not same(c["label"], name):
+                continue
+            why = implausible(ents.get(c["id"], {}), first_air, last_air) if first_air else None
+            if why:
+                ruled_out.append(f"{name}: {c['id']} ({why})")
+                continue
+            cands.append(c["id"])
+        cands.sort(key=lambda c: -fame(ents.get(c, {})))
         if not cands:
             continue
         items.append({"id": f"judge:{norm_name(name)}", "kind": "judge", "title": name,
@@ -258,6 +298,8 @@ def main():
                       "options": [{"value": qid_, "label": name} for qid_, name in cast],
                       "none": "No Miss Congeniality that season"})
 
+    if ruled_out:
+        print(f"{len(ruled_out)} judge candidates ruled out by age or death: " + "; ".join(ruled_out))
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps({"items": items}, ensure_ascii=False, indent=1))
     counts = {}
