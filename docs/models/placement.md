@@ -75,11 +75,11 @@ episode in ten), with 95 % intervals clustered by season:
 
 | feature | estimate | 95 % interval |
 |---|---|---|
-| win rate | +0.71 | +0.58 to +0.83 |
+| win rate | −1.07 | −3.63 to +1.48 | 0.34 |
 | high rate | +0.25 | +0.18 to +0.32 |
 | low rate | +0.02 | −0.07 to +0.11 |
-| bottom rate | +0.04 | −0.03 to +0.11 |
-| age (per 6 years) | −0.02 | −0.10 to +0.07 |
+| bottom rate | −0.19 | −2.65 to +2.26 | 0.82 |
+| age (per 6 years) | −0.05 | −0.26 to +0.16 | 0.95 |
 
 So: one more win in ten episodes roughly doubles the odds of finishing above a given rival;
 a high is worth about a third of a win. Once *how long she lasted* is taken out, lows and
@@ -265,16 +265,16 @@ leave-one-season-out AUC. 537 queens from 46 seasons, 191 cast (36 %).
 
 | feature | log-odds | 95 % interval | odds ratio |
 |---|---|---|---|
-| relative placement (0 = winner … 1 = first out) | −2.14 | −2.90 to −1.39 | 0.12 |
-| won her season | −2.22 | −3.14 to −1.30 | 0.11 |
+| relative placement (0 = winner … 1 = first out) | −2.14 | −2.89 to −1.38 | 0.12 |
+| won her season | −2.22 | −3.14 to −1.29 | 0.11 |
 | win rate | −1.08 | −3.61 to +1.44 | 0.34 |
 | bottom rate | −0.14 | −2.61 to +2.32 | 0.87 |
-| Miss Congeniality | +0.60 | −0.08 to +1.28 | 1.82 |
+| Miss Congeniality | +0.62 | −0.05 to +1.29 | 1.86 |
 | age (per 6 years) | −0.05 | −0.27 to +0.16 | 0.95 |
-| UK (vs. US) | −0.79 | −1.84 to +0.25 | 0.45 |
-| Canada (vs. US) | −0.72 | −1.53 to +0.10 | 0.49 |
-| other franchise (vs. US) | −1.21 | −2.10 to −0.32 | 0.30 |
-| log years since premiere | +0.44 | −0.32 to +1.20 | 1.55 |
+| UK (vs. US) | −0.80 | −1.84 to +0.25 | 0.45 |
+| Canada (vs. US) | −0.74 | −1.54 to +0.07 | 0.48 |
+| other franchise (vs. US) | −1.21 | −2.11 to −0.32 | 0.30 |
+| log years since premiere | +0.43 | −0.33 to +1.19 | 1.54 |
 
 Share cast, by placement (`all_stars_casting.cv.cast_share_by_placement`):
 

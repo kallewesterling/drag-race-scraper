@@ -4109,7 +4109,7 @@ ca-01,1,1,tynomi-banks,SAFE,the contestant was declared safe by the judges.,safe
 ca-01,2,1,tynomi-banks,BTM,the contestant was up for elimination.,bottom,negative,bottom,False,True,
 ca-01,3,1,tynomi-banks,BTM,the contestant was up for elimination.,bottom,negative,bottom,False,True,
 ca-01,4,1,tynomi-banks,ELIM,the contestant was eliminated.,eliminated,negative,eliminated,False,True,
-ca-01,10,1,tynomi-banks,Guest,the contestant returned as a guest.,guest,,guest,False,False,
+ca-01,10,1,tynomi-banks,Guest,the contestant returned as a guest.,guest,,guest,False,False,Miss C
 ca-01,1,1,anastarzia-anaquway,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
 ca-01,2,1,anastarzia-anaquway,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
 ca-01,3,1,anastarzia-anaquway,ELIM,the contestant was eliminated.,eliminated,negative,eliminated,False,True,
@@ -5280,7 +5280,7 @@ nl-01,4,1,ma-ma-queen,BTM,the contestant was up for elimination.,bottom,negative
 nl-01,5,1,ma-ma-queen,SAFE,the contestant was declared safe by the judges.,safe,negative,low,False,False,
 nl-01,6,1,ma-ma-queen,SAFE,the contestant was declared safe by the judges.,safe,negative,low,False,False,
 nl-01,7,1,ma-ma-queen,BTM,the contestant was up for elimination.,bottom,negative,bottom,False,True,
-nl-01,8,1,ma-ma-queen,Eliminated,,eliminated,,eliminated,False,True,
+nl-01,8,1,ma-ma-queen,Eliminated,,eliminated,,eliminated,False,True,Miss C
 nl-01,1,1,miss-abby-omg,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
 nl-01,2,1,miss-abby-omg,SAFE,the contestant was declared safe by the judges.,safe,positive,high,False,False,
 nl-01,3,1,miss-abby-omg,BTM,the contestant was up for elimination.,bottom,negative,bottom,False,True,
