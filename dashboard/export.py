@@ -109,7 +109,10 @@ def main() -> None:
     seasons = rows_of(con, """
         SELECT s.season_id, f.name AS franchise, s.franchise_id, s.country, s.format,
                s.number, year(s.premiere_date::DATE) AS year, s.premiere_date, s.finale_date,
-               s.n_queens, s.n_episodes, q.name AS winner, s.winner_queen_id AS winner_id,
+               s.n_queens, s.n_episodes,
+               -- the winner, or joint winners (All Stars 4: winner_id is then null, as in seasons)
+               coalesce(q.name, (SELECT string_agg(qw.name, ', ' ORDER BY qw.name) FROM appearances a JOIN queens qw USING (queen_id)
+                  WHERE a.season_id = s.season_id AND a.is_winner)) AS winner, s.winner_queen_id AS winner_id,
                (SELECT string_agg(q2.name, ', ' ORDER BY q2.name) FROM appearances a JOIN queens q2 USING (queen_id)
                   WHERE a.season_id = s.season_id AND a.final_rank = 2) AS runner_up,
                -- "Miss C" (the build maps the award code "MC" to it; see docs/decisions.md)
