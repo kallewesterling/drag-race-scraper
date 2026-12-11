@@ -1,7 +1,7 @@
 {
  "meta": {
   "method": "A: rank-ordered (Plackett-Luce) conditional logit on smoothed track-record rates, plus a winner-only conditional logit; B: conditional logit for the season winner among the queens remaining after each episode, on record counts so far; C: A and B refitted with progress-table codes only; D: logistic regression with season-clustered errors. All evaluated leave-one-season-out.",
-  "fitted_at": "2026-12-11T12:31:04+00:00",
+  "fitted_at": "2026-12-11T12:38:57+00:00",
   "data_date": "2026-12-09",
   "n_queen_seasons": 1039,
   "n_queen_seasons_main": 757,

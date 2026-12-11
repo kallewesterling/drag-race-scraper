@@ -3882,13 +3882,13 @@ uk-vtw-01,2,1,jujubee,BTM,the contestant was up for elimination.,bottom,negative
 uk-vtw-01,3,1,jujubee,BTM,the contestant was up for elimination.,bottom,negative,bottom,False,True,
 uk-vtw-01,4,1,jujubee,BTM,the contestant was up for elimination.,bottom,,bottom,False,True,
 uk-vtw-01,5,1,jujubee,WIN,the contestant won the challenge and the Lip Sync for the World.,win,,win,True,False,
-uk-vtw-01,6,1,jujubee,Eliminated,,eliminated,,eliminated,False,True,
+uk-vtw-01,6,1,jujubee,Eliminated,,eliminated,,eliminated,False,True,Miss C
 uk-vtw-01,1,1,janey-jacke,BTM,the contestant was up for elimination.,bottom,negative,bottom,False,True,
 uk-vtw-01,2,1,janey-jacke,WIN,the contestant won the challenge and the Lip Sync for the World.,win,positive,win,True,False,
 uk-vtw-01,3,1,janey-jacke,TOP2,"the contestant won the challenge, but lost the Lip Sync for the World.",win,positive,win,True,False,
 uk-vtw-01,4,1,janey-jacke,BTM,the contestant was up for elimination.,bottom,,bottom,False,True,
 uk-vtw-01,5,1,janey-jacke,ELIM,the contestant was eliminated.,eliminated,,eliminated,False,True,
-uk-vtw-01,6,1,janey-jacke,Guest,the contestant returned as a guest.,guest,,guest,False,False,
+uk-vtw-01,6,1,janey-jacke,Guest,the contestant returned as a guest.,guest,,guest,False,False,Miss C
 uk-vtw-01,1,1,pangina-heals,WIN,the contestant won the challenge and the Lip Sync for the World.,win,positive,win,True,False,
 uk-vtw-01,2,1,pangina-heals,SAFE,the contestant was declared safe by the judges.,safe,positive,high,False,False,
 uk-vtw-01,3,1,pangina-heals,WIN,the contestant won the challenge and the Lip Sync for the World.,win,positive,win,True,False,
@@ -3900,7 +3900,7 @@ uk-vtw-01,3,1,jimbo,ELIM,the contestant was eliminated.,eliminated,negative,elim
 uk-vtw-01,6,1,jimbo,Guest,the contestant returned as a guest.,guest,,guest,False,False,
 uk-vtw-01,1,1,cheryl,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
 uk-vtw-01,2,1,cheryl,ELIM,the contestant was eliminated.,eliminated,negative,eliminated,False,True,
-uk-vtw-01,6,1,cheryl,Guest,the contestant returned as a guest.,guest,,guest,False,False,
+uk-vtw-01,6,1,cheryl,Guest,the contestant returned as a guest.,guest,,guest,False,False,Miss C
 uk-vtw-01,1,1,lemon,ELIM,the contestant was eliminated.,eliminated,negative,eliminated,False,True,
 uk-vtw-01,6,1,lemon,Guest,the contestant returned as a guest.,guest,,guest,False,False,
 uk-vtw-02,1,1,tia-kofi,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
