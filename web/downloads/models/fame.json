@@ -1,7 +1,7 @@
 {
  "meta": {
   "method": "The casting model (placement_model.py, D) sees only how a queen did on her season. Fans'\nattention is the obvious thing it misses. A measure of it that exists for every season\nsince mid-2015 and was recorded at the time: her English Wikipedia article's pageviews\n(Wikimedia's pageviews API, monthly, all agents but bots: \"user\").\n\nI. For main-season queens in D (seasons at least three years old) whose finale was in\n   August 2015 or later: views of her article in the 12 full months after her finale month\n   (0 if there was no article then, or none at all). Queens cast in a returning season\n   premiering within 15 months of their finale are left out, because their views in that\n   window would already include the casting news. Then D's logistic regression with and\n   without log10(1 + views), compared leave-one-season-out on the same queens.",
-  "fitted_at": "2026-12-11T11:21:06+00:00",
+  "fitted_at": "2026-12-11T11:35:30+00:00",
   "pageviews_fetched": "2026-12-10",
   "n": 434,
   "n_cast": 126,
@@ -13,103 +13,103 @@
  "coefficients": [
   {
    "name": "rank_pct",
-   "estimate": -1.6222,
-   "lo": -2.6286,
-   "hi": -0.6158,
+   "estimate": -1.6061,
+   "lo": -2.6137,
+   "hi": -0.5984,
    "meaning": "relative final placement (0 = winner, 1 = first out); log-odds (odds ratio 0.20)"
   },
   {
    "name": "won_season",
-   "estimate": -3.2377,
-   "lo": -4.6908,
-   "hi": -1.7846,
+   "estimate": -3.2367,
+   "lo": -4.6906,
+   "hi": -1.7829,
    "meaning": "won her season; log-odds (odds ratio 0.04)"
   },
   {
    "name": "win_rate",
-   "estimate": -0.6724,
-   "lo": -4.0093,
-   "hi": 2.6644,
-   "meaning": "share of competitive episodes won (smoothed); log-odds (odds ratio 0.51)"
+   "estimate": -0.6144,
+   "lo": -3.9706,
+   "hi": 2.7417,
+   "meaning": "share of competitive episodes won (smoothed); log-odds (odds ratio 0.54)"
   },
   {
    "name": "bottom_rate",
-   "estimate": -0.0024,
-   "lo": -2.6311,
-   "hi": 2.6264,
-   "meaning": "share of competitive episodes in the bottom (smoothed); log-odds (odds ratio 1.00)"
+   "estimate": -0.0453,
+   "lo": -2.7108,
+   "hi": 2.6202,
+   "meaning": "share of competitive episodes in the bottom (smoothed); log-odds (odds ratio 0.96)"
   },
   {
    "name": "miss_congeniality",
-   "estimate": 0.693,
-   "lo": -0.2236,
-   "hi": 1.6096,
-   "meaning": "named Miss Congeniality; log-odds (odds ratio 2.00)"
+   "estimate": 0.6819,
+   "lo": -0.2189,
+   "hi": 1.5827,
+   "meaning": "named Miss Congeniality; log-odds (odds ratio 1.98)"
   },
   {
    "name": "age_z",
-   "estimate": -0.2013,
-   "lo": -0.4732,
-   "hi": 0.0705,
+   "estimate": -0.2029,
+   "lo": -0.4735,
+   "hi": 0.0677,
    "meaning": "age at filming, standardised; log-odds (odds ratio 0.82)"
   },
   {
    "name": "franchise_uk",
-   "estimate": -0.6833,
-   "lo": -2.0457,
-   "hi": 0.6791,
+   "estimate": -0.6864,
+   "lo": -2.0483,
+   "hi": 0.6756,
    "meaning": "UK franchise (vs. US); log-odds (odds ratio 0.50)"
   },
   {
    "name": "franchise_ca",
-   "estimate": -0.5244,
-   "lo": -1.2356,
-   "hi": 0.1867,
+   "estimate": -0.5214,
+   "lo": -1.2303,
+   "hi": 0.1876,
    "meaning": "Canada franchise (vs. US); log-odds (odds ratio 0.59)"
   },
   {
    "name": "franchise_other",
-   "estimate": -0.2495,
-   "lo": -1.1008,
-   "hi": 0.6017,
-   "meaning": "any other franchise (vs. US); log-odds (odds ratio 0.78)"
+   "estimate": -0.2566,
+   "lo": -1.111,
+   "hi": 0.5978,
+   "meaning": "any other franchise (vs. US); log-odds (odds ratio 0.77)"
   },
   {
    "name": "log_years",
-   "estimate": 0.7744,
-   "lo": -0.1387,
-   "hi": 1.6875,
-   "meaning": "log of years from premiere to the data date (exposure); log-odds (odds ratio 2.17)"
+   "estimate": 0.782,
+   "lo": -0.1281,
+   "hi": 1.6921,
+   "meaning": "log of years from premiere to the data date (exposure); log-odds (odds ratio 2.19)"
   },
   {
    "name": "log_views",
-   "estimate": 0.4308,
-   "lo": 0.2515,
-   "hi": 0.61,
+   "estimate": 0.4319,
+   "lo": 0.2525,
+   "hi": 0.6113,
    "meaning": "log10(1 + English Wikipedia views in the 12 months after her finale); log-odds (odds ratio 1.54)"
   }
  ],
  "article_and_views": {
   "had_article": {
-   "estimate": 2.9072,
-   "lo": 1.8053,
-   "hi": 4.0091,
-   "odds_ratio": 18.305
+   "estimate": 2.9025,
+   "lo": 1.8044,
+   "hi": 4.0006,
+   "odds_ratio": 18.22
   },
   "log_views_if_article": {
-   "estimate": -0.2319,
-   "lo": -0.5501,
-   "hi": 0.0862,
-   "odds_ratio": 0.793
+   "estimate": -0.2252,
+   "lo": -0.5423,
+   "hi": 0.0919,
+   "odds_ratio": 0.798
   }
  },
  "cv": {
   "record": {
-   "auc": 0.7053,
-   "log_loss": 0.5554
+   "auc": 0.705,
+   "log_loss": 0.5553
   },
   "record_and_fame": {
-   "auc": 0.7514,
+   "auc": 0.7512,
    "log_loss": 0.5279
   },
   "fame_only": {
@@ -117,12 +117,12 @@
    "log_loss": 0.5524
   },
   "record_and_article": {
-   "auc": 0.7902,
-   "log_loss": 0.4893
+   "auc": 0.7889,
+   "log_loss": 0.4895
   },
   "record_article_and_views": {
-   "auc": 0.7889,
-   "log_loss": 0.4899
+   "auc": 0.7875,
+   "log_loss": 0.4902
   }
  },
  "by_views": [
@@ -154,11 +154,11 @@
  "findings": [
   {
    "title": "A Wikipedia article, not its readers, marks who comes back",
-   "text": "Of 434 main-season queens with a finale since August 2015 (seasons at least three years old), 122 had no English Wikipedia article in the year after their finale; 3% of them were cast again in All Stars or a versus season, against 38%–40% of those with one, whether their article was little read (median 162 views that year) or much (50,492). With the record held equal, having an article multiplies the odds by 18 (95% interval 6 to 55); among queens with one, each tenfold rise in views by 0.79 (0.58 to 1.09)."
+   "text": "Of 434 main-season queens with a finale since August 2015 (seasons at least three years old), 122 had no English Wikipedia article in the year after their finale; 3% of them were cast again in All Stars or a versus season, against 38%–40% of those with one, whether their article was little read (median 162 views that year) or much (50,492). With the record held equal, having an article multiplies the odds by 18 (95% interval 6 to 55); among queens with one, each tenfold rise in views by 0.80 (0.58 to 1.10)."
   },
   {
    "title": "What the article stands for",
-   "text": "Held out, adding the article to the record lifts the casting model's AUC from 0.71 to 0.79 (with views as well: 0.79). An article in that first year means someone thought her notable: press, a career outside the show, a following. That is what casting seems to reward; how many people read about her adds nothing measurable."
+   "text": "Held out, adding the article to the record lifts the casting model's AUC from 0.70 to 0.79 (with views as well: 0.79). An article in that first year means someone thought her notable: press, a career outside the show, a following. That is what casting seems to reward; how many people read about her adds nothing measurable."
   }
  ],
  "queens": [

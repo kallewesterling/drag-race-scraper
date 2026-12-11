@@ -84,11 +84,20 @@ class CastResolver:
         return out
 
 
+# acts whose names contain a separator: kept whole
+ONE_ACT = ["Tegan and Sara", "New & Jiew"]
+
+
 def split_names(text: str) -> list[str]:
-    """Split 'A, B and C' / 'A vs. B' / 'A & B' into names."""
+    """Split 'A, B and C' / 'A vs. B' / 'A & B' into names (ONE_ACT stay whole)."""
     text = re.sub(r"\(.*?\)", "", text)
+    kept = {}
+    for i, act in enumerate(ONE_ACT):
+        if act in text:
+            text = text.replace(act, f"\x00{i}\x00")
+            kept[f"\x00{i}\x00"] = act
     parts = re.split(r"\s*(?:,|\bvs\.?|\band\b|\by\b|\bet\b|\be\b|&|\n|/)\s*", text)
-    return [p.strip(" .;:\"'") for p in parts if p and p.strip(" .;:\"'")]
+    return [kept.get(p.strip(), p.strip(" .;:\"'")) for p in parts if p and p.strip(" .;:\"'")]
 
 
 def fallback_id(name: str) -> str:

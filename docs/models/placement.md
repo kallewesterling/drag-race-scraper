@@ -265,15 +265,15 @@ leave-one-season-out AUC. 537 queens from 46 seasons, 191 cast (36 %).
 
 | feature | log-odds | 95 % interval | odds ratio |
 |---|---|---|---|
-| relative placement (0 = winner … 1 = first out) | −2.15 | −2.90 to −1.40 | 0.12 |
-| won her season | −2.22 | −3.14 to −1.29 | 0.11 |
-| win rate | −1.12 | −3.64 to +1.41 | 0.33 |
-| bottom rate | −0.11 | −2.58 to +2.35 | 0.89 |
-| Miss Congeniality | +0.64 | −0.07 to +1.35 | 1.90 |
+| relative placement (0 = winner … 1 = first out) | −2.14 | −2.90 to −1.39 | 0.12 |
+| won her season | −2.22 | −3.14 to −1.30 | 0.11 |
+| win rate | −1.08 | −3.61 to +1.44 | 0.34 |
+| bottom rate | −0.14 | −2.61 to +2.32 | 0.87 |
+| Miss Congeniality | +0.60 | −0.08 to +1.28 | 1.82 |
 | age (per 6 years) | −0.05 | −0.27 to +0.16 | 0.95 |
-| UK (vs. US) | −0.79 | −1.83 to +0.25 | 0.45 |
-| Canada (vs. US) | −0.72 | −1.54 to +0.10 | 0.49 |
-| other franchise (vs. US) | −1.20 | −2.09 to −0.31 | 0.30 |
+| UK (vs. US) | −0.79 | −1.84 to +0.25 | 0.45 |
+| Canada (vs. US) | −0.72 | −1.53 to +0.10 | 0.49 |
+| other franchise (vs. US) | −1.21 | −2.10 to −0.32 | 0.30 |
 | log years since premiere | +0.44 | −0.32 to +1.20 | 1.55 |
 
 Share cast, by placement (`all_stars_casting.cv.cast_share_by_placement`):
@@ -287,7 +287,7 @@ Share cast, by placement (`all_stars_casting.cv.cast_share_by_placement`):
 
 Held-out AUC 0.72 (placement alone in a linear model: 0.56, because the relation is not
 monotone — winners are rarely invited back, near-winners most often). Brier score 0.200 vs
-0.229 for the base rate. Miss Congeniality winners were cast 53 % of the time.
+0.229 for the base rate. Miss Congeniality winners were cast 51 % of the time.
 
 **For the write-up:** the best route to All Stars is to *nearly* win. Winners are mostly
 done (outside the all-winners seasons and versus formats), and being Miss Congeniality

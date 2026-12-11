@@ -36,6 +36,9 @@ def load_aliases(path: Path = Path("aliases.yml")) -> dict[str, str]:
     return yaml.safe_load(path.read_text()) or {}
 
 
+MISS_C_NAMES = {"MC", "Miss D", "Miss DS", "Miss GP"}
+
+
 def load_review_answers(path: Path = Path("review/answers.jsonl")) -> dict[str, dict]:
     """The latest answer per item from the review app (tools/review/): {id: {"value", ...}}."""
     if not path.exists():
@@ -188,9 +191,11 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
                         placement = "high" if crit == "positive" else "low"
                 else:
                     conflicts.append(text)
-            # "MC" in an award column is Miss Congeniality (confirmed in the review app for
-            # us-16, ph-sr-01, and The Switch's "Mejor Compañera"), like "Miss C"
-            if r["award"] == "MC":
+            # local names for Miss Congeniality (voted by the other queens): "MC" (us-16,
+            # ph-sr-01, The Switch's "Mejor Compañera"), Germany's "Miss Darling", Italy's
+            # "Miss Drag Simpatia", Global All Stars' "Miss Global Peacemaker". The code
+            # column keeps the original.
+            if r["award"] in MISS_C_NAMES:
                 r["award"] = "Miss C"
             results.append({
                 "season_id": r["season_id"],
@@ -376,6 +381,24 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
     for key, a in answered.items():
         if key.startswith("duplicate:") and wikidata.QID.match(a["value"]) and key[10:] in by_id:
             by_id[key[10:]]["wikidata_qid"], by_id[key[10:]]["wikidata_source"] = a["value"], "reviewed"
+
+    # Miss Congeniality from the review app, where the progress table doesn't show it:
+    # set on the queen's last row in the season
+    for key, a in answered.items():
+        sid = key.split(":", 1)[1] if key.startswith("miss_congeniality:") else None
+        if not sid or a["value"] in ("skip", "none", "not_recorded"):
+            continue
+        if any(x["season_id"] == sid and x["award"] == "Miss C" for x in results):
+            continue
+        rows = [x for x in results if x["season_id"] == sid and x["queen_id"] == a["value"]]
+        if not rows:
+            print(f"[WARN] review answer {key}: {a['value']} has no results in {sid}")
+            continue
+        last = max(rows, key=lambda x: (x["episode"], x["stage"] or 0))
+        if last["award"]:
+            print(f"[WARN] review answer {key}: {a['value']}'s last row already has award {last['award']}")
+            continue
+        last["award"] = "Miss C"
 
     tables = {
         "franchises": franchise_rows,

@@ -80,8 +80,10 @@ uv run python tools/review/make_queue.py   # after a build: questions → review
 python3 tools/review/serve.py              # the app (installed as the user service werkroom-review)
 ```
 
-Answers are appended to `review/answers.jsonl` (committed). The build reads the Wikidata
-answers directly; the others are applied by hand in the next working session.
+Answers are appended to `review/answers.jsonl` (committed); the latest answer per question
+counts. The build reads them directly: Wikidata links, code-vs-critique answers and named
+Miss Congeniality winners. Answers Claude found by research carry `"by": "claude"` and the
+evidence in `note`; answering the same question in the app overrides them.
 
 ## Scheduled refresh
 

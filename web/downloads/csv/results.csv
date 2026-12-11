@@ -4980,7 +4980,7 @@ du-vtw-01,1,1,nikita-iman,SAFE,the contestant was declared safe by the judges.,s
 du-vtw-01,2,1,nikita-iman,SAFE,the contestant was declared safe by the judges.,safe,negative,low,False,False,
 du-vtw-01,3,1,nikita-iman,ELIM,the contestant was eliminated.,eliminated,negative,eliminated,False,True,
 du-vtw-01,1,1,nicole-paige-brooks,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
-du-vtw-01,2,1,nicole-paige-brooks,ELIM,the contestant was eliminated.,eliminated,negative,eliminated,False,True,
+du-vtw-01,2,1,nicole-paige-brooks,ELIM,the contestant was eliminated.,eliminated,negative,eliminated,False,True,Miss C
 du-vtw-01,1,1,raven,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
 du-vtw-01,2,1,raven,MOLE,"at the beginning of episode 2, Raven was revealed to be a mole sent to get to know better the other contestants by Michelle Visage rather than an actual contestant.",withdrew,,withdrew,False,False,
 th-01,1,1,natalia-pliacam,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
@@ -6061,7 +6061,7 @@ it-01,3,1,luquisha-lubamba,SAFE,the contestant was declared safe by the judges.,
 it-01,4,1,luquisha-lubamba,SAFE,the contestant was declared safe by the judges.,safe,positive,high,False,False,
 it-01,5,1,luquisha-lubamba,BTM,the contestant was up for elimination.,bottom,negative,bottom,False,True,
 it-01,6,1,luquisha-lubamba,ELIM,the contestant was eliminated.,eliminated,,eliminated,False,True,
-it-01,6,2,luquisha-lubamba,Miss DS,,guest,,guest,False,False,Miss DS
+it-01,6,2,luquisha-lubamba,Miss DS,,guest,,guest,False,False,Miss C
 it-01,1,1,ava-hangar,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
 it-01,2,1,ava-hangar,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
 it-01,3,1,ava-hangar,BTM,the contestant was up for elimination.,bottom,negative,bottom,False,True,
@@ -6105,7 +6105,7 @@ it-02,5,1,nehellenia,TOP2,"the contestant was one of the two best performing in 
 it-02,6,1,nehellenia,WIN,the contestant won the challenge.,win,positive,win,True,False,
 it-02,7,1,nehellenia,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
 it-02,8,1,nehellenia,R-up,,runner_up,,runner_up,False,False,
-it-02,8,2,nehellenia,Miss DS,,guest,,guest,False,False,Miss DS
+it-02,8,2,nehellenia,Miss DS,,guest,,guest,False,False,Miss C
 it-02,1,1,la-petite-noire,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
 it-02,2,1,la-petite-noire,SAFE,the contestant was declared safe by the judges.,safe,positive,high,False,False,
 it-02,3,1,la-petite-noire,SAFE,the contestant was declared safe by the judges.,safe,negative,low,False,False,
@@ -7737,7 +7737,7 @@ de-01,4,1,victoria-shakespears,SAFE,the contestant was declared safe by the judg
 de-01,5,1,victoria-shakespears,SAFE,the contestant was declared safe by the judges.,safe,positive,high,False,False,
 de-01,6,1,victoria-shakespears,BTM,the contestant was up for elimination.,bottom,negative,bottom,False,True,
 de-01,7,1,victoria-shakespears,ELIM,the contestant was eliminated.,eliminated,negative,eliminated,False,True,
-de-01,11,1,victoria-shakespears,Miss D,,guest,,guest,False,False,Miss D
+de-01,11,1,victoria-shakespears,Miss D,,guest,,guest,False,False,Miss C
 de-01,12,1,victoria-shakespears,Guest,,guest,,guest,False,False,
 de-01,1,1,nikita-vegaz,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
 de-01,2,1,nikita-vegaz,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
@@ -8275,7 +8275,7 @@ global-as-01,5,1,soa-de-muse,SAFE,the contestant was declared safe by the judges
 global-as-01,6,1,soa-de-muse,ELIM,the contestant was eliminated.,eliminated,negative,eliminated,False,True,
 global-as-01,9,1,soa-de-muse,Guest,the contestant appeared in the episode but did not compete.,guest,,guest,False,False,
 global-as-01,11,1,soa-de-muse,GLSA,,guest,,guest,False,False,GLSA
-global-as-01,12,1,soa-de-muse,Miss GP,,guest,,guest,False,False,Miss GP
+global-as-01,12,1,soa-de-muse,Miss GP,,guest,,guest,False,False,Miss C
 global-as-01,1,1,eva-le-queen,Guest,the contestant appeared in the episode but did not compete.,guest,,guest,False,False,
 global-as-01,2,1,eva-le-queen,TOP2,"the contestant was one of the two best performing in the challenge, but lost the lip sync to win it.",high,positive,high,False,False,
 global-as-01,3,1,eva-le-queen,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,

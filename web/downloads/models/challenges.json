@@ -1,7 +1,7 @@
 {
  "meta": {
   "method": "G. Each episode's placement (win > high > safe > low > bottom, as in season_sim.py's model\n   E) is a rank-ordered logit whose score for a queen is her general strength plus her\n   strength at that episode's kind of challenge:",
-  "fitted_at": "2026-12-11T11:21:01+00:00",
+  "fitted_at": "2026-12-11T11:35:23+00:00",
   "n_placements": 6212,
   "n_queens": 757,
   "n_choice_sets": 2332,
