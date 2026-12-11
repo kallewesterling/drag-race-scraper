@@ -70,6 +70,8 @@ item; two for Down Under, none for Global All Stars)
 ### `seasons`
 `season_id`, `franchise_id`, `number`, `format`, `country`, `wiki_page`, `wiki_revision`,
 `premiere_date`, `finale_date`, `n_episodes`, `n_queens`, `network`, `winner_queen_id`,
+`miss_congeniality_note` (set when the season's Miss Congeniality was voted off the show:
+after the season, on *Drag Race Yearbook*, or never broadcast; from `errata.yml` notes),
 and what the page's infobox claims, for the audit: `infobox_n_episodes`,
 `infobox_n_contestants`, `infobox_winner`, `infobox_release`, and `wikidata_qid`: the
 Wikidata item of the season's article. A franchise with only one season has one article

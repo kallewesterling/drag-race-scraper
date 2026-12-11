@@ -45,3 +45,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - Review queue: fuzzy spelling candidates (Wikidata 'Name~' search, ≥90 % alike, same word count, marked ≈ spelled), after Kalle asked whether to allow spelling variants (Tomassini/Tommassini). None among the current unlinked names.
 - Lifted in Kalle's 13 app answers (11 questions): Down Under 1 Miss C Anita Wigl'it (Yearbook, voted by the queens); 8 seasons none; UK vs the World 1 and Canada 7 skipped. Casting numbers refreshed (Miss C winners cast 53 %).
 - UK vs the World 1 Miss C: Cheryl Hole, Janey Jacké, Jujubee (three-way tie, Drag Race Yearbook vote; noted in the answer). Miss C answers may name several queens.
+- Footnote marker (†) for Miss Congeniality voted off the show: errata.yml notes → seasons.miss_congeniality_note → season tiles, queens badge, franchise table, with the note shown below.

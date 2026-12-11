@@ -384,6 +384,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
 
     # Miss Congeniality from the review app, where the progress table doesn't show it:
     # set on the queen's last row in the season. A tie is "id1,id2,id3".
+    missc_from_answer = set()
     for key, a in answered.items():
         sid = key.split(":", 1)[1] if key.startswith("miss_congeniality:") else None
         if not sid or a["value"] in ("skip", "none", "not_recorded"):
@@ -400,6 +401,17 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
                 print(f"[WARN] review answer {key}: {queen}'s last row already has award {last['award']}")
                 continue
             last["award"] = "Miss C"
+            missc_from_answer.add(sid)
+
+    # notes shown with a field on the site (errata.yml "notes"): Miss Congeniality off the show
+    notes = (yaml.safe_load(Path("errata.yml").read_text()) or {}).get("notes") or [] if Path("errata.yml").exists() else []
+    for row in season_rows.values():
+        row["miss_congeniality_note"] = None
+    for n in notes:
+        if n["field"] == "miss_congeniality" and n["season_id"] in season_rows:
+            season_rows[n["season_id"]]["miss_congeniality_note"] = n["note"]
+    for sid in sorted(missc_from_answer - {n["season_id"] for n in notes if n["field"] == "miss_congeniality"}):
+        print(f"[WARN] {sid}: Miss Congeniality from the review app but no note in errata.yml")
 
     tables = {
         "franchises": franchise_rows,

@@ -192,3 +192,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 /* data tab: the research invitation */
 .dr-research { padding: 12px 16px; border-left: 4px solid var(--series-1); background: var(--color-panel); border-radius: var(--cds-radius); }
 .dr-research h2 { margin-top: 0; }
+
+/* footnotes: a "†" after a value, and the note under the tiles or table */
+.dr-fn { margin-left: 1px; font-size: 0.75em; cursor: help; }
+.dr-footnote { font-size: 13px; margin: 8px 0 0; }
+.dr-footnote p { margin: 2px 0; }
+.dr-footnote:empty { display: none; }

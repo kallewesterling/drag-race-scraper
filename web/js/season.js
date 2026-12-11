@@ -43,10 +43,16 @@
     drTiles(el, [
       ['Winner', r.winner ? drQueenLink(r.winner_id, r.winner) : 'Still airing'],
       ['Runner-up', r.runner_up || '–'],
-      ['Miss Congeniality', r.miss_congeniality || '–'],
+      ['Miss Congeniality', r.miss_congeniality ? drNoted(r.miss_congeniality, r.miss_congeniality_note) : '–'],
       ['Aired', `${d(r.premiere_date)} – ${d(r.finale_date)}`],
       ['Lip syncs', `${r.n_lipsyncs}${r.n_ties ? ` (${r.n_ties} tied)` : ''}`],
     ]);
+  });
+
+  dash.draw('season-missc-note', (el) => {
+    const r = season();
+    // emptied, not hidden: the runtime doesn't draw inside [hidden]; CSS hides it when empty
+    el.textContent = r && r.miss_congeniality && r.miss_congeniality_note ? `† Miss Congeniality: ${r.miss_congeniality_note}` : '';
   });
 
   dash.draw('track-grid', (el) => {
@@ -69,7 +75,10 @@
       { key: 'final_rank', label: 'Place', num: true, cell: (r) => (r.final_rank == null ? '–' : String(Math.round(r.final_rank))) },
       { key: 'name', label: 'Queen', cell: (r) => {
         const span = document.createElement('span'); span.append(drQueenLink(r.queen_id, r.name));
-        if (r.miss_congeniality) { const b = document.createElement('span'); b.className = 'dr-badge'; b.textContent = 'Miss Congeniality'; span.append(' ', b); }
+        if (r.miss_congeniality) {
+          const b = document.createElement('span'); b.className = 'dr-badge';
+          b.append(drNoted('Miss Congeniality', (season() || {}).miss_congeniality_note)); span.append(' ', b);
+        }
         return span;
       } },
       { key: 'wins', label: 'Wins', num: true }, { key: 'highs', label: 'Highs', num: true },
