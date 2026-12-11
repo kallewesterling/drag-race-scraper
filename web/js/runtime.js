@@ -123,5 +123,6 @@
     const w = document.documentElement.clientWidth;
     if (w !== lastWidth) { lastWidth = w; schedule(); }
   }).observe(document.documentElement);
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { window.dash.colors = readColors(); schedule(); });
+  // the theme changed (the device's setting, or the theme button): re-read the colours, redraw
+  document.addEventListener('dr-themechange', () => { window.dash.colors = readColors(); schedule(); });
 })();

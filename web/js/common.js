@@ -196,6 +196,20 @@
     table.replaceChildren(thead, tb);
   };
 
+  // ---------- the theme button: Auto → Light → Dark (the choice itself lives in index.html's <head>)
+  const THEMES = { auto: ['◐', 'Auto', 'follows your device'], light: ['☀', 'Light', 'light'], dark: ['☾', 'Dark', 'dark'] };
+  dash.draw('theme-toggle', (btn) => {
+    if (!window.drTheme) { btn.hidden = true; return; }
+    const c = drTheme.choice(), next = { auto: 'light', light: 'dark', dark: 'auto' }[c];
+    const [icon, label, says] = THEMES[c];
+    btn.replaceChildren(Object.assign(document.createElement('span'), { className: 'dr-theme-icon', textContent: icon }),
+      Object.assign(document.createElement('span'), { className: 'dr-theme-label', textContent: label }));
+    btn.setAttribute('aria-label', `Colour theme: ${label} (${says}). Switch to ${THEMES[next][1]}.`);
+    btn.title = `Theme: ${label} (${says}) · click for ${THEMES[next][1]}`;
+    btn.onclick = () => drTheme.set(next);
+  });
+  document.addEventListener('dr-themechoice', () => dash.setParams({}));   // redraw the button
+
   // ---------- portraits: her picture from Wikimedia Commons (via Wikidata) in a circle, or
   // her initials; a ring of shimmering gold if she has won a season. The credit the
   // licence asks for is on her page (drPhotoCredit), and in each picture's tooltip.

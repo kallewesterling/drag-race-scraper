@@ -79,40 +79,42 @@
   --series-8: #2f9a45;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-page: #120b15;
-    --color-bg: #1b1320;
-    --color-panel: #1b1320;
-    --color-fg: #f6eef6;
-    --color-fg-muted: #a99aab;
-    --color-border-line: rgba(255, 190, 235, 0.13);
-    --color-bad: #eb6263;
-    --color-link: #ff8cc6;
-    --cds-text-secondary: #a99aab;
-    --cds-border: rgba(255, 190, 235, 0.13);
-    --cds-surface-popover: #261b2c;
-    --cds-shadow-popover: 0 6px 20px rgba(0, 0, 0, 0.6);
+/* dark: chosen in the theme button, or "Auto" on a device set to dark. The <head> script in
+   index.html sets data-theme on <html> before the page is drawn (no flash of the wrong theme). */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page: #120b15;
+  --color-bg: #1b1320;
+  --color-panel: #1b1320;
+  --color-fg: #f6eef6;
+  --color-fg-muted: #a99aab;
+  --color-border-line: rgba(255, 190, 235, 0.13);
+  --color-bad: #eb6263;
+  --color-link: #ff8cc6;
+  --cds-text-secondary: #a99aab;
+  --cds-border: rgba(255, 190, 235, 0.13);
+  --cds-surface-popover: #261b2c;
+  --cds-shadow-popover: 0 6px 20px rgba(0, 0, 0, 0.6);
 
-    --cds-chart-grid: #2e2333;
-    --cds-chart-axis: #4a3d50;
-    --cds-chart-reference: #85778a;
-    --cds-chart-muted: #4a3d4f;
-    --cds-chart-status-critical: #dc3c3d;
-    --dr-sent-home: #b81f22;
+  --cds-chart-grid: #2e2333;
+  --cds-chart-axis: #4a3d50;
+  --cds-chart-reference: #85778a;
+  --cds-chart-muted: #4a3d4f;
+  --cds-chart-status-critical: #dc3c3d;
+  --dr-sent-home: #b81f22;
 
-    --dr-accent: #d4246f;
-    --dr-accent-2: #7a45e6;
-    --dr-gold: #f2c14e;
-    --dr-glow: rgba(240, 64, 154, 0.16);
+  --dr-accent: #d4246f;
+  --dr-accent-2: #7a45e6;
+  --dr-gold: #f2c14e;
+  --dr-glow: rgba(240, 64, 154, 0.16);
 
-    --series-1: #8f63f5;
-    --series-2: #f0409a;
-    --series-3: #c98a0a;
-    --series-4: #14a395;
-    --series-5: #ec6a2a;
-    --series-6: #4a95ec;
-    --series-7: #c25bb0;
-    --series-8: #34a853;
-  }
+  --series-1: #8f63f5;
+  --series-2: #f0409a;
+  --series-3: #c98a0a;
+  --series-4: #14a395;
+  --series-5: #ec6a2a;
+  --series-6: #4a95ec;
+  --series-7: #c25bb0;
+  --series-8: #34a853;
 }

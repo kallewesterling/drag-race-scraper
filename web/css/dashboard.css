@@ -294,3 +294,12 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-with-face { display: inline-flex; align-items: center; gap: 8px; }
 .dr-with-face > span { min-width: 0; }
 .dr-with-face > .dr-face { margin: -3px 0; }
+
+/* the theme button (top bar) */
+.dr-theme { flex: none; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: var(--cds-font-size-caption);
+            font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); background: transparent; cursor: pointer;
+            border: 1px solid var(--color-border-line); border-radius: 999px; padding: 5px 11px; }
+.dr-theme:hover { color: var(--color-fg); border-color: var(--dr-accent); }
+.dr-theme:focus-visible { outline: 2px solid var(--dr-accent); outline-offset: 2px; }
+.dr-theme-icon { font-size: 15px; line-height: 1; }
+@media (max-width: 600px) { .dr-theme-label { display: none; } .dr-theme { padding: 5px 9px; } }

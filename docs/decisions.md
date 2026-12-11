@@ -850,3 +850,16 @@ every picture's tooltip, and the footer says where photos come from. A Commons a
 only as a web address (often a Flickr profile) is shown as its user name, linked. Tracking
 parameters Commons adds to thumbnail URLs are dropped. The circle crops to the upper part of
 the picture (`object-position: 50% 18%`), where faces usually are in full-length runway photos.
+
+## 2026-12-11 · A theme button: Auto, Light, Dark
+
+**Decision.** A button in the top bar cycles Auto (follow the device) → Light → Dark; the
+choice is kept in this browser (`localStorage` "dr-theme"; Auto is the default and is stored
+as nothing). A small script in `<head>` sets `data-theme` on `<html>` before the page is
+drawn, so there's no flash of the wrong theme, and follows the device while on Auto. The dark
+tokens moved from a `prefers-color-scheme` media query to `:root[data-theme="dark"]`, so
+there is one copy of them; runtime.js re-reads the chart colours and redraws on
+`dr-themechange`. On phones the button shows only its icon.
+
+**Why.** Kalle asked for a switcher. Without JavaScript the page stays light, but the
+dashboard needs JavaScript for everything else anyway.
