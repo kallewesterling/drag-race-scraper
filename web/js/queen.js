@@ -16,10 +16,99 @@
         if (hit) { dash.go({ tab: 'queens', queen: hit.queen_id }); input.blur(); }
       };
       input.addEventListener('change', pick);
-      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') pick(); });
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { clearTimeout(input._t); find(input.value); pick(); } });
+      // anything typed is also a description: "won 4 challenges and lip synced to Britney"
+      const find = (v) => { if ((dash.params().find || '') !== v.trim()) dash.setParams({ find: v.trim() || null }); };
+      input.addEventListener('input', () => { clearTimeout(input._t); input._t = setTimeout(() => find(input.value), 300); });
     }
+    const f = dash.params().find || '';
+    if (f) { if (document.activeElement !== input && input.value !== f) input.value = f; input._for = null; return; }
     const q = drBy('careers', 'queen_id').get(drQueen());
-    if (q && input._for !== q.queen_id) { input.value = ''; input.placeholder = `Search ${drFmt(c.data.length)} queens…`; input._for = q.queen_id; }
+    if (q && input._for !== q.queen_id) { input.value = ''; input.placeholder = `Search ${drFmt(c.data.length)} queens, or describe one…`; input._for = q.queen_id; }
+  });
+
+  // ---------- describe a queen, find her (ask-engine.js): conditions as chips, the matches as cards
+  const EXAMPLES = ['won 4 challenges and lip synced to Britney', 'runner-up on All Stars', 'never in the bottom on UK',
+    'Miss Congeniality who came back', 'sent Vanjie home', 'in 3 franchises'];
+  let askIdx = null, askKey = null;
+  const off = { find: null, ids: new Set() };
+  const askIndex = () => {
+    const ids = ['careers', 'season_records', 'lipsyncs', 'seasons'];
+    if (drReady(...ids) !== 'ok') return null;
+    const key = ids.map((id) => dash.data(id).data);
+    if (!askIdx || key.some((d, i) => d !== askKey[i])) {
+      askIdx = drAsk.index({ careers: key[0], records: key[1], lipsyncs: key[2], seasons: key[3] }); askKey = key;
+    }
+    return askIdx;
+  };
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  dash.draw('queen-find', (el) => {
+    const f = (dash.params().find || '').trim();
+    el.replaceChildren();
+    el.closest('.dr-panel').classList.toggle('dr-finding', !!f);   // the results replace the queen's page
+    if (!f) {
+      const p = make('p', 'dr-muted dr-find-try', 'Try: ');
+      EXAMPLES.forEach((x, i) => {
+        const a = drLink(x, { tab: 'queens', find: x }); p.append(i ? ' · ' : '', a);
+      });
+      el.append(p); return;
+    }
+    const idx = askIndex();
+    if (!idx) { el.append(make('p', 'dr-muted', 'Loading…')); return; }
+    if (off.find !== f) { off.find = f; off.ids = new Set(); }
+    const q = drAsk.parse(f, idx);
+    if (q.names.length) {
+      el.append(make('p', 'dr-find-head', q.names.length === 1 ? 'One queen by that name:' : `${q.names.length} queens by that name:`));
+      const list = make('div', 'dr-find-list');
+      q.names.slice(0, 30).forEach((n) => { const card = make('div', 'dr-find-card'); card.append(drQueenFaced(n.id, n.name, 'md')); list.append(card); });
+      el.append(list); return;
+    }
+    if (q.conds.length) {
+      const chips = make('div', 'dr-find-chips');
+      chips.append(make('span', 'dr-muted', 'Queens who'));
+      q.conds.forEach((c) => {
+        const b = make('button', 'dr-chip' + (off.ids.has(c.id) ? ' dr-chip-off' : ''));
+        b.type = 'button'; b.setAttribute('aria-pressed', String(!off.ids.has(c.id)));
+        b.append(make('span', null, c.text), make('span', 'dr-chip-x', off.ids.has(c.id) ? '+' : '×'));
+        b.title = off.ids.has(c.id) ? 'Use this condition again' : 'Leave this condition out';
+        b.onclick = () => { off.ids.has(c.id) ? off.ids.delete(c.id) : off.ids.add(c.id); dash.setParams({}); };
+        chips.append(b);
+      });
+      el.append(chips);
+    }
+    if (q.unknown.length) {
+      const p = make('p', 'dr-find-unknown');
+      p.append('Not understood, so left out: ', make('q', null, q.unknown.join(' ')));
+      el.append(p);
+    }
+    if (!q.conds.length) {
+      el.append(make('p', 'dr-muted', 'No queen by that name, and nothing I can search for. Try a name, or something like “won 3 challenges on UK”.'));
+      return;
+    }
+    const hits = drAsk.run(q.conds, idx, { off: off.ids });
+    const all = el._all === f;
+    el.append(make('p', 'dr-find-head', hits.length ? `${drFmt(hits.length)} ${hits.length === 1 ? 'queen' : 'queens'}` : 'No queen matches all of these.'));
+    const list = make('div', 'dr-find-list');
+    hits.slice(0, all ? hits.length : 24).forEach((h) => {
+      const card = make('div', 'dr-find-card');
+      card.append(drQueenFaced(h.queen.id, h.queen.name, 'md'));
+      const why = make('div', 'dr-find-why dr-muted');
+      why.textContent = h.recs.map((r) => `${drSeasonTag(r.season_id)}: ${drRankText(r.rank)}`).join(' · ');
+      if (h.hits.length) {
+        const ls = make('div', 'dr-find-why dr-muted');
+        ls.textContent = h.hits.slice(0, 3).map((l) => `“${l.song}” (${drSeasonTag(l.season_id)}, ${l.result || 'no result'})`).join(' · ') + (h.hits.length > 3 ? ` +${h.hits.length - 3}` : '');
+        card.querySelector('.dr-with-face > span:last-child').append(why, ls);
+      } else card.querySelector('.dr-with-face > span:last-child').append(why);
+      list.append(card);
+    });
+    el.append(list);
+    if (hits.length > 24) {
+      const b = make('button', 'dash-select dr-find-more', all ? 'Show fewer' : `Show all ${drFmt(hits.length)}`);
+      b.type = 'button'; b.onclick = () => { el._all = all ? null : f; dash.setParams({}); };
+      el.append(b);
+    }
+    el.append(make('p', 'dr-muted dr-find-note', 'Read by fixed rules, not AI: each condition above is what was understood. Counts add up the seasons named (or all of them); a plain number means exactly that many.'));
   });
 
   const queen = () => drBy('careers', 'queen_id').get(drQueen());

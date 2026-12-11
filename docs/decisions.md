@@ -916,3 +916,25 @@ categories by name alone: half the hits were other things (Category:Milan, Categ
 **Decision.** The selected tab's gradient underline sat 3 px above the pride stripe under the
 top bar, so two lines showed. The selected tab is now a soft pink pill (15% accent with a thin
 ring; hover a fainter one); the bar keeps its height and the pride stripe is the only line.
+## 2026-12-11 · Search queens by description, with rules and not AI
+
+**Decision.** The Queens tab's search box also takes a description: "won 4 challenges and lip
+synced to Britney", "runner-up on All Stars", "sent Vanjie home". `web/js/ask-engine.js` reads
+it with fixed rules: the text is normalised (number words to digits, "lip-synced" to one
+word), the names the data knows are found in it (queens, songs, artists, seasons,
+franchises, with aliases such as "UK 2", "AS7", "Down Under"), and phrase patterns around them
+become conditions, shown as chips that can be switched off. Words no rule recognises are
+reported ("Not understood, so left out: …"), never guessed. A plain name still finds the queen.
+The question lives in the URL (`?tab=queens&find=…`), so a search can be shared.
+
+**Options considered.** A language model: no; it would need a server or a key, cost money
+per question, and could answer wrongly and confidently. A form of dropdowns: exact, but slow
+to use for the way people actually ask. Rules with visible chips keep the typing of a chat and
+the honesty of a form: you see exactly what was understood.
+
+**Choices inside it.** A plain number means exactly that many ("won 4 challenges" = 4;
+"at least 4" and "4 or more" say otherwise). Counts are summed over the seasons the sentence
+names, or over every season. Short or everyday names (the songs "Hot", "Try", "If"; "us" as in
+"tell us") count only where the sentence makes them a name ("lip synced to Hot", "on US").
+Hidden (spoiler) seasons are left out, as everywhere. `tests/test_ask_engine.py` checks a
+dozen questions against the rows directly.

@@ -320,3 +320,27 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-gallery-more { grid-column: 1 / -1; justify-self: center; margin-top: 4px; }
 .dr-with-face > .dr-face-xs { margin: -2px 0; }
 .dr-record-row .dr-with-face { gap: 6px; }
+
+/* ---------- the queen search, by description (queen.js: queen-find) */
+.dr-search { min-width: min(520px, 100%); }
+.dr-find { display: grid; gap: 10px; }
+.dr-find:empty { display: none; }
+.dr-find-try { margin: 0; font-size: var(--cds-font-size-caption); }
+.dr-find-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.dr-chip { display: inline-flex; gap: 6px; align-items: center; font: inherit; font-size: var(--cds-font-size-caption); cursor: pointer;
+  padding: 4px 6px 4px 12px; border-radius: 999px; color: var(--color-fg);
+  background: color-mix(in srgb, var(--dr-accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--dr-accent) 35%, transparent); }
+.dr-chip-x { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; color: var(--color-fg-muted); }
+.dr-chip:hover .dr-chip-x { background: color-mix(in srgb, var(--dr-accent) 20%, transparent); color: var(--color-fg); }
+.dr-chip-off { background: none; border-style: dashed; color: var(--color-fg-muted); }
+.dr-chip-off > span:first-child { text-decoration: line-through; }
+.dr-find-unknown { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.dr-find-unknown q { color: var(--color-fg); }
+.dr-find-head { margin: 4px 0 0; font-weight: var(--cds-font-weight-medium); }
+.dr-find-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.dr-find-card { padding: 8px 10px; border: 1px solid var(--color-border-line); border-radius: 10px; background: var(--color-panel); }
+.dr-find-card .dr-with-face { align-items: center; }
+.dr-find-why { font-size: 12px; line-height: 1.35; margin-top: 2px; }
+.dr-find-more { justify-self: start; }
+.dr-find-note { margin: 0; font-size: 12px; }
+.dr-panel.dr-finding > :not(header), .dr-panel.dr-finding > header > :not(.dr-controls):not(.dr-find) { display: none; }
