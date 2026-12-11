@@ -55,3 +55,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - Faces: queen_images table (Wikidata P18 → Commons thumbnail, author, licence); portraits on queen pages (with credit), in the lip sync web, the separation chain and the phone popup; gold ring for winners.
 - Faces in the season's queens table (gold ring for that season's winner only); portraits keep a fixed square, so they stay round in tall rows.
 - Theme button (Auto/Light/Dark) in the top bar; dark tokens under data-theme, set before first paint.
+- Franchise winners chart: each winner's face in a shimmering gold ring (SVG gradient; still with reduced motion).

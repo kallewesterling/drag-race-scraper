@@ -91,7 +91,9 @@
     const lw = Math.min(260, d3.max(rows, (r) => probe.append('text').attr('class', 'dr-axis-label').text(label(r)).node().getComputedTextLength()) || 80);
     probe.remove();
     const W = el.clientWidth, narrow = W < 560; // on phones the labels go above the bars
-    const row = narrow ? 38 : 24, top = narrow ? 18 : 4, m = { t: 4, r: 12, b: 24, l: narrow ? 0 : lw + 12 }, H = m.t + rows.length * row + m.b;
+    // each winner's face in a gold ring (her initials without a picture), between label and bars
+    const fr = narrow ? 14 : 13, fw = 2 * fr + 8;
+    const row = narrow ? 40 : 32, top = narrow ? 18 : 5, m = { t: 4, r: 12, b: 24, l: narrow ? fw : lw + 12 + fw }, H = m.t + rows.length * row + m.b;
     const total = (r) => d3.sum(parts, (p) => r.w[field[p]]);
     const x = d3.scaleLinear().domain([0, d3.max(rows, total)]).nice().range([m.l, W - m.r]);
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
@@ -99,8 +101,33 @@
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 80))).tickSizeOuter(0));
     const tip = drTip(el);
     const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r, i) => `translate(0,${m.t + i * row})`);
-    g.append('text').attr('class', 'dr-axis-label').attr('x', narrow ? 0 : m.l - 8).attr('y', narrow ? 13 : row / 2 + 4)
+    g.append('text').attr('class', 'dr-axis-label').attr('x', narrow ? m.l : m.l - fw - 4).attr('y', narrow ? 13 : row / 2 + 4)
       .attr('text-anchor', narrow ? 'start' : 'end').text(label);
+    // the gold: a metallic gradient whose highlight sweeps across (not with reduced motion)
+    const defs = svg.append('defs');
+    const gold = defs.append('linearGradient').attr('id', 'dr-fw-gold').attr('x1', 0).attr('y1', 0).attr('x2', 1).attr('y2', 1);
+    [[0, '#a87400'], [0.35, '#e8b830'], [0.5, '#fff3c4'], [0.65, '#e8b830'], [1, '#a87400']]
+      .forEach(([o, c]) => gold.append('stop').attr('offset', o).attr('stop-color', c));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gold.attr('gradientTransform', 'translate(0 0)').append('animateTransform').attr('attributeName', 'gradientTransform').attr('type', 'translate')
+        .attr('values', '-1 -1; 1 1; 1 1').attr('keyTimes', '0; 0.45; 1').attr('dur', '4.5s').attr('repeatCount', 'indefinite');
+      gold.attr('spreadMethod', 'reflect');
+    }
+    defs.append('clipPath').attr('id', 'dr-fw-clip').append('circle').attr('r', fr - 3);
+    const fy = narrow ? row / 2 : row / 2;
+    const face = g.append('g').attr('transform', `translate(${narrow ? fr + 1 : m.l - fr - 4},${fy})`);
+    face.append('circle').attr('r', fr).attr('fill', 'url(#dr-fw-gold)');
+    face.append('circle').attr('r', fr - 2.5).style('fill', 'var(--color-panel)');
+    face.each(function (r) {
+      const f = drFace(r.w.queen_id), sel = d3.select(this);
+      if (f && f.thumb_url) {
+        sel.append('image').attr('href', f.thumb_url).attr('clip-path', 'url(#dr-fw-clip)').attr('x', -(fr - 3)).attr('y', -(fr - 3))
+          .attr('width', 2 * (fr - 3)).attr('height', 2 * (fr - 3)).attr('preserveAspectRatio', 'xMidYMin slice');
+      } else {
+        sel.append('text').attr('text-anchor', 'middle').attr('y', 4).style('font-family', 'var(--font-display)').style('font-size', '11px')
+          .style('fill', 'var(--color-fg)').text(drInitials(r.w.name));
+      }
+    });
     g.each(function (r) {
       let x0 = 0;
       parts.forEach((p) => {
