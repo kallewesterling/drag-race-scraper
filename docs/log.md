@@ -59,3 +59,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - Every-winner gallery on the Overview; fixed All Stars 4 showing 'Still airing' (joint winners now named in seasons.json).
 - Faces in the remaining lists: most-seasons table, franchise returnees, records, What if? chances (never gold: no spoiler), strongest lip syncers, biggest comebacks; even rings on small faces.
 - Share card (web/og.png) and Open Graph/Twitter tags; source in tools/share-card/.
+- Accessibility: axe on all tabs (0 violations); contrast computed by hand over the glow; brighter/deeper text-gradient tokens (--dr-ink-accent*).

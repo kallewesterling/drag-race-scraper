@@ -880,3 +880,18 @@ Graph and Twitter tags): the title in Abril Fatface, the pride stripe, a gold sp
 one-line description. It has no numbers (so it never goes stale) and no photos (which would
 need credits a preview can't carry). Its source is `tools/share-card/card.html`; re-render
 with `tools/share-card/render.py`.
+## 2026-12-11 · Accessibility check: axe, plus contrast computed by hand
+
+**What was checked.** axe-core (4.14) on every tab in light and dark mode: no violations. axe
+can't measure contrast over the page's background glow (a gradient), so contrast was computed
+for every text colour on every background (page, glow at its strongest, panel, popover).
+Body text, muted text and links pass 4.5:1 everywhere (muted on the light glow is the
+lowest, 4.52). The gradient text did not: in dark mode the brand (pink 3.95, violet 3.52) and
+the end of the page titles (violet 2.98 on the glow) fell short.
+
+**Decision.** Text gradients get their own tokens, `--dr-ink-accent` and `--dr-ink-accent-2`
+(light #b81d5f / #6d33d9, dark #ff5fa8 / #b48cff), all at least 5:1 on the glow; the button
+accent stays as it was (white text on it is 4.9:1).
+
+**Left as is.** Chart marks respond to pointer and touch, not the keyboard; every chart has
+a text description (aria-label) and most have a table or text list beside them.

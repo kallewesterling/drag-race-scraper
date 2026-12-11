@@ -236,10 +236,10 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-top { border-bottom: 0; }
 .dr-top::after { content: ""; display: block; height: 3px; background: var(--dr-pride); }
 .dr-brand { font-family: var(--font-display); font-weight: 400; font-size: 21px; letter-spacing: 0.01em;
-            background: linear-gradient(100deg, var(--dr-accent), var(--dr-accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+            background: linear-gradient(100deg, var(--dr-ink-accent), var(--dr-ink-accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .dr-brand::before { content: "✦"; margin-right: 0.3em; font-size: 0.8em; background: var(--dr-metal-gold); background-size: 300% 100%;
                      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: dr-sheen 5s ease-in-out infinite; }
-.dr-panel > header h1 { background: linear-gradient(100deg, var(--color-fg) 30%, var(--dr-accent) 75%, var(--dr-accent-2));
+.dr-panel > header h1 { background: linear-gradient(100deg, var(--color-fg) 30%, var(--dr-ink-accent) 75%, var(--dr-ink-accent-2));
                         -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 2px; }
 .dr-section > h2::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 6px; border-radius: 3px;
                           background: var(--dr-metal-gold); background-size: 300% 100%; animation: dr-sheen 7s ease-in-out infinite; }

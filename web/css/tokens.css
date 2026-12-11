@@ -59,6 +59,9 @@
   /* festive accents (decoration and buttons, not data) */
   --dr-accent: #d4246f;          /* white text on it: 4.9:1 */
   --dr-accent-2: #6d33d9;
+  /* text in gradients (brand, page titles): at least 4.5:1 on the page and its glow */
+  --dr-ink-accent: #b81d5f;
+  --dr-ink-accent-2: #6d33d9;
   --dr-gold: #e0a400;
   --dr-glow: rgba(229, 25, 126, 0.10);
   --dr-pride: linear-gradient(90deg, #e5197e, #f0661c, #e0a400, #2f9a45, #3b87e6, #6d33d9);
@@ -106,6 +109,8 @@
 
   --dr-accent: #d4246f;
   --dr-accent-2: #7a45e6;
+  --dr-ink-accent: #ff5fa8;
+  --dr-ink-accent-2: #b48cff;
   --dr-gold: #f2c14e;
   --dr-glow: rgba(240, 64, 154, 0.16);
 
