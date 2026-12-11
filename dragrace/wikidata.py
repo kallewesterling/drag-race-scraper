@@ -169,7 +169,7 @@ def images(qids: set[str], offline: bool = False, cache_file: Path = IMAGES_CACH
     return {q: clean(v) for q, v in cache.items() if v}
 
 
-def commons_meta(session, names: set[str]) -> dict[str, dict]:
+def commons_meta(session, names: set[str], _from_original: bool = False) -> dict[str, dict]:
     """File name (without "File:") -> {file, thumb, page, author, license, license_url}, from
     the Commons API, 50 files a request."""
     meta: dict[str, dict] = {}
@@ -177,7 +177,7 @@ def commons_meta(session, names: set[str]) -> dict[str, dict]:
     for i in range(0, len(names_), 50):
         for attempt in range(3):
             r = session.get(COMMONS_API, params={"action": "query", "format": "json", "formatversion": 2, "prop": "imageinfo",
-                                                 "iiprop": "url|extmetadata", "iiurlwidth": THUMB_WIDTH,
+                                                 "iiprop": "url|extmetadata|user", "iiurlwidth": THUMB_WIDTH,
                                                  "iiextmetadatafilter": "Artist|LicenseShortName|LicenseUrl|Credit",
                                                  "titles": "|".join(f"File:{n}" for n in names_[i:i + 50])},
                             headers={"Accept": "application/json"}, timeout=60)
@@ -198,7 +198,27 @@ def commons_meta(session, names: set[str]) -> dict[str, dict]:
                           "page": info.get("descriptionurl"),
                           "author": _plain((em.get("Artist") or {}).get("value")) or _plain((em.get("Credit") or {}).get("value")),
                           "license": _plain((em.get("LicenseShortName") or {}).get("value")),
-                          "license_url": (em.get("LicenseUrl") or {}).get("value")}
+                          "license_url": (em.get("LicenseUrl") or {}).get("value"),
+                          "_user": info.get("user")}
+    # a crop names no author of its own: take the original's ({{Extracted from|...}}),
+    # else the uploader's
+    orphans = [n for n, m in meta.items() if not m["author"]]
+    if orphans and not _from_original:
+        originals = {}
+        for n in orphans:
+            r = session.get(COMMONS_API, params={"action": "query", "format": "json", "formatversion": 2, "prop": "revisions",
+                                                 "rvprop": "content", "rvslots": "main", "titles": f"File:{n}"},
+                            headers={"Accept": "application/json"}, timeout=60)
+            text = ((r.json()["query"]["pages"][0].get("revisions") or [{}])[0].get("slots", {}).get("main", {}).get("content", ""))
+            m = re.search(r"\{\{\s*(?:Extracted from|Derived from|Cropped)\s*\|\s*(?:1=)?\s*(?:File:)?([^|}]+)", text, re.I)
+            if m:
+                originals[n] = m.group(1).strip()
+        found = commons_meta(session, set(originals.values()), _from_original=True) if originals else {}
+        for n in orphans:
+            src = found.get(originals.get(n, ""), {})
+            meta[n]["author"] = src.get("author") or (f"{meta[n]['_user']} (uploader)" if meta[n]["_user"] else None)
+    for m in meta.values():
+        m.pop("_user", None)
     return meta
 
 
