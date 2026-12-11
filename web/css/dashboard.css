@@ -271,12 +271,12 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
    gradient, shimmering gold for a winner */
 .dr-face { --ring: linear-gradient(135deg, var(--dr-accent), var(--dr-accent-2)); --size: 28px;
            position: relative; display: inline-block; box-sizing: border-box; flex: none; width: var(--size); height: var(--size); aspect-ratio: 1;
-           border-radius: 50%; padding: calc(var(--size) * 0.06 + 1px); background: var(--ring); background-size: 300% 100%; vertical-align: middle; }
+           border-radius: 50%; padding: calc(var(--size) * 0.05 + 2px); background: var(--ring); background-size: 300% 100%; vertical-align: middle; }
 .dr-face img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 18%; display: block;
-               background: var(--color-panel); box-shadow: 0 0 0 2px var(--color-bg); }
+               background: var(--color-panel); box-shadow: 0 0 0 calc(var(--size) * 0.02) var(--color-bg); }
 .dr-face[data-initials]::after { content: attr(data-initials); display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
                                  background: var(--color-panel); color: var(--color-fg); font-family: var(--font-display);
-                                 font-size: calc(var(--size) * 0.38); box-shadow: 0 0 0 2px var(--color-bg); }
+                                 font-size: calc(var(--size) * 0.38); box-shadow: 0 0 0 calc(var(--size) * 0.02) var(--color-bg); }
 .dr-face-gold { --ring: var(--dr-metal-gold); animation: dr-sheen 4.5s ease-in-out infinite; }
 .dr-face-xs { --size: 22px; }
 .dr-face-sm { --size: 28px; }
@@ -314,3 +314,5 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-gallery-season { color: var(--color-fg-muted); font-size: 11.5px; line-height: 1.3; }
 @media (max-width: 600px) { .dr-gallery { grid-template-columns: repeat(3, 1fr); gap: 10px 6px; } .dr-gallery-item .dr-face { --size: 56px; } }
 .dr-gallery-more { grid-column: 1 / -1; justify-self: center; margin-top: 4px; }
+.dr-with-face > .dr-face-xs { margin: -2px 0; }
+.dr-record-row .dr-with-face { gap: 6px; }

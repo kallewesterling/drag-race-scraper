@@ -126,7 +126,7 @@
     drMessage(table.parentElement, st, 'The careers');
     if (st !== 'ok') { table.replaceChildren(); return; }
     drTable(table, dash.data('careers').data.filter((r) => r.n_seasons > 1), [
-      { key: 'name', label: 'Queen', cell: (r) => drQueenLink(r.queen_id, r.name) },
+      { key: 'name', label: 'Queen', cell: (r) => drQueenFaced(r.queen_id, r.name) },
       { key: 'n_seasons', label: 'Seasons', num: true }, { key: 'n_franchises', label: 'Franchises', num: true },
       { key: 'n_titles', label: 'Titles', num: true },
       { key: 'best_rank', label: 'Best', num: true, cell: (r) => drRankText(r.best_rank) },

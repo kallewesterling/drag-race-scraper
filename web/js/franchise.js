@@ -165,7 +165,7 @@
       return span;
     };
     drTable(table, rows, [
-      { key: 'name', label: 'Queen', cell: (r) => drQueenLink(r.queen_id, r.name) },
+      { key: 'name', label: 'Queen', cell: (r) => drQueenFaced(r.queen_id, r.name) },
       { key: 'first', label: 'Here', cell: (r) => seasonsCell(r.here, true), sortValue: (r) => sBy.get(r.first).premiere_date },
       { key: 'n', label: 'Elsewhere', cell: (r) => seasonsCell(r.elsewhere), sortValue: (r) => r.elsewhere.length },
       { key: 'best', label: 'Best', num: true, cell: (r) => drRankText(r.best) },
