@@ -47,3 +47,4 @@ Plain, dated notes: what was done, found, and left. Newest last.
 - UK vs the World 1 Miss C: Cheryl Hole, Janey Jacké, Jujubee (three-way tie, Drag Race Yearbook vote; noted in the answer). Miss C answers may name several queens.
 - Footnote marker (†) for Miss Congeniality voted off the show: errata.yml notes → seasons.miss_congeniality_note → season tiles, queens badge, franchise table, with the note shown below.
 - Overview 'The show over time': format toggles, franchise filter, trend lines (per-format least squares with 95% band; dashed when flat fits as well) and optional yearly average; trends summarised in words below.
+- Touch: charts' tooltips work by tap (tip stays; second tap opens), no text selection or long-press menu on charts, bigger hit areas on the trend chart's dots. Tested with Playwright (phone and desktop emulation).

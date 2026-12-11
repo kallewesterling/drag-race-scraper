@@ -112,9 +112,9 @@
     });
     g.append('rect').attr('x', 0).attr('width', W).attr('height', row).attr('fill', 'transparent').style('cursor', 'pointer')
       .on('pointermove', (event, r) => tip.show(event, [`${r.w.name}, ${r.s.label}`, ...parts.map((p) => `${drPlacement.label[p]}: ${r.w[field[p]]}`),
-        `Lip syncs: ${r.w.ls_won} won, ${r.w.ls_lost} lost`]))
+        `Lip syncs: ${r.w.ls_won} won, ${r.w.ls_lost} lost`], { action: 'open the season' }))
       .on('pointerleave', () => tip.hide())
-      .on('click', (event, r) => dash.go({ tab: 'seasons', season: r.s.season_id }));
+      .on('click', (event, r) => tip.go(event, () => dash.go({ tab: 'seasons', season: r.s.season_id })));
   });
 
   // queens of this franchise who were also in other seasons

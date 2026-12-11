@@ -231,13 +231,16 @@
         .attr('d', d3.line().x((p) => tx(p.t)).y((p) => y(p.v)));
     }
     const tip = drTip(el);
-    svg.append('g').selectAll('circle').data(rows).join('circle')
+    svg.append('g').style('pointer-events', 'none').selectAll('circle').data(rows).join('circle')
       .attr('cx', (r) => x(r.date)).attr('cy', (r) => y(r[key])).attr('r', 4.5)
-      .style('fill', (r) => colorOf(r.format)).style('stroke', 'var(--color-bg)').attr('stroke-width', 1.5)
+      .style('fill', (r) => colorOf(r.format)).style('stroke', 'var(--color-bg)').attr('stroke-width', 1.5);
+    // invisible, finger-sized hit areas over the dots
+    svg.append('g').selectAll('circle').data(rows).join('circle')
+      .attr('cx', (r) => x(r.date)).attr('cy', (r) => y(r[key])).attr('r', 11).attr('fill', 'transparent')
       .style('cursor', 'pointer')
-      .on('pointermove', (event, r) => tip.show(event, [r.label, `${label}: ${f(r[key])}`, `${formatLabel[r.format]}, ${r.year}`]))
+      .on('pointermove', (event, r) => tip.show(event, [r.label, `${label}: ${f(r[key])}`, `${formatLabel[r.format]}, ${r.year}`], { action: 'open the season' }))
       .on('pointerleave', () => tip.hide())
-      .on('click', (event, r) => dash.go({ tab: 'seasons', season: r.season_id }));
+      .on('click', (event, r) => tip.go(event, () => dash.go({ tab: 'seasons', season: r.season_id })));
   });
 
   // the trend lines in words: start and end of each fitted line
