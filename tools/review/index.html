@@ -44,6 +44,10 @@
          border: 2px solid var(--line); border-radius: var(--radius); padding: 12px 14px; cursor: pointer; }
   .opt:active { transform: scale(.99); }
   .opt.match { border-color: var(--good); }
+  .opts.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .opt.photo { display: grid; gap: 6px; align-content: start; }
+  .opt.photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 20%; border-radius: 8px; background: #8883; }
+  .opt.photo b { font-size: 12px; font-weight: 500; overflow-wrap: anywhere; }
   .opt.was { border-color: var(--accent); }
   .opt b { display: block; font-size: 17px; }
   .opt .d { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
@@ -78,7 +82,7 @@
 <div class="toast" id="toast" role="status"></div>
 <script>
 const KINDS = {
-  judge: 'Guest judges', song: 'Songs', artist: 'Artists', queen_link: 'Queens linked by hand', duplicate: 'Duplicates on Wikidata',
+  judge: 'Guest judges', song: 'Songs', artist: 'Artists', queen_link: 'Queens linked by hand', queen_photo: 'Photos', duplicate: 'Duplicates on Wikidata',
   conflict: 'Code vs. critique', mc_code: '“MC” codes', miss_congeniality: 'Miss Congeniality',
 };
 let data = null, filter = localStorage.getItem('wr-filter') || 'all', history = [], showing = null;
@@ -122,13 +126,15 @@ function render(item) {
   }
   const was = it._was;
   const opts = it.options.map((o, i) => {
-    const b = el('button', { type: 'button', className: 'opt' + (o.match ? ' match' : '') + (was === o.value ? ' was' : '') },
+    const b = el('button', { type: 'button', className: 'opt' + (o.thumb ? ' photo' : '') + (o.match ? ' match' : '') + (was === o.value ? ' was' : '') },
       i < 9 ? el('span', { className: 'k', textContent: String(i + 1) }) : null,
+      o.thumb ? el('img', { src: o.thumb, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : null,
       el('b', { textContent: o.label }),
       o.detail ? el('span', { className: 'd', textContent: o.detail }) : null);
     const links = [];
     if (o.url) links.push(el('a', { href: o.url, target: '_blank', rel: 'noopener', textContent: 'Wikidata ↗' }));
     if (o.wiki) links.push(el('a', { href: o.wiki, target: '_blank', rel: 'noopener', textContent: 'Wikipedia ↗' }));
+    if (o.commons) links.push(el('a', { href: o.commons, target: '_blank', rel: 'noopener', textContent: 'Commons ↗' }));
     if (links.length) { const l = el('span', { className: 'l' }, ...links); l.addEventListener('click', (e) => e.stopPropagation()); b.append(l); }
     b.onclick = () => answer(it, o.value);
     return b;
@@ -150,7 +156,7 @@ function render(item) {
     it.context.length ? el('ul', { className: 'ctx' }, ...it.context.map((c) => el('li', { textContent: c }))) : null,
     it.summary ? summaryBox(it) : null,
     it.links.length ? el('p', { className: 'links' }, ...it.links.map((l) => el('a', { href: l.url, target: '_blank', rel: 'noopener', textContent: `${l.label} ↗` }))) : null,
-    el('div', { className: 'opts' }, ...opts), row, notebox, navRow());
+    el('div', { className: 'opts' + (it.options.some((o) => o.thumb) ? ' photos' : '') }, ...opts), row, notebox, navRow());
 }
 
 // the episode's summary from Wikipedia, with the queen's name marked

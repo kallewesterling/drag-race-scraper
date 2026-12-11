@@ -21,3 +21,11 @@ def test_images_offline_from_cache(tmp_path):
     got = wikidata.images({"Q1", "Q2", "Q3", "not-a-qid"}, offline=True, cache_file=cache)
     assert set(got) == {"Q1"}                       # no picture, unknown or invalid: left out
     assert got["Q1"]["thumb"] == "https://thumb.example/a.jpg"   # no tracking parameters
+
+
+def test_files_offline_from_cache(tmp_path):
+    cache = tmp_path / "files.json"
+    cache.write_text(json.dumps({"A.jpg": {"file": "A.jpg", "thumb": "t", "page": "p", "author": "a",
+                                           "license": "CC BY 4.0", "license_url": "u"}}))
+    got = wikidata.files({"A.jpg", "B.jpg", ""}, offline=True, cache_file=cache)
+    assert set(got) == {"A.jpg"}     # files never looked up (or not found) are left out

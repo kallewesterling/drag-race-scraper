@@ -311,6 +311,11 @@
       "name": "license_url",
       "titles": "license_url",
       "datatype": "string"
+     },
+     {
+      "name": "source",
+      "titles": "source",
+      "datatype": "string"
      }
     ],
     "primaryKey": "queen_id",

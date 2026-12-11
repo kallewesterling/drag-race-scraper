@@ -895,3 +895,18 @@ accent stays as it was (white text on it is 4.9:1).
 
 **Left as is.** Chart marks respond to pointer and touch, not the keyboard; every chart has
 a text description (aria-label) and most have a table or text list beside them.
+## 2026-12-11 · Photos for queens Wikidata has none for: picked by hand from Commons
+
+**Decision.** 412 queens have no picture on Wikidata. For those with their own category on
+Wikimedia Commons (a subcategory of a franchise's "contestants" category, or a category of
+her exact name filed under drag queens or Drag Race; photos also one level down, as they're
+often filed by event), the review app shows up to 8 photos (kind `queen_photo`, 38 queens
+now), and Kalle picks one or "none". The build looks up the chosen file's thumbnail, author
+and licence (`wikidata.files()`, cached weekly) and adds it to `queen_images` with
+`source = "reviewed"`; Wikidata's picture always wins when there is one.
+
+**Options considered.** Picking automatically (the first file, or the largest): no, a
+category holds crowd shots, out-of-drag photos and other people, and a wrong face on a
+queen's page is worse than none. Adding the picks to Wikidata (P18): that's an edit to a
+shared database, for Kalle to choose to do, not something the build should do. Matching
+categories by name alone: half the hits were other things (Category:Milan, Category:Gravy).

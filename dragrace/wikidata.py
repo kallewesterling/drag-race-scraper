@@ -30,6 +30,7 @@ QID = re.compile(r"^Q\d+$")
 KINDS_CACHE = Path("cache/wikidata_kinds.json")
 PARTICIPANTS_CACHE = Path("cache/wikidata_participants.json")
 IMAGES_CACHE = Path("cache/wikidata_images.json")
+FILES_CACHE = Path("cache/commons_files.json")
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 THUMB_WIDTH = 240   # px; shown at up to 96 px, so sharp on 2x screens
 MAX_AGE = timedelta(days=7)
@@ -161,15 +162,25 @@ def images(qids: set[str], offline: bool = False, cache_file: Path = IMAGES_CACH
     for r in sorted(rows, key=lambda r: r["img"]["value"]):
         q = r["item"]["value"].rsplit("/", 1)[1]
         files.setdefault(q, requests.utils.unquote(r["img"]["value"].rsplit("/", 1)[1]))
+    meta = commons_meta(s, set(files.values()))
+    cache = {q: meta.get(files.get(q)) for q in sorted(qids)}
+    cache_file.parent.mkdir(parents=True, exist_ok=True)
+    cache_file.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True))
+    return {q: clean(v) for q, v in cache.items() if v}
+
+
+def commons_meta(session, names: set[str]) -> dict[str, dict]:
+    """File name (without "File:") -> {file, thumb, page, author, license, license_url}, from
+    the Commons API, 50 files a request."""
     meta: dict[str, dict] = {}
-    names = sorted(set(files.values()))
-    for i in range(0, len(names), 50):
+    names_ = sorted(names)
+    for i in range(0, len(names_), 50):
         for attempt in range(3):
-            r = s.get(COMMONS_API, params={"action": "query", "format": "json", "formatversion": 2, "prop": "imageinfo",
-                                           "iiprop": "url|extmetadata", "iiurlwidth": THUMB_WIDTH,
-                                           "iiextmetadatafilter": "Artist|LicenseShortName|LicenseUrl|Credit",
-                                           "titles": "|".join(f"File:{n}" for n in names[i:i + 50])},
-                      headers={"Accept": "application/json"}, timeout=60)
+            r = session.get(COMMONS_API, params={"action": "query", "format": "json", "formatversion": 2, "prop": "imageinfo",
+                                                 "iiprop": "url|extmetadata", "iiurlwidth": THUMB_WIDTH,
+                                                 "iiextmetadatafilter": "Artist|LicenseShortName|LicenseUrl|Credit",
+                                                 "titles": "|".join(f"File:{n}" for n in names_[i:i + 50])},
+                            headers={"Accept": "application/json"}, timeout=60)
             if r.status_code == 429 or r.status_code >= 500:
                 time.sleep(10 * (attempt + 1))
                 continue
@@ -183,11 +194,21 @@ def images(qids: set[str], offline: bool = False, cache_file: Path = IMAGES_CACH
                 continue
             em = info.get("extmetadata", {})
             name = norm.get(page["title"], page["title"]).split(":", 1)[1]
-            meta[name] = {"file": name, "thumb": (info.get("thumburl") or info.get("url") or "").split("?")[0] or None, "page": info.get("descriptionurl"),
+            meta[name] = {"file": name, "thumb": (info.get("thumburl") or info.get("url") or "").split("?")[0] or None,
+                          "page": info.get("descriptionurl"),
                           "author": _plain((em.get("Artist") or {}).get("value")) or _plain((em.get("Credit") or {}).get("value")),
                           "license": _plain((em.get("LicenseShortName") or {}).get("value")),
                           "license_url": (em.get("LicenseUrl") or {}).get("value")}
-    cache = {q: meta.get(files.get(q)) for q in sorted(qids)}
-    cache_file.parent.mkdir(parents=True, exist_ok=True)
-    cache_file.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True))
-    return {q: clean(v) for q, v in cache.items() if v}
+    return meta
+
+
+def files(names: set[str], offline: bool = False, cache_file: Path = FILES_CACHE) -> dict[str, dict]:
+    """Commons metadata for files chosen by hand (the review app's queen_photo answers),
+    cached like images(): re-asked weekly or when a file is new to the cache."""
+    cache = _load(cache_file)
+    names = {n for n in names if n}
+    if (not _fresh(cache_file) or names - set(cache)) and not offline and names:
+        cache = {n: v for n, v in commons_meta(_session(), names).items()}
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        cache_file.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True))
+    return {n: cache[n] for n in names if cache.get(n)}
