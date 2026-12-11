@@ -105,7 +105,7 @@
     // the names, longest first: [alias, {type, key, label}]
     const ents = [];
     const add = (alias, e) => { const a = norm(alias); if (a && !a.split(' ').every((w) => STOP.has(w))) ents.push([a, e]); };
-    for (const q of Q.values()) add(q.name, { type: 'queen', key: q.id, label: q.name });
+    for (const q of Q.values()) add(q.name, { type: 'queen', key: [q.id], label: q.name });
     for (const [k, v] of songs) add(v, { type: 'song', key: k, label: v });
     for (const [k, v] of artists) add(v, { type: 'artist', key: k, label: v });
     // an artist's first name alone ("Britney"), when no other artist shares it
@@ -116,9 +116,15 @@
       if (two.size === 1 && artists.has(k) && !COMMON.has(w)) add(w, { type: 'artist', key: k, label: artists.get(k) });
     }
     // a distinctive word of a queen's name alone ("Vanjie", "Bianca"), when no other queen has it
+    // ... or shared by a few ("Alyssa": Alyssa Edwards or Alyssa Hunter), counted only where the
+    // sentence makes it a queen ("against Alyssa", "beat Alyssa")
     const qword = new Map();
-    for (const q of Q.values()) for (const w of new Set(norm(q.name).split(' '))) if (w.length >= 5) qword.set(w, qword.has(w) ? null : q);
-    for (const [w, q] of qword) if (q && !COMMON.has(w) && !STOP.has(w) && !artists.has(w) && !songs.has(w)) add(w, { type: 'queen', key: q.id, label: q.name });
+    for (const q of Q.values()) for (const w of new Set(norm(q.name).split(' '))) if (w.length >= 5) (qword.get(w) || qword.set(w, []).get(w)).push(q);
+    for (const [w, qs] of qword) {
+      if (COMMON.has(w) || STOP.has(w) || artists.has(w) || songs.has(w) || qs.length > 4) continue;
+      if (qs.length === 1) add(w, { type: 'queen', key: [qs[0].id], label: qs[0].name });
+      else add(w, { type: 'queen', key: qs.map((q) => q.id), label: qs.map((q) => q.name).join(' or '), multi: true });
+    }
     const fr = new Map();
     for (const s of S.values()) {
       if (!fr.has(s.franchise_id)) fr.set(s.franchise_id, { name: s.franchise, seasons: [] });
@@ -162,6 +168,10 @@
   const isWeak = (alias) => alias.length < 4 || (!alias.includes(' ') && (alias.length < 6 || COMMON.has(alias)));
   const LS_CONTEXT = /(lipsync|lipsynced|lipsyncing|lipsyncs) (to|with)( the song)? $|(song|track) $|(won|lost)( a lipsync)? (to|with) $/;
 
+  // one queen or several ("against Alyssa Edwards and Coco Montrese"): token numbers
+  const QL = '§(\\d+)((?: (?:and|or) §\\d+)*)';
+  const KIND = '(?:a |an |another |someone who was a |a queen who was a )?(?:future |former |past |eventual |previous )?(winner|champion|runnerup|(?:someone|a queen) who won(?: (?:her|their|a) season)?)';
+
   function parse(text, idx) {
     let t = ` ${norm(text)} `;
     const found = [];
@@ -172,6 +182,7 @@
         const at = t.indexOf(` ${alias} `, from);
         if (at < 0) break;
         from = at + 1;
+        if (e.multi && !/ (against|vs|versus|beat|beating|defeated|to|by|with|sent|eliminated|alongside|as|and|or) $/.test(t.slice(0, at + 1))) continue;
         if (isWeak(alias) && !e.seasons && !LS_CONTEXT.test(t.slice(0, at + 1).replace(/§\d+/g, 'x'))) continue;
         // a short franchise name ("us", "uk") after a word that places it: "on US", "won UK 3"
         if (e.type === 'franchise' && alias.length < 4 && !/ (on|in|of|from|won|the|for|than|and|or) $/.test(t.slice(0, at + 1))) continue;
@@ -195,11 +206,18 @@
         used.add(+m[1]); cond({ kind: 'rank', o: '=', n: 1, scope: e.seasons, text: `won ${e.label}` });
       }],
       // ---- lip syncs against a queen
-      [/ (?:beat|defeated|beating|won (?:a lipsync )?(?:against|vs|versus)|outlipsynced) §(\d+) /, (m) => lsQueen(m, 'won')],
-      [/ (?:lost (?:a lipsync )?(?:to|against|vs)|was sent home by|sent home by|was eliminated by|eliminated by|got sent home by) §(\d+) /, (m) => lsQueen(m, 'lost')],
-      [/ (?:sent|eliminated) §(\d+)(?: home)? /, (m) => lsQueen(m, 'won', true)],
-      [/ (?:lipsynced|lipsync|lipsyncing)(?: (?:\d+ times|for (?:her|their|his) life))? (?:against|vs|versus|with) §(\d+)(?: and (won|lost))? /, (m) => lsQueen(m, m[2] || null)],
-      [/ (?:against|vs|versus) §(\d+)(?: and (won|lost))? /, (m) => lsQueen(m, m[2] || null)],
+      // a kind of opponent: "won a lip sync against a winner", "beat a runner-up"
+      [new RegExp(` (?:(won|lost) (?:a |any )?(?:lipsyncs? )?(?:against|vs|versus|to)|(beat|defeated|beating)|(?:lipsynced|lipsync|lipsyncing) (?:against|vs|versus|with)|against|vs|versus) ${KIND} `), (m) => {
+        const rank = m[3] === 'runnerup' ? 2 : 1; const result = m[2] ? 'won' : m[1] || null;
+        const who = rank === 1 ? 'a queen who won a season' : 'a runner-up';
+        cond({ kind: 'ls', oppRank: rank, result, text: result === 'won' ? `beat ${who} in a lip sync` : result === 'lost' ? `lost a lip sync to ${who}` : `lip synced against ${who}` });
+      }],
+      [new RegExp(` (won|lost) (?:${CMP} )?(\\d+)(?: ${OR})? lipsyncs? (?:against|vs|versus|to) ${QL} `), (m) => lsQueen(m[5], m[6], m[1], false, op(m[2], m[4]), +m[3])],
+      [new RegExp(` (?:beat|defeated|beating|won (?:a |any )?(?:lipsyncs? )?(?:against|vs|versus)|outlipsynced) ${QL}(?: in (?:a|the) lipsync)? `), (m) => lsQueen(m[1], m[2], 'won')],
+      [new RegExp(` (?:lost (?:a |any )?(?:lipsyncs? )?(?:to|against|vs|versus)|was sent home by|sent home by|was eliminated by|eliminated by|got sent home by) ${QL}(?: in (?:a|the) lipsync)? `), (m) => lsQueen(m[1], m[2], 'lost')],
+      [new RegExp(` (?:sent|eliminated) ${QL}(?: home)?(?: in (?:a|the) lipsync)? `), (m) => lsQueen(m[1], m[2], 'won', true)],
+      [new RegExp(` (?:lipsynced|lipsync|lipsyncing)(?: (?:\\d+ times|for (?:her|their|his) life))? (?:against|vs|versus|with) ${QL}(?: and (won|lost))? `), (m) => lsQueen(m[1], m[2], m[3] || null)],
+      [new RegExp(` (?:against|vs|versus) ${QL}(?: and (won|lost))? `), (m) => lsQueen(m[1], m[2], m[3] || null)],
       [/ (?:competed (?:with|alongside)|was on a season with|on a season with|in a season with|same season as|alongside|with) §(\d+) /, (m) => {
         const e = ent(m[1]); if (e.type !== 'queen') return false;
         used.add(+m[1]); cond({ kind: 'with', q: e.key, text: `was on a season with ${e.label}` });
@@ -250,11 +268,17 @@
       [/ (?:in |during )?((?:19|20)\d\d) /, (m) => cond({ kind: 'year', o: '=', n: +m[1], text: `competed in ${m[1]}` })],
     ];
 
-    function lsQueen(m, result, sentHome) {
-      const e = ent(m[1]); if (e.type !== 'queen') return false;
-      used.add(+m[1]);
-      cond({ kind: 'ls', opp: e.key, result, oppOut: !!sentHome,
-        text: sentHome ? `sent ${e.label} home in a lip sync` : result === 'won' ? `beat ${e.label} in a lip sync` : result === 'lost' ? `lost a lip sync to ${e.label}` : `lip synced against ${e.label}` });
+    // each queen named is a condition of its own ("against A and B": both); a shared first
+    // name stands for any queen who has it
+    function lsQueen(first, more, result, sentHome, o, n) {
+      const toks = [first, ...((more || '').match(/§\d+/g) || []).map((x) => x.slice(1))];
+      if (toks.some((i) => ent(i).type !== 'queen')) return false;
+      for (const i of toks) {
+        const e = ent(i); used.add(+i);
+        const times = n == null ? '' : ` (${OPTXT[o]} ${plural(n, 'time')})`;
+        cond({ kind: 'ls', opp: e.key, result, oppOut: !!sentHome, o, n,
+          text: (sentHome ? `sent ${e.label} home in a lip sync` : result === 'won' ? `beat ${e.label} in a lip sync` : result === 'lost' ? `lost a lip sync to ${e.label}` : `lip synced against ${e.label}`) + times });
+      }
     }
     function lsSong(m, result) {
       const e = ent(m[1]); if (e.type !== 'song' && e.type !== 'artist') return false;
@@ -317,7 +341,7 @@
     const unknown = t.replace(/§\d+/g, ' ').split(/\s+/).filter((w) => w && !STOP.has(w) && !GLUE.has(w));
     const out = { conds, unknown: unknown.length ? [unknown.join(' ')] : [], names: [] };
     if (conds.length && !unknown.length && conds.every((c) => c.bare)) {   // only names: find those queens
-      out.names = conds.map((c) => idx.Q.get(c.q));
+      out.names = [...new Set(conds.flatMap((c) => c.q))].map((id) => idx.Q.get(id));
       out.conds = [];
       return out;
     }
@@ -354,13 +378,15 @@
         } else if (c.kind === 'age') pass = rs.some((r) => r.age != null && cmp(r.age, c.o, c.n));
         else if (c.kind === 'agerange') pass = rs.some((r) => r.age != null && r.age >= c.lo && r.age <= c.hi);
         else if (c.kind === 'year') pass = q.recs.some((r) => r.year != null && cmp(r.year, c.o, c.n));
-        else if (c.kind === 'with') pass = c.q !== q.id && (idx.Q.get(c.q)?.recs || []).some((o) => q.recs.some((r) => r.season_id === o.season_id));
+        else if (c.kind === 'with') pass = c.q.some((id) => id !== q.id && (idx.Q.get(id)?.recs || []).some((o) => q.recs.some((r) => r.season_id === o.season_id)));
         else if (c.kind === 'ls') {
           const ls = q.ls.filter((l) => (!c.scope || c.scope.includes(l.season_id))
             && (!c.song || l.songKey === c.song) && (!c.artist || l.artistKeys.has(c.artist))
             && (!c.result || l.result === c.result)
-            && (!c.opp || l.opp.some((o) => o.id === c.opp && (!c.oppOut || o.eliminated))));
-          if (ls.length) { pass = true; hits.push(...ls); }
+            && (!c.opp || l.opp.some((o) => c.opp.includes(o.id) && (!c.oppOut || o.eliminated)))
+            && (!c.oppRank || l.opp.some((o) => (idx.Q.get(o.id)?.recs || []).some((r) => r.rank === c.oppRank))));
+          pass = c.n != null ? cmp(ls.length, c.o, c.n) : ls.length > 0;
+          if (pass) hits.push(...ls);
         }
         if (!pass) { ok = false; break; }
       }

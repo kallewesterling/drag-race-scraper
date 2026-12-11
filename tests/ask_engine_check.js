@@ -29,6 +29,9 @@ const cases = [
   ['won a lip sync to Whitney Houston', allQ.filter((q) => lsOf(q).some((l) => /Whitney Houston/.test(l.artist || '') && res(l, q) === 'won')).sort()],
   ['lip synced to Toxic', allQ.filter((q) => lsOf(q).some((l) => (l.song || '').trim() === 'Toxic')).sort()],
   ['lost a lip sync to Bianca Del Rio', allQ.filter((q) => lsOf(q).some((l) => res(l, q) === 'lost' && l.queens.some((o) => o.queen_id === 'bianca-del-rio'))).sort()],
+  ['won a lip sync against Alyssa', allQ.filter((q) => lsOf(q).some((l) => res(l, q) === 'won' && l.queens.some((o) => o.queen_id !== q && ['alyssa-edwards', 'alyssa-hunter'].includes(o.queen_id)))).sort()],
+  ['won a lip sync against a winner', allQ.filter((q) => lsOf(q).some((l) => res(l, q) === 'won' && l.queens.some((o) => o.queen_id !== q && recs.some((r) => r.queen_id === o.queen_id && +r.final_rank === 1)))).sort()],
+  ['beat Monét X Change in a lip sync on All Stars', allQ.filter((q) => lsOf(q).some((l) => S.get(l.season_id).franchise_id === 'us-as' && res(l, q) === 'won' && l.queens.some((o) => o.queen_id !== q && o.queen_id === 'monet-x-change'))).sort()],
   ['who was 21 and won', by((r) => +r.age === 21).filter((q) => recs.some((r) => r.queen_id === q && +r.final_rank === 1)).sort()],
 ];
 const failed = [];
