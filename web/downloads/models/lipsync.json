@@ -1,7 +1,7 @@
 {
  "meta": {
   "method": "Bradley-Terry (logistic on rating differences) with a Gaussian prior on queen ratings (sd by empirical Bayes), MAP fit, Laplace (inverse Hessian) uncertainty. Covariates: assassin; earlier lip syncs in the same season (elimination / other).",
-  "fitted_at": "2026-12-10T16:25:36+00:00",
+  "fitted_at": "2026-12-11T11:22:09+00:00",
   "n_lipsyncs": 1024,
   "n_pairs": 1114,
   "n_queens": 760,

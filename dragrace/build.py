@@ -164,7 +164,8 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
     critiques = {(c["season_id"], c["episode"], c["cast_key"]): c["critique"]
                  for d in parsed.values() for c in d.critiques}
     results = []
-    conflicts = []
+    conflicts, conflicts_reviewed = [], []
+    answered = load_review_answers()
     for d in parsed.values():
         for r in d.results:
             crit = critiques.get((r["season_id"], r["episode"], r["cast_key"]))
@@ -177,7 +178,20 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
                 (crit == "positive" and r["outcome"] in ("low", "bottom", "eliminated"))
                 or (crit == "negative" and r["outcome"] in ("win", "high"))
             ):
-                conflicts.append(f"{r['season_id']} e{r['episode']} {r['cast_key']}: {r['code']} but {crit} critique")
+                text = f"{r['season_id']} e{r['episode']} {r['cast_key']}: {r['code']} but {crit} critique"
+                # reviewed in the review app: "code" or "both" keep the code (the critique is
+                # true too, e.g. AS5's "not top = bottom"); "critique" lets the critique decide
+                a = answered.get(f"conflict:{r['season_id']}:{r['episode']}:{norm_name(r['cast_key'])}")
+                if a and a["value"] in ("code", "both", "critique"):
+                    conflicts_reviewed.append(f"{text} (reviewed: {a['value']})")
+                    if a["value"] == "critique":
+                        placement = "high" if crit == "positive" else "low"
+                else:
+                    conflicts.append(text)
+            # "MC" in an award column is Miss Congeniality (confirmed in the review app for
+            # us-16, ph-sr-01, and The Switch's "Mejor Compañera"), like "Miss C"
+            if r["award"] == "MC":
+                r["award"] = "Miss C"
             results.append({
                 "season_id": r["season_id"],
                 "episode": r["episode"],
@@ -316,7 +330,6 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
             l["artist_qids"] = [hit] if hit else l["artist_qids"]
 
     # answers from the review app: an item chosen for a judge, song or artist with none
-    answered = load_review_answers()
     picked = lambda key: (lambda a: a["value"] if a and wikidata.QID.match(a["value"]) else None)(answered.get(key))
     for j in judges:
         if not j["wikidata_qid"]:
@@ -386,6 +399,7 @@ def build(registry: dict, out_dir: Path = OUTPUT, only: set[str] | None = None, 
         "unmapped_codes": dict(Counter(f"{r['season_id']}: {r['code']}" for r in results
                                        if r["outcome"] == "other").most_common()),
         "critique_conflicts": conflicts,
+        "critique_conflicts_reviewed": conflicts_reviewed,
         "wikidata_queens_unmatched": wikidata_unmatched,
         "errata_applied": errata_applied,
         "unresolved_original_seasons": unresolved_originals,

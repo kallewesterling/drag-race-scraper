@@ -1,7 +1,7 @@
 {
  "meta": {
   "method": "The casting model (placement_model.py, D) sees only how a queen did on her season. Fans'\nattention is the obvious thing it misses. A measure of it that exists for every season\nsince mid-2015 and was recorded at the time: her English Wikipedia article's pageviews\n(Wikimedia's pageviews API, monthly, all agents but bots: \"user\").\n\nI. For main-season queens in D (seasons at least three years old) whose finale was in\n   August 2015 or later: views of her article in the 12 full months after her finale month\n   (0 if there was no article then, or none at all). Queens cast in a returning season\n   premiering within 15 months of their finale are left out, because their views in that\n   window would already include the casting news. Then D's logistic regression with and\n   without log10(1 + views), compared leave-one-season-out on the same queens.",
-  "fitted_at": "2026-12-10T16:24:35+00:00",
+  "fitted_at": "2026-12-11T11:21:06+00:00",
   "pageviews_fetched": "2026-12-10",
   "n": 434,
   "n_cast": 126,

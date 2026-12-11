@@ -609,3 +609,25 @@ better lip syncer", and mixing in the record would change that question.
 60%; the old "repeat lip syncers go home" effect was mostly the record. Song: only 13 songs
 repeat at least three times between queens with different records, so the test (p = 0.37)
 can only rule out a large effect.
+
+## 2026-12-11 · Review answers applied: "MC" is Miss Congeniality; reviewed critique conflicts
+
+**Decision.** An `MC` code in a progress table's award position means Miss Congeniality,
+like `Miss C`: the build maps it (Kalle, in the review app; the pages agree: US 16's tied
+Miss Congeniality, Sapphira Cristál with Xunami Muse; Suki Doll in Slaysian Royale; The
+Switch's "Mejor Compañera (MC)", Jessica Parker). This replaces the 2026-12-08 rule that
+left `MC` out.
+
+Critique conflicts answered in the review app are listed in the build report as
+`critique_conflicts_reviewed` instead of `critique_conflicts`. "Both" (the code stands and
+the critique is true too) keeps the code: All Stars 5 episode 5 (from then on everyone not
+top is "bottom"), the All Stars 10 and 11 "MVQ" queens who were praised but missed the top
+two. An answer of "critique" would set the placement from the critique.
+
+**Not changed.** Placements in All Stars 5 from episode 5 on still count "not top" as
+bottom, as the table says. That makes those queens look worse to the models than a normal
+bottom would; a format-aware fix is possible but would be a modelling choice of its own.
+
+**Skipped, no change.** Seasons answered "skip" for Miss Congeniality stay blank (not
+recorded), and the two Wikidata duplicates noted as "the same person" keep their current
+item.

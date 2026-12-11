@@ -13,7 +13,7 @@
  },
  "dc:source": "English Wikipedia's Drag Race season pages, by their contributors",
  "dc:modified": {
-  "@value": "2026-12-10",
+  "@value": "2026-12-11",
   "@type": "xsd:date"
  },
  "dc:description": "Column meanings and known gaps: https://github.com/kallewesterling/the-werkroom/blob/main/SCHEMA.md",
