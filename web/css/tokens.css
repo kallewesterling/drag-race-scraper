@@ -63,6 +63,11 @@
   --dr-glow: rgba(229, 25, 126, 0.10);
   --dr-pride: linear-gradient(90deg, #e5197e, #f0661c, #e0a400, #2f9a45, #3b87e6, #6d33d9);
 
+  /* metals: a highlight band in the middle of each, swept across by .dr-sheen (decoration only) */
+  --dr-metal-gold: linear-gradient(110deg, #a87400 0%, #d9a520 30%, #e8b830 40%, #fff3c4 50%, #e8b830 60%, #d9a520 70%, #a87400 100%);
+  --dr-metal-silver: linear-gradient(110deg, #7d8591 0%, #b4bac4 30%, #c9ced6 40%, #ffffff 50%, #c9ced6 60%, #b4bac4 70%, #7d8591 100%);
+  --dr-metal-bronze: linear-gradient(110deg, #7a451a 0%, #b06a30 30%, #c27c3e 40%, #ffd7ae 50%, #c27c3e 60%, #b06a30 70%, #7a451a 100%);
+
   /* categorical series, in this order */
   --series-1: #6d33d9;
   --series-2: #e5197e;

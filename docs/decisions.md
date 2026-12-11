@@ -818,3 +818,11 @@ triple). Buttons with white text use a deeper pink (#d4246f, 4.9:1), not the cha
 
 The title is now "The Werkroom: Drag Race in Data" everywhere (page, citation, Zenodo, CSVW,
 downloads), and the Overview heading shows it in full.
+
+**Addendum (same day): shimmering metals.** Kalle asked for a shimmer on gold and other
+metals. Gold, silver and bronze are metallic gradients (`--dr-metal-*`) with a light band
+that sweeps across and then rests (`dr-sheen`), on decoration only: the brand's sparkle,
+the heading underlines, and medal tiles, which `drTiles` dresses through an optional third
+item: the season's winner (gold) and runner-up (silver), a queen's titles (gold) and her best
+placement (gold, silver or bronze for 1st–3rd). With "reduce motion" set, nothing moves.
+Data marks don't shimmer: a moving fill would pull the eye from the values.

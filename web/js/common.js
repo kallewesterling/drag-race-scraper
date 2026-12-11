@@ -207,9 +207,11 @@
     return span;
   };
 
+  // a third item, 'gold' | 'silver' | 'bronze', dresses the tile as a medal (a shimmering strip)
+  window.drMetal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[Math.round(+rank)] || null;
   window.drTiles = (el, items) => {
-    el.replaceChildren(...items.map(([label, value]) => {
-      const card = document.createElement('div'); card.className = 'dr-card';
+    el.replaceChildren(...items.map(([label, value, metal]) => {
+      const card = document.createElement('div'); card.className = 'dr-card' + (metal ? ` dr-medal dr-medal-${metal}` : '');
       const l = document.createElement('div'); l.className = 'dr-tile-label'; l.textContent = label;
       const v = document.createElement('div'); v.className = 'dr-tile-value' + (typeof value === 'string' && value.length > 8 ? ' dr-tile-text' : '');
       if (value instanceof Node) { v.classList.add('dr-tile-text'); v.append(value); } else v.textContent = value == null ? '–' : (typeof value === 'number' ? fmt(value) : value);
