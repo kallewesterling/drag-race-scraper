@@ -746,3 +746,16 @@ none`). The trend chart's dots get invisible 22 px hit areas.
 **How it was checked.** Playwright with an emulated phone (touch) and a desktop (mouse):
 first tap shows the tip, a tap on empty space closes it, a second tap opens the season, the
 track grid's cells show tips; mouse hover and click as before.
+
+## 2026-12-11 · On phones, table links open a summary sheet first
+
+**Decision.** On touchscreens (`(hover: none) and (pointer: coarse)`), a season, queen or
+franchise link in a table or a records list opens a sheet at the bottom of the screen: a
+short summary (season: dates, winner, runner-up, Miss Congeniality with its footnote,
+size; queen: seasons, best placing, wins, lip syncs; franchise: seasons, queens, latest
+winner) and a large "Open …" button, plus Close (or a tap outside). With a mouse, links go
+straight to the page. Summaries come from the loaded, spoiler-filtered data; with nothing
+to summarise the link is followed. Tested with Playwright (phone and desktop emulation).
+
+**Why.** In a dense table a tap meant to scroll or read often lands on a link; the sheet
+makes that harmless and shows the essentials without leaving the page.
