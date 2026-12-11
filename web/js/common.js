@@ -196,6 +196,45 @@
     table.replaceChildren(thead, tb);
   };
 
+  // ---------- portraits: her picture from Wikimedia Commons (via Wikidata) in a circle, or
+  // her initials; a ring of shimmering gold if she has won a season. The credit the
+  // licence asks for is on her page (drPhotoCredit), and in each picture's tooltip.
+  window.drFace = (qid) => {
+    const d = dash.data('queen_images');
+    return d.status === 'ok' ? drBy('queen_images', 'queen_id').get(qid) || null : null;
+  };
+  window.drInitials = (name) => (name || '?').replace(/[^\p{L}\p{N}\s'-]/gu, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+  window.drPortrait = (qid, name, size = 'sm') => {
+    const face = drFace(qid);
+    const c = (dash.data('careers').data || []).find((r) => r.queen_id === qid);
+    const el = document.createElement('span');
+    el.className = `dr-face dr-face-${size}` + (c && c.n_titles ? ' dr-face-gold' : '');
+    if (face && face.thumb_url) {
+      const img = document.createElement('img');
+      img.src = face.thumb_url; img.loading = 'lazy'; img.decoding = 'async';
+      img.alt = size === 'lg' ? `Photo of ${name}` : '';
+      img.title = `${name} · photo: ${(face.author || 'see Wikimedia Commons').replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '')}, ${face.license || ''}`;
+      img.referrerPolicy = 'no-referrer';
+      img.onerror = () => { img.remove(); el.dataset.initials = drInitials(name); };
+      el.append(img);
+    } else {
+      el.dataset.initials = drInitials(name);
+      el.setAttribute('aria-hidden', 'true');
+    }
+    return el;
+  };
+  window.drPhotoCredit = (qid) => {
+    const face = drFace(qid);
+    if (!face) return null;
+    const frag = document.createDocumentFragment();
+    const a = (href, text) => { if (!href) return document.createTextNode(text); const l = document.createElement('a'); l.href = href; l.textContent = text; l.rel = 'noopener'; return l; };
+    // an author given only as a web address (a Flickr profile): the user name, linked
+    const url = /^https?:\/\//.test(face.author || '') ? face.author : null;
+    const who = url ? a(url, (url.replace(/\/+$/, '').split('/').pop() || url) + (/flickr\.com/.test(url) ? ' on Flickr' : '')) : face.author || 'unknown author';
+    frag.append('Photo: ', who, ', ', a(face.license_url, face.license || 'licence on Commons'), ', via ', a(face.file_page_url, 'Wikimedia Commons'), '.');
+    return frag;
+  };
+
   // ---------- tiles: drTiles(el, [[label, value | Node], ...])
   // a value with a footnote: the text, then a "†" that carries the note for screen readers and hover
   window.drNoted = (text, note) => {
@@ -383,7 +422,7 @@
       const c = (rows('careers') || []).find((r) => r.queen_id === params.queen);
       if (!c) return null;
       const seasons = c.seasons.split(' ').map((sid) => drSeasonLabel(sid)).join(', ');
-      return { title: c.name, open: 'Open her page', items: [
+      return { title: c.name, queen: c.queen_id, open: 'Open her page', items: [
         ['Seasons', `${c.n_seasons}: ${seasons}`],
         ['Best placing', c.n_titles ? `Won ${c.n_titles === 1 ? 'once' : `${c.n_titles} times`}` : c.best_rank ? drRankText(c.best_rank) : '–'],
         ['Challenge wins', String(c.challenge_wins)],
@@ -411,6 +450,7 @@
       document.body.append(dlg);
     }
     const h = document.createElement('h3'); h.textContent = f.title;
+    if (f.queen) { h.classList.add('dr-sheet-queen'); h.prepend(drPortrait(f.queen, f.title, 'md')); }
     const dl = document.createElement('dl');
     f.items.forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); });
     const go = document.createElement('a'); go.className = 'dr-sheet-go'; go.href = a.href; go.textContent = f.open + ' →';

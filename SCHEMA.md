@@ -87,6 +87,18 @@ infobox's network row links to) and `network_qids` (their items, in the same ord
 that name as a participant in her season, 107), `reviewed` (checked by hand, in
 `wikidata.yml`, 10), or null (no item found, 158). No item is linked to two queens.
 
+### `queen_images`: a queen's picture, with its credit
+One row per queen whose Wikidata item has a picture (P18; the first by file name if it has
+several), looked up on Wikimedia Commons (`dragrace/wikidata.py`, `images()`, cached in
+`cache/wikidata_images.json` and re-asked weekly). `queen_id`, `wikidata_qid`, `image_file`
+(the file's name on Commons), `thumb_url` (a 250 px wide thumbnail on Wikimedia's servers),
+`file_page_url` (the file's page on Commons), `author` (Commons' "Artist" field as text, or
+its "Credit" if there is none; sometimes only a web address, such as a Flickr profile; null
+for a few), `license` (e.g. `CC BY 2.0`), `license_url` (null for public domain). The images
+are not part of this dataset: each has its own licence, and whoever shows one must credit it
+as its licence asks (the site does, on each queen's page). See `report.json`'s
+`rows.queen_images` and `queen_image_licenses` for the counts.
+
 ### `appearances`: one row per queen per season
 `season_id`, `queen_id`, `name_as_billed`, `age`, `hometown`, `hometown_wiki`, `hometown_qid`,
 `outcome` (text, e.g. "4th place"), `final_rank` (1 = winner, including both co-winners of

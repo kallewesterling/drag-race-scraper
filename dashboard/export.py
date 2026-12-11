@@ -31,6 +31,7 @@ TABLES = {
     "seasons": "one season (dates, cast size, winner, Wikipedia revision)",
     "franchises": "one franchise: a country's show, an All Stars series or a versus series",
     "queens": "one queen, across all her seasons and franchises",
+    "queen_images": "a queen's picture on Wikimedia Commons (from Wikidata), with its author and licence",
     "appearances": "one queen in one season (age, hometown, final placement)",
     "results": "one queen in one episode: the track record (per stage in multi-round finales)",
     "lipsyncs": "one lip sync (episode, song, artist)",
@@ -238,6 +239,12 @@ def main() -> None:
         LEFT JOIN rs USING (queen_id, season_id)
         ORDER BY s.premiere_date, season_id, a.final_rank NULLS LAST, q.name, queen_id""")
     write("career_seasons", career_seasons, db, built_at)
+
+    # -- pictures (Wikimedia Commons via Wikidata), with the credit each licence asks for
+    queen_images = rows_of(con, """
+        SELECT queen_id, thumb_url, file_page_url, author, license, license_url
+        FROM queen_images ORDER BY queen_id""")
+    write("queen_images", queen_images, db, built_at)
 
     # -- model outputs, when present
     lip = ANALYSIS / "lipsync.json"

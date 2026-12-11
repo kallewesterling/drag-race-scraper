@@ -5,6 +5,8 @@
   album or artist) does not give a song the album's item.
 - participants(): who Wikidata says took part in each season (P1344 "participant in"), to
   link queens who have no English Wikipedia article.
+- images(): each queen's picture (P18) on Wikimedia Commons, with a thumbnail, its author
+  and its licence, so the site can show it with the credit the licence asks for.
 - COUNTRIES: franchise country codes -> Wikidata items.
 
 Every query is cached in cache/ (like the pages, re-asked after 7 days); offline builds
@@ -27,6 +29,9 @@ SPARQL = "https://query.wikidata.org/sparql"
 QID = re.compile(r"^Q\d+$")
 KINDS_CACHE = Path("cache/wikidata_kinds.json")
 PARTICIPANTS_CACHE = Path("cache/wikidata_participants.json")
+IMAGES_CACHE = Path("cache/wikidata_images.json")
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+THUMB_WIDTH = 240   # px; shown at up to 96 px, so sharp on 2x screens
 MAX_AGE = timedelta(days=7)
 
 # ISO 3166-1 alpha-2 (as in seasons.yml) -> Wikidata item; "AU/NZ" is both, "INT" none.
@@ -129,3 +134,60 @@ def participants(season_qids: dict[str, str], offline: bool = False,
         cache_file.parent.mkdir(parents=True, exist_ok=True)
         cache_file.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True))
     return cache
+
+
+def _plain(html: str | None) -> str | None:
+    """Commons' extmetadata fields are HTML; the text, with whitespace tidied."""
+    if not html:
+        return None
+    text = re.sub(r"<[^>]+>", "", html)
+    text = re.sub(r"\s+", " ", text.replace("&amp;", "&").replace("&nbsp;", " ").replace("&quot;", '"').replace("&#039;", "'")).strip()
+    return text or None
+
+
+def images(qids: set[str], offline: bool = False, cache_file: Path = IMAGES_CACHE) -> dict[str, dict]:
+    """QID -> {file, thumb, page, author, license, license_url} for items with a picture
+    (P18; the first, by file name, when there are several). Re-asked when older than a week
+    or when an item is new to the cache; items without a picture are cached as null."""
+    cache = _load(cache_file)
+    qids = {q for q in qids if q and QID.match(q)}
+    stale = not _fresh(cache_file) or qids - set(cache)
+    clean = lambda v: {**v, "thumb": (v.get("thumb") or "").split("?")[0] or None}   # no tracking parameters
+    if not (stale and not offline and qids):
+        return {q: clean(v) for q, v in cache.items() if v and q in qids}
+    s = _session()
+    rows = _sparql(s, "SELECT ?item ?img WHERE { VALUES ?item { %s } ?item wdt:P18 ?img }" % " ".join(f"wd:{q}" for q in sorted(qids)))
+    files: dict[str, str] = {}
+    for r in sorted(rows, key=lambda r: r["img"]["value"]):
+        q = r["item"]["value"].rsplit("/", 1)[1]
+        files.setdefault(q, requests.utils.unquote(r["img"]["value"].rsplit("/", 1)[1]))
+    meta: dict[str, dict] = {}
+    names = sorted(set(files.values()))
+    for i in range(0, len(names), 50):
+        for attempt in range(3):
+            r = s.get(COMMONS_API, params={"action": "query", "format": "json", "formatversion": 2, "prop": "imageinfo",
+                                           "iiprop": "url|extmetadata", "iiurlwidth": THUMB_WIDTH,
+                                           "iiextmetadatafilter": "Artist|LicenseShortName|LicenseUrl|Credit",
+                                           "titles": "|".join(f"File:{n}" for n in names[i:i + 50])},
+                      headers={"Accept": "application/json"}, timeout=60)
+            if r.status_code == 429 or r.status_code >= 500:
+                time.sleep(10 * (attempt + 1))
+                continue
+            r.raise_for_status()
+            break
+        data = r.json()["query"]
+        norm = {n["to"]: n["from"] for n in data.get("normalized", [])}
+        for page in data.get("pages", []):
+            info = (page.get("imageinfo") or [None])[0]
+            if not info:
+                continue
+            em = info.get("extmetadata", {})
+            name = norm.get(page["title"], page["title"]).split(":", 1)[1]
+            meta[name] = {"file": name, "thumb": (info.get("thumburl") or info.get("url") or "").split("?")[0] or None, "page": info.get("descriptionurl"),
+                          "author": _plain((em.get("Artist") or {}).get("value")) or _plain((em.get("Credit") or {}).get("value")),
+                          "license": _plain((em.get("LicenseShortName") or {}).get("value")),
+                          "license_url": (em.get("LicenseUrl") or {}).get("value")}
+    cache = {q: meta.get(files.get(q)) for q in sorted(qids)}
+    cache_file.parent.mkdir(parents=True, exist_ok=True)
+    cache_file.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True))
+    return {q: clean(v) for q, v in cache.items() if v}

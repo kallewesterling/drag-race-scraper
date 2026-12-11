@@ -37,6 +37,7 @@ PRIMARY_KEYS = {
     "franchises": ["franchise_id"],
     "seasons": ["season_id"],
     "queens": ["queen_id"],
+    "queen_images": ["queen_id"],
     "appearances": ["season_id", "queen_id"],
     "results": ["season_id", "episode", "queen_id", "stage"],
     "lipsyncs": ["lipsync_id"],
