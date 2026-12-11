@@ -206,3 +206,6 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .dr-toggles button[aria-pressed="true"] { background: var(--color-panel); color: var(--color-fg); font-weight: 600; }
 .dr-toggles button[aria-pressed="false"] { text-decoration: line-through; opacity: 0.6; }
 .dr-toggles button[aria-pressed="false"] .dr-swatch { opacity: 0.35; }
+
+/* charts on touchscreens: no text selection, callout menu or grey tap flash */
+.dr-chart, .dr-gridwrap { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }

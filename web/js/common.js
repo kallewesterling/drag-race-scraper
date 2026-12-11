@@ -218,20 +218,42 @@
   };
 
   // ---------- tooltips
+  // Tooltips. With a mouse: shown on hover. On a touchscreen there is no hover, so a tap
+  // shows the tip (and it stays until a tap elsewhere), and a mark that opens something
+  // (tip.go) opens on the second tap, so the first one can say what it is.
   window.drTip = (host) => {
     let tip = host.querySelector(':scope > .dr-tip');
     if (!tip) { tip = document.createElement('div'); tip.className = 'dr-tip'; tip.hidden = true; host.appendChild(tip); }
+    if (!host._drTouch) {
+      host._drTouch = { touch: false, target: null };
+      host.addEventListener('pointerdown', (e) => {
+        host._drTouch.touch = e.pointerType === 'touch';
+        if (!host._drTouch.touch) return;
+        const before = host._drTouch.target;
+        if (e.target !== before) { tip.hidden = true; host._drTouch.target = null; }
+        // a tap doesn't move: show the tip as if the finger had hovered
+        e.target.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: e.clientX, clientY: e.clientY, pointerType: 'touch' }));
+        host._drTouch.armed = before === e.target;   // second tap on the same mark
+      }, { capture: true });
+    }
+    const st = host._drTouch;
     return {
-      show(event, lines) {
-        tip.replaceChildren(...lines.filter(Boolean).map((l, i) => { const e = document.createElement(i ? 'div' : 'b'); e.textContent = l; return e; }));
+      show(event, lines, opts = {}) {
+        const all = lines.filter(Boolean);
+        if (st.touch && opts.action) all.push(`Tap again to ${opts.action}`);
+        tip.replaceChildren(...all.map((l, i) => { const e = document.createElement(i ? 'div' : 'b'); e.textContent = l; return e; }));
         tip.hidden = false;
+        if (st.touch) st.target = event.target;
         const r = host.getBoundingClientRect();
         const x = event.clientX - r.left + host.scrollLeft, y = event.clientY - r.top;
         const w = tip.offsetWidth;
         tip.style.left = Math.max(0, Math.min(x + 12, host.scrollLeft + host.clientWidth - w - 4)) + 'px';
         tip.style.top = (y + 14) + 'px';
       },
-      hide() { tip.hidden = true; },
+      // on touch the finger "leaves" as it lifts: keep the tip until the next tap
+      hide() { if (!st.touch) tip.hidden = true; },
+      // open something from a mark: at once with a mouse, on the second tap on touch
+      go(event, fn) { if (!st.touch || st.armed) fn(); },
     };
   };
 

@@ -734,3 +734,15 @@ two years of spread. All in the browser (`web/js/overview.js`); parameters `tf`,
 **Why straight lines.** A trend line here is a description, not a model; a straight line
 with its band is easy to read and honest about how little twelve years of a few seasons a
 year can say. Smoothers (LOESS) would chase single seasons.
+
+## 2026-12-11 · Charts on touchscreens
+
+**Decision.** Tooltips work by tap: in `drTip` (shared by every chart), a touch on a mark
+shows its tip, which stays until a tap elsewhere; marks that open a page (`tip.go`) do so on
+the second tap, and the tip says "Tap again to …". With a mouse nothing changes. Charts
+don't select text or show the long-press menu (`user-select: none`, `-webkit-touch-callout:
+none`). The trend chart's dots get invisible 22 px hit areas.
+
+**How it was checked.** Playwright with an emulated phone (touch) and a desktop (mouse):
+first tap shows the tip, a tap on empty space closes it, a second tap opens the season, the
+track grid's cells show tips; mouse hover and click as before.
