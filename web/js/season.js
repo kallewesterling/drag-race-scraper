@@ -74,12 +74,15 @@
     drTable(table, rows, [
       { key: 'final_rank', label: 'Place', num: true, cell: (r) => (r.final_rank == null ? '–' : String(Math.round(r.final_rank))) },
       { key: 'name', label: 'Queen', cell: (r) => {
+        // her face (gold ring for this season's winner), then her name
+        const wrap = document.createElement('span'); wrap.className = 'dr-with-face';
         const span = document.createElement('span'); span.append(drQueenLink(r.queen_id, r.name));
+        wrap.append(drPortrait(r.queen_id, r.name, 'sm', { gold: !!r.is_winner }), span);
         if (r.miss_congeniality) {
           const b = document.createElement('span'); b.className = 'dr-badge';
           b.append(drNoted('Miss Congeniality', (season() || {}).miss_congeniality_note)); span.append(' ', b);
         }
-        return span;
+        return wrap;
       } },
       { key: 'wins', label: 'Wins', num: true }, { key: 'highs', label: 'Highs', num: true },
       { key: 'safes', label: 'Safe', num: true }, { key: 'lows', label: 'Lows', num: true },

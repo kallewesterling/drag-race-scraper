@@ -204,11 +204,13 @@
     return d.status === 'ok' ? drBy('queen_images', 'queen_id').get(qid) || null : null;
   };
   window.drInitials = (name) => (name || '?').replace(/[^\p{L}\p{N}\s'-]/gu, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
-  window.drPortrait = (qid, name, size = 'sm') => {
+  // opts.gold: whether to give the gold ring (default: she has won any season)
+  window.drPortrait = (qid, name, size = 'sm', opts = {}) => {
     const face = drFace(qid);
     const c = (dash.data('careers').data || []).find((r) => r.queen_id === qid);
+    const gold = opts.gold ?? !!(c && c.n_titles);
     const el = document.createElement('span');
-    el.className = `dr-face dr-face-${size}` + (c && c.n_titles ? ' dr-face-gold' : '');
+    el.className = `dr-face dr-face-${size}` + (gold ? ' dr-face-gold' : '');
     if (face && face.thumb_url) {
       const img = document.createElement('img');
       img.src = face.thumb_url; img.loading = 'lazy'; img.decoding = 'async';
