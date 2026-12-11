@@ -37,17 +37,17 @@ log10(views) among those with one (centred).
 
 | model | held-out AUC | log loss |
 |---|---|---|
-| record (D's features) | 0.71 | 0.555 |
-| record + log views | 0.75 | 0.527 |
-| record + had an article | **0.79** | **0.488** |
-| record + had an article + views | 0.79 | 0.489 |
+| record (D's features) | 0.71 | 0.553 |
+| record + log views | 0.75 | 0.526 |
+| record + had an article | **0.79** | **0.487** |
+| record + had an article + views | 0.79 | 0.487 |
 | views and years only | 0.69 | 0.552 |
 
 The whole effect is having an article: 122 queens had none in the year after their finale,
 and 3% of them were cast again; of those with one, 39%, 40% and 37% by thirds of views
 (medians 162, 6,741 and 50,492 views). With the record held equal, an article multiplies
 the odds of being cast by 19 (95% interval 6 to 57); among queens with one, a tenfold rise
-in views by 0.79 (0.58 to 1.08), i.e. nothing (`article_and_views`).
+in views by 0.78 (0.57 to 1.07), i.e. nothing (`article_and_views`).
 
 ## For the write-up
 

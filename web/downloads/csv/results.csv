@@ -4754,7 +4754,7 @@ du-01,5,1,etcetera-etcetera,ELIM,the contestant was eliminated.,eliminated,negat
 du-01,1,1,anita-wigl-it,SAFE,the contestant was declared safe by the judges.,safe,,safe,False,False,
 du-01,2,1,anita-wigl-it,WIN,the contestant won the challenge.,win,,win,True,False,
 du-01,3,1,anita-wigl-it,SAFE,the contestant was declared safe by the judges.,safe,positive,high,False,False,
-du-01,4,1,anita-wigl-it,ELIM,the contestant was eliminated.,eliminated,negative,eliminated,False,True,
+du-01,4,1,anita-wigl-it,ELIM,the contestant was eliminated.,eliminated,negative,eliminated,False,True,Miss C
 du-01,1,1,coco-jumbo,SAFE,the contestant was declared safe by the judges.,safe,negative,low,False,False,
 du-01,2,1,coco-jumbo,BTM,the contestant was up for elimination.,bottom,negative,bottom,False,True,
 du-01,3,1,coco-jumbo,ELIM,the contestant was eliminated.,eliminated,negative,eliminated,False,True,

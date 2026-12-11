@@ -75,11 +75,11 @@ episode in ten), with 95 % intervals clustered by season:
 
 | feature | estimate | 95 % interval |
 |---|---|---|
-| win rate | −1.07 | −3.63 to +1.48 | 0.34 |
+| win rate | −1.06 | −3.63 to +1.50 | 0.35 |
 | high rate | +0.25 | +0.18 to +0.32 |
 | low rate | +0.02 | −0.07 to +0.11 |
-| bottom rate | −0.19 | −2.65 to +2.26 | 0.82 |
-| age (per 6 years) | −0.05 | −0.26 to +0.16 | 0.95 |
+| bottom rate | −0.18 | −2.63 to +2.27 | 0.84 |
+| age (per 6 years) | −0.06 | −0.27 to +0.15 | 0.94 |
 
 So: one more win in ten episodes roughly doubles the odds of finishing above a given rival;
 a high is worth about a third of a win. Once *how long she lasted* is taken out, lows and
@@ -265,15 +265,15 @@ leave-one-season-out AUC. 537 queens from 46 seasons, 191 cast (36 %).
 
 | feature | log-odds | 95 % interval | odds ratio |
 |---|---|---|---|
-| relative placement (0 = winner … 1 = first out) | −2.14 | −2.89 to −1.38 | 0.12 |
-| won her season | −2.22 | −3.14 to −1.29 | 0.11 |
+| relative placement (0 = winner … 1 = first out) | −2.14 | −2.89 to −1.39 | 0.12 |
+| won her season | −2.21 | −3.13 to −1.29 | 0.11 |
 | win rate | −1.08 | −3.61 to +1.44 | 0.34 |
 | bottom rate | −0.14 | −2.61 to +2.32 | 0.87 |
-| Miss Congeniality | +0.62 | −0.05 to +1.29 | 1.86 |
+| Miss Congeniality | +0.74 | +0.05 to +1.42 | 2.09 |
 | age (per 6 years) | −0.05 | −0.27 to +0.16 | 0.95 |
-| UK (vs. US) | −0.80 | −1.84 to +0.25 | 0.45 |
-| Canada (vs. US) | −0.74 | −1.54 to +0.07 | 0.48 |
-| other franchise (vs. US) | −1.21 | −2.11 to −0.32 | 0.30 |
+| UK (vs. US) | −0.79 | −1.84 to +0.25 | 0.45 |
+| Canada (vs. US) | −0.74 | −1.55 to +0.07 | 0.48 |
+| other franchise (vs. US) | −1.22 | −2.12 to −0.33 | 0.29 |
 | log years since premiere | +0.43 | −0.33 to +1.19 | 1.54 |
 
 Share cast, by placement (`all_stars_casting.cv.cast_share_by_placement`):
@@ -287,7 +287,7 @@ Share cast, by placement (`all_stars_casting.cv.cast_share_by_placement`):
 
 Held-out AUC 0.72 (placement alone in a linear model: 0.56, because the relation is not
 monotone — winners are rarely invited back, near-winners most often). Brier score 0.200 vs
-0.229 for the base rate. Miss Congeniality winners were cast 51 % of the time.
+0.229 for the base rate. Miss Congeniality winners were cast 53 % of the time.
 
 **For the write-up:** the best route to All Stars is to *nearly* win. Winners are mostly
 done (outside the all-winners seasons and versus formats), and being Miss Congeniality
