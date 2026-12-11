@@ -592,8 +592,8 @@ lists its seasons, so the spoiler filter can hide it.
 finale; leave out queens cast back within 15 months; don't use follower counts or
 sitelinks (recorded now, after any casting).
 
-**Result.** The signal is having an article at all (odds × 18, held-out AUC 0.70 → 0.79),
-not how much it was read (× 0.80 per tenfold). Not added to the published casting model
+**Result.** The signal is having an article at all (odds × 19, held-out AUC 0.71 → 0.79),
+not how much it was read (× 0.79 per tenfold). Not added to the published casting model
 (D), which covers seasons back to 2009: pageviews start in 2015. Reported beside it.
 
 **Caveat accepted.** Articles deleted since are invisible and probably belonged to queens
@@ -674,3 +674,16 @@ century-precision date ("20th century"), which is why precision is checked.
 
 **Not done.** Rules by occupation (a nun can't judge) would be ad hoc; the age rule covers
 the cases seen so far.
+
+## 2026-12-11 · The fan wiki as a source; Miss Congeniality voted after the season counts
+
+**Decision.** The RuPaul's Drag Race fan wiki (rupaulsdragrace.fandom.com, read through its
+API with a generic user agent) is a source for review research, cited by URL in each
+answer's note. A Miss Congeniality voted by the season's own queens counts even when it was
+announced after the season (Holland 1, Ma'Ma Queen: Kalle's answer; Canada 1, Tynomi Banks:
+not acknowledged by the show's accounts, counted the same way). A title given by anyone
+else does not (UK 3: Anubis, a PopBuzz poll). UK 1 and 2: none, as the fan wiki says.
+
+**Consequence.** Both seasons are in the casting model; its numbers shift a little (docs
+updated). Eleven seasons are still unknown after Wikipedia in eight languages and the fan
+wiki: blank, "not recorded".
