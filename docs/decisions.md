@@ -687,3 +687,16 @@ else does not (UK 3: Anubis, a PopBuzz poll). UK 1 and 2: none, as the fan wiki 
 **Consequence.** Both seasons are in the casting model; its numbers shift a little (docs
 updated). Eleven seasons are still unknown after Wikipedia in eight languages and the fan
 wiki: blank, "not recorded".
+
+## 2026-12-11 · Spelling variants as review candidates
+
+**Decision.** For guest judges and lip sync artists without a Wikidata item, the review
+queue also runs Wikidata's fuzzy full-text search ("Name~") and offers a person whose
+label is a near spelling of the name: same number of words, at least 90 % alike
+(`close()` in `tools/review/make_queue.py`). They are marked "≈ spelled …", come after exact
+matches, pass the same age rule, and are never linked without an answer. Items described as
+researchers or scientists (bulk imports) are never offered for a judge.
+
+**Why.** English Wikipedia spells Luca Tommassini "Tomassini"; the prefix search only found
+a businessman. At 85 % the fuzzy search offered three wrong people (Nicholas Hubbard for
+Nicholas Huchard and the like); at 90 % none of those, while Tomassini/Tommassini is 97 %.

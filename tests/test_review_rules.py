@@ -35,3 +35,12 @@ def test_died_after_airing_is_fine():
 def test_century_precision_ignored():
     # Wikidata's "20th century" is stored as 1901
     assert implausible(person("1901-00-00", born_precision=7), "2026-01-01", "2026-01-01") is None
+
+
+def test_spelling_variants():
+    from make_queue import close
+    assert close("Luca Tomassini", "Luca Tommassini")          # English Wikipedia's misspelling
+    assert close("Michelle Visage", "Michele Visage")
+    assert not close("Luca Tommassini", "Luca Tommassini")     # identical: an exact match, not a variant
+    assert not close("Nicholas Huchard", "Nicholas Hubbard")   # 87 % alike: too far
+    assert not close("Celina", "Celina Cercado")               # a longer name is another question
