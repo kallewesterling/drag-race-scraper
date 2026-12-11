@@ -191,13 +191,16 @@
 
   <section class="dr-section" id="trend">
     <h2>The show over time</h2>
-    <p class="dr-muted">One dot per season, by premiere date; the grey line is the average per year. Tap a dot to open the season.</p>
+    <p class="dr-muted">One dot per season, by premiere date. Trend lines are a straight line fitted to each format's seasons, with the shaded band showing where that line could plausibly run (95%); the grey line is the plain average per year. Tap a format to show or hide it, a dot to open the season.</p>
     <div class="dr-controls">
       <label class="dr-muted" for="trend-select">Measure</label>
       <select id="trend-select" class="dash-select" data-draw="trend-select"></select>
+      <label class="dr-muted" for="trend-franchise">Franchise</label>
+      <select id="trend-franchise" class="dash-select" data-draw="trend-franchise"></select>
     </div>
-    <div class="dr-legend" data-draw="trend-legend"></div>
+    <div class="dr-controls" data-draw="trend-filters"></div>
     <div class="dr-chart" data-draw="trend" style="min-height:260px"></div>
+    <p class="dr-muted dr-footnote" data-draw="trend-summary"></p>
   </section>
 
   <section class="dr-section" id="franchises-compared">

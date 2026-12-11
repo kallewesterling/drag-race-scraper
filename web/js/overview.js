@@ -27,7 +27,6 @@
     s.append(sw, document.createTextNode(label)); return s;
   }));
   dash.draw('growth-legend', legend);
-  dash.draw('trend-legend', legend);
 
   // ---------- seasons per year, by format
   dash.calc('seasons_by_year', {
@@ -118,35 +117,150 @@
     sel.value = metric()[0];
   });
 
+  // filters: formats shown (tf, default all), one franchise (tfr), lines (tl: trend, avg)
+  const shownFormats = () => {
+    const v = dash.params().tf;
+    return v ? v.split(',').filter((k) => formatLabel[k]) : formats.map(([k]) => k);
+  };
+  const lines = () => (dash.params().tl ?? 'trend').split(',').filter(Boolean);
+  const toggle = (list, k) => (list.includes(k) ? list.filter((x) => x !== k) : [...list, k]);
+  const colorOf = (format) => dash.colors[Math.max(0, formats.findIndex(([k]) => k === format))];
+
+  dash.draw('trend-franchise', (sel) => {
+    const d = dash.data('season_stats');
+    if (d.status !== 'ok') return;
+    const fr = d3.groups(d.data, (r) => r.franchise_id).map(([id, ss]) => [id, ss[0].franchise, ss.length])
+      .filter(([, , n]) => n >= 2).sort((x, y) => d3.ascending(x[1], y[1]));
+    if (sel.options.length !== fr.length + 1) {
+      sel.replaceChildren(new Option('All franchises', ''), ...fr.map(([id, name, n]) => new Option(`${name} (${n})`, id)));
+      sel.onchange = () => dash.setParams({ tfr: sel.value || null });
+    }
+    sel.value = dash.params().tfr || '';
+  });
+
+  dash.draw('trend-filters', (el) => {
+    const shown = shownFormats(), ls = lines();
+    const fseg = document.createElement('span'); fseg.className = 'dr-seg dr-toggles'; fseg.setAttribute('role', 'group'); fseg.setAttribute('aria-label', 'Formats shown');
+    const short = { main: 'Main', all_stars: 'All Stars', versus: 'Versus' };
+    formats.forEach(([k, label]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(shown.includes(k)));
+      const sw = document.createElement('i'); sw.className = 'dr-swatch'; sw.style.background = colorOf(k);
+      b.append(sw, document.createTextNode(short[k])); b.title = label;
+      b.onclick = () => {
+        const next = toggle(shown, k);
+        dash.setParams({ tf: next.length === formats.length ? null : (next.join(',') || 'none') });
+      };
+      fseg.append(b);
+    });
+    const lseg = document.createElement('span'); lseg.className = 'dr-seg'; lseg.setAttribute('role', 'group'); lseg.setAttribute('aria-label', 'Lines');
+    [['trend', 'Trend lines'], ['avg', 'Yearly average']].forEach(([k, label]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', String(ls.includes(k)));
+      b.onclick = () => { const next = toggle(ls, k).join(','); dash.setParams({ tl: next === 'trend' ? null : next }); };
+      lseg.append(b);
+    });
+    const l1 = document.createElement('span'); l1.className = 'dr-muted'; l1.textContent = 'Show';
+    const l2 = document.createElement('span'); l2.className = 'dr-muted'; l2.textContent = 'Lines';
+    el.replaceChildren(l1, fseg, l2, lseg);
+  });
+
+  // straight-line fit of y on time (in years), with the 95% band of the fitted line
+  const fitLine = (pts) => {
+    const n = pts.length;
+    if (n < 4) return null;
+    const mx = d3.mean(pts, (p) => p.t), my = d3.mean(pts, (p) => p.y);
+    const sxx = d3.sum(pts, (p) => (p.t - mx) ** 2);
+    if (sxx < 4) return null;   // under ~2 years of spread: no meaningful trend
+    const b = d3.sum(pts, (p) => (p.t - mx) * (p.y - my)) / sxx, a = my - b * mx;
+    const s2 = d3.sum(pts, (p) => (p.y - a - b * p.t) ** 2) / (n - 2);
+    const tq = n - 2 >= 30 ? 1.96 : [12.71, 4.30, 3.18, 2.78, 2.57, 2.45, 2.36, 2.31, 2.26, 2.23, 2.20, 2.18, 2.16, 2.14, 2.13, 2.12, 2.11, 2.10, 2.09, 2.09, 2.08, 2.07, 2.07, 2.06, 2.06, 2.06, 2.05, 2.05, 2.05][n - 3];
+    const t0 = d3.min(pts, (p) => p.t), t1 = d3.max(pts, (p) => p.t);
+    const grid = d3.range(0, 41).map((i) => t0 + ((t1 - t0) * i) / 40);
+    const band = grid.map((t) => {
+      const se = Math.sqrt(s2 * (1 / n + (t - mx) ** 2 / sxx)); const v = a + b * t;
+      return { t, v, lo: v - tq * se, hi: v + tq * se };
+    });
+    const seB = Math.sqrt(s2 / sxx);
+    return { a, b, band, n, t0, t1, sure: Math.abs(b) > tq * seB };
+  };
+  const yearOf = (date) => date.getFullYear() + (date - new Date(date.getFullYear(), 0, 1)) / 31557600000;
+
+  const trendRows = () => {
+    const d = dash.data('season_stats');
+    if (d.status !== 'ok') return null;
+    const [key] = metric(), shown = shownFormats(), fr = dash.params().tfr;
+    return d.data.filter((r) => r[key] != null && !Number.isNaN(r[key]) && shown.includes(r.format) && (!fr || r.franchise_id === fr));
+  };
+
   dash.draw('trend', (el) => {
     const d = dash.data('season_stats');
-    el.querySelectorAll('svg').forEach((n) => n.remove());
+    el.querySelectorAll('svg, .dr-note').forEach((n) => n.remove());
     drMessage(el, d.status, 'The season measures');
     if (d.status !== 'ok') return;
     const [key, label, f] = metric();
-    const rows = d.data.filter((r) => r[key] != null && !Number.isNaN(r[key]));
+    const rows = trendRows();
+    if (!rows.length) {
+      const p = document.createElement('p'); p.className = 'dr-muted dr-note'; p.textContent = 'No seasons match these filters.'; el.append(p); return;
+    }
+    const ls = lines();
+    const fits = ls.includes('trend')
+      ? d3.groups(rows, (r) => r.format).map(([fmt, rs]) => [fmt, fitLine(rs.map((r) => ({ t: yearOf(r.date), y: r[key] })))]).filter(([, ft]) => ft)
+      : [];
     const W = el.clientWidth, H = 260, m = { t: 10, r: 12, b: 26, l: 40 };
     const x = d3.scaleTime().domain(d3.extent(rows, (r) => r.date)).nice().range([m.l, W - m.r]);
-    const y = d3.scaleLinear().domain([Math.min(0, d3.min(rows, (r) => r[key])), d3.max(rows, (r) => r[key])]).nice().range([H - m.b, m.t]);
+    const lo = d3.min([d3.min(rows, (r) => r[key]), ...fits.map(([, ft]) => d3.min(ft.band, (p) => p.lo))]);
+    const hi = d3.max([d3.max(rows, (r) => r[key]), ...fits.map(([, ft]) => d3.max(ft.band, (p) => p.hi))]);
+    const y = d3.scaleLinear().domain([Math.min(0, lo), hi]).nice().range([H - m.b, m.t]);
+    const tx = (t) => x(new Date((t - 1970) * 31557600000));
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
-      .attr('aria-label', `Dots: ${label} for every season, by premiere date, coloured by format; the line is the yearly average.`);
+      .attr('aria-label', `Dots: ${label} for every season shown, by premiere date, coloured by format`
+        + (fits.length ? '; straight trend lines per format with 95% bands' : '') + (ls.includes('avg') ? '; a grey line for the yearly average' : '') + '.');
     svg.append('g').attr('class', 'dr-grid').attr('transform', `translate(${m.l},0)`)
       .call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 80))).tickSizeOuter(0));
     svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(f).tickSizeOuter(0)).call((g) => g.select('.domain').remove());
-    // yearly average, as a quiet reference line
-    const byYear = d3.rollups(rows, (v) => d3.mean(v, (r) => r[key]), (r) => +r.year).sort((a, b) => a[0] - b[0]);
-    svg.append('path').datum(byYear).attr('fill', 'none').style('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 2)
-      .attr('d', d3.line().x(([yr]) => x(new Date(yr, 6, 1))).y(([, v]) => y(v)));
-    const color = (r) => dash.colors[Math.max(0, formats.findIndex(([k]) => k === r.format))];
+    if (ls.includes('avg')) {
+      const byYear = d3.rollups(rows, (v) => d3.mean(v, (r) => r[key]), (r) => +r.year).sort((a, b) => a[0] - b[0]);
+      svg.append('path').datum(byYear).attr('fill', 'none').style('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 2)
+        .attr('d', d3.line().x(([yr]) => x(new Date(yr, 6, 1))).y(([, v]) => y(v)));
+    }
+    for (const [fmt, ft] of fits) {
+      svg.append('path').datum(ft.band).style('fill', colorOf(fmt)).attr('opacity', 0.12)
+        .attr('d', d3.area().x((p) => tx(p.t)).y0((p) => y(p.lo)).y1((p) => y(p.hi)));
+      svg.append('path').datum(ft.band).attr('fill', 'none').style('stroke', colorOf(fmt)).attr('stroke-width', 2)
+        .attr('stroke-dasharray', ft.sure ? null : '5 4')
+        .attr('d', d3.line().x((p) => tx(p.t)).y((p) => y(p.v)));
+    }
     const tip = drTip(el);
     svg.append('g').selectAll('circle').data(rows).join('circle')
       .attr('cx', (r) => x(r.date)).attr('cy', (r) => y(r[key])).attr('r', 4.5)
-      .style('fill', color).style('stroke', 'var(--color-bg)').attr('stroke-width', 1.5)
+      .style('fill', (r) => colorOf(r.format)).style('stroke', 'var(--color-bg)').attr('stroke-width', 1.5)
       .style('cursor', 'pointer')
       .on('pointermove', (event, r) => tip.show(event, [r.label, `${label}: ${f(r[key])}`, `${formatLabel[r.format]}, ${r.year}`]))
       .on('pointerleave', () => tip.hide())
       .on('click', (event, r) => dash.go({ tab: 'seasons', season: r.season_id }));
+  });
+
+  // the trend lines in words: start and end of each fitted line
+  dash.draw('trend-summary', (el) => {
+    const rows = trendRows();
+    if (!rows || !rows.length || !lines().includes('trend')) { el.replaceChildren(); return; }
+    const [key, , fm] = metric();
+    const f = fm === drFmt ? d3.format('.1f') : fm;   // a fitted line has fractions
+    const parts = [];
+    for (const [fmt] of formats) {
+      const rs = rows.filter((r) => r.format === fmt);
+      if (!rs.length) continue;
+      const ft = fitLine(rs.map((r) => ({ t: yearOf(r.date), y: r[key] })));
+      const p = document.createElement('p');
+      if (!ft) p.textContent = `${formatLabel[fmt]}: too few seasons for a trend (${rs.length}).`;
+      else {
+        const y0 = Math.floor(ft.t0), y1 = Math.floor(ft.t1), v0 = ft.a + ft.b * ft.t0, v1 = ft.a + ft.b * ft.t1;
+        p.textContent = `${formatLabel[fmt]} (${ft.n} seasons): from ${f(v0)} in ${y0} to ${f(v1)} in ${y1}`
+          + (ft.sure ? '.' : ', but a flat line fits about as well (dashed).');
+      }
+      parts.push(p);
+    }
+    el.replaceChildren(...parts);
   });
 
   // ---------- franchises compared

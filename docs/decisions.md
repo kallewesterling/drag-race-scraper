@@ -719,3 +719,18 @@ Congeniality answer may name several queens: "id1,id2,id3"). Kalle's notes cite 
 section of `errata.yml`. The site shows a "†" after the name (season tiles, the queens
 table's badge, the franchise table) and the note in words below, not only on hover, so it
 works on phones. The build warns if an answer sets a Miss Congeniality and no note exists.
+
+## 2026-12-11 · "The show over time": filters and trend lines
+
+**Decision.** The chart can show or hide each format, narrow to one franchise (those with
+at least two seasons), and draw straight-line trends per format (least squares on the
+premiere date, with the 95% band of the fitted line) and/or the yearly average. Trend lines
+are on by default; the yearly average, formerly always shown, is now a toggle. Below the
+chart, each trend in words: its value at the first and last season. A trend whose slope is
+not clearly different from zero (|slope| under t × its standard error) is dashed and
+called "a flat line fits about as well". No trend for under four seasons or under about
+two years of spread. All in the browser (`web/js/overview.js`); parameters `tf`, `tfr`, `tl`.
+
+**Why straight lines.** A trend line here is a description, not a model; a straight line
+with its band is easy to read and honest about how little twelve years of a few seasons a
+year can say. Smoothers (LOESS) would chase single seasons.
