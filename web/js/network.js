@@ -171,6 +171,7 @@
   // tries the other places in turn, and is hidden if none is free (the tooltip names it)
   const tidyLabels = (texts, W, alts = [], obstacles = []) => {
     const boxes = [...obstacles];
+    if (!texts.node() || typeof texts.node().getBBox !== 'function' || !texts.node().parentNode.transform?.baseVal) return;   // no layout (tests)
     texts.each(function (d) {
       const t = d3.select(this);
       const fit = () => {
