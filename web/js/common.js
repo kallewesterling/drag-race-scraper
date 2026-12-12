@@ -80,6 +80,18 @@
     const rest = s.label.replace(s.franchise, '').trim();
     return rest ? rest[0].toUpperCase() + rest.slice(1) : s.label;
   };
+  // the search's index (ask-engine.js) over the page's datasets, spoiler-filtered; null while
+  // they load (asking for them starts the load); remade when the data or the filter change
+  let askIdx = null, askKey = null;
+  window.drAskIndex = () => {
+    const ids = ['careers', 'season_records', 'lipsyncs', 'seasons', 'track_records', 'episodes'];
+    if (drReady(...ids) !== 'ok') return null;
+    const key = ids.map((id) => dash.data(id).data);
+    if (!askIdx || key.some((d, i) => d !== askKey[i])) {
+      askIdx = drAsk.index({ careers: key[0], records: key[1], lipsyncs: key[2], seasons: key[3], track: key[4], episodes: key[5] }); askKey = key;
+    }
+    return askIdx;
+  };
   window.drReady = (...ids) => {
     const st = ids.map((id) => dash.data(id).status);
     return st.includes('error') ? 'error' : st.every((s) => s === 'ok') ? 'ok' : 'loading';

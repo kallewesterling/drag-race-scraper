@@ -360,3 +360,13 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-find-more { justify-self: start; }
 .dr-find-note { margin: 0; font-size: 12px; }
 .dr-panel.dr-searching > :not(header), .dr-panel.dr-searching > header > :not(.dr-controls):not(.dr-find) { display: none; }
+
+/* Overview: ask about the queens */
+.dr-ask-form .dr-search { flex: 1 1 320px; max-width: 520px; }
+.dr-ask-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--cds-gap-md); margin-top: var(--cds-gap-md); }
+.dr-ask-card { display: grid; gap: 6px; align-content: start; min-height: 120px; color: var(--color-fg); text-decoration: none; }
+.dr-ask-card:hover, .dr-ask-card:focus-visible { border-color: var(--dr-accent); }
+.dr-ask-q { font-weight: var(--cds-font-weight-medium); }
+.dr-ask-a { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45;
+            display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.dr-ask-more { margin-top: auto; font-size: 12px; color: var(--dr-ink-accent); }

@@ -1037,3 +1037,17 @@ episode).
 **Why.** The empty box is where people don't yet know what to ask. A few varied, real
 questions show the range better than a fixed list, and the fixed three keep the best ones
 always there. The engine takes the seed, so tests can check fixed seeds.
+
+## 2026-12-12 · Random questions, answered, on the Overview
+
+**Decision.** The Overview gets a section "Ask about the queens" before "Every winner": six
+questions drawn at random (the same starters as the empty search box, but none fixed: one of
+the three standing questions, two about winners, one about a recent season, one about a kind
+of challenge, general ones), each shown as a card with the search's written answer, linking to
+the full result on the Queens tab; "Other questions" draws new ones, and a box sends your own
+question to the Queens tab.
+
+**Why.** The Overview is where most visitors land, and the search sits two tabs away. Showing
+answers, not just questions, makes the point at a glance that the data can answer things, and
+a fresh draw each visit makes the page worth a second look. The cards reuse the engine
+unchanged, so whatever a card says is exactly what the search says.

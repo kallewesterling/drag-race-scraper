@@ -906,23 +906,23 @@
   // passes a new one each visit): a winner, a recent season, a kind of challenge, a general one
   const STARTERS = ['Who won the most challenges?', 'the youngest winner', 'won Snatch Game and won the season'];
   const fill = (tpl, label) => tpl.replace('{b}', label.replace(/^an? /, '')).replace('{}', label);
-  function starters(idx, seed) {
+  function starters(idx, seed, fixed = true) {
     let x = (seed >>> 0) || 1;
     const rnd = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; };
     const pick = (xs) => xs[Math.floor(rnd() * xs.length)];
-    const out = [...STARTERS];
+    const out = fixed ? [...STARTERS] : [pick(STARTERS)];
     const winners = [...idx.Q.values()].filter((q) => q.recs.some((r) => r.rank === 1));
-    if (winners.length) out.push(pick(ABOUT.queen.slice(0, 4)).replace('{}', pick(winners).name));
+    for (let i = fixed ? 1 : 2; i > 0 && winners.length; i--) out.push(pick(ABOUT.queen.slice(0, 4)).replace('{}', pick(winners).name));
     const recent = [...idx.S.values()].filter((s) => s.number != null && [...idx.Q.values()].some((q) => q.recs.some((r) => r.season_id === s.season_id && r.rank === 1)))
       .sort((a, b) => String(b.finale_date || b.premiere_date).localeCompare(String(a.finale_date || a.premiere_date))).slice(0, 6);
     if (recent.length) out.push(pick(ABOUT.season.slice(0, 4)).replace('{}', tag(idx, pick(recent).season_id)));
     const k = pick(KINDS.slice(0, 6)); out.push(fill(pick(ABOUT.kind.slice(0, 3)), k[2]));
-    out.push(pick(GENERAL.slice(4)));
+    for (let i = fixed ? 1 : 4; i > 0; i--) out.push(pick(GENERAL.slice(4)));
     return out;
   }
-  function suggest(text, idx, { limit = 7, seed = 0 } = {}) {
+  function suggest(text, idx, { limit = 7, seed = 0, fixed = true } = {}) {
     const t = norm(text);
-    if (!t) return check(starters(idx, seed), idx, limit, new Set(), []);
+    if (!t) return check(starters(idx, seed, fixed), idx, limit, new Set(), []);
     if (t.length < 2) return [];
     const words = t.split(' '); const last = words[words.length - 1];
     const out = []; const seen = new Set();
