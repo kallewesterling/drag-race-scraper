@@ -960,3 +960,28 @@ only. The deploy adds `?v=<commit>` to every script and stylesheet URL in index.
 **Why.** Testing the new questions on the live site turned these up. GitHub Pages lets browsers
 keep each file for 10 minutes under the same name, so right after a deploy a browser could run
 the new page with an old search script; a name per commit keeps page and scripts in step.
+
+## 2026-12-12 · The search answers in a sentence, and ranks, counts and corrects names
+
+**Decision.** The search box takes questions, not only descriptions, and answers first in a
+sentence with the queens named as links ("<queen> has the most challenge wins: <n>.
+Next: …"; "<n> queens won their season, with no challenge wins: …"). New kinds of question:
+superlatives (most/fewest of challenge wins, lip syncs won, lost or in all, times in the
+bottom, highs, lows, seasons, franchises, titles; the youngest/oldest; the first/most recent,
+by finale date), summed over the seasons the question is about, so "the youngest winner" is
+her age the season she won; "how many …"; a fact about one queen ("how many challenges did
+Jinkx win?", "where did Bob place?", "how old was Jinkx?"), answered from her seasons with her
+card; negation ("never won her season", "didn't make the top 3", "wasn't Miss Congeniality");
+titles and repeated places ("won twice", "placed 2nd twice"); the other way round ("who did
+Bob send home?", "who did Alyssa lip sync against?"). Ties share a place (#2, #2, #5).
+
+A name nothing else understood is matched against queens' names: one letter off (two for
+nine letters or more), or the start of just one queen's full name ("bianca del ri"), and only
+when one queen is the closest. The page says what it read ("Read “jinx monsoon” as Jinkx
+Monsoon"). A queen's first name of three or four letters ("Bob") is hers when no other queen
+has it, after a word that makes it a queen.
+
+**Why.** To feel like asking rather than filtering, while staying fixed rules: the same
+question always gets the same answer, the chips still show how it was read and can be
+switched off, and the note says it is not AI. The answer sentence is built from the chips'
+own wording, so it can't claim more than the rules found.

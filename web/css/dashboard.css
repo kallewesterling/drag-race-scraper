@@ -337,10 +337,13 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 .dr-find-unknown { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .dr-find-unknown q { color: var(--color-fg); }
 .dr-find-head { margin: 4px 0 0; font-weight: var(--cds-font-weight-medium); }
+.dr-find-answer { margin: 2px 0 0; font-size: 1.05rem; line-height: 1.5; max-width: 70ch; color: var(--color-fg); }
+.dr-find-value { font-size: 12px; font-weight: var(--cds-font-weight-medium); margin-top: 2px; }
+.dr-chip-sort { cursor: default; background: transparent; }
 .dr-find-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
 .dr-find-card { padding: 8px 10px; border: 1px solid var(--color-border-line); border-radius: 10px; background: var(--color-panel); }
 .dr-find-card .dr-with-face { align-items: center; }
 .dr-find-why { font-size: 12px; line-height: 1.35; margin-top: 2px; }
 .dr-find-more { justify-self: start; }
 .dr-find-note { margin: 0; font-size: 12px; }
-.dr-panel.dr-finding > :not(header), .dr-panel.dr-finding > header > :not(.dr-controls):not(.dr-find) { display: none; }
+.dr-panel.dr-searching > :not(header), .dr-panel.dr-searching > header > :not(.dr-controls):not(.dr-find) { display: none; }
