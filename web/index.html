@@ -210,6 +210,17 @@
     <div class="dr-card"><div class="dr-tile-label">Lip syncs</div><div class="dr-tile-value dash-skeleton" data-draw="t-lipsyncs" data-source="summary" data-field="lipsyncs" data-row="0"></div></div>
   </div>
 
+  <section class="dr-section" id="ask">
+    <h2>Ask about the queens</h2>
+    <p class="dr-muted">A few questions picked at random, answered from the data. Open one for the full answer, or ask your own: the search reads it by fixed rules, not AI.</p>
+    <form class="dr-controls dr-ask-form" data-draw="ask-form" role="search">
+      <input type="search" class="dash-select dr-search" name="q" aria-label="Ask a question about the queens" placeholder="Who won the most challenges?" autocomplete="off">
+      <button type="submit" class="dr-btn">Ask</button>
+      <button type="button" class="dr-btn" data-draw="ask-shuffle">Other questions</button>
+    </form>
+    <div class="dr-ask-cards" data-draw="ask-cards" aria-live="polite"></div>
+  </section>
+
   <section class="dr-section" id="winners">
     <h2>Every winner</h2>
     <p class="dr-muted">Every queen who won a season, newest first. Tap a queen for her season.</p>

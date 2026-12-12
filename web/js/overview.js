@@ -472,4 +472,43 @@
     el.textContent = `${ws.length} crowns.` + (named.length ? ` Won more than one: ${named.join(', ')}.` : '')
       + (ties.length ? ` Shared crowns: ${ties.join(', ')}.` : '') + ' Photos: Wikimedia Commons; credits on each queen\'s page.';
   });
+
+  // ---------- ask about the queens: random questions the search answers, and a box to ask one
+  let askSeed = Math.floor(Math.random() * 2 ** 31);
+  dash.draw('ask-form', (form) => {
+    if (form._wired) return;
+    form._wired = true;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = form.elements.q.value.trim();
+      if (v) dash.go({ tab: 'queens', find: v });
+    });
+  });
+  dash.draw('ask-shuffle', (b) => {
+    if (b._wired) return;
+    b._wired = true;
+    b.addEventListener('click', () => { askSeed = Math.floor(Math.random() * 2 ** 31); askCards(document.querySelector('[data-draw="ask-cards"]')); });
+  });
+  dash.draw('ask-cards', (el) => askCards(el));
+  function askCards(el) {
+    const idx = drAskIndex();
+    if (!idx) {
+      el.replaceChildren(...Array.from({ length: 6 }, () => { const d = document.createElement('div'); d.className = 'dr-card dr-ask-card dash-skeleton'; return d; }));
+      return;
+    }
+    const qs = drAsk.suggest('', idx, { seed: askSeed, fixed: false, limit: 6 });
+    el.replaceChildren(...qs.map((x) => {
+      const p = drAsk.parse(x.text, idx);
+      const hits = p.about ? [] : drAsk.run(p.conds, idx, { sort: p.sort });
+      const said = drAsk.answer(p, hits, idx).map((y) => (typeof y === 'string' ? y : y.queen.name)).join('');
+      const a = drLink('', { tab: 'queens', find: x.text }, 'dr-card dr-ask-card');
+      a.textContent = '';
+      const q = document.createElement('span'); q.className = 'dr-ask-q'; q.textContent = x.text.replace(/^./, (c) => c.toUpperCase());
+      const ans = document.createElement('span'); ans.className = 'dr-ask-a'; ans.textContent = said;
+      const more = document.createElement('span'); more.className = 'dr-ask-more';
+      more.textContent = x.ranked ? 'See the ranking →' : x.n == null ? 'See the answer →' : `See ${x.n === 1 ? 'her' : `all ${drFmt(x.n)}`} →`;
+      a.append(q, ans, more);
+      return a;
+    }));
+  }
 })();

@@ -80,17 +80,8 @@
     'won 3 challenges in a row', 'the youngest winner', 'queens from Texas', 'won a lip sync against a winner', 'who did Bob send home?'];
   const EP_SAY = { win: 'won', winner: 'won the season', high: 'high', safe: 'safe', low: 'low', bottom: 'bottom', eliminated: 'went home',
     runner_up: 'runner-up', quit: 'quit', withdrew: 'withdrew', disqualified: 'disqualified', returned: 'came back', returned_lost: 'tried to come back' };
-  let askIdx = null, askKey = null;
-  const off = { find: null, ids: new Set() };
-  const askIndex = () => {
-    const ids = ['careers', 'season_records', 'lipsyncs', 'seasons', 'track_records', 'episodes'];
-    if (drReady(...ids) !== 'ok') return null;
-    const key = ids.map((id) => dash.data(id).data);
-    if (!askIdx || key.some((d, i) => d !== askKey[i])) {
-      askIdx = drAsk.index({ careers: key[0], records: key[1], lipsyncs: key[2], seasons: key[3], track: key[4], episodes: key[5] }); askKey = key;
-    }
-    return askIdx;
-  };
+  const off = { find: null, ids: new Set() };   // the chips switched off, for the question shown
+  const askIndex = () => drAskIndex();
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
   dash.draw('queen-find', (el) => {
