@@ -938,3 +938,12 @@ names, or over every season. Short or everyday names (the songs "Hot", "Try", "I
 "tell us") count only where the sentence makes them a name ("lip synced to Hot", "on US").
 Hidden (spoiler) seasons are left out, as everywhere. `tests/test_ask_engine.py` checks a
 dozen questions against the rows directly.
+
+## 2026-12-12 · The search reads "won a lip sync against …" in more forms
+
+**Decision.** "Won a lip sync against X" now also works when X is a first name two to four
+queens share ("against Alyssa": Alyssa Edwards or Alyssa Hunter, said so on the chip; such a
+name counts only after a word like "against" or "beat", so a bare "Alyssa" is still a name
+search), with a count ("won 2 lip syncs against Jujubee"), with several queens ("against A
+and B": each one), and with a kind of opponent ("against a winner", "lost to a runner-up":
+a queen with that placing in any season). A trailing "in a lip sync" is part of the phrase.
