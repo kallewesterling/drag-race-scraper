@@ -69,8 +69,9 @@ python3 -m http.server -d web 8000 # preview the dashboard at http://localhost:8
 - Tabs, one script each: `overview.js` (whole show; its records and songs draws also
   serve the Franchises tab via `data-scope="franchise"`), `franchise.js`, `season.js`,
   `whatif.js` (with `whatif-engine.js`), `queen.js` (with `ask-engine.js`, the search by
-  description and questions: conditions, superlatives, facts about one queen, name typos, a
-  written answer; fixed rules, no AI; tested by `tests/test_ask_engine.py`), `models.js`, `data.js`; shared
+  description and questions: conditions, superlatives, facts about one queen, episodes
+  (challenge kinds, episode numbers, runs, guest judges; `data/episodes.json`), hometowns,
+  name typos, a written answer; fixed rules, no AI; tested by `tests/test_ask_engine.py`), `models.js`, `data.js`; shared
   helpers (tabs, links, tables, the track-record grid) in `common.js`.
 - `whatif-engine.js` re-implements the placement model's win-probability model (model B:
   `season_records` + the grouped logit, its calibration temperature and its 80% ranges

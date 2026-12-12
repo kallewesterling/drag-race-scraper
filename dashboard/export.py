@@ -158,6 +158,18 @@ def main() -> None:
         r["letter"] = PLACEMENT_LETTER.get(r["placement"], "?")
     write("track_records", grid, db, built_at)
 
+    # -- episodes: what each was (title, challenge and its kind, guest judges), for the search
+    episodes = rows_of(con, """
+        SELECT e.season_id, e.episode, trim(e.title) AS title, e.air_date, e.challenge_type,
+               trim(e.main_challenge) AS main_challenge,
+               (SELECT list(j.name ORDER BY j.name) FROM judges j
+                 WHERE j.season_id = e.season_id AND j.episode = e.episode AND j.role = 'guest_judge') AS guest_judges
+        FROM episodes e ORDER BY e.season_id, e.episode""")
+    for r in episodes:
+        if not r["guest_judges"]:
+            r["guest_judges"] = []
+    write("episodes", episodes, db, built_at)
+
     # -- one row per queen per season: her record in that season
     records = rows_of(con, """
         WITH r AS (
@@ -184,7 +196,7 @@ def main() -> None:
                coalesce(c.episodes, 0) AS episodes, coalesce(c.wins, 0) AS wins, coalesce(c.highs, 0) AS highs,
                coalesce(c.safes, 0) AS safes, coalesce(c.lows, 0) AS lows, coalesce(c.bottoms, 0) AS bottoms,
                coalesce(ls.ls_won, 0) AS ls_won, coalesce(ls.ls_lost, 0) AS ls_lost,
-               coalesce(aw.miss_congeniality, false) AS miss_congeniality
+               coalesce(aw.miss_congeniality, false) AS miss_congeniality, a.hometown
         FROM appearances a JOIN queens q USING (queen_id) JOIN seasons s USING (season_id)
         LEFT JOIN counts c USING (season_id, queen_id) LEFT JOIN awards aw USING (season_id, queen_id)
         LEFT JOIN ls USING (season_id, queen_id)

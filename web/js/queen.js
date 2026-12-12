@@ -28,16 +28,18 @@
   });
 
   // ---------- describe a queen, find her (ask-engine.js): conditions as chips, the matches as cards
-  const EXAMPLES = ['Who won the most challenges?', 'the youngest winner', 'How many lip syncs did Jujubee win?',
-    'won a lip sync against a winner', 'never in the bottom on UK', 'Miss Congeniality who came back', 'who did Bob send home?'];
+  const EXAMPLES = ['Who won the most challenges?', 'won Snatch Game and won the season', 'How did Jinkx do in Snatch Game?',
+    'won 3 challenges in a row', 'the youngest winner', 'queens from Texas', 'won a lip sync against a winner', 'who did Bob send home?'];
+  const EP_SAY = { win: 'won', winner: 'won the season', high: 'high', safe: 'safe', low: 'low', bottom: 'bottom', eliminated: 'went home',
+    runner_up: 'runner-up', quit: 'quit', withdrew: 'withdrew', disqualified: 'disqualified', returned: 'came back', returned_lost: 'tried to come back' };
   let askIdx = null, askKey = null;
   const off = { find: null, ids: new Set() };
   const askIndex = () => {
-    const ids = ['careers', 'season_records', 'lipsyncs', 'seasons'];
+    const ids = ['careers', 'season_records', 'lipsyncs', 'seasons', 'track_records', 'episodes'];
     if (drReady(...ids) !== 'ok') return null;
     const key = ids.map((id) => dash.data(id).data);
     if (!askIdx || key.some((d, i) => d !== askKey[i])) {
-      askIdx = drAsk.index({ careers: key[0], records: key[1], lipsyncs: key[2], seasons: key[3] }); askKey = key;
+      askIdx = drAsk.index({ careers: key[0], records: key[1], lipsyncs: key[2], seasons: key[3], track: key[4], episodes: key[5] }); askKey = key;
     }
     return askIdx;
   };
@@ -124,6 +126,11 @@
       const why = make('div', 'dr-find-why dr-muted');
       why.textContent = h.recs.map((r) => `${drSeasonTag(r.season_id)}: ${drRankText(r.rank)}`).join(' · ');
       body.append(why);
+      if (h.eps && h.eps.length) {   // the episodes that matched: "“Snatch Game” (US 5, ep 5): won"
+        const ep = make('div', 'dr-find-why dr-muted');
+        ep.textContent = h.eps.slice(0, 3).map((e) => `${e.ep && e.ep.title ? `“${e.ep.title}” ` : ''}(${drSeasonTag(e.season_id)}, ep ${e.episode}): ${EP_SAY[e.pl] || e.pl}`).join(' · ') + (h.eps.length > 3 ? ` +${h.eps.length - 3}` : '');
+        body.append(ep);
+      }
       if (h.hits.length) {
         const ls = make('div', 'dr-find-why dr-muted');
         ls.textContent = h.hits.slice(0, 3).map((l) => `“${l.song}” (${drSeasonTag(l.season_id)}, ${l.result || 'no result'})`).join(' · ') + (h.hits.length > 3 ? ` +${h.hits.length - 3}` : '');
@@ -137,7 +144,8 @@
       b.type = 'button'; b.onclick = () => { el._all = all ? null : f; dash.setParams({}); };
       el.append(b);
     }
-    el.append(make('p', 'dr-muted dr-find-note', 'Answered by fixed rules from the data, not by AI: the chips show how the question was read, and you can switch any of them off. Counts add up the seasons named (or all of them); a plain number means exactly that many.'));
+    el.append(make('p', 'dr-muted dr-find-note', 'Answered by fixed rules from the data, not by AI: the chips show how the question was read, and you can switch any of them off. Counts add up the seasons named (or all of them); a plain number means exactly that many.' +
+      (q.conds.some((c) => c.spec && c.spec.type) || (q.sort && q.sort.f.startsWith('ep:')) ? ' Kinds of challenge (Snatch Game, Rusical, ball…) are read from each challenge’s description by keywords, so a few may be off: the episode titles on the cards show which were counted.' : '')));
   });
 
   const queen = () => drBy('careers', 'queen_id').get(drQueen());
