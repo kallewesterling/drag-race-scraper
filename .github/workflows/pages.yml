@@ -26,6 +26,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Pages lets browsers keep a file for 10 minutes, under the same name every deploy, so a
+      # browser could run new pages with old scripts: name each script and stylesheet by commit.
+      - name: Stamp script and stylesheet URLs with the commit
+        run: |
+          sed -i -E "s#((src|href)=\"(js|css)/[^\"?]+\\.(js|css))\"#\\1?v=${GITHUB_SHA::7}\"#g" web/index.html
+          grep -c "?v=${GITHUB_SHA::7}" web/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web

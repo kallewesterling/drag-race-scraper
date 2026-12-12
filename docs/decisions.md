@@ -947,3 +947,16 @@ name counts only after a word like "against" or "beat", so a bare "Alyssa" is st
 search), with a count ("won 2 lip syncs against Jujubee"), with several queens ("against A
 and B": each one), and with a kind of opponent ("against a winner", "lost to a runner-up":
 a queen with that placing in any season). A trailing "in a lip sync" is part of the phrase.
+
+## 2026-12-12 · Short queen names need a queen's context; deploys name scripts by commit
+
+**Decision.** A short one-word name (under six letters, like "Jinkx") is read as a queen after a
+word that makes it one ("against", "beat", "to", "by", …) or when it is the whole search; a
+short song or artist name still needs a lip sync context ("lip synced to Toxic"). Before, a
+short queen name needed the song context too, so "against jinkx" was not understood. "The
+winner of UK 1" / "a runner-up of US 5" as an opponent counts that placing in those seasons
+only. The deploy adds `?v=<commit>` to every script and stylesheet URL in index.html.
+
+**Why.** Testing the new questions on the live site turned these up. GitHub Pages lets browsers
+keep each file for 10 minutes under the same name, so right after a deploy a browser could run
+the new page with an old search script; a name per commit keeps page and scripts in step.
