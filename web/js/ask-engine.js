@@ -613,15 +613,15 @@
       t = t.replace(` §${i} `, ' ');
       if (e.seasons) {
         scope.push(...e.seasons);
-        cond({ kind: 'in', seasons: e.seasons, text: `competed on ${e.label}${e.type === 'franchise' && e.seasons.length > 1 ? ' (any season)' : ''}` });
+        cond({ kind: 'in', loose: true, seasons: e.seasons, text: `competed on ${e.label}${e.type === 'franchise' && e.seasons.length > 1 ? ' (any season)' : ''}` });
       } else if (e.type === 'song' || e.type === 'artist') {
-        cond({ kind: 'ls', [e.type]: e.key, result: null, text: `lip synced to ${e.type === 'song' ? `“${e.label}”` : e.label}` });
+        cond({ kind: 'ls', loose: true, [e.type]: e.key, result: null, text: `lip synced to ${e.type === 'song' ? `“${e.label}”` : e.label}` });
       } else if (e.type === 'queen') {
-        cond({ kind: 'with', q: e.key, bare: true, text: `was on a season with ${e.label}` });
+        cond({ kind: 'with', q: e.key, bare: true, loose: true, text: `was on a season with ${e.label}` });
       } else if (e.type === 'place') {
-        cond({ kind: 'home', key: e.key, text: `is from ${e.label}` });
+        cond({ kind: 'home', loose: true, key: e.key, text: `is from ${e.label}` });
       } else if (e.type === 'judge') {
-        cond({ kind: 'ep', spec: { judge: e.key, say: e.label }, pl: null, text: `competed with ${e.label} judging` });
+        cond({ kind: 'ep', loose: true, spec: { judge: e.key, say: e.label }, pl: null, text: `competed with ${e.label} judging` });
       }
     });
     // counts, placements, ages and lip syncs apply to the seasons named, if any
@@ -869,6 +869,93 @@
     return [me, rs.length === 1 ? ` competed on ${ps[0]}.` : ` competed in ${rs.length} seasons: ${list(ps)}.`];
   }
 
-  const api = { norm, index, parse, run, answer };
+  // ---------- suggestions as you type
+  // suggest(text, idx) -> [{ kind: 'queen', queen } | { kind: 'ask', text, n }]: queens whose name
+  // starts with what was typed, then questions about the names in it (a queen, a season, a song,
+  // a kind of challenge…) and general questions that match its words. Every question offered is
+  // one parse() reads in full, so picking it always gives an answer; n is how many queens it finds
+  // (null for an answer about one queen).
+  const GENERAL = [
+    'Who won the most challenges?', 'Who won the most challenges in a single season?', 'Who won the most lip syncs?',
+    'Who lip synced the most?', 'Who was in the bottom the most?', 'Who has been on the most seasons?', 'Who lasted the longest?',
+    'the youngest winner', 'the oldest winner', 'the oldest queen', 'the first winner', 'the most recent winner',
+    'winners who never won a challenge', 'won without lip syncing', 'never in the bottom and won', 'never won a challenge',
+    'Who won the most Snatch Games?', 'won Snatch Game and won the season', 'in the bottom in Snatch Game', 'went home in a Rusical',
+    'won the ball', 'won the premiere and won the season', 'won a challenge in her first episode', 'won 3 challenges in a row',
+    'the longest winning streak', 'back to back wins', 'in the bottom 3 times in a row', 'double shantay', 'went home in a double sashay',
+    'quit', 'disqualified', 'came back after being eliminated', 'Miss Congeniality who came back', 'Miss Congeniality who won',
+    'has anyone won twice?', 'placed 2nd twice', 'won a lip sync against a winner', 'lost a lip sync to a runner-up',
+    'won both their main season and All Stars', 'won All Stars but not their main season', 'competed in 3 franchises',
+    'first out who came back', 'queens over 40', 'won at 21 or younger', 'runner-up who came back and won',
+    'how many queens won a main season?', 'won a lip sync in the finale', 'never safe', 'won 5 challenges or more',
+  ];
+  const ABOUT = {
+    queen: ['How did {} do in Snatch Game?', 'Which challenges did {} win?', 'When did {} go home?', 'Who did {} lip sync against?',
+      'Who beat {} in a lip sync?', 'Who did {} send home?', 'Where is {} from?', 'How many lip syncs did {} win?', 'queens who competed with {}'],
+    season: ['Who won {}?', 'runner-up on {}', 'Who went home first on {}?', 'Who won Snatch Game on {}?', 'Who won the most challenges on {}?',
+      'Miss Congeniality on {}', 'never in the bottom on {}', 'Who was in the bottom the most on {}?', 'the youngest queen on {}'],
+    franchise: ['Who won {}?', 'the youngest winner on {}', 'the first winner on {}', 'Who won the most challenges on {}?',
+      'Who won Snatch Game on {}?', 'queens on {} who came back', 'never in the bottom on {}'],
+    song: ['lip synced to {}', 'won a lip sync to {}', 'lost a lip sync to {}'],
+    artist: ['lip synced to {}', 'won a lip sync to {}', 'lost a lip sync to {}'],
+    place: ['queens from {}', 'winners from {}'],
+    judge: ['won a challenge judged by {}', 'competed when {} was a guest judge'],
+    kind: ['Who won the most {}s?', 'won {} and won the season', 'in the bottom in {}', 'went home in {}', 'never won {}'],
+  };
+  function suggest(text, idx, { limit = 7 } = {}) {
+    const t = norm(text);
+    if (t.length < 2) return [];
+    const words = t.split(' '); const last = words[words.length - 1];
+    const out = []; const seen = new Set();
+    // queens by name: the whole text starts her name, or a word of it does
+    const qs = [...idx.Q.values()].filter((q) => q.recs.length && (norm(q.name).startsWith(t) || (t.length >= 3 && norm(q.name).split(' ').some((w) => w.startsWith(t)))))
+      .sort((a, b) => +!norm(a.name).startsWith(t) - +!norm(b.name).startsWith(t) || a.name.localeCompare(b.name));
+    for (const q of qs.slice(0, 3)) out.push({ kind: 'queen', queen: q });
+    // the names in it: whole, or the last words as the start of one ("ui 2" -> "UK 2" no; "snatch g" -> Snatch Game)
+    const named = [];
+    const take = (type, label) => { if (!named.some((x) => x.label === label && x.type === type)) named.push({ type, label }); };
+    for (let k = Math.min(3, words.length); k >= 1; k--) {
+      const tail = words.slice(-k).join(' ');
+      if (tail.length < 2 || STOP.has(tail) || GLUE.has(tail)) continue;
+      for (const [w, re, say] of KINDS) if (new RegExp(`^(?:${re})$`).test(tail) || (tail.length >= 4 && say.toLowerCase().replace(/^an? /, '').startsWith(tail))) take('kind', say.replace(/^an? /, ''));
+      const hits = idx.ents.filter(([a, e]) => (a === tail || (tail.length >= 4 && a.startsWith(tail))) && e.type !== 'season' || (e.type === 'season' && a === tail));
+      const pri = { queen: 0, season: 1, franchise: 1, place: 2, judge: 3, artist: 4, song: 5 };
+      hits.sort((a, b) => +(a[0] !== tail) - +(b[0] !== tail) || (pri[a[1].type] ?? 9) - (pri[b[1].type] ?? 9) || a[0].length - b[0].length);
+      const exact = hits.filter(([a]) => a === tail);
+      for (const [, e] of (exact.length ? exact : hits).slice(0, 3)) {
+        if (e.type === 'queen' && (e.key.length !== 1 || qs.length > 1)) continue;   // several queens by that name: they are listed
+        take(e.type, e.type === 'song' ? `“${e.label}”` : e.label);
+        if (e.type !== 'judge' && idx.judges.has(norm(e.label))) take('judge', idx.judges.get(norm(e.label)));   // an artist who also judged
+      }
+      if (named.length) break;
+    }
+    const cands = [];
+    // what was typed already reads as a question (more than names): ways to narrow it
+    const now = parse(text, idx);
+    const asked = now.conds.some((c) => !c.loose) && !now.unknown.length && !now.about;
+    if (!asked) for (const n of named.slice(0, 3)) for (const tpl of ABOUT[n.type] || []) cands.push(tpl.replace('{}', n.label));
+    if (asked) {
+      const base = String(text).trim().replace(/[?.!]+$/, '');
+      for (const more of [' and won the season', ' and came back', ' on All Stars', ' but never won']) cands.push(base + more);
+      if (!now.howMany && !now.sort) cands.push(`how many queens ${base.replace(/^(who|queens who|queens that) /i, '')}?`);
+    }
+    if (asked) for (const n of named.slice(0, 3)) for (const tpl of ABOUT[n.type] || []) cands.push(tpl.replace('{}', n.label));
+    // general questions with every word typed (the last one may be half typed)
+    const has = (c) => { const cw = norm(c).split(' '); return words.slice(0, -1).every((w) => cw.includes(w)) && cw.some((w) => w.startsWith(last)); };
+    const gen = GENERAL.filter(has).sort((a, b) => +!norm(a).startsWith(t) - +!norm(b).startsWith(t));
+    cands.push(...gen);
+    for (const c of cands) {
+      if (out.length >= limit) break;
+      const k = norm(c); if (seen.has(k) || k === t) continue; seen.add(k);
+      const p = parse(c, idx);
+      if (p.unknown.length || p.fixed.length || (!p.conds.length && !p.sort && !p.about)) continue;
+      const n = p.about ? null : run(p.conds, idx, { sort: p.sort }).length;
+      if (n === 0 && !p.sort) continue;   // offer questions with an answer
+      out.push({ kind: 'ask', text: c, n: p.sort ? null : n, ranked: !!p.sort });
+    }
+    return out;
+  }
+
+  const api = { norm, index, parse, run, answer, suggest };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.drAsk = api;
 })(typeof window !== 'undefined' ? window : globalThis);

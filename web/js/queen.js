@@ -7,25 +7,69 @@
   dash.draw('queen-search', (input) => {
     const c = dash.data('careers');
     if (c.status !== 'ok') return;
-    const list = document.getElementById(input.getAttribute('list'));
-    if (list && !list.options.length) {
-      list.replaceChildren(...[...c.data].sort((a, b) => a.name.localeCompare(b.name)).map((r) => new Option(r.name)));
-      const pick = () => {
-        const v = input.value.trim().toLowerCase();
-        const hit = c.data.find((r) => r.name.toLowerCase() === v);
-        if (hit) { dash.go({ tab: 'queens', queen: hit.queen_id }); input.blur(); }
-      };
-      input.addEventListener('change', pick);
-      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { clearTimeout(input._t); find(input.value); pick(); } });
-      // anything typed is also a description: "won 4 challenges and lip synced to Britney"
-      const find = (v) => { if ((dash.params().find || '') !== v.trim()) dash.setParams({ find: v.trim() || null }); };
-      input.addEventListener('input', () => { clearTimeout(input._t); input._t = setTimeout(() => find(input.value), 300); });
-    }
+    if (!input._wired) { input._wired = true; wireSearch(input, c.data); }
     const f = dash.params().find || '';
     if (f) { if (document.activeElement !== input && input.value !== f) input.value = f; input._for = null; return; }
     const q = drBy('careers', 'queen_id').get(drQueen());
     if (q && input._for !== q.queen_id) { input.value = ''; input.placeholder = `Search ${drFmt(c.data.length)} queens, or ask a question…`; input._for = q.queen_id; }
   });
+
+  // the search box: a queen's name opens her page; anything else is a question (?find=). As you
+  // type, a list suggests queens and questions the search understands (drAsk.suggest).
+  function wireSearch(input, careers) {
+    const list = document.getElementById('queen-suggest');
+    let items = []; let active = -1; let timer = null;
+    const find = (v) => { if ((dash.params().find || '') !== v.trim()) dash.setParams({ find: v.trim() || null }); };
+    const byName = (v) => careers.find((r) => r.name.toLowerCase() === v.trim().toLowerCase());
+    const close = () => { clearTimeout(timer); items = []; active = -1; render(); };
+    const render = () => {
+      list.replaceChildren(...items.map((x, i) => {
+        const li = make('li', 'dr-suggest-item'); li.id = `queen-suggest-${i}`; li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', String(i === active));
+        if (x.kind === 'queen') li.append(drPortrait(x.queen.id, x.queen.name, 'sm'), make('span', 'dr-suggest-text', x.queen.name), make('span', 'dr-suggest-hint', 'her page'));
+        else li.append(make('span', 'dr-suggest-ask', '?'), make('span', 'dr-suggest-text', x.text), make('span', 'dr-suggest-hint', x.ranked ? 'ranked' : x.n == null ? 'answer' : `${drFmt(x.n)} ${x.n === 1 ? 'queen' : 'queens'}`));
+        li.addEventListener('mousedown', (e) => e.preventDefault());   // keep the focus in the box
+        li.addEventListener('click', () => choose(i));
+        return li;
+      }));
+      list.hidden = !items.length;
+      input.setAttribute('aria-expanded', String(!!items.length));
+      if (active >= 0) { input.setAttribute('aria-activedescendant', `queen-suggest-${active}`); list.children[active].scrollIntoView({ block: 'nearest' }); }
+      else input.removeAttribute('aria-activedescendant');
+    };
+    const update = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (document.activeElement !== input) return;
+        const idx = askIndex();
+        if (!idx) { update(); return; }   // the datasets are still loading (askIndex asked for them)
+        items = drAsk.suggest(input.value, idx);
+        active = -1; render();
+      }, 120);
+    };
+    const choose = (i) => {
+      const x = items[i]; if (!x) return;
+      clearTimeout(input._t); close();
+      if (x.kind === 'queen') { input.value = ''; dash.go({ tab: 'queens', queen: x.queen.id }); input.blur(); return; }
+      input.value = x.text; find(x.text);
+    };
+    input.addEventListener('input', () => { clearTimeout(input._t); input._t = setTimeout(() => find(input.value), 300); update(); });
+    input.addEventListener('focus', update);
+    input.addEventListener('blur', () => { clearTimeout(timer); setTimeout(close, 100); });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (!items.length) { update(); return; }
+        e.preventDefault();
+        active = e.key === 'ArrowDown' ? (active + 1) % items.length : (active <= 0 ? items.length - 1 : active - 1);
+        render();
+      } else if (e.key === 'Enter') {
+        if (active >= 0) { e.preventDefault(); choose(active); return; }
+        clearTimeout(input._t); close();
+        const hit = byName(input.value);
+        if (hit) { input.value = ''; dash.go({ tab: 'queens', queen: hit.queen_id }); input.blur(); } else find(input.value);
+      } else if (e.key === 'Escape' && items.length) { e.preventDefault(); close(); }
+    });
+  }
 
   // ---------- describe a queen, find her (ask-engine.js): conditions as chips, the matches as cards
   const EXAMPLES = ['Who won the most challenges?', 'won Snatch Game and won the season', 'How did Jinkx do in Snatch Game?',

@@ -323,6 +323,18 @@ html { background: radial-gradient(1200px 420px at 50% -120px, var(--dr-glow), t
 
 /* ---------- the queen search, by description (queen.js: queen-find) */
 .dr-search { min-width: min(520px, 100%); }
+.dr-suggest-wrap { position: relative; flex: 0 1 520px; max-width: 100%; }
+.dr-suggest-wrap .dr-search { width: 100%; min-width: 0; box-sizing: border-box; }
+.dr-suggest { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; right: 0; min-width: min(360px, 90vw); margin: 0; padding: 4px; list-style: none;
+              background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+              max-height: min(60vh, 420px); overflow-y: auto; }
+.dr-suggest[hidden] { display: none; }
+.dr-suggest-item { display: flex; gap: 8px; align-items: center; padding: 7px 8px; border-radius: 8px; cursor: pointer; line-height: 1.3; }
+.dr-suggest-item[aria-selected="true"], .dr-suggest-item:hover { background: color-mix(in srgb, var(--dr-accent) 13%, transparent); }
+.dr-suggest-text { flex: 1 1 auto; min-width: 0; }
+.dr-suggest-hint { flex: none; font-size: 12px; color: var(--color-fg-muted); }
+.dr-suggest-ask { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; font-weight: 700;
+                  color: var(--dr-ink-accent); background: color-mix(in srgb, var(--dr-accent) 12%, transparent); }
 .dr-find { display: grid; gap: 10px; }
 .dr-find:empty { display: none; }
 .dr-find-try { margin: 0; font-size: var(--cds-font-size-caption); }

@@ -80,7 +80,20 @@ const supers = {
   snatch_most: same(top('who won the most snatch games'), (() => { const c = new Map(); for (const t of track) if (t.placement === 'win' && (EP.get(`${t.season_id}:${t.episode}`) || {}).challenge_type === 'snatch_game') c.set(t.queen_id, (c.get(t.queen_id) || 0) + 1); const m = Math.max(...c.values()); return [...c].filter(([, v]) => v === m).map(([k]) => k).sort(); })()),
   how_many: say('how many queens won UK?').startsWith(`${by((r) => S.get(r.season_id).franchise_id === 'uk' && +r.final_rank === 1).length} queens won UK`),
 };
+// suggestions: every question offered is read in full, and its count is what the search finds
+const SUGGEST_INPUTS = ['jin', 'jinkx', 'who won', 'snatch', 'uk 2', 'texas', 'britney', 'the you', 'lady gaga', 'most', 'dou', 'all stars 7', 'won a lip sync aga', 'won snatch game', 'ginger', 'beat jujubee', 'uk'];
+const suggestBad = [];
+for (const x of SUGGEST_INPUTS) {
+  const sug = A.suggest(x, idx);
+  if (!sug.length) suggestBad.push({ x, why: 'none' });
+  for (const g of sug.filter((y) => y.kind === 'ask')) {
+    const p = A.parse(g.text, idx);
+    const n = A.run(p.conds, idx, { sort: p.sort }).length;
+    if (p.unknown.length || (g.n != null && g.n !== n)) suggestBad.push({ x, text: g.text, unknown: p.unknown, n: g.n, got: n });
+  }
+}
 const checks = {
+  suggestions: !suggestBad.length && A.suggest('jinkx', idx)[0].kind === 'queen' && A.suggest('jinkx', idx)[0].queen.id === 'jinkx-monsoon',
   superlatives: Object.values(supers).every(Boolean),
   unknown_reported: pizza.unknown.join(' ') === 'likes pizza' && pizza.conds.length === 1,
   name_search: name.conds.length === 0 && name.names.some((n) => n.id === 'bianca-del-rio'),
@@ -88,4 +101,4 @@ const checks = {
   short_song_needs_context: A.parse('if she won', idx).conds.every((c) => c.kind !== 'ls'),
   nonempty_cases: cases.every(([, w]) => w.length > 0),
 };
-console.log(JSON.stringify({ cases: cases.length, failed, checks, supers }));
+console.log(JSON.stringify({ cases: cases.length, failed, checks, supers, suggestBad }));

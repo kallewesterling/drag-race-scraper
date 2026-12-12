@@ -1007,3 +1007,19 @@ and times safe.
 keyword heuristic (`dragrace/challenges.py`), so the page says so whenever a question uses
 one, and each card names the episodes that were counted, so a misfiled challenge is visible.
 Words for kinds of challenge ("snatch") are never read as a queen's nickname.
+
+## 2026-12-12 · The search box suggests questions as you type
+
+**Decision.** The Queens search box drops the browser's datalist of names for its own list
+(an ARIA combobox: arrow keys, Enter, Escape, click). As you type it offers queens whose name
+starts with it (picking one opens her page) and questions: about a name in the text (a queen,
+season, franchise, song, artist, hometown, guest judge or kind of challenge, from fixed
+templates), ways to narrow what is typed when it already reads as a question ("… and won the
+season", "… on All Stars", "how many queens …"), and general questions containing the words
+typed. Each shows how many queens it finds, or "answer"/"ranked". `drAsk.suggest` makes the
+list in the engine.
+
+**Why.** A question box only helps if people know what it can answer. Every suggestion is put
+through the parser before it is shown, and dropped if any word is not understood or (for a
+plain search) it finds no queen, so picking one always gives an answer; the test checks that
+for a range of inputs and that the counts match the search.
