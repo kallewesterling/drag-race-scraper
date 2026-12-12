@@ -412,8 +412,11 @@
 <div data-panel="queens" class="dr-panel" hidden>
   <header class="dr-section">
     <div class="dr-controls">
-      <input type="search" class="dash-select dr-search" list="queen-names" aria-label="Find a queen" data-draw="queen-search" autocomplete="off">
-      <datalist id="queen-names"></datalist>
+      <div class="dr-suggest-wrap">
+        <input type="search" class="dash-select dr-search" aria-label="Find a queen, or ask a question" data-draw="queen-search" autocomplete="off"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="queen-suggest">
+        <ul id="queen-suggest" class="dr-suggest" role="listbox" aria-label="Suggestions" hidden></ul>
+      </div>
     </div>
     <div data-draw="queen-find" class="dr-find" aria-live="polite"></div>
     <div data-draw="spoiler-gate" data-scope="queen"></div>
