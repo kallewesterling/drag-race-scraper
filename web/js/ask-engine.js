@@ -900,10 +900,29 @@
     artist: ['lip synced to {}', 'won a lip sync to {}', 'lost a lip sync to {}'],
     place: ['queens from {}', 'winners from {}'],
     judge: ['won a challenge judged by {}', 'competed when {} was a guest judge'],
-    kind: ['Who won the most {}s?', 'won {} and won the season', 'in the bottom in {}', 'went home in {}', 'never won {}'],
+    kind: ['Who won the most {b}s?', 'won {} and won the season', 'in the bottom in {}', 'went home in {}', 'never won {}'],
   };
-  function suggest(text, idx, { limit = 7 } = {}) {
+  // the empty box: a few questions to start from, some fixed and some picked by seed (the page
+  // passes a new one each visit): a winner, a recent season, a kind of challenge, a general one
+  const STARTERS = ['Who won the most challenges?', 'the youngest winner', 'won Snatch Game and won the season'];
+  const fill = (tpl, label) => tpl.replace('{b}', label.replace(/^an? /, '')).replace('{}', label);
+  function starters(idx, seed) {
+    let x = (seed >>> 0) || 1;
+    const rnd = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; };
+    const pick = (xs) => xs[Math.floor(rnd() * xs.length)];
+    const out = [...STARTERS];
+    const winners = [...idx.Q.values()].filter((q) => q.recs.some((r) => r.rank === 1));
+    if (winners.length) out.push(pick(ABOUT.queen.slice(0, 4)).replace('{}', pick(winners).name));
+    const recent = [...idx.S.values()].filter((s) => s.number != null && [...idx.Q.values()].some((q) => q.recs.some((r) => r.season_id === s.season_id && r.rank === 1)))
+      .sort((a, b) => String(b.finale_date || b.premiere_date).localeCompare(String(a.finale_date || a.premiere_date))).slice(0, 6);
+    if (recent.length) out.push(pick(ABOUT.season.slice(0, 4)).replace('{}', tag(idx, pick(recent).season_id)));
+    const k = pick(KINDS.slice(0, 6)); out.push(fill(pick(ABOUT.kind.slice(0, 3)), k[2]));
+    out.push(pick(GENERAL.slice(4)));
+    return out;
+  }
+  function suggest(text, idx, { limit = 7, seed = 0 } = {}) {
     const t = norm(text);
+    if (!t) return check(starters(idx, seed), idx, limit, new Set(), []);
     if (t.length < 2) return [];
     const words = t.split(' '); const last = words[words.length - 1];
     const out = []; const seen = new Set();
@@ -917,7 +936,7 @@
     for (let k = Math.min(3, words.length); k >= 1; k--) {
       const tail = words.slice(-k).join(' ');
       if (tail.length < 2 || STOP.has(tail) || GLUE.has(tail)) continue;
-      for (const [w, re, say] of KINDS) if (new RegExp(`^(?:${re})$`).test(tail) || (tail.length >= 4 && say.toLowerCase().replace(/^an? /, '').startsWith(tail))) take('kind', say.replace(/^an? /, ''));
+      for (const [w, re, say] of KINDS) if (new RegExp(`^(?:${re})$`).test(tail) || (tail.length >= 4 && say.toLowerCase().replace(/^an? /, '').startsWith(tail))) take('kind', say);
       const hits = idx.ents.filter(([a, e]) => (a === tail || (tail.length >= 4 && a.startsWith(tail))) && e.type !== 'season' || (e.type === 'season' && a === tail));
       const pri = { queen: 0, season: 1, franchise: 1, place: 2, judge: 3, artist: 4, song: 5 };
       hits.sort((a, b) => +(a[0] !== tail) - +(b[0] !== tail) || (pri[a[1].type] ?? 9) - (pri[b[1].type] ?? 9) || a[0].length - b[0].length);
@@ -933,24 +952,30 @@
     // what was typed already reads as a question (more than names): ways to narrow it
     const now = parse(text, idx);
     const asked = now.conds.some((c) => !c.loose) && !now.unknown.length && !now.about;
-    if (!asked) for (const n of named.slice(0, 3)) for (const tpl of ABOUT[n.type] || []) cands.push(tpl.replace('{}', n.label));
+    if (!asked) for (const n of named.slice(0, 3)) for (const tpl of ABOUT[n.type] || []) cands.push(fill(tpl, n.label));
     if (asked) {
       const base = String(text).trim().replace(/[?.!]+$/, '');
       for (const more of [' and won the season', ' and came back', ' on All Stars', ' but never won']) cands.push(base + more);
       if (!now.howMany && !now.sort) cands.push(`how many queens ${base.replace(/^(who|queens who|queens that) /i, '')}?`);
     }
-    if (asked) for (const n of named.slice(0, 3)) for (const tpl of ABOUT[n.type] || []) cands.push(tpl.replace('{}', n.label));
+    if (asked) for (const n of named.slice(0, 3)) for (const tpl of ABOUT[n.type] || []) cands.push(fill(tpl, n.label));
     // general questions with every word typed (the last one may be half typed)
     const has = (c) => { const cw = norm(c).split(' '); return words.slice(0, -1).every((w) => cw.includes(w)) && cw.some((w) => w.startsWith(last)); };
     const gen = GENERAL.filter(has).sort((a, b) => +!norm(a).startsWith(t) - +!norm(b).startsWith(t));
     cands.push(...gen);
+    seen.add(t);
+    return check(cands, idx, limit, seen, out);
+  }
+  // keep the questions parse() reads in full and that have an answer, with how many queens
+  function check(cands, idx, limit, seen, out) {
     for (const c of cands) {
       if (out.length >= limit) break;
-      const k = norm(c); if (seen.has(k) || k === t) continue; seen.add(k);
+      const k = norm(c); if (seen.has(k)) continue; seen.add(k);
       const p = parse(c, idx);
       if (p.unknown.length || p.fixed.length || (!p.conds.length && !p.sort && !p.about)) continue;
       const n = p.about ? null : run(p.conds, idx, { sort: p.sort }).length;
       if (n === 0 && !p.sort) continue;   // offer questions with an answer
+      if (p.about && p.about.ask === 'ep') { const q = idx.Q.get(p.about.id); if (!q.eps.some((e) => epOK(idx, q, e.season_id, e.episode, p.about.spec))) continue; }
       out.push({ kind: 'ask', text: c, n: p.sort ? null : n, ranked: !!p.sort });
     }
     return out;
