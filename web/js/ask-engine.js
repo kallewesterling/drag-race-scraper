@@ -166,11 +166,12 @@
 
   // a weak name (a short or everyday word: the songs "Hot", "Try", "If") only counts right after lip sync words
   const isWeak = (alias) => alias.length < 4 || (!alias.includes(' ') && (alias.length < 6 || COMMON.has(alias)));
+  const QUEEN_CONTEXT = / (against|vs|versus|beat|beating|defeated|to|by|with|sent|eliminated|alongside|as|and|or) $/;
   const LS_CONTEXT = /(lipsync|lipsynced|lipsyncing|lipsyncs) (to|with)( the song)? $|(song|track) $|(won|lost)( a lipsync)? (to|with) $/;
 
   // one queen or several ("against Alyssa Edwards and Coco Montrese"): token numbers
   const QL = '§(\\d+)((?: (?:and|or) §\\d+)*)';
-  const KIND = '(?:a |an |another |someone who was a |a queen who was a )?(?:future |former |past |eventual |previous )?(winner|champion|runnerup|(?:someone|a queen) who won(?: (?:her|their|a) season)?)';
+  const KIND = '(?:a |an |the |another |someone who was a |a queen who was a )?(?:future |former |past |eventual |previous )?(winner|champion|runnerup|(?:someone|a queen) who won(?: (?:her|their|a) season)?)';
 
   function parse(text, idx) {
     let t = ` ${norm(text)} `;
@@ -182,8 +183,11 @@
         const at = t.indexOf(` ${alias} `, from);
         if (at < 0) break;
         from = at + 1;
-        if (e.multi && !/ (against|vs|versus|beat|beating|defeated|to|by|with|sent|eliminated|alongside|as|and|or) $/.test(t.slice(0, at + 1))) continue;
-        if (isWeak(alias) && !e.seasons && !LS_CONTEXT.test(t.slice(0, at + 1).replace(/§\d+/g, 'x'))) continue;
+        const before = t.slice(0, at + 1);
+        if (e.multi && !QUEEN_CONTEXT.test(before)) continue;
+        // a short name alone: a queen's ("Jinkx") where the sentence makes it a queen, a song's or an
+        // artist's ("Toxic") where it makes it a song
+        if (isWeak(alias) && !e.seasons && !(e.type === 'queen' ? QUEEN_CONTEXT.test(before) || t.trim() === alias : LS_CONTEXT.test(before.replace(/§\d+/g, 'x')))) continue;
         // a short franchise name ("us", "uk") after a word that places it: "on US", "won UK 3"
         if (e.type === 'franchise' && alias.length < 4 && !/ (on|in|of|from|won|the|for|than|and|or) $/.test(t.slice(0, at + 1))) continue;
         const i = found.length;
@@ -200,21 +204,25 @@
     const scopeOf = (e) => e.seasons || null;
 
     const rules = [
+      // ---- a kind of lip sync opponent ("against a winner", "beat the winner of UK 1"): before the
+      // placements below, which would take "winner of UK 1"
+      [new RegExp(` (?:(won|lost) (?:a |an |any |the |one )?(?:lipsyncs? )?(?:against|vs|versus|to)|(beat|defeated|beating)|(?:lipsynced|lipsync|lipsyncing) (?:against|vs|versus|with)|against|vs|versus) ${KIND}(?: (?:of|from) §(\\d+))? `), (m) => {
+        const rank = m[3] === 'runnerup' ? 2 : 1; const result = m[2] ? 'won' : m[1] || null;
+        // "the winner of UK 1": her rank in those seasons only
+        const e = m[4] != null ? ent(m[4]) : null; const where = e && e.seasons ? e.seasons : null;
+        if (e && !where) return false;
+        const who = (rank === 1 ? (where ? 'the winner' : 'a queen who won a season') : 'a runner-up') + (where ? ` of ${e.label}` : '');
+        cond({ kind: 'ls', oppRank: rank, oppIn: where, result, text: result === 'won' ? `beat ${who} in a lip sync` : result === 'lost' ? `lost a lip sync to ${who}` : `lip synced against ${who}` });
+      }],
       // ---- placements bound to a named season or franchise: "won UK 2", "runner-up on All Stars 7"
       [/ (?:won|winner of|winning|crowned (?:on|in)?|crowned winner of|took the crown (?:on|in)?) §(\d+) /, (m) => {
         const e = ent(m[1]); if (!e.seasons) return false;
         used.add(+m[1]); cond({ kind: 'rank', o: '=', n: 1, scope: e.seasons, text: `won ${e.label}` });
       }],
       // ---- lip syncs against a queen
-      // a kind of opponent: "won a lip sync against a winner", "beat a runner-up"
-      [new RegExp(` (?:(won|lost) (?:a |any )?(?:lipsyncs? )?(?:against|vs|versus|to)|(beat|defeated|beating)|(?:lipsynced|lipsync|lipsyncing) (?:against|vs|versus|with)|against|vs|versus) ${KIND} `), (m) => {
-        const rank = m[3] === 'runnerup' ? 2 : 1; const result = m[2] ? 'won' : m[1] || null;
-        const who = rank === 1 ? 'a queen who won a season' : 'a runner-up';
-        cond({ kind: 'ls', oppRank: rank, result, text: result === 'won' ? `beat ${who} in a lip sync` : result === 'lost' ? `lost a lip sync to ${who}` : `lip synced against ${who}` });
-      }],
       [new RegExp(` (won|lost) (?:${CMP} )?(\\d+)(?: ${OR})? lipsyncs? (?:against|vs|versus|to) ${QL} `), (m) => lsQueen(m[5], m[6], m[1], false, op(m[2], m[4]), +m[3])],
-      [new RegExp(` (?:beat|defeated|beating|won (?:a |any )?(?:lipsyncs? )?(?:against|vs|versus)|outlipsynced) ${QL}(?: in (?:a|the) lipsync)? `), (m) => lsQueen(m[1], m[2], 'won')],
-      [new RegExp(` (?:lost (?:a |any )?(?:lipsyncs? )?(?:to|against|vs|versus)|was sent home by|sent home by|was eliminated by|eliminated by|got sent home by) ${QL}(?: in (?:a|the) lipsync)? `), (m) => lsQueen(m[1], m[2], 'lost')],
+      [new RegExp(` (?:beat|defeated|beating|won (?:a |an |any |the |one )?(?:lipsyncs? )?(?:against|vs|versus)|outlipsynced) ${QL}(?: in (?:a|the) lipsync)? `), (m) => lsQueen(m[1], m[2], 'won')],
+      [new RegExp(` (?:lost (?:a |an |any |the |one )?(?:lipsyncs? )?(?:to|against|vs|versus)|was sent home by|sent home by|was eliminated by|eliminated by|got sent home by) ${QL}(?: in (?:a|the) lipsync)? `), (m) => lsQueen(m[1], m[2], 'lost')],
       [new RegExp(` (?:sent|eliminated) ${QL}(?: home)?(?: in (?:a|the) lipsync)? `), (m) => lsQueen(m[1], m[2], 'won', true)],
       [new RegExp(` (?:lipsynced|lipsync|lipsyncing)(?: (?:\\d+ times|for (?:her|their|his) life))? (?:against|vs|versus|with) ${QL}(?: and (won|lost))? `), (m) => lsQueen(m[1], m[2], m[3] || null)],
       [new RegExp(` (?:against|vs|versus) ${QL}(?: and (won|lost))? `), (m) => lsQueen(m[1], m[2], m[3] || null)],
@@ -229,7 +237,7 @@
       // ---- counts
       [new RegExp(` (?:won|win|wins|winning|with) (?:${CMP} )?(\\d+)(?: ${OR})? (?:main |maxi )?(?:challenges?|challenge wins?)(?: ${OR})? `), (m) => count(m, 'wins', 'challenge win')],
       [new RegExp(` (?:${CMP} )?(\\d+)(?: ${OR})? (?:main |maxi )?challenge wins?(?: ${OR})? `), (m) => count(m, 'wins', 'challenge win')],
-      [/ (?:never|didnt|did not|without|no) (?:won |win |winning |wins )?(?:a |any )?(?:main |maxi )?challenges?(?: wins?)? /, () => count0('wins', 'challenge win')],
+      [/ (?:never|didnt|did not|without|no) (?:won |win |winning |wins )?(?:a |an |any |the |one )?(?:main |maxi )?challenges?(?: wins?)? /, () => count0('wins', 'challenge win')],
       [/ won (?:a|any|at least 1) (?:main |maxi )?challenge /, () => count1('wins', 'challenge win')],
       [new RegExp(` (?:was |been |landed |placed |ended up )?(?:in )?(?:the )?bottom(?: 2)? (?:${CMP} )?(\\d+)(?: ${OR})? times?(?: ${OR})? `), (m) => count(m, 'bottoms', 'time in the bottom', 'times in the bottom')],
       [new RegExp(` (?:${CMP} )?(\\d+)(?: ${OR})? times? in the bottom(?: 2)?(?: ${OR})? `), (m) => count(m, 'bottoms', 'time in the bottom', 'times in the bottom')],
@@ -239,12 +247,12 @@
       [new RegExp(` (won|lost) (?:${CMP} )?(\\d+)(?: ${OR})? lipsyncs?(?: ${OR})? `), (m) => count(m.slice(1), m[1] === 'won' ? 'ls_won' : 'ls_lost', m[1] === 'won' ? 'lip sync won' : 'lip sync lost', m[1] === 'won' ? 'lip syncs won' : 'lip syncs lost', 1)],
       [new RegExp(` (?:had to )?(?:lipsynced|lipsync)(?: for (?:her|their|his) life)? (?:${CMP} )?(\\d+)(?: ${OR})? times?(?: ${OR})? `), (m) => count(m, 'ls', 'lip sync')],
       [new RegExp(` (?:${CMP} )?(\\d+)(?: ${OR})? lipsyncs?(?: ${OR})? `), (m) => count(m, 'ls', 'lip sync')],
-      [/ never (won) (?:a |any )?lipsyncs? /, () => count0('ls_won', 'lip sync won', 'lip syncs won')],
-      [/ never (lost) (?:a |any )?lipsyncs? /, () => count0('ls_lost', 'lip sync lost', 'lip syncs lost')],
+      [/ never (won) (?:a |an |any |the |one )?lipsyncs? /, () => count0('ls_won', 'lip sync won', 'lip syncs won')],
+      [/ never (lost) (?:a |an |any |the |one )?lipsyncs? /, () => count0('ls_lost', 'lip sync lost', 'lip syncs lost')],
       [/ (?:never|didnt|did not|not once) (?:had to )?(?:lipsync|lipsynced)(?: for (?:her|their|his) life)? /, () => count0('ls', 'lip sync')],
-      [/ won (?:a|any) lipsync /, () => count1('ls_won', 'lip sync won', 'lip syncs won')],
+      [/ won (?:a|an|any|the|one) lipsync /, () => count1('ls_won', 'lip sync won', 'lip syncs won')],
+      [/ lost (?:a|an|any|the|one) lipsync /, () => count1('ls_lost', 'lip sync lost', 'lip syncs lost')],
       [/ (?:had to )?(?:lipsynced|lipsync)(?: for (?:her|their|his) life)? /, () => count1('ls', 'lip sync')],
-      [/ lost (?:a|any) lipsync /, () => count1('ls_lost', 'lip sync lost', 'lip syncs lost')],
       [new RegExp(` (?:${CMP} )?(\\d+)(?: ${OR})? (highs|lows)(?: ${OR})? `), (m) => count([m[0], m[1], m[2], m[3] || m[5]], m[4], m[4] === 'highs' ? 'high' : 'low')],
       [new RegExp(` (?:competed (?:in|on) |appeared (?:in|on) |did |was on |been on )?(?:${CMP} )?(\\d+)(?: ${OR})? seasons?(?: ${OR})? `), (m) => career(m, 'seasons', 'season')],
       [new RegExp(` (?:${CMP} )?(\\d+)(?: ${OR})? (?:different )?franchises?(?: ${OR})? `), (m) => career(m, 'franchises', 'franchise')],
@@ -384,7 +392,7 @@
             && (!c.song || l.songKey === c.song) && (!c.artist || l.artistKeys.has(c.artist))
             && (!c.result || l.result === c.result)
             && (!c.opp || l.opp.some((o) => c.opp.includes(o.id) && (!c.oppOut || o.eliminated)))
-            && (!c.oppRank || l.opp.some((o) => (idx.Q.get(o.id)?.recs || []).some((r) => r.rank === c.oppRank))));
+            && (!c.oppRank || l.opp.some((o) => (idx.Q.get(o.id)?.recs || []).some((r) => r.rank === c.oppRank && (!c.oppIn || c.oppIn.includes(r.season_id))))));
           pass = c.n != null ? cmp(ls.length, c.o, c.n) : ls.length > 0;
           if (pass) hits.push(...ls);
         }
