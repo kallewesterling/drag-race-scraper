@@ -35,6 +35,11 @@ const cases = [
   ['won the lip sync against jinkx', allQ.filter((q) => lsOf(q).some((l) => res(l, q) === 'won' && l.queens.some((o) => o.queen_id !== q && o.queen_id === 'jinkx-monsoon'))).sort()],
   ['lost a lip sync', allQ.filter((q) => lsOf(q).some((l) => res(l, q) === 'lost')).sort()],
   ['beat the winner of UK 1 in a lip sync', allQ.filter((q) => lsOf(q).some((l) => res(l, q) === 'won' && l.queens.some((o) => o.queen_id !== q && recs.some((r) => r.queen_id === o.queen_id && r.season_id === 'uk-01' && +r.final_rank === 1)))).sort()],
+  ['queens who never won their season', allQ.filter((q) => recs.some((r) => r.queen_id === q) && !recs.some((r) => r.queen_id === q && +r.final_rank === 1)).sort()],
+  ['has anyone won twice?', allQ.filter((q) => recs.filter((r) => r.queen_id === q && +r.final_rank === 1).length === 2).sort()],
+  ['who did Bob send home?', allQ.filter((q) => lsOf(q).some((l) => res(l, q) === 'lost' && l.queens.find((o) => o.queen_id === q).eliminated && l.queens.some((o) => o.queen_id === 'bob-the-drag-queen'))).sort()],
+  ['queens over 40', by((r) => +r.age > 40)],
+  ['won a lip sync against jinx monsoon', allQ.filter((q) => lsOf(q).some((l) => res(l, q) === 'won' && l.queens.some((o) => o.queen_id !== q && o.queen_id === 'jinkx-monsoon'))).sort()],
   ['who was 21 and won', by((r) => +r.age === 21).filter((q) => recs.some((r) => r.queen_id === q && +r.final_rank === 1)).sort()],
 ];
 const failed = [];
@@ -46,11 +51,26 @@ for (const [q, want] of cases) {
 const pizza = A.parse('won 3 challenges and likes pizza', idx);
 const name = A.parse('bianca', idx);
 const usPronoun = A.parse('tell us who won', idx);
+// superlatives and questions about one queen, against the rows
+const top = (q) => { const p = A.parse(q, idx); const h = A.run(p.conds, idx, { sort: p.sort }); return h.filter((x) => x.value === h[0].value).map((x) => x.queen.id).sort(); };
+const winsOf = (q) => sum(q, 'wins');
+const mostWins = Math.max(...allQ.map(winsOf));
+const winAges = recs.filter((r) => +r.final_rank === 1 && r.age != null && r.age !== '').map((r) => +r.age);
+const say = (q) => { const p = A.parse(q, idx); return A.answer(p, A.run(p.conds, idx, { sort: p.sort }), idx).map((x) => (typeof x === 'string' ? x : x.queen.name)).join(''); };
+const supers = {
+  most_challenges: same(top('Who won the most challenges?'), allQ.filter((q) => winsOf(q) === mostWins).sort()),
+  youngest_winner: same(top('the youngest winner'), [...new Set(recs.filter((r) => +r.final_rank === 1 && +r.age === Math.min(...winAges)).map((r) => r.queen_id))].sort()),
+  fact_wins: say('how many challenges did Jinkx win?').startsWith(`Jinkx Monsoon won ${winsOf('jinkx-monsoon')} challenges`),
+  fact_ls: say('How many lip syncs did Jujubee win?') === `Jujubee won ${sum('jujubee', 'ls_won')} lip syncs and lost ${sum('jujubee', 'ls_lost')}.`,
+  typo_read: A.parse('jinx monsoon', idx).fixed.some((x) => x.to === 'Jinkx Monsoon'),
+  how_many: say('how many queens won UK?').startsWith(`${by((r) => S.get(r.season_id).franchise_id === 'uk' && +r.final_rank === 1).length} queens won UK`),
+};
 const checks = {
+  superlatives: Object.values(supers).every(Boolean),
   unknown_reported: pizza.unknown.join(' ') === 'likes pizza' && pizza.conds.length === 1,
   name_search: name.conds.length === 0 && name.names.some((n) => n.id === 'bianca-del-rio'),
   us_pronoun: usPronoun.conds.length === 1 && usPronoun.conds[0].kind === 'rank',
   short_song_needs_context: A.parse('if she won', idx).conds.every((c) => c.kind !== 'ls'),
   nonempty_cases: cases.every(([, w]) => w.length > 0),
 };
-console.log(JSON.stringify({ cases: cases.length, failed, checks }));
+console.log(JSON.stringify({ cases: cases.length, failed, checks, supers }));
