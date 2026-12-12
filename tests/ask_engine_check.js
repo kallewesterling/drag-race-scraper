@@ -7,7 +7,8 @@ const A = require(path.join(root, 'web/js/ask-engine.js'));
 const rows = (n) => require(path.join(root, `web/data/${n}.json`)).rows;
 const recs = rows('season_records'), lipsyncs = rows('lipsyncs'), seasons = rows('seasons');
 const names = new Map(recs.map((r) => [r.queen_id, r.name]));
-const idx = A.index({ careers: [...names].map(([queen_id, name]) => ({ queen_id, name })), records: recs, lipsyncs, seasons });
+const track = rows('track_records'), episodes = rows('episodes');
+const idx = A.index({ careers: [...names].map(([queen_id, name]) => ({ queen_id, name })), records: recs, lipsyncs, seasons, track, episodes });
 const ids = (q) => { const p = A.parse(q, idx); return { p, got: A.run(p.conds, idx).map((h) => h.queen.id).sort() }; };
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 const by = (f) => [...new Set(recs.filter(f).map((r) => r.queen_id))].sort();
@@ -17,6 +18,10 @@ const S = new Map(seasons.map((s) => [s.season_id, s]));
 const lsOf = (id) => lipsyncs.filter((l) => l.queens.some((q) => q.queen_id === id));
 const res = (l, id) => { const r = l.queens.find((q) => q.queen_id === id).result || ''; return /won/.test(r) ? 'won' : /lost/.test(r) ? 'lost' : null; };
 
+const EP = new Map(episodes.map((e) => [`${e.season_id}:${e.episode}`, e]));
+const tr = (f) => [...new Set(track.filter(f).map((t) => t.queen_id))].sort();
+const runOf = (q, pl) => { let best = 0, cur = 0, last = null; for (const t of track.filter((x) => x.queen_id === q).sort((a, b) => a.season_id.localeCompare(b.season_id) || a.episode - b.episode)) { if (t.season_id !== last) { cur = 0; last = t.season_id; } cur = pl.includes(t.placement) ? cur + 1 : 0; best = Math.max(best, cur); } return best; };
+const firstEp = (q, sid) => Math.min(...track.filter((t) => t.queen_id === q && t.season_id === sid).map((t) => t.episode));
 const cases = [
   ['won UK 2', by((r) => r.season_id === 'uk-02' && +r.final_rank === 1)],
   ['runner-up on US 6', by((r) => r.season_id === 'us-06' && +r.final_rank === 2)],
@@ -40,6 +45,14 @@ const cases = [
   ['who did Bob send home?', allQ.filter((q) => lsOf(q).some((l) => res(l, q) === 'lost' && l.queens.find((o) => o.queen_id === q).eliminated && l.queens.some((o) => o.queen_id === 'bob-the-drag-queen'))).sort()],
   ['queens over 40', by((r) => +r.age > 40)],
   ['won a lip sync against jinx monsoon', allQ.filter((q) => lsOf(q).some((l) => res(l, q) === 'won' && l.queens.some((o) => o.queen_id !== q && o.queen_id === 'jinkx-monsoon'))).sort()],
+  ['won Snatch Game', tr((t) => t.placement === 'win' && (EP.get(`${t.season_id}:${t.episode}`) || {}).challenge_type === 'snatch_game')],
+  ['who went home in episode 3 of UK 2?', tr((t) => t.season_id === 'uk-02' && t.episode === 3 && t.placement === 'eliminated')],
+  ['won 3 challenges in a row', allQ.filter((q) => runOf(q, ['win']) >= 3).sort()],
+  ['won a challenge in her first episode', tr((t) => t.placement === 'win' && t.episode === firstEp(t.queen_id, t.season_id))],
+  ['queens from Texas', by((r) => String(r.hometown || '').split(',').some((x) => x.trim() === 'Texas'))],
+  ['double shantay', allQ.filter((q) => lsOf(q).some((l) => l.queens.find((o) => o.queen_id === q).result === 'tie_won')).sort()],
+  ['went home in a Rusical', tr((t) => t.placement === 'eliminated' && (EP.get(`${t.season_id}:${t.episode}`) || {}).challenge_type === 'rusical')],
+  ['won a main season', by((r) => S.get(r.season_id).format === 'main' && +r.final_rank === 1)],
   ['who was 21 and won', by((r) => +r.age === 21).filter((q) => recs.some((r) => r.queen_id === q && +r.final_rank === 1)).sort()],
 ];
 const failed = [];
@@ -63,6 +76,8 @@ const supers = {
   fact_wins: say('how many challenges did Jinkx win?').startsWith(`Jinkx Monsoon won ${winsOf('jinkx-monsoon')} challenges`),
   fact_ls: say('How many lip syncs did Jujubee win?') === `Jujubee won ${sum('jujubee', 'ls_won')} lip syncs and lost ${sum('jujubee', 'ls_lost')}.`,
   typo_read: A.parse('jinx monsoon', idx).fixed.some((x) => x.to === 'Jinkx Monsoon'),
+  wins_list: say('which challenges did Jinkx win?').startsWith(`Jinkx Monsoon won ${track.filter((t) => t.queen_id === 'jinkx-monsoon' && t.placement === 'win').length} challenges`),
+  snatch_most: same(top('who won the most snatch games'), (() => { const c = new Map(); for (const t of track) if (t.placement === 'win' && (EP.get(`${t.season_id}:${t.episode}`) || {}).challenge_type === 'snatch_game') c.set(t.queen_id, (c.get(t.queen_id) || 0) + 1); const m = Math.max(...c.values()); return [...c].filter(([, v]) => v === m).map(([k]) => k).sort(); })()),
   how_many: say('how many queens won UK?').startsWith(`${by((r) => S.get(r.season_id).franchise_id === 'uk' && +r.final_rank === 1).length} queens won UK`),
 };
 const checks = {

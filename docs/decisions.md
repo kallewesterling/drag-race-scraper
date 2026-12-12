@@ -985,3 +985,25 @@ has it, after a word that makes it a queen.
 question always gets the same answer, the chips still show how it was read and can be
 switched off, and the note says it is not AI. The answer sentence is built from the chips'
 own wording, so it can't claim more than the rules found.
+
+## 2026-12-12 · The search reads episodes and hometowns
+
+**Decision.** The site gets `data/episodes.json` (title, air date, main challenge, its kind and
+the guest judges of each episode), and `season_records` gets the queen's hometown as billed
+that season. The search uses them with the per-episode placements it already had
+(`track_records`): a kind of challenge ("won Snatch Game", "in the bottom in a Rusical"), an
+episode ("went home in episode 3 of UK 2", the premiere, the finale, her first episode), a
+guest judge ("won a challenge judged by Lady Gaga"), runs ("won 3 challenges in a row", "back
+to back bottoms"; main-challenge wins only, not the crown), lip syncs in an episode, double
+shantays and sashays, quitting, disqualification and coming back in the same season, and
+"main season" (a country's own show, not All Stars or a versus season). Superlatives can be
+counted per season ("the most challenge wins in a single season") and by kind ("won the most
+Snatch Games"). A hometown is matched on any of its parts ("from Texas", "from Seattle").
+Questions about one queen gain her episodes ("how did Jinkx do in Snatch Game?", "which
+challenges did Jinkx win?", "when did Alyssa Edwards go home?"), her hometown, episodes lasted
+and times safe.
+
+**Why.** Episode questions are most of what fans ask. The kind of challenge is the build's
+keyword heuristic (`dragrace/challenges.py`), so the page says so whenever a question uses
+one, and each card names the episodes that were counted, so a misfiled challenge is visible.
+Words for kinds of challenge ("snatch") are never read as a queen's nickname.
