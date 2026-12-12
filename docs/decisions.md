@@ -1023,3 +1023,17 @@ list in the engine.
 through the parser before it is shown, and dropped if any word is not understood or (for a
 plain search) it finds no queen, so picking one always gives an answer; the test checks that
 for a range of inputs and that the counts match the search.
+
+## 2026-12-12 · Questions to start from in the empty search box
+
+**Decision.** Focusing the empty Queens search box opens the suggestion list under "Try
+asking": three fixed questions (the most challenge wins, the youngest winner, Snatch Game and
+the crown) and four that change with each visit, picked with a seed the page draws once per
+load: one about a winner, one about one of the six most recently finished seasons, one about
+a kind of challenge and one general question. They go through the same check as every
+suggestion (read in full, with an answer; a queen's episode question only if she had such an
+episode).
+
+**Why.** The empty box is where people don't yet know what to ask. A few varied, real
+questions show the range better than a fixed list, and the fixed three keep the best ones
+always there. The engine takes the seed, so tests can check fixed seeds.

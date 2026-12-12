@@ -83,8 +83,8 @@ const supers = {
 // suggestions: every question offered is read in full, and its count is what the search finds
 const SUGGEST_INPUTS = ['jin', 'jinkx', 'who won', 'snatch', 'uk 2', 'texas', 'britney', 'the you', 'lady gaga', 'most', 'dou', 'all stars 7', 'won a lip sync aga', 'won snatch game', 'ginger', 'beat jujubee', 'uk'];
 const suggestBad = [];
-for (const x of SUGGEST_INPUTS) {
-  const sug = A.suggest(x, idx);
+for (const [x, seed] of [...SUGGEST_INPUTS.map((x) => [x, 0]), ...[1, 42, 999, 123456789, 2024].map((n) => ['', n])]) {
+  const sug = A.suggest(x, idx, { seed });
   if (!sug.length) suggestBad.push({ x, why: 'none' });
   for (const g of sug.filter((y) => y.kind === 'ask')) {
     const p = A.parse(g.text, idx);

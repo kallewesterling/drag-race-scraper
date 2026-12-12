@@ -18,12 +18,15 @@
   // type, a list suggests queens and questions the search understands (drAsk.suggest).
   function wireSearch(input, careers) {
     const list = document.getElementById('queen-suggest');
-    let items = []; let active = -1; let timer = null;
+    let items = []; let active = -1; let timer = null; let head = null;
+    const seed = Math.floor(Math.random() * 2 ** 31);   // the empty box's questions change each visit
     const find = (v) => { if ((dash.params().find || '') !== v.trim()) dash.setParams({ find: v.trim() || null }); };
     const byName = (v) => careers.find((r) => r.name.toLowerCase() === v.trim().toLowerCase());
     const close = () => { clearTimeout(timer); items = []; active = -1; render(); };
     const render = () => {
-      list.replaceChildren(...items.map((x, i) => {
+      const h = head && items.length ? [Object.assign(make('li', 'dr-suggest-head', head), { role: 'presentation' })] : [];
+      h.forEach((x) => x.setAttribute('role', 'presentation'));
+      list.replaceChildren(...h, ...items.map((x, i) => {
         const li = make('li', 'dr-suggest-item'); li.id = `queen-suggest-${i}`; li.setAttribute('role', 'option');
         li.setAttribute('aria-selected', String(i === active));
         if (x.kind === 'queen') li.append(drPortrait(x.queen.id, x.queen.name, 'sm'), make('span', 'dr-suggest-text', x.queen.name), make('span', 'dr-suggest-hint', 'her page'));
@@ -34,7 +37,7 @@
       }));
       list.hidden = !items.length;
       input.setAttribute('aria-expanded', String(!!items.length));
-      if (active >= 0) { input.setAttribute('aria-activedescendant', `queen-suggest-${active}`); list.children[active].scrollIntoView({ block: 'nearest' }); }
+      if (active >= 0) { input.setAttribute('aria-activedescendant', `queen-suggest-${active}`); document.getElementById(`queen-suggest-${active}`).scrollIntoView({ block: 'nearest' }); }
       else input.removeAttribute('aria-activedescendant');
     };
     const update = () => {
@@ -43,7 +46,8 @@
         if (document.activeElement !== input) return;
         const idx = askIndex();
         if (!idx) { update(); return; }   // the datasets are still loading (askIndex asked for them)
-        items = drAsk.suggest(input.value, idx);
+        items = drAsk.suggest(input.value, idx, { seed });
+        head = input.value.trim() ? null : 'Try asking';
         active = -1; render();
       }, 120);
     };
